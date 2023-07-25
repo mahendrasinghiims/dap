@@ -1,0 +1,45 @@
+<%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+
+<asp:Image runat="server" SkinID="imgHeadQuickLink" ImageUrl="images/head_quick_links.gif" />
+<asp:Image runat="server" SkinID="imgHeadGeneralLink" ImageUrl="images/head_general_links.gif" />
+<asp:Image runat="server" SkinID="imgHeadEventsNews" ImageUrl="images/head_events_news.gif" />
+<asp:ImageButton runat="server" SkinID="imgLogout" ImageUrl="images/ico_logout.gif" />
+<asp:ImageButton runat="server" SkinID="imgGoButton" ImageUrl="images/ico_go.gif" />
+<asp:ImageButton runat="server" SkinID="imgSearchButton" ImageUrl="images/forum_search.gif" />
+<asp:ImageButton runat="server" SkinID="imgMoveFirst" ImageUrl="images/ico_arr_first.gif" />
+<asp:ImageButton runat="server" SkinID="imgMovePrevious" ImageUrl="images/ico_arr_prev.gif" />
+<asp:ImageButton runat="server" SkinID="imgMoveNext" ImageUrl="images/ico_arr_next.gif" />
+<asp:ImageButton runat="server" SkinID="imgMoveLast" ImageUrl="images/ico_arr_last.gif" />
+
+<asp:Image runat="server" SkinID="arrowLeftNav" ImageUrl="images/ico_arrow.gif" />
+
+<asp:ImageButton runat="server" SkinID="btnArrowFirst" ImageUrl="images/ico_arr_first.gif" />
+<asp:ImageButton runat="server" SkinID="btnArrowPrev" ImageUrl="images/ico_arr_prev.gif" />
+<asp:ImageButton runat="server" SkinID="btnArrowNext" ImageUrl="images/ico_arr_next.gif" />
+<asp:ImageButton runat="server" SkinID="btnArrowLast" ImageUrl="images/ico_arr_last.gif" />
+
+<asp:Image runat="server" SkinID="bulletHome" align="absmiddle" vspace="3" ImageUrl="images/bulletHome.gif" />
+<asp:Image runat="server" SkinID="bulletBig" align="absmiddle" vspace="7" ImageUrl="images/bullet_big.gif" />
+
+<asp:ImageButton runat="server" SkinID="btnHome" ImageUrl="images/btn_home_off.gif" />
+<asp:ImageButton runat="server" SkinID="btnEmployee" ImageUrl="images/btn_employee_off.gif" />
+<asp:ImageButton runat="server" SkinID="btnRecruitment" ImageUrl="images/btn_recruitment_off.gif" />
+<asp:ImageButton runat="server" SkinID="btnSelfSer" ImageUrl="images/btn_self_service_off.gif" />
+<asp:ImageButton runat="server" SkinID="btnTraining" ImageUrl="images/btn_training_off.gif" />
+<asp:ImageButton runat="server" SkinID="btnReport" ImageUrl="images/btn_reports_off.gif" />
+<asp:Image runat="server" SkinID="btnLeftCorner" ImageUrl="images/btn_left_corner.gif" />
+

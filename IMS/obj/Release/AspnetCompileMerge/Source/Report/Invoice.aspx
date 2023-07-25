@@ -1,0 +1,132 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="Invoice.aspx.cs" Inherits="IMS.Report.Invoice" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="content-wrapper">
+        <ol class="breadcrumb">
+            <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
+            <li class="active">Invoice Report</li>
+        </ol>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-primary">
+                    <div class="box-body">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i><b>Site</b></i></span>
+                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="input-group date">
+                                    <span class="input-group-addon">From Date</span>
+                                    <asp:TextBox ID="txtDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                        <div class="input-group date">                                            
+                                    <span class="input-group-addon">To Date</span>
+                                    <asp:TextBox ID="txtToDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+
+                            </div>
+                        <div class="col-md-12" style="padding-top:8px;">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i>Vendor</i></span>
+                                    <asp:DropDownList ID="ddlVendor" runat="server" class="form-control"></asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <asp:Button ID="btnView" runat="server" Text="View" OnClick="btnView_Click" CssClass="btn btn-primary"  />
+                            </div>
+                            
+                            </div>
+                        </div>
+                    </div>
+                        <div class="col-md-12" style="padding-top:8px;">
+                            <div class="col-md-4"><img src="../dist/img/DAP_Group_Ltd.png" alt="Site Logo" style="width:230px;height:40px;"></div>
+                            <div class="col-md-4" style="text-align:center"><span style="font-size:18px;"><b>INVOICE REPORT</b></span>
+                                <br /><asp:Label ID="lblSite" runat="server" Text="Site : "></asp:Label>
+                            </div>
+                            <div class="col-md-4" style="text-align:right"><img src="../dist/img/logosl.png" class="img-circle" alt="Site Logo" style="width:40px;height:40px;"></div>
+                            <%--<div class="col-md-6"></div>
+                            <div class="col-md-6" style="text-align:right"><asp:Label ID="lblDate" runat="server" Text="Date : "></asp:Label></div>--%>
+
+                    </div>
+                        <div class="col-md-12" style="padding-top:4px;">
+                            <asp:GridView ID="GridView1" Width="600px" Height="150px" ShowHeader="true" ShowFooter="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                                 <EmptyDataTemplate>
+                        <div class="text-center">No record found</div>
+                    </EmptyDataTemplate>
+                    <Columns>
+                        <asp:TemplateField HeaderText="SNo">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblSNo" runat="server" Width="50px" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                        <asp:BoundField HeaderText="Invoice No" DataField="InvoiceNo" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
+                        <asp:BoundField HeaderText="Invoice Date" DataField="InvoiceDate" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
+                        <asp:BoundField HeaderText="Receipt No" DataField="ReceiptNo" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
+                        <asp:BoundField HeaderText="Receipt Date" DataField="ReceiptDate" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
+                        <asp:BoundField HeaderText="Vendor Name" DataField="VendorId" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
+                        <asp:TemplateField HeaderText="Amount">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblgvInvAmt" runat="server" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
+                                        </ItemTemplate>
+                            <FooterTemplate>
+                                <asp:Label ID="lblgvInvAmtF" runat="server" Text=""></asp:Label>
+                            </FooterTemplate>
+                                    </asp:TemplateField>
+                        <asp:TemplateField HeaderText="GST Amount">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblgvGSTAmt" runat="server" Text='<%# Eval("InvoiceGSTAmount") %>'></asp:Label>
+                                        </ItemTemplate>
+                            <FooterTemplate>
+                                <asp:Label ID="lblgvGSTAmtF" runat="server" Text=""></asp:Label>
+                            </FooterTemplate>
+                                    </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Total Amount">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblgvTotAmt" runat="server" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
+                                        </ItemTemplate>
+                            <FooterTemplate>
+                                <asp:Label ID="lblgvTotAmtF" runat="server" Text=""></asp:Label>
+                            </FooterTemplate>
+                                    </asp:TemplateField>
+                        <%--<asp:TemplateField HeaderText="">
+                                        <ItemTemplate>
+                                            <asp:Label ID="hfSNo" runat="server" Text='<%# Eval("SNo") %>' ForeColor="White"></asp:Label>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>--%>
+                    </Columns>
+
+                            </asp:GridView>
+                            </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(function () {
+            //Date picker
+            $('#txtDate').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
+
+        });
+        $(function () {
+            //Date picker
+            $('#txtToDate').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
+
+        });
+    </script>
+</asp:Content>

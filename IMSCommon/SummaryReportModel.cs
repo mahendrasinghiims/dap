@@ -1,0 +1,114 @@
+﻿using System;
+
+namespace IMSCommon
+{
+    public class SummaryReportModel
+    {
+        public decimal ConsolidateFileId { get; set; }
+        public string CompId { get; set; }
+        public string SiteId { get; set; }
+        public string SaleDocId { get; set; }
+        public string SaleDate { get; set; }
+        public string EODReconsolidation { get; set; }
+        public string FuelSale { get; set; }
+        public string TobaccoSale { get; set; }
+        public string LottoSale { get; set; }
+        public string MilkSale { get; set; }
+        public string WWFSale { get; set; }
+        public string GiftSale { get; set; }
+        public string PhoneSale { get; set; }
+        public string PurchaseSale { get; set; }
+        public string BankSale { get; set; }
+        public string MiscSale { get; set; }
+        public decimal VendorPayout { get; set; }
+        public decimal LottoPayout { get; set; }
+        public decimal CashPaid { get; set; }
+        public decimal CashReceived { get; set; }
+        public decimal AvailBankDrop { get; set; }
+        public decimal ActualBankDrop { get; set; }
+        public string InitiateBy { get; set; }
+        public DateTime InitiateDate { get; set; }
+        public string InitiateComment { get; set; }
+        public string App1 { get; set; }
+        public DateTime App1Date { get; set; }
+        public string App1Comment { get; set; }
+        public string App2 { get; set; }
+        public DateTime App2Date { get; set; }
+        public string App2Comment { get; set; }
+        public string App3 { get; set; }
+        public DateTime App3Date { get; set; }
+        public string App3Comment { get; set; }
+        public string App4 { get; set; }
+        public DateTime App4Date { get; set; }
+        public string App4Comment { get; set; }
+        public string App5 { get; set; }
+        public DateTime App5Date { get; set; }
+        public string App5Comment { get; set; }
+        public string PrintComment { get; set; }
+        public int Status { get; set; }
+        public DateTime PrintDate { get; set; }
+        public decimal StorePurchasePO { get; set; }
+        public decimal ThirdPartyEmpPO { get; set; }
+        public decimal MgtPO { get; set; }
+
+        public decimal FuelSaleAmount { get; set; }
+        public decimal MerchandiseAmount { get; set; }
+        public decimal GrandTotal { get; set; }
+        public string StrInitDate { get; set; }
+
+        public decimal CSStoreId { get; set; }
+        public DateTime SaleDocDate { get; set; }
+        public decimal TotalMerchantdiser { get; set; }
+        public decimal TotalFuelSale { get; set; }
+        public decimal WWF { get; set; }
+        public decimal OtherSale { get; set; }
+        public decimal TotalAllCategory { get; set; }
+        public decimal CStoreSale { get; set; }
+        public decimal Discount { get; set; }
+        public decimal MerchntdiseSale { get; set; }
+        public decimal CategorySale { get; set; }
+        public decimal DifferenceSale { get; set; }
+        public decimal Discounts { get; set; }
+        public decimal Tax { get; set; }
+        public decimal ContainerDeposits { get; set; }
+        public decimal AirMilesCash { get; set; }
+        public decimal AirMilesCollector { get; set; }
+        public decimal Cash { get; set; }
+        public decimal Credit { get; set; }
+        public decimal Debit { get; set; }
+        public decimal LotteryWinner { get; set; }
+        public decimal AirMilesCashPO { get; set; }
+        public decimal AirMilesCollectorPO { get; set; }
+        public decimal CashPO { get; set; }
+        public decimal CreditPO { get; set; }
+        public decimal DebitPO { get; set; }
+        public decimal LotteryWinnerPO { get; set; }
+        public decimal AirMilesCashSDrop { get; set; }
+        public decimal AirMilesCollectorSDrop { get; set; }
+        public decimal CashSDrop { get; set; }
+        public decimal CreditSDrop { get; set; }
+        public decimal DebitSDrop { get; set; }
+        public decimal LotteryWinnerSDrop { get; set; }
+        public decimal OverShort { get; set; }
+        public decimal GST { get; set; }
+        public decimal DepositLevy { get; set; }
+        public decimal TotalAmount { get; set; }
+        public decimal TotalAmount2 { get; set; }
+        public decimal CashforBankDeposit { get; set; }
+        public decimal CashDriveAway { get; set; }
+        public decimal ActualShort { get; set; }
+        public decimal DebitCredit { get; set; }
+        public decimal LottoWinnerGiftCard { get; set; }
+        public decimal CashPayoutforStorePurchases { get; set; }
+        public decimal CashLottoPayout { get; set; }
+        public decimal CashPaidforStorePurchases { get; set; }
+        public decimal CashPaidtothirdpartiesemployee { get; set; }
+        public decimal CashPaidtoMgtDeepakRicky { get; set; }
+        public decimal CashShortaddedtoChange { get; set; }
+        public decimal GiftCertificateUSdollar { get; set; }
+        public decimal TotalLottopayout { get; set; }
+        public decimal BalanceleftforBankDeposit { get; set; }
+        public decimal ActualBankDeposit { get; set; }
+        public string Date { get; set; }
+    }
+}

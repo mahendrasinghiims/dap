@@ -1,0 +1,430 @@
+﻿
+#region [ Namespaces ]
+
+using IMSCommon;
+using IMSEntityModel;
+using System;
+using System.Collections.Generic;
+using System.Data.Objects;
+using System.Linq;
+using PayrollDataAccess;
+using System.Data;
+
+#endregion
+
+namespace IMSDataProvider
+{
+    public class ReportsProvider
+    {
+
+        #region [Get Cash Bank Book Report]
+        /// <summary>
+        /// Data Provider - Get Cash Bank Book Report
+        /// </summary>
+        /// <param name="startDate"></param>
+        /// <param name="endDate"></param>
+        /// <param name="ledgerId"></param>
+        /// <returns></returns>
+        public List<CashBookReportModel> GetCashBankBookReport(DateTime startDate, DateTime endDate, int ledgerId,string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    startDate = startDate.Date; endDate = endDate.Date;
+                    List<CashBookReportModel> lstResultCashBookReportModel = new List<CashBookReportModel>();
+                    CashBookReportModel reportRow = new CashBookReportModel();
+
+                    var previousTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && cc.SiteCode== SiteCode
+                                                               && EntityFunctions.TruncateTime(cc.ReferenceDate) < startDate)
+                                                                            .Select(cc => new
+                                                                            {
+                                                                                LedgerId = cc.LedgerID,
+                                                                                DrAmount = cc.DrAmount,
+                                                                                CrAmount = cc.CrAmount,
+                                                                                TransactionDate = cc.ReferenceDate
+                                                                            }).ToList();
+
+                    // Calculating Opening Balance Of The Report
+                    decimal openingBalanceAmount = previousTransactions.Sum(cc => cc.DrAmount) - previousTransactions.Sum(cc => cc.CrAmount);
+                    openingBalanceAmount = Math.Round(openingBalanceAmount, 2, MidpointRounding.ToEven);
+                    reportRow.TransactionDate = startDate;
+                    reportRow.StrTransactionDate = startDate.ToString("dd/MMM/yyyy");
+                    if (openingBalanceAmount >= 0)
+                    {
+                        reportRow.DebitAmount = openingBalanceAmount;
+                        reportRow.StrDebitAmount = openingBalanceAmount.ToString();
+                    }
+                    else
+                    {
+                        reportRow.CreditAmount = openingBalanceAmount;
+                        reportRow.StrCreditAmount = openingBalanceAmount.ToString();
+                    }
+
+                    reportRow.BalanceAmount = openingBalanceAmount;
+                    reportRow.StrBalanceAmount = openingBalanceAmount.ToString();
+                    reportRow.Particulars = "Opening Balance";
+                    lstResultCashBookReportModel.Add(reportRow);
+
+                    // Getting Transactions Between The Dates
+                    var ledgerTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId
+                                                                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) >= startDate
+                                                                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) <= endDate).ToList();
+                    decimal balanceAmount = openingBalanceAmount;
+                    foreach (var ledgerTransaction in ledgerTransactions)
+                    {
+                        var voucherTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.ReferenceNo == ledgerTransaction.ReferenceNo
+                                                                                                          && cc.LedgerID != ledgerId).ToList();
+
+                        // Getting Transactions All Transactions Against Voucher
+
+                        foreach (var voucher in voucherTransactions)
+                        {
+
+                            balanceAmount = voucher.DrAmount > 0 ?
+                                                                     balanceAmount - voucher.DrAmount :
+                                                                     balanceAmount + voucher.CrAmount;
+                            reportRow = new CashBookReportModel();
+                            reportRow.BalanceAmount = balanceAmount;
+                            reportRow.StrBalanceAmount = balanceAmount.ToString();
+                            reportRow.TransactionDate = voucher.ReferenceDate;
+                            reportRow.VoucherNo = voucher.ReferenceNo;
+                            reportRow.StrTransactionDate = voucher.ReferenceDate.ToString("dd/MMM/yyyy");
+                            reportRow.DebitAmount = voucher.CrAmount;
+                            reportRow.StrDebitAmount = voucher.CrAmount > 0 ? voucher.CrAmount.ToString() : string.Empty;
+                            reportRow.CreditAmount = voucher.DrAmount;
+                            reportRow.StrCreditAmount = voucher.DrAmount > 0 ? voucher.DrAmount.ToString() : string.Empty;
+                            reportRow.VoucherType = voucher.Tbl_VoucherType.VoucherTypeName;
+                            reportRow.Particulars = voucher.Tbl_Ledger.Tbl_AccountGroup.AccountGroupName;
+                            lstResultCashBookReportModel.Add(reportRow);
+                        }
+                    }
+                    reportRow = new CashBookReportModel();
+
+
+                    reportRow.TransactionDate = endDate;
+                    reportRow.StrTransactionDate = endDate.ToString("dd/MMM/yyyy");
+                    if (balanceAmount >= 0)
+                    {
+                        reportRow.DebitAmount = balanceAmount;
+                        reportRow.StrDebitAmount = balanceAmount.ToString();
+                    }
+
+                    else
+                    {
+                        reportRow.CreditAmount = balanceAmount;
+                        reportRow.StrCreditAmount = balanceAmount.ToString();
+                    }
+
+                    reportRow.Particulars = "Closing Balance";
+                    lstResultCashBookReportModel.Add(reportRow);
+                    return lstResultCashBookReportModel;
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorMsg = ex.Message; return new List<CashBookReportModel>();
+            }
+        }
+        #endregion
+
+        #region [Get Cash Bank Book Report]
+        /// <summary>
+        /// Data Provider - Get Cash Bank Book Report
+        /// </summary>
+        /// <param name="startDate"></param>
+        /// <param name="endDate"></param>
+        /// <param name="ledgerId"></param>
+        /// <returns></returns>
+        public List<CashBookReportModel> GetLedgerWiseReport(DateTime startDate, DateTime endDate, int ledgerId,string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    startDate = startDate.Date; endDate = endDate.Date;
+                    List<CashBookReportModel> lstResultCashBookReportModel = new List<CashBookReportModel>();
+                    CashBookReportModel reportRow = new CashBookReportModel();
+
+                    var previousTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && SiteCode==cc.SiteCode
+                                                               && EntityFunctions.TruncateTime(cc.ReferenceDate) < startDate)
+                                                                            .Select(cc => new
+                                                                            {
+                                                                                LedgerId = cc.LedgerID,
+                                                                                DrAmount = cc.DrAmount,
+                                                                                CrAmount = cc.CrAmount,
+                                                                                TransactionDate = cc.ReferenceDate
+                                                                            }).ToList();
+
+                    // Calculating Opening Balance Of The Report
+                    decimal openingBalanceAmount = previousTransactions.Sum(cc => cc.DrAmount) - previousTransactions.Sum(cc => cc.CrAmount);
+                    openingBalanceAmount = Math.Round(openingBalanceAmount, 2, MidpointRounding.ToEven);
+                    reportRow.TransactionDate = startDate;
+                    reportRow.StrTransactionDate = startDate.ToString("dd/MMM/yyyy");
+                    if (openingBalanceAmount >= 0)
+                    {
+                        reportRow.DebitAmount = openingBalanceAmount;
+                        reportRow.StrDebitAmount = openingBalanceAmount.ToString();
+                    }
+                    else
+                    {
+                        reportRow.CreditAmount = openingBalanceAmount;
+                        reportRow.StrCreditAmount = openingBalanceAmount.ToString();
+                    }
+
+                    reportRow.BalanceAmount = openingBalanceAmount;
+                    reportRow.StrBalanceAmount = openingBalanceAmount.ToString();
+                    reportRow.Particulars = "Opening Balance";
+                    lstResultCashBookReportModel.Add(reportRow);
+                    string LedgerName = "";
+                    var LedgerDetail = db.Tbl_Ledger.Where(dd => dd.LedgerID == ledgerId).FirstOrDefault();
+                    if (LedgerDetail != null)
+                    {
+                        LedgerName = LedgerDetail.LedgerAccountName;
+                    }
+                    // Getting Transactions Between The Dates
+                    var ledgerTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && SiteCode==cc.SiteCode
+                                                                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) >= startDate
+                                                                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) <= endDate).ToList();
+                    var ledgerTransactionsCr = db.Tbl_LedgerTransaction.Where(cc => EntityFunctions.TruncateTime(cc.ReferenceDate) >= startDate && SiteCode == cc.SiteCode
+                                                                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) <= endDate && cc.VoucherTypeID == 2).ToList();
+
+                    decimal balanceAmount = openingBalanceAmount;
+                    int row = 0;
+                    foreach (var ledgerTransaction in ledgerTransactions)
+                    {
+                        decimal LedgerTransactionID = ledgerTransaction.LedgerTransactionID;
+                        string Particulars = "";
+                        DataTable dt=ERPDAL.ShowResult.FetchDataTable("exec usp_GetParticular " + LedgerTransactionID + "");
+                        if(dt.Rows.Count>0)
+                        {
+                            Particulars = dt.Rows[0]["Particulars"].ToString();
+                        }
+                        var ld = ledgerTransactionsCr[row].LedgerID;
+                        balanceAmount = ledgerTransaction.DrAmount > 0 ?
+                                                                  balanceAmount + ledgerTransaction.DrAmount :
+                                                                  balanceAmount - ledgerTransaction.CrAmount;
+                        reportRow = new CashBookReportModel();
+                        reportRow.BalanceAmount = balanceAmount;
+                        reportRow.StrBalanceAmount = balanceAmount.ToString();
+                        reportRow.TransactionDate = ledgerTransaction.ReferenceDate;
+                        reportRow.VoucherNo = ledgerTransaction.ReferenceNo;
+                        reportRow.StrTransactionDate = ledgerTransaction.ReferenceDate.ToString("dd/MMM/yyyy");
+                        reportRow.DebitAmount = ledgerTransaction.DrAmount;
+                        reportRow.StrDebitAmount = ledgerTransaction.DrAmount > 0 ? ledgerTransaction.DrAmount.ToString() : string.Empty;
+                        reportRow.CreditAmount = ledgerTransaction.CrAmount;
+                        reportRow.StrCreditAmount = ledgerTransaction.CrAmount > 0 ? ledgerTransaction.CrAmount.ToString() : string.Empty;
+                        reportRow.VoucherType = ledgerTransaction.Tbl_VoucherType.VoucherTypeName;
+                        reportRow.Particulars = Particulars;
+
+                        //var LedgerId = db.Tbl_LedgerTransaction.Where(ll => ll.ReferenceNo == ledgerTransaction.ReferenceNo && ll.VoucherTypeID == 2 && ll.led).FirstOrDefault();
+                        //var LedgerTransactionDetail = db.Tbl_Ledger.Where(dd => dd.LedgerID == ledgerTransaction.LedgerID).FirstOrDefault();
+                        //if (ledgerTransaction.CrAmount > 0)
+                        //{
+                        //    reportRow.Particulars = "Being " + LedgerTransactionDetail.LedgerAccountName + " Credited";
+                        //}
+                        //if (ledgerTransaction.DrAmount > 0)
+                        //{
+                        //    reportRow.Particulars = "Being " + LedgerTransactionDetail.LedgerAccountName + " Debeted";
+                        //}
+                        lstResultCashBookReportModel.Add(reportRow);
+                        row++;
+                    }
+                    reportRow = new CashBookReportModel();
+                    reportRow.TransactionDate = endDate;
+                    reportRow.StrTransactionDate = endDate.ToString("dd/MMM/yyyy");
+                    if (balanceAmount >= 0)
+                    {
+                        reportRow.DebitAmount = balanceAmount;
+                        reportRow.StrDebitAmount = balanceAmount.ToString();
+                    }
+                    else
+                    {
+                        reportRow.CreditAmount = balanceAmount;
+                        reportRow.StrCreditAmount = balanceAmount.ToString();
+                    }
+                    reportRow.Particulars = "Closing Balance";
+                    lstResultCashBookReportModel.Add(reportRow);
+                    return lstResultCashBookReportModel;
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CashBookReportModel>(); }
+        }
+        #endregion
+
+        #region [Get Item Inventory Report]
+        /// <summary>
+        /// Data Provider - Get Item Inventory Report
+        /// </summary>
+        /// <param name="startDate"></param>
+        /// <param name="endDate"></param>
+        /// <param name="pk_ItemId"></param>
+        /// <returns></returns>
+        public List<CashBookReportModel> GetItemInventoryReport(DateTime startDate, DateTime endDate, decimal pk_ItemId,string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    startDate = startDate.Date; endDate = endDate.Date;
+                    List<CashBookReportModel> lstResultCashBookReportModel = new List<CashBookReportModel>();
+                    CashBookReportModel reportRow = new CashBookReportModel();
+                    var previousTransactions = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.SiteId==SiteCode
+                                                               && EntityFunctions.TruncateTime(cc.CreatedDate) < startDate)
+                                                                            .Select(cc => new
+                                                                            {
+                                                                                PkItemId = cc.Pk_ItemId,
+                                                                                DrAmount = cc.InwardQuantity,
+                                                                                CrAmount = cc.OutwardQuantity,
+                                                                                TransactionDate = cc.CreatedDate
+                                                                            }).ToList();
+
+                    // Calculating Opening Balance Of The Report
+                    decimal openingInventoryBalance = previousTransactions.Sum(cc => cc.DrAmount) - previousTransactions.Sum(cc => cc.CrAmount);
+                    openingInventoryBalance = Math.Round(openingInventoryBalance, 2, MidpointRounding.ToEven);
+                    reportRow.TransactionDate = startDate;
+                    reportRow.StrTransactionDate = startDate.ToString("dd/MMM/yyyy");
+                    if (openingInventoryBalance >= 0)
+                    {
+                        //reportRow.DebitAmount = openingInventoryBalance;
+                        //reportRow.StrDebitAmount = openingInventoryBalance.ToString();
+                        reportRow.InwardQunatity = openingInventoryBalance;
+                        reportRow.StrInwardQunatity = openingInventoryBalance.ToString();
+                    }
+                    else
+                    {
+                        //reportRow.CreditAmount = openingInventoryBalance;
+                        //reportRow.StrCreditAmount = openingInventoryBalance.ToString();
+                        reportRow.OutwardQunatity = openingInventoryBalance;
+                        reportRow.StrOutwardQunatity = openingInventoryBalance.ToString();
+                    }
+
+                    // reportRow.BalanceAmount = openingInventoryBalance;
+                    reportRow.BalanceQuantity = openingInventoryBalance;
+
+                    // reportRow.StrBalanceAmount = openingInventoryBalance.ToString();
+                    reportRow.StrBalanceQuantity = openingInventoryBalance.ToString();
+                    reportRow.Particulars = "Opening Balance";
+                    lstResultCashBookReportModel.Add(reportRow);
+
+                    // Getting Transactions Between The Dates
+                    var inventoryTransactions = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.SiteId==SiteCode
+                                                                                                   && EntityFunctions.TruncateTime(cc.CreatedDate) >= startDate
+                                                                                                   && EntityFunctions.TruncateTime(cc.CreatedDate) <= endDate).ToList();
+                    decimal balanceQuantity = openingInventoryBalance;
+                    foreach (var inventoryTransaction in inventoryTransactions)
+                    {
+                        balanceQuantity = inventoryTransaction.InwardQuantity > 0 ?
+                                                                  balanceQuantity + inventoryTransaction.InwardQuantity :
+                                                                  balanceQuantity - inventoryTransaction.OutwardQuantity;
+                        reportRow = new CashBookReportModel();
+                        // reportRow.BalanceAmount = balanceAmount;
+                        reportRow.BalanceQuantity = balanceQuantity;
+                        //reportRow.StrBalanceAmount = balanceQuantity.ToString();
+                        reportRow.StrBalanceQuantity = balanceQuantity.ToString();
+                        reportRow.TransactionDate = inventoryTransaction.CreatedDate;
+                        // reportRow.VoucherNo = ledgerTransaction.ReferenceNo;
+                        reportRow.StrTransactionDate = inventoryTransaction.CreatedDate.ToString("dd/MMM/yyyy");
+
+
+                        //reportRow.DebitAmount = inventoryTransaction.InwardQuantity;
+                        //reportRow.StrDebitAmount = inventoryTransaction.InwardQuantity > 0 ? inventoryTransaction.InwardQuantity.ToString() : string.Empty;
+                        //reportRow.CreditAmount = inventoryTransaction.OutwardQuantity;
+                        //reportRow.StrCreditAmount = inventoryTransaction.OutwardQuantity > 0 ? inventoryTransaction.OutwardQuantity.ToString() : string.Empty;
+
+                        reportRow.InwardQunatity = inventoryTransaction.InwardQuantity;
+                        reportRow.StrInwardQunatity = inventoryTransaction.InwardQuantity > 0 ? inventoryTransaction.InwardQuantity.ToString() : string.Empty;
+                        reportRow.OutwardQunatity = inventoryTransaction.OutwardQuantity;
+                        reportRow.StrOutwardQunatity = inventoryTransaction.OutwardQuantity > 0 ? inventoryTransaction.OutwardQuantity.ToString() : string.Empty;
+
+
+                        //reportRow.VoucherType = ledgerTransaction.Tbl_VoucherType.VoucherTypeName;
+                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId).Select(cc => cc.Item).FirstOrDefault();
+                        lstResultCashBookReportModel.Add(reportRow);
+                    }
+                    reportRow = new CashBookReportModel();
+                    reportRow.TransactionDate = endDate;
+                    reportRow.StrTransactionDate = endDate.ToString("dd/MMM/yyyy");
+                    if (balanceQuantity >= 0)
+                    {
+                        //reportRow.DebitAmount = balanceAmount;
+                        //reportRow.StrDebitAmount = balanceAmount.ToString();
+
+                        reportRow.InwardQunatity = balanceQuantity;
+                        reportRow.StrInwardQunatity = balanceQuantity.ToString();
+                    }
+                    else
+                    {
+                        //reportRow.CreditAmount = balanceAmount;
+                        //reportRow.StrCreditAmount = balanceAmount.ToString();
+                        reportRow.OutwardQunatity = balanceQuantity;
+                        reportRow.StrOutwardQunatity = balanceQuantity.ToString();
+                    }
+                    reportRow.Particulars = "Closing Balance";
+                    lstResultCashBookReportModel.Add(reportRow);
+                    return lstResultCashBookReportModel;
+                }
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CashBookReportModel>(); }
+        }
+        #endregion
+
+        public List<SummaryReportModel> GetEODSummaryReport(string siteId, DateTime startDate, DateTime endDate)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+
+                    List<SummaryReportModel> result = (from consolidate in db.tbl_ConsolidateFile
+                                                       join deoConsolidate in db.tbl_CStore on consolidate.SaleDocDate equals deoConsolidate.SaleDocDate
+                                                       join cashpayout in db.tbl_EODCashOut on consolidate.SaleDocDate equals cashpayout.TransactionDocDate
+                                                       where consolidate.SiteId == siteId &&
+                                                       EntityFunctions.TruncateTime(consolidate.SaleDocDate) >= EntityFunctions.TruncateTime(startDate)
+                                                       && EntityFunctions.TruncateTime(consolidate.SaleDocDate) <= EntityFunctions.TruncateTime(endDate)  
+                                                       select new SummaryReportModel
+                                                       {
+                                                           Date = consolidate.SaleDate,
+                                                           CStoreSale = deoConsolidate.CStoreSale ?? 0M,
+                                                           Discount = deoConsolidate.Discounts ?? 0M,
+                                                           FuelSaleAmount = consolidate.FuelSaleAmount ?? 0M,
+                                                           GST = 0M,
+                                                           DepositLevy = 0M,
+                                                           Tax = deoConsolidate.Tax ?? 0M,
+                                                           TotalAmount = deoConsolidate.CStoreSale ?? 0M + deoConsolidate.FuelSale ?? 0M
+                                                           + deoConsolidate.Tax ?? 0M,
+                                                           AirMilesCash = deoConsolidate.AirMilesCash ?? 0M,
+                                                           CashforBankDeposit = consolidate.ActualBankDrop ?? 0M,
+                                                           CashDriveAway = 0M,
+                                                           ActualShort = 0M,
+                                                           DebitCredit = deoConsolidate.Debit ?? 0M + deoConsolidate.Credit ?? 0M,
+                                                           LottoWinnerGiftCard = deoConsolidate.LotteryWinnerPO ?? 0M,
+                                                           TotalAmount2 = deoConsolidate.AirMilesCash ?? 0M + consolidate.ActualBankDrop ?? 0M
+                                                           + 0M + (deoConsolidate.Debit ?? 0M + deoConsolidate.Credit ?? 0M) + deoConsolidate.LotteryWinnerPO ?? 0M,
+                                                           DifferenceSale = (deoConsolidate.AirMilesCash ?? 0M + consolidate.ActualBankDrop ?? 0M
+                                                           + 0M + (deoConsolidate.Debit ?? 0M + deoConsolidate.Credit ?? 0M) + deoConsolidate.LotteryWinnerPO ?? 0M)
+                                                           - (deoConsolidate.CStoreSale ?? 0M + deoConsolidate.FuelSale ?? 0M + deoConsolidate.Tax ?? 0M),
+                                                           CashPayoutforStorePurchases = cashpayout.CashPayOutFromTill ?? 0M,
+                                                           CashLottoPayout = cashpayout.CashLottoPayOutFromTill ?? 0M,
+                                                           CashPaidforStorePurchases = cashpayout.CashPaidToStorePurchase ?? 0M,
+                                                           CashPaidtothirdpartiesemployee = cashpayout.CashPaidToEmployee ?? 0M,
+                                                           CashPaidtoMgtDeepakRicky = cashpayout.CashPaidToManagement ?? 0M,
+                                                           CashShortaddedtoChange = cashpayout.CashShortAddedChange ?? 0M,
+                                                           GiftCertificateUSdollar = cashpayout.GiftCertificateUSDollar ?? 0M,
+                                                           CashReceived = cashpayout.CashRecieved,
+                                                           TotalLottopayout = 0M,
+                                                           BalanceleftforBankDeposit = 0M,
+                                                           ActualBankDeposit = consolidate.ActualBankDrop ?? 0M,
+                                                       }).ToList();
+                    return result;
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SummaryReportModel>(); }
+        }
+    }
+}
+

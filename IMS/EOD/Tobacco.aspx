@@ -1,0 +1,308 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true"
+    CodeBehind="Tobacco.aspx.cs" Inherits="IMS.EOD.Tobacco" EnableEventValidation="false" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        .table {
+            border: 1px solid #ccc;
+            border-collapse: collapse;
+            width: 100px;
+        }
+
+            .table th {
+                background-color: #F7F7F7;
+                color: #333;
+                font-weight: bold;
+            }
+
+            .table th, .table td {
+                padding: 2px;
+                border: 1px solid #ccc;
+            }
+    </style>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.txtVolume').on('change', function (evt) {
+                var $row = $(this).parents('tr');
+                var rate = Number($row.find('.lblValueSold').val());
+                var qty = Number($(this).val());
+                var stockInHand = Number($row.find('.txtStockInhand').val());
+                var balanceQty = stockInHand - qty;
+                var total = rate / qty;
+                $row.find('.lblSellPrice').text(total.toFixed(3));
+                $row.find('.txtBalanceStock').val(balanceQty.toFixed(3));
+                var Ftotal = 0.00; var Ftotalbalanceqty = 0.00;
+                $('.txtVolume').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
+                });
+                $('.txtBalanceStock').each(function () {
+                    Ftotalbalanceqty = Number($(this).val()) + Ftotalbalanceqty;
+                });
+                $('.txtFVolume').val(Ftotal.toFixed(3));
+                $('.txtFBalanceStock').val(Ftotalbalanceqty.toFixed(3));
+            });
+            $('.lblValueSold').on('change', function (evt) {
+                var $row = $(this).parents('tr');
+                var qty = Number($row.find('.txtVolume').val());
+                var rate = Number($(this).val());
+                var total = rate / qty;
+                $row.find('.lblSellPrice').text(total.toFixed(3));
+                var Ftotal2 = 0;
+                $('.lblValueSold').each(function () {
+                    Ftotal2 = Number($(this).val()) + Ftotal2;
+                });
+                $('.lblFValueSold').val(Ftotal2.toFixed(3));
+            });
+
+
+        });
+    </script>
+    <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
+        src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
+    <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
+    </asp:ScriptManager>--%>
+    <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
+        <%-- <div class="box-header with-border">
+            <h5 class="box-title">
+                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
+        </div>--%>
+        <section class="content-header">
+            <h1>
+                <a href="Dashboard.aspx">Welcome To Retail ERP</a>
+                <%--<small>Preview</small>--%>
+      </h1>
+            <ol class="breadcrumb">
+                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
+                <%--<li><a href="#">Forms</a></li>--%>
+                <li class="active">Tobacco Sale</li>
+            </ol>
+        </section>
+        <section class="content">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">Tobacco Sales</h3>
+                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;overflow:auto;">
+                                <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                                    <itemtemplate>
+                                        <table class="table">
+                                            <tr>
+                                                <td colspan="2">
+                                                    <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                        <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </itemtemplate>
+                                </asp:DataList>
+                            </asp:Panel>
+                        </div>
+                        <!-- /.box-header -->
+
+                        <div class="box-body">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <asp:Label ID="lblDocNo" runat="server" Text="Sales Doc Id : "></asp:Label>
+                                    <asp:TextBox ID="txtDocNo" runat="server" class="form-control" ReadOnly="true"></asp:TextBox>
+                                </div>
+                                <div class="col-md-4" style="pointer-events: none">
+                                    <asp:Label ID="lblDate" runat="server" Text="Date : "></asp:Label>
+
+                                    <div class="input-group date">
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                        <asp:TextBox ID="txtDate" runat="server" class="form-control pull-right"
+                                            ClientIDMode="Static" ontextchanged="txtDate_TextChanged">
+                                        </asp:TextBox>
+
+                                        <asp:HiddenField ID="pk_SalesDocId" runat="server"></asp:HiddenField>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" style="pointer-events: none">
+                                    <asp:Label ID="Label2" runat="server" Text="Site : "></asp:Label>
+                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <asp:Label ID="lblSubCat" runat="server" Text="Sub Category : "></asp:Label>
+                                <asp:DropDownList ID="ddlSubCat" runat="server" class="select2 form-control custom-select"
+                                    AutoPostBack="true" OnSelectedIndexChanged="ddlSubCat_SelectedIndexChanged">
+                                </asp:DropDownList>
+                                <%--<asp:Label ID="lblCat" runat="server" Text="Category : "></asp:Label>
+            <asp:DropDownList ID="ddlCat" runat="server" class="select2 form-control custom-select"></asp:DropDownList>--%>
+                            </div>
+                            <div class="col-md-3">
+                                <asp:Label ID="lblSubSubCat" runat="server" Text="Sub Sub Category : "></asp:Label>
+                                <asp:DropDownList ID="ddlSubSubCat" runat="server" class="select2 form-control custom-select"
+                                    OnSelectedIndexChanged="ddlSubSubCat_SelectedIndexChanged" AutoPostBack="true">
+                                </asp:DropDownList>
+                            </div>
+                            <div class="col-md-3">
+                                <asp:Label ID="lblBrand" runat="server" Text="Brand : "></asp:Label>
+                                <asp:DropDownList ID="ddlBrand" runat="server" class="select2 form-control custom-select"></asp:DropDownList>
+                            </div>
+
+
+                            <asp:GridView ID="gvTobacco" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
+                                <columns>
+                                    <asp:TemplateField HeaderText="SNo">
+                                        <itemtemplate>
+                                            <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
+                                        </itemtemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Item">
+                                        <itemtemplate>
+                                            <asp:HiddenField ID="hdfItemId" runat="server" value='<%# Eval("SubCategoryId") %>'></asp:HiddenField>
+                                            <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("SubCategory") %>'></asp:Label>
+                                        </itemtemplate>
+                                        <footertemplate>
+                                            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
+                                        </footertemplate>
+                                    </asp:TemplateField>
+                                    <%--<asp:TemplateField HeaderText="Service Method" Visible="false">
+            <ItemTemplate>
+            <asp:Label ID="lblServiceMathod" runat="server" Text='<%# Eval("ServiceMehod") %>'></asp:Label>
+            </ItemTemplate>
+            </asp:TemplateField>--%>
+                                    <asp:TemplateField HeaderText="Stock In hand">
+                                        <itemtemplate>
+                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>' ReadOnly="true"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteStockInhand" runat="server" TargetControlID="txtStockInhand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </itemtemplate>
+                                        <footertemplate>
+                                            <asp:TextBox ID="lblFStockInhand" runat="server" CssClass="txtFStockInhand" Text="0.00" style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </footertemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Sold Qty">
+                                        <itemtemplate>
+                                            <asp:TextBox ID="txtVolume" runat="server" style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fte1" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </itemtemplate>
+                                        <footertemplate>
+                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </footertemplate>
+                                    </asp:TemplateField>
+
+                                    <asp:TemplateField HeaderText="Balance Stock" Visible="false">
+                                        <itemtemplate>
+                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>'></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </itemtemplate>
+                                        <footertemplate>
+                                            <asp:TextBox ID="lblFBalanceStock" runat="server" CssClass="txtFBalanceStock" Text="0.00" style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </footertemplate>
+                                    </asp:TemplateField>
+
+                                    <asp:TemplateField HeaderText="Sold Amnt.">
+                                        <itemtemplate>
+                                            <asp:TextBox ID="txtValueSold" runat="server" style="text-align: right; padding-right: 5px;" CssClass="lblValueSold" Text='<%# Eval("VoucherNetAmount") %>'></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fte2" runat="server" TargetControlID="txtValueSold" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </itemtemplate>
+                                        <footertemplate>
+                                            <asp:TextBox ID="lblFValueSold" runat="server" CssClass="lblFValueSold" Text="0.00" style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </footertemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Avg. Price" Visible="false">
+                                        <itemtemplate>
+                                            <asp:Label ID="lblSellPrice" runat="server" Text='<%# Eval("VoucherUnitPrice") %>' CssClass="lblSellPrice"></asp:Label>
+                                        </itemtemplate>
+                                    </asp:TemplateField>
+                                </columns>
+                            </asp:GridView>
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <div>
+                                        <asp:FileUpload ID="flUploadImage" runat="server" class="form-control" style="padding: 0px 0px 0px 0px;"></asp:FileUpload>
+                                        <asp:Button ID="btnUpload" runat="server" Text="Upload" onclick="btnUpload_Click"></asp:Button>
+                                    </div>
+                                    <div id="dvApp" runat="server">
+                                        <div>
+                                            <asp:Label ID="lblInit" runat="server" Text="Store Supervisor"></asp:Label>
+                                            <asp:TextBox ID="txtInit" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" style="width: 450px"></asp:TextBox>
+                                        </div>
+                                        <div>
+                                            <asp:Label ID="lblApp1" runat="server" Text="DEO"></asp:Label>
+                                            <asp:TextBox ID="txtApp1" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" style="width: 450px"></asp:TextBox>
+                                        </div>
+                                        <div>
+                                            <asp:Label ID="lblApp2" runat="server" Text="Audit"></asp:Label>
+                                            <asp:TextBox ID="txtApp2" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" style="width: 450px"></asp:TextBox>
+                                        </div>
+                                        <div>
+                                            <asp:Label ID="lblApp3" runat="server" Text="Management"></asp:Label>
+                                            <asp:TextBox ID="txtApp3" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" style="width: 450px"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="box-body table-responsive no-padding">
+                                        <asp:GridView ID="gvUpload" runat="server" AutoGenerateColumns="false" class="table table-hover">
+                                            <columns>
+                                                <asp:TemplateField HeaderText="SNo.">
+                                                    <itemtemplate>
+                                                        <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                    </itemtemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="File Name">
+                                                    <itemtemplate>
+                                                        <a id="fulink" href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                            <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                                        </a>
+                                                        <asp:HiddenField ID="hfUpload" runat="server" Value='<%# Eval("SaleLink") %>'></asp:HiddenField>
+                                                    </itemtemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField>
+                                                    <itemtemplate>
+                                                        <asp:LinkButton ID="lnkRemove" runat="server"
+                                                            OnClientClick="return confirm('Do you want to delete?')"
+                                                            Text="Delete" OnClick="DeleteCustomer" CommandName='<%# Eval("SaleLink")%>'>
+                                                        </asp:LinkButton>
+                                                    </itemtemplate>
+                                                </asp:TemplateField>
+                                            </columns>
+                                        </asp:GridView>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-footer">
+                            <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
+                                Text="Save" onclick="btnSubmit_Click" style="display: none;"></asp:Button>
+                            <asp:Button ID="btnUpdate" runat="server" class="btn btn-info"
+                                Text="Update" onclick="btnSubmit_Click" style="display: none;"></asp:Button>
+                            <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
+                                Text="Approved" style="display: none;" onclick="btnApproved_Click"></asp:Button>
+                            &nbsp;&nbsp;
+                       
+                            <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
+                                Text="Return" style="display: none;" onclick="btnReturn_Click"></asp:Button>
+                            &nbsp;&nbsp;
+                            <asp:Label ID="lblMsg" runat="server" style="font-weight: bold; color: Red;" Visible="False"></asp:Label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+    </div>
+    </section>
+       
+    </div>
+    
+    <script>
+        $(function () {
+            //Date picker
+            $('#txtDate').datepicker({
+                autoclose: true,
+                format: 'd-M-yyyy'
+            });
+
+        });
+     </script>
+</asp:Content>

@@ -1,0 +1,117 @@
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMS.dll.config
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMS.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMS.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSCommon.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSDataProvider.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\PayrollDataAccess.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSEntityModel.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSCommon.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSDataProvider.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\PayrollDataAccess.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSEntityModel.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\IMSEntityModel.dll.config
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\obj\Release\IMS.csproj.CoreCompileInputs.cache
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\obj\Release\IMS.csproj.CopyComplete
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\obj\Release\IMS.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\obj\Release\IMS.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\obj\Release\IMS.csproj.AssemblyReference.cache
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\Renci.SshNet.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Final ERP\IMS\bin\Renci.SshNet.xml
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMS.dll.config
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMS.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMS.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSCommon.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSDataProvider.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\PayrollDataAccess.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\Renci.SshNet.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSEntityModel.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSCommon.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSDataProvider.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\PayrollDataAccess.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\Renci.SshNet.xml
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSEntityModel.pdb
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSEntityModel.dll.config
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.csproj.AssemblyReference.cache
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.csproj.CoreCompileInputs.cache
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.csproj.CopyComplete
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.dll
+E:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMS.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMS.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMS.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSCommon.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSDataProvider.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\PayrollDataAccess.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\Renci.SshNet.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSEntityModel.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSCommon.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSDataProvider.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\PayrollDataAccess.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\Renci.SshNet.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSEntityModel.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSEntityModel.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.csproj.AssemblyReference.cache
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.csproj.CoreCompileInputs.cache
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.csproj.CopyComplete
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\obj\Release\IMS.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\EntityFramework.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\EntityFramework.SqlServer.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSCommon.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\IMSDataProvider.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\EntityFramework.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\EntityFramework.SqlServer.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21\IMS\bin\PayrollDataAccess.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMS.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMS.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMS.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\EntityFramework.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\EntityFramework.SqlServer.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSCommon.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSDataProvider.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\PayrollDataAccess.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\Renci.SshNet.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSEntityModel.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSCommon.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSCommon.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSDataProvider.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSDataProvider.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\EntityFramework.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\EntityFramework.SqlServer.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\PayrollDataAccess.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\PayrollDataAccess.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\Renci.SshNet.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSEntityModel.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\IMSEntityModel.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\obj\Release\IMS.csproj.AssemblyReference.cache
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\obj\Release\IMS.csproj.CoreCompileInputs.cache
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\obj\Release\IMS.csproj.CopyComplete
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\obj\Release\IMS.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\obj\Release\IMS.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ERP SHALL\Final ERP_08_Oct_21_Production\IMS\bin\AjaxControlToolkit.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMS.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMS.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMS.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\EntityFramework.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\EntityFramework.SqlServer.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSCommon.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSDataProvider.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\PayrollDataAccess.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\Renci.SshNet.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSEntityModel.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSCommon.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSCommon.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSDataProvider.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSDataProvider.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\EntityFramework.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\EntityFramework.SqlServer.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\PayrollDataAccess.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\PayrollDataAccess.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\Renci.SshNet.xml
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSEntityModel.pdb
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\bin\IMSEntityModel.dll.config
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.csproj.AssemblyReference.cache
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.csproj.CoreCompileInputs.cache
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.csproj.CopyComplete
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.dll
+D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.pdb
