@@ -172,7 +172,7 @@
             </asp:TemplateField>--%>
                                     <asp:TemplateField HeaderText="Stock In hand">
                                         <itemtemplate>
-                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>' ReadOnly="true"></asp:TextBox>
+                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>' ReadOnly="true" Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteStockInhand" runat="server" TargetControlID="txtStockInhand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </itemtemplate>
                                         <footertemplate>
@@ -191,7 +191,7 @@
 
                                     <asp:TemplateField HeaderText="Balance Stock" Visible="false">
                                         <itemtemplate>
-                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>'></asp:TextBox>
+                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>' Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </itemtemplate>
                                         <footertemplate>
