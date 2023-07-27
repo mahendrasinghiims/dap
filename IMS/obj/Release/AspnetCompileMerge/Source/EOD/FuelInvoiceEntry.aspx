@@ -6,7 +6,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
-    <div class="content-wrapper" style="min-height: 560px;">
+    <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
         <section class="content-header">
             <h1>
                 <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>

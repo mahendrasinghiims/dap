@@ -63,7 +63,7 @@
     <div class="content-wrapper">
         <ol class="breadcrumb">
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-            <li class="active">Consolidate Sale</li>
+            <li class="active">Electronic Settlement</li>
         </ol>
         <div class="row">
             <div class="col-md-12">
@@ -297,12 +297,12 @@
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gst Received on Fuel Commission </i></span>
-                                                    <asp:TextBox ID="txtTotalGST" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtGSTReceivedOnFuelcommission" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
 
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip Cstore sale and Gst Refund </i></span>
-                                                    <asp:TextBox ID="txtGSTFuelCommission" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtSkipCstoreSaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Doordash Cstore sale and Gst Refund </i></span>
@@ -310,7 +310,7 @@
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uber Cstore sale and Gst Refund </i></span>
-                                                    <asp:TextBox ID="txTotalSettlement" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                    <asp:TextBox ID="txUberCstoreSaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other

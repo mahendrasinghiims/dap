@@ -72,7 +72,7 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"></h3>
-                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow:auto;">
+                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                     <ItemTemplate>
                                         <table class="table">
@@ -211,17 +211,28 @@
                                     </div>
                                     <div id="dvApp" runat="server">
                                         <div>
-                                            <asp:Label ID="lblInit" runat="server" Text="DEO"></asp:Label><br />
+                                            <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label><br />
                                             <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                        </div>
-                                        <div>
-                                            <asp:Label ID="lblApp1" runat="server" Text="Audit"></asp:Label><br />
-                                            <asp:TextBox ID="txtApp1" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                        </div>
-                                        <div>
-                                            <asp:Label ID="lblApp2" runat="server" Text="Management"></asp:Label>
-                                            <asp:TextBox ID="txtApp2" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                        </div>
+                                        </div>                                        
+                                    </div>
+                                    <div class="box-header with-border" style="color: #00C0EF">
+                                        <h3 class="box-title">Conversation On Lotto Sales</h3>
+                                    </div>
+                                    <div style="height: 150px; width: 100%; overflow: scroll;">
+                                        <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
+                                            class="table table-bordered" ShowHeader="true">
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="SNo">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblIconsno" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField HeaderText="Forwarded By" DataField="ForwardedBy" />
+                                                <asp:BoundField HeaderText="Forwarded To" DataField="ForwardedTo" />
+                                                <asp:BoundField HeaderText="Datetime" DataField="Datetime" />
+                                                <asp:BoundField HeaderText="Remarks" DataField="Remarks" />
+                                            </Columns>
+                                        </asp:GridView>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -313,40 +324,30 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="col-md-12">
-                                <div class="box-header with-border" style="color: #00C0EF">
-                                    <h3 class="box-title">Conversation On Lotto Sales</h3>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Forward To</span>
+                                        <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
                                 </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <br />
+                            <div class="col-md-12">
+
                                 <div class="col-md-6">
 
                                     <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
-                                        Text="Re Submit" OnClick="btnSubmit_Click"></asp:Button>
+                                        Text="Update And Forward" OnClick="btnSubmit_Click"></asp:Button>
                                     <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                         Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
-                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                            Text="Return" OnClick="btnReturn_Click"></asp:Button>&nbsp;&nbsp;
-                     <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
-                         Text="Forward To Management" OnClick="btnForwardToManagement_Click"></asp:Button>
+                                             <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
+                         Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                                     <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
                                 </div>
                                 <div class="col-md-6">
-                                    <div style="height: 150px; width: 100%; overflow: scroll;">
-                                        <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
-                                            class="table table-bordered" ShowHeader="true">
-                                            <Columns>
-                                                <asp:TemplateField HeaderText="SNo">
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblIconsno" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:BoundField HeaderText="Forwarded By" DataField="ForwardedBy" />
-                                                <asp:BoundField HeaderText="Forwarded To" DataField="ForwardedTo" />
-                                                <asp:BoundField HeaderText="Datetime" DataField="Datetime" />
-                                                <asp:BoundField HeaderText="Remarks" DataField="Remarks" />
-                                            </Columns>
-                                        </asp:GridView>
-                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>

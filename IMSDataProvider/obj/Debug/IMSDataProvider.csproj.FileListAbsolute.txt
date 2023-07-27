@@ -63,3 +63,25 @@ D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSDataProvider\bin\
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSDataProvider\obj\Debug\IMSDataProvider.csproj.CopyComplete
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSDataProvider\obj\Debug\IMSDataProvider.dll
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSDataProvider\obj\Debug\IMSDataProvider.pdb
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSDataProvider.dll.config
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSDataProvider.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSDataProvider.pdb
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\AjaxControlToolkit.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\EntityFramework.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\EntityFramework.SqlServer.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSCommon.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSEntityModel.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\PayrollDataAccess.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSCommon.pdb
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSCommon.dll.config
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSEntityModel.pdb
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\IMSEntityModel.dll.config
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\EntityFramework.xml
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\EntityFramework.SqlServer.xml
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\PayrollDataAccess.pdb
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\bin\Debug\PayrollDataAccess.dll.config
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\obj\Debug\IMSDataProvider.csprojAssemblyReference.cache
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\obj\Debug\IMSDataProvider.csproj.CoreCompileInputs.cache
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\obj\Debug\IMSDataProvider.csproj.CopyComplete
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\obj\Debug\IMSDataProvider.dll
+D:\RND\uspl\RetailERP_Park\IMSDataProvider\obj\Debug\IMSDataProvider.pdb

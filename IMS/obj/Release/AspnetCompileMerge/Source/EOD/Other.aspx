@@ -82,7 +82,7 @@
             </ol>
         </section>
         <section class="content">
-            <div class="row">
+            <div class="row" id="form" runat="server">
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
@@ -97,7 +97,7 @@
                                                         <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
                                                     </a>
                                                 </td>
-                                            </tr>
+                                             </tr>
                                         </table>
                                     </ItemTemplate>
                                 </asp:DataList>
@@ -145,7 +145,7 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Stock In hand">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("StockInHand") %>' ReadOnly="true" Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("StockInHand") %>' ReadOnly="true" Width="100px" Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteStockInhand" runat="server" TargetControlID="txtStockInhand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>
@@ -199,7 +199,7 @@
                                     </asp:TemplateField>--%>
                                      <asp:TemplateField HeaderText="Balance Stock">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>' Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>' Width="100px" Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>
@@ -208,7 +208,7 @@
                                     </asp:TemplateField>
                                      <asp:TemplateField HeaderText="Balance Stock Amt">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtBalanceStockAmt" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceStockAmount") %>' Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="txtBalanceStockAmt" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceStockAmount") %>' Width="100px" Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteBalanceStockAmt" runat="server" TargetControlID="txtBalanceStockAmt" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>

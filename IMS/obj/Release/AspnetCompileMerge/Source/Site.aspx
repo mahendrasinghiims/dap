@@ -89,6 +89,12 @@
                     <div class="form-group has-feedback" style="padding: 5px">
                         <asp:DropDownList ID="ddlSite" runat="server" CssClass="form-control"></asp:DropDownList>
                     </div>
+                    <div class="form-group has-feedback" style="padding: 5px">
+                        <asp:DropDownList ID="ddlrole" runat="server" Visible="false" CssClass="form-control">
+                            <asp:ListItem Value="2">SSVR</asp:ListItem>
+                            <asp:ListItem Value="1">Deop</asp:ListItem>
+                         </asp:DropDownList>
+                    </div>
                     <div class="form-group has-feedback" style="padding: 5px; text-align: center;">
                         <asp:Button ID="btnContinue" runat="server" Text="Continue" CssClass="btn-facebook" OnClick="btnContinue_Click" />
                     </div>

@@ -356,13 +356,13 @@
                         </div>
                         <div class="box-footer">
                             <asp:Button ID="btnResemit" runat="server" class="btn btn-primary"
-                                Text="Re Submit" Visible="false" OnClick="btnResemit_Click"></asp:Button>
+                                Text="Update And Forward" Visible="false" OnClick="btnResemit_Click"></asp:Button>
                             <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                 Text="Approved" OnClick="btnApproved_Click" Visible="false"></asp:Button>&nbsp;&nbsp;
                         <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
                             Text="Return" OnClick="btnReturn_Click" Visible="false"></asp:Button>&nbsp;                    
                     <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
-                        Text="Forward To Management" Visible="false" OnClick="btnForwardToManagement_Click"></asp:Button>
+                        Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                             <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
                         </div>
                     </div>

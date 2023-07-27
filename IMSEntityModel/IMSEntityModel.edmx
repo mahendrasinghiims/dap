@@ -3632,6 +3632,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tblFuelEOD' does not have a p
           <Property Name="Settlements" Type="numeric" Precision="18" Scale="3" />
           <Property Name="DifferenceSettlements" Type="numeric" Precision="18" Scale="3" />
           <Property Name="DifferenceEFTNotifications" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="SiteCode" Type="varchar" MaxLength="100" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -10909,6 +10910,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="Settlements" Type="Decimal" Precision="18" Scale="3" />
           <Property Name="DifferenceSettlements" Type="Decimal" Precision="18" Scale="3" />
           <Property Name="DifferenceEFTNotifications" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="SiteCode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="BankTran">
           <Key>
@@ -16409,6 +16411,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="TenderDetailsParks">
             <EntityTypeMapping TypeName="RetailERPModel.TenderDetailsPark">
               <MappingFragment StoreEntitySet="TenderDetailsPark">
+                <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
                 <ScalarProperty Name="DifferenceEFTNotifications" ColumnName="DifferenceEFTNotifications" />
                 <ScalarProperty Name="DifferenceSettlements" ColumnName="DifferenceSettlements" />
                 <ScalarProperty Name="Settlements" ColumnName="Settlements" />

@@ -186,9 +186,6 @@
                                         </asp:GridView>
                                     </asp:Panel>
                                 </div>
-
-
-
                                 <br />
                                 <br />
                                 <div class="col-md-12" style="text-align: center;">
@@ -222,17 +219,9 @@
 
                                     </asp:Panel>
                                 </div>
-
-
                             </div>
-
                             <div class="clearfix"></div>
-
                         </asp:Panel>
-
-
-
-
                         <div class="col-md-12">
                             <br />
                         </div>
@@ -243,7 +232,7 @@
             </div>
         </div>
     </div>
-    <script>
+    <script type="text/javascript">
         $(function () {
             //Date picker
             $('#txtDate').datepicker({

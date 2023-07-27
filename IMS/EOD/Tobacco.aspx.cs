@@ -86,6 +86,8 @@ namespace IMS.EOD
                         else
                         {
                             Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                            ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                            ddlSite.SelectedValue = Session["SId"].ToString();
                         }
                         bool _flag = false;
                         if (voucherRecord.SalesDocVoucherDetailModelList.Count > 0)

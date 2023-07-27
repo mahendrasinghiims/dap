@@ -4205,6 +4205,7 @@
     <Property Name="Settlements" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="DifferenceSettlements" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="DifferenceEFTNotifications" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="SiteCode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="BankTran">
     <Key>

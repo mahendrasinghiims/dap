@@ -115,3 +115,29 @@ D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.csproj.CopyComplete
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.dll
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMS\obj\Release\IMS.pdb
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMS.dll.config
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMS.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMS.pdb
+D:\RND\uspl\RetailERP_Park\IMS\bin\EntityFramework.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\EntityFramework.SqlServer.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSCommon.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSDataProvider.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\PayrollDataAccess.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\Renci.SshNet.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSEntityModel.dll
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSCommon.pdb
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSCommon.dll.config
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSDataProvider.pdb
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSDataProvider.dll.config
+D:\RND\uspl\RetailERP_Park\IMS\bin\EntityFramework.xml
+D:\RND\uspl\RetailERP_Park\IMS\bin\EntityFramework.SqlServer.xml
+D:\RND\uspl\RetailERP_Park\IMS\bin\PayrollDataAccess.pdb
+D:\RND\uspl\RetailERP_Park\IMS\bin\PayrollDataAccess.dll.config
+D:\RND\uspl\RetailERP_Park\IMS\bin\Renci.SshNet.xml
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSEntityModel.pdb
+D:\RND\uspl\RetailERP_Park\IMS\bin\IMSEntityModel.dll.config
+D:\RND\uspl\RetailERP_Park\IMS\obj\Release\IMS.csprojAssemblyReference.cache
+D:\RND\uspl\RetailERP_Park\IMS\obj\Release\IMS.csproj.CoreCompileInputs.cache
+D:\RND\uspl\RetailERP_Park\IMS\obj\Release\IMS.csproj.CopyComplete
+D:\RND\uspl\RetailERP_Park\IMS\obj\Release\IMS.dll
+D:\RND\uspl\RetailERP_Park\IMS\obj\Release\IMS.pdb

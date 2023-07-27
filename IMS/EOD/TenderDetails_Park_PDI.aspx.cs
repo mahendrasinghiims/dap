@@ -18,7 +18,8 @@ namespace IMS.EOD
     {
         decimal TotalFuelVolumePDI = 0M, TotalFuelSalePDI = 0M, TotalNonCash = 0M, GiftCardPDI = 0M, RentableSalesGMRent = 0M, CigaretteGMRent = 0M, CarWashRent = 0M, TotalGstpaidonRentable = 0M, SkipRent = 0M, SkipRentGst = 0M, UberEatsRent = 0M,
             UberEatsGst = 0M, DoordashRent = 0M, DoordashRentGst = 0M, SkipUber = 0M, FuelCommission = 0M, TotalGST = 0M, GSTFuelCommission = 0M, SkpiCstoreGSTRefund = 0M, TotalSettlement = 0M, OtherCharges = 0M,
-            OtherCredits = 0M, EFTNotification = 0M, FuelSale = 0M, TotalPos = 0M, FuelVolumeLiters = 0M, JournieFuel = 0M, DiffPOS = 0M, TotalDailyRent = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M, Settlements = 0M, DiffSettlements = 0M, DiffEFTNotification = 0M, skpiCstoreGSTRefund = 0M;
+            OtherCredits = 0M, EFTNotification = 0M, FuelSale = 0M, TotalPos = 0M, FuelVolumeLiters = 0M, JournieFuel = 0M, DiffPOS = 0M, TotalDailyRent = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M, Settlements = 0M, DiffSettlements = 0M, DiffEFTNotification = 0M, skpiCstoreGSTRefund = 0M, GstReceivedOnFuelCommission=0M, SkipCstoreSaleandGstRefund=0M,
+            UberCstoreSaleandGstRefund=0M;
 
        
         SqlDatabase db; SqlConnection contran; SqlCommand cmd;
@@ -73,17 +74,7 @@ namespace IMS.EOD
             var list = result.Concat(result1);
             dlImg.DataSource = list;
             dlImg.DataBind();
-        }
-        //public void BindMerchandisandFuelSaleAmount()
-        //{
-        //    salesDocDate = txtDate.Text.ToString();
-        //    ConsolidateModel model = new ConsolidateProvider().GetFuelandMerchandiseAMtForDeo(salesDocDate);
-        //    if (model != null)
-        //    {
-        //        txtMerchandise.Text = model.MerchandiseAmount.ToString();
-        //        txtFuel.Text = model.FuelSaleAmount.ToString();
-        //    }
-        //}
+        }        
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
@@ -129,10 +120,10 @@ namespace IMS.EOD
                 decimal.TryParse(txtDoordashRentGst.Text, out DoordashRentGst);
                 decimal.TryParse(txtSkipUber.Text, out SkipUber);
                 decimal.TryParse(txtFuelCommission.Text, out FuelCommission);
-                decimal.TryParse(txtTotalGST.Text, out TotalGST);
-                decimal.TryParse(txtGSTFuelCommission.Text, out GSTFuelCommission);
+                decimal.TryParse(txtGSTReceivedOnFuelcommission.Text, out GstReceivedOnFuelCommission);
+                decimal.TryParse(txtSkipCstoreSaleandGstRefund.Text, out SkipCstoreSaleandGstRefund);
                 decimal.TryParse(txtSkpiCstoreGSTRefund.Text, out SkpiCstoreGSTRefund);
-                decimal.TryParse(txTotalSettlement.Text, out TotalSettlement);
+                decimal.TryParse(txUberCstoreSaleandGstRefund.Text, out UberCstoreSaleandGstRefund);
                 decimal.TryParse(txtOtherCharges.Text, out OtherCharges);
                 decimal.TryParse(txtOtherCredits.Text, out OtherCredits);
                 decimal.TryParse(txtEFTNotification.Text, out EFTNotification);
@@ -156,16 +147,18 @@ namespace IMS.EOD
                 tenderDetailModel.TotalNonCash = TotalNonCash;
                 tenderDetailModel.GiftCardPDI = GiftCardPDI;
                 tenderDetailModel.RentableSalesGMRent = RentableSalesGMRent;
+                tenderDetailModel.CigaretteSale = CigaretteGMRent;
+                tenderDetailModel.CarWashRent = CarWashRent;
                 tenderDetailModel.SkipRent = SkipRent;
                 tenderDetailModel.SkipRentGst = SkipRentGst;
                 tenderDetailModel.UberEatsRent = UberEatsRent;
                 tenderDetailModel.UberEatsGst = UberEatsGst;
                 tenderDetailModel.DoordashRent = DoordashRent;
                 tenderDetailModel.DoordashRentGst = DoordashRentGst;
-                tenderDetailModel.SkipUber = SkipUber;
+                tenderDetailModel.SkipUberDoordashAdjustments = Convert.ToDecimal(txtSkipUber.Text);
                 tenderDetailModel.FuelCommission = FuelCommission;
                 tenderDetailModel.TotalGSTPaid = TotalGST;
-                tenderDetailModel.GSTFuelCommission = GSTFuelCommission;
+                tenderDetailModel.GstReceivedOnFuelCommission = GstReceivedOnFuelCommission;
                 tenderDetailModel.SkpiCstoreGSTRefund = SkpiCstoreGSTRefund;
                 tenderDetailModel.TotalSettlement = TotalSettlement;
                 tenderDetailModel.EFTNotification = EFTNotification;
@@ -191,9 +184,11 @@ namespace IMS.EOD
                 tenderDetailModel.InitiateBy = "";
                 tenderDetailModel.InitiateDate = DateTime.Now;
                 tenderDetailModel.ApprovedDate = DateTime.Now;
+                tenderDetailModel.GrandTotalGSTPaid = Convert.ToDecimal(txtGrandTotalGSTPaid.Text);
+                tenderDetailModel.SiteCode = Session["SId"].ToString();
                 msgCode = new TenderProvider().SaveUpdateParkTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);                
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Electronic Settlement saved successfully.');", true);
 
             }
             catch (Exception ex)
@@ -207,7 +202,7 @@ namespace IMS.EOD
             decimal TotalDailyRentExcedingGST = 0M,TotalDailyCharges=0M, TotalDailyCredits=0M;
             TotalDailyRentExcedingGST = Convert.ToDecimal(txtRentableSalesGMRent.Text) + Convert.ToDecimal(txtCigaretteGMRent.Text) + Convert.ToDecimal(txtCarWashRent.Text) + Convert.ToDecimal(txtSkipRent.Text) + Convert.ToDecimal(txtUberEatsRent.Text) + Convert.ToDecimal(txtDoordashRent.Text);
             TotalDailyCharges = Convert.ToDecimal(txtTotalFuelVolumePDI.Text) + Convert.ToDecimal(txtSkipUber.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + TotalDailyRentExcedingGST + Convert.ToDecimal(txtOtherCharges.Text);
-            TotalDailyCredits = Convert.ToDecimal(txtTotalFuelSalePDI.Text) + Convert.ToDecimal(txtGiftCardPDI.Text) + Convert.ToDecimal(txtFuelCommission.Text) + Convert.ToDecimal(txtTotalGST.Text) + Convert.ToDecimal(txtSkpiCstoreGSTRefund.Text) + Convert.ToDecimal(txtDoordashRent.Text) + Convert.ToDecimal(txtOtherCredits.Text);
+            TotalDailyCredits = Convert.ToDecimal(txtTotalFuelSalePDI.Text) + Convert.ToDecimal(txtGiftCardPDI.Text) + Convert.ToDecimal(txtFuelCommission.Text) + Convert.ToDecimal(txtGSTReceivedOnFuelcommission.Text) + Convert.ToDecimal(txtSkpiCstoreGSTRefund.Text) + Convert.ToDecimal(txtDoordashRent.Text) + Convert.ToDecimal(txtOtherCredits.Text);
 
             txtDiffPOS.Text = (Convert.ToDecimal(txtTotalNonCash.Text) - TotalDailyRentExcedingGST).ToString();
             txtTotalDailyRent.Text = TotalDailyRentExcedingGST.ToString();
@@ -215,41 +210,34 @@ namespace IMS.EOD
             txtTotalDailyCredits.Text = TotalDailyCredits.ToString();
             txtSettlements.Text = (TotalDailyCharges - TotalDailyCredits).ToString();
             txtDiffEFTNotification.Text = (Convert.ToDecimal(txtSettlements.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
-        }
-        //void ClearScreen()
-        //{
-        //    txtDocNo.Text = txtDate.Text = txtCStoreSale.Text = txtTobaccoSale.Text = txtOnlineLottoSale.Text =
-        //        txtScratchandWin.Text = txtGiftCardSale.Text =
-        //    txtActivationFee.Text = TextOtherSale.Text = txtTotAllCat.Text = txtDifference.Text = txtMerchandise.Text =
-        //    txtFuel.Text = txtTax.Text = txtContainerDep.Text = txtDiscount.Text = txtSalesTaxTotal.Text = txtAirmileCash.Text =
-        //    txtAirMilesCollector.Text = txtDebit.Text = txtCredit.Text = txtLottoWinner.Text = txtUberEats.Text =
-        //    txtCash.Text = txtPayout.Text = txtSafeDrop.Text = txttotalTender.Text = txtOverShort.Text = string.Empty;
-        //}
+        }        
         void GetTenderDetails()
         {
             ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailParkModel model = new TenderProvider().GetParkTenderDetailById(tenderId);
             txtDate.Text = model.StrSessionDate;
-            txtSettlements.Text = model.Settlements.ToString();
-            //txtEFTNotification.Text = model.EFTNotification.ToString();
-            //txtOtherCharges.Text = model.OtherCharges.ToString();
-            //txtOtherCredits.Text = model.OtherCredits.ToString();
-            //txtTotalPOS.Text = model.TotalPOS.ToString();
-            //txtCoupons.Text = model.Coupons.ToString();
-            //txtTotalFuelSale.Text = model.TotalFuelSale.ToString();
-            //txtTotalFuelVolume.Text = model.TotalFuelVolume.ToString();
+            txtSettlements.Text = model.Settlements.ToString();            
             txtTotalFuelVolumePDI.Text = model.TotalFuelVolumePDI.ToString();
             txtTotalFuelSalePDI.Text = model.TotalFuelSalePDI.ToString();
             txtTotalNonCash.Text = model.TotalNonCashTransactions.ToString();
             txtGiftCardPDI.Text = model.GiftCard.ToString();
             txtRentableSalesGMRent.Text = model.RentableSaleGMRent.ToString();
             txtCigaretteGMRent.Text = model.CigaretteGMRent.ToString();
-            txtTotalGST.Text = model.TotalGSTPaid.ToString();
+            txtCarWashRent.Text = model.CarWashRent.ToString();
+            txtTotalGstpaidonRentable.Text = model.TotalGSTPaid.ToString();
+            txtSkipRent.Text = model.SkipRent.ToString();
+            txtSkipRentGst.Text = model.SkipRentGst.ToString();
+            txtUberEatsRent.Text = model.UberEatsRent.ToString();
+            txtUberEatsGst.Text = model.UberEatsGst.ToString();
+            txtDoordashRent.Text = model.DoordashRent.ToString();
+            txtSkipUber.Text = model.SkipUber.ToString();
+            txtGrandTotalGSTPaid.Text = model.GrandTotalGSTPaid.ToString();
             txtFuelCommission.Text = model.FuelCommission.ToString();
-            txtGSTFuelCommission.Text = model.GSTFuelCommision.ToString();
-            txtSkpiCstoreGSTRefund.Text = model.SkipCStoreSaleAndGSTRefund.ToString();
-            txTotalSettlement.Text = model.TotalSettlement.ToString();
+            txtGSTReceivedOnFuelcommission.Text = model.TotalGSTPaid.ToString();
+            txtSkipCstoreSaleandGstRefund.Text = model.SkipCstoreSaleandGstRefund.ToString();
+            txtSkpiCstoreGSTRefund.Text = model.SkpiCstoreGSTRefund.ToString();
+            txUberCstoreSaleandGstRefund.Text = model.UberCstoreSaleandGstRefund.ToString();
             txtSettlements.Text = model.Settlements.ToString();
             txtEFTNotification.Text = model.EFTNotification.ToString();
             txtOtherCharges.Text = model.OtherCharges.ToString();
@@ -260,14 +248,9 @@ namespace IMS.EOD
             txtTotalDailyCharges.Text = model.TotalDailyCharges.ToString();
             txtDiffSettlements.Text = model.DifferenceSettlements.ToString();
             txtDiffEFTNotification.Text = model.DifferenceEFTNotifications.ToString();
-            txtInit.Text = model.DEOComment;
-            txtDoordashRent.Text = model.DoordashRent.ToString();
-            txtDoordashRentGst.Text = model.DoordashRentGst.ToString();
-            txtSkipUber.Text = model.SkipUber.ToString();
-            txtGSTFuelCommission.Text = model.GSTFuelCommission.ToString();
-            txtSkpiCstoreGSTRefund.Text = model.SkpiCstoreGSTRefund.ToString();
-            txtTotalSettlement.Text = model.TotalSettlement.ToString();
-            txtEFTNotification.Text = model.EFTNotification.ToString();
+            txtInit.Text = model.DEOComment;            
+            txtDoordashRentGst.Text = model.DoordashRentGst.ToString();         
+            txtTotalSettlement.Text = model.TotalSettlement.ToString();            
 
         }
         protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)
