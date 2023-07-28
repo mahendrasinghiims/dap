@@ -90,5 +90,8 @@ namespace IMSCommon
         public decimal TotalSettlementfromPDI { get; set; }
         public decimal TotalFuelVolumeLiters { get; set; }
         public decimal JournieFuelMerchReimbursement { get; set; }
+
+        public decimal TotalGstpaidonRentable { get; set; }
+        public string Remark { get; set; }
     }
 }

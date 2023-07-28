@@ -176,3 +176,16 @@ D:\RND\uspl\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.csproj.CoreCo
 D:\RND\uspl\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.csproj.CopyComplete
 D:\RND\uspl\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.dll
 D:\RND\uspl\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.pdb
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\IMSEntityModel.dll.config
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\IMSEntityModel.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\IMSEntityModel.pdb
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\AjaxControlToolkit.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\EntityFramework.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\EntityFramework.SqlServer.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\EntityFramework.xml
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\bin\Debug\EntityFramework.SqlServer.xml
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.csproj.AssemblyReference.cache
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.csproj.CoreCompileInputs.cache
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.csproj.CopyComplete
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSEntityModel\obj\Debug\IMSEntityModel.pdb

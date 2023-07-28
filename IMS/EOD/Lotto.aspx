@@ -228,7 +228,7 @@
 
                                     <asp:TemplateField HeaderText="Balance Stock" Visible="false">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>'Enabled="false"></asp:TextBox>
+                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>' Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>

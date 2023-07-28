@@ -4206,6 +4206,10 @@
     <Property Name="DifferenceSettlements" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="DifferenceEFTNotifications" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="SiteCode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="GrandTotalGSTPaid" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="BankTran">
     <Key>

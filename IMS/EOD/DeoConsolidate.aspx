@@ -414,7 +414,7 @@
 
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Skip Cstore sale and Gst Refund </i></span>
-                                                <asp:TextBox ID="txtGSTFuelCommission" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                <asp:TextBox ID="txtSkipCstoresaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                             </div>
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Doordash Cstore sale and Gst Refund </i></span>
@@ -422,7 +422,7 @@
                                             </div>
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Uber Cstore sale and Gst Refund </i></span>
-                                                <asp:TextBox ID="txTotalSettlement" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                <asp:TextBox ID="txtUberCstoresaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                             </div>
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Other

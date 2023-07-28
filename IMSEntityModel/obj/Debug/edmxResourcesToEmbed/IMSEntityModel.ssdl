@@ -3627,7 +3627,11 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tblFuelEOD' does not have a p
     <Property Name="Settlements" Type="numeric" Precision="18" Scale="3" />
     <Property Name="DifferenceSettlements" Type="numeric" Precision="18" Scale="3" />
     <Property Name="DifferenceEFTNotifications" Type="numeric" Precision="18" Scale="3" />
+    <Property Name="GrandTotalGSTPaid" Type="numeric" Precision="18" Scale="3" />
     <Property Name="SiteCode" Type="varchar" MaxLength="100" />
+    <Property Name="Remark" Type="varchar" MaxLength="200" />
+    <Property Name="App1" Type="varchar" MaxLength="50" />
+    <Property Name="App2" Type="varchar" MaxLength="50" />
   </EntityType>
   <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->

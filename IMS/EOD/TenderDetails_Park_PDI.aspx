@@ -284,7 +284,7 @@
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip/Uber/Doordash Adjustments</i></span>
-                                                    <asp:TextBox ID="txtSkipUber" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtSkipUberDoordashAdjustments" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
                                                  <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Grand Total GST Paid</i></span>
@@ -306,7 +306,7 @@
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Doordash Cstore sale and Gst Refund </i></span>
-                                                    <asp:TextBox ID="txtSkpiCstoreGSTRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtDoordashCstoresaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uber Cstore sale and Gst Refund </i></span>

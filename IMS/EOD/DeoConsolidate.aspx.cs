@@ -304,7 +304,7 @@ namespace IMS.EOD
                 sql = "";
                 sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + txtCStoreSale.Text + "','" + txtCigarettes.Text + "','" + txtTobaccoSale.Text + "','" + txtOnlineLottoSale.Text + "','" + txtScratchandWin.Text + "','" + txtBtlDepositSkipDish.Text + "','"+ txtSkipDishes.Text+ "', " +
                     "'" + txtTotalonlineSale.Text + "','" + txtPhoneCardSaleAndActFees.Text + "','" + txtMiscChargesandDep.Text + "','" + txtActivationFee.Text + "','" + txtGSTCollected.Text + "','" + txtPSTCollected.Text + "','" + txtTotalNonCash.Text + "','" + txtDiffPDIvsCStoreSale.Text + "','" + txtTotalFuelVolumePDI.Text + "','" + txtTotalFuelSalePDI.Text + "','" + txtTotalNonCashTransaction.Text + "','" + txtGiftCardPDI.Text + "','" + txtRentableSalesGMRent.Text + "','"+ txtCarWashRent.Text+ "','"+ txtTotalGstpaidonRentable.Text+ "'," +
-                    "'"+ txtSkipRent.Text+ "','"+ txtSkipRentGst.Text+ "','"+ txtDoordashRent.Text+ "','"+ txtDoordashRentGst.Text+ "','"+ txtSkipUber.Text+ "','"+ txtGrandTotalGSTPaid.Text+ "','"+ txtFuelCommission.Text+ "','"+ txtTotalGST.Text+ "','"+ txtGSTFuelCommission.Text+ "','"+ txTotalSettlement.Text+ "','"+ txtOtherCharges.Text+ "','"+ txtOtherCredits.Text+ "','"+ txtTotalSettlement.Text+ "','"+ txtEFTNotification .Text+ "',0,0,0,'"+ Session["EId"].ToString() + "','"+ txtInit.Text + "','"+ arr[0].ToString()+"'";
+                    "'"+ txtSkipRent.Text+ "','"+ txtSkipRentGst.Text+ "','"+ txtDoordashRent.Text+ "','"+ txtDoordashRentGst.Text+ "','"+ txtSkipUber.Text+ "','"+ txtGrandTotalGSTPaid.Text+ "','"+ txtFuelCommission.Text+ "','"+ txtTotalGST.Text+ "','"+ txtSkipCstoresaleandGstRefund.Text+ "','"+ txtUberCstoresaleandGstRefund.Text+ "','"+ txtOtherCharges.Text+ "','"+ txtOtherCredits.Text+ "','"+ txtTotalSettlement.Text+ "','"+ txtEFTNotification .Text+ "',0,0,0,'"+ Session["EId"].ToString() + "','"+ txtInit.Text + "','"+ arr[0].ToString()+"'";
                 DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);
                 //msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
                 //string msg = ScreenMessage.GetScreenMessage(msgCode);
@@ -362,7 +362,7 @@ namespace IMS.EOD
             DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                txtTotalFuelVolumePDI.Text = dt.Rows[0]["TotalFuelVolumeLiters"].ToString();
+                txtTotalFuelVolumePDI.Text = dt.Rows[0]["TotalFuelVolume"].ToString();
                 txtTotalFuelSalePDI.Text = dt.Rows[0]["TotalFuelSale"].ToString();
                 txtTotalNonCash.Text = dt.Rows[0]["TotalNonCashTransaction"].ToString();
                 txtGiftCardPDI.Text = dt.Rows[0]["GiftCardSale"].ToString();
@@ -390,6 +390,9 @@ namespace IMS.EOD
                 txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["SkipCstoreSaleandGstRefund"].ToString();
                 txtTotalSettlement.Text = dt.Rows[0]["TotalSettlementfromPDI"].ToString();
                 txtEFTNotification.Text = dt.Rows[0]["EFTNotification"].ToString();
+                txtGrandTotalGSTPaid.Text = dt.Rows[0]["GrandTotalGSTPaid"].ToString();
+                txtSkipCstoresaleandGstRefund.Text = dt.Rows[0]["SkipCstoreSaleandGstRefund"].ToString();
+                txtUberCstoresaleandGstRefund.Text = dt.Rows[0]["UberCstoreSaleandGstRefund"].ToString();
             }
         }
         //protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)

@@ -49,3 +49,16 @@ D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CoreCompileInput
 D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CopyComplete
 D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.dll
 D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.pdb
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.dll.config
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.pdb
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\AjaxControlToolkit.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.SqlServer.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.xml
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.SqlServer.xml
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.AssemblyReference.cache
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CoreCompileInputs.cache
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CopyComplete
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.pdb

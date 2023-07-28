@@ -199,26 +199,27 @@ namespace IMSDataProvider
                     tenderDetail.GiftCardSale = tenderDetailMdel.GiftCardPDI;
                     tenderDetail.RentableSaleGMRent = tenderDetailMdel.RentableSalesGMRent;
                     tenderDetail.CigaretteSale = tenderDetailMdel.CigaretteSale;
-                    tenderDetail.CarWashRent = tenderDetailMdel.CarWashRent;
-                    tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGSTPaid;
+                    tenderDetail.CarWashRent = tenderDetailMdel.CarWashRent;                    
                     tenderDetail.SkipRent = tenderDetailMdel.SkipRent;
-                    tenderDetail.SkipRentGST = tenderDetailMdel.SkipUberDoordashAdjustments;
+                    tenderDetail.SkipRentGST = tenderDetailMdel.SkipRentGst;
                     tenderDetail.UberEatsRent = tenderDetailMdel.UberEatsRent;
                     tenderDetail.UberEatsGst = tenderDetailMdel.UberEatsGst;
                     tenderDetail.DoordashRent = tenderDetailMdel.DoordashRent;
-                    tenderDetail.DoordashRentGst = tenderDetailMdel.DoordashRentGst;
-                    tenderDetail.SkipCstoreSaleandGstRefund = tenderDetailMdel.SkipUber;
-                    //tenderDetail.GrandTotalGSTPaid
+                    tenderDetail.DoordashRentGst = tenderDetailMdel.DoordashRentGst;                    
+                    tenderDetail.SkipUberDoordashAdjustments = tenderDetailMdel.SkipUberDoordashAdjustments;
                     tenderDetail.FuelCommission = tenderDetailMdel.FuelCommission;
                     tenderDetail.GstReceivedOnFuelCommission = tenderDetailMdel.GstReceivedOnFuelCommission;
-                    tenderDetail.SkipCstoreSaleandGstRefund = tenderDetailMdel.SkipCStoreSaleAndGSTRefund;
+                    tenderDetail.SkipCstoreSaleandGstRefund = tenderDetailMdel.SkipCstoreSaleandGstRefund;
                     tenderDetail.DoordashCstoreSaleandGstRefund = tenderDetailMdel.DoordashRentGst;
                     tenderDetail.UberCstoreSaleandGstRefund = tenderDetailMdel.UberCstoreSaleandGstRefund;
                     tenderDetail.OtherCharges = tenderDetailMdel.OtherCharges;
                     tenderDetail.OtherCredits = tenderDetailMdel.OtherCredits;
-                    tenderDetail.TotalSettlementfromPDI = tenderDetailMdel.TotalSettlement;
+                    tenderDetail.TotalSettlementfromPDI = tenderDetailMdel.TotalSettlementfromPDI;
                     tenderDetail.EFTNotification = tenderDetailMdel.EFTNotification;
-                    tenderDetail.SiteCode = tenderDetailMdel.SiteCode;                    
+                    tenderDetail.SiteCode = tenderDetailMdel.SiteCode;
+                    tenderDetail.GrandTotalGSTPaid = tenderDetailMdel.GrandTotalGSTPaid;
+                    tenderDetail.Remark = tenderDetailMdel.Remark;
+                    tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGstpaidonRentable;
                     if (tenderDetailMdel.ParkTenderID == 0)
                     {
                         db.TenderDetailsParks.AddObject(tenderDetail);
@@ -292,7 +293,9 @@ namespace IMSDataProvider
                 Settlements=cc.Settlements??0M,
                 DifferenceSettlements= cc.DifferenceSettlements??0M,
                 DifferenceEFTNotifications=cc.DifferenceEFTNotifications??0M,
-                SiteCode=cc.SiteCode
+                SiteCode=cc.SiteCode,
+                GrandTotalGSTPaid=cc.GrandTotalGSTPaid??0M,
+                Remark=cc.Remark
                }).FirstOrDefault();
                 return tenderDetail;
             }
