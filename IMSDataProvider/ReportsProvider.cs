@@ -425,6 +425,45 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<SummaryReportModel>(); }
         }
+
+        #region [Get Car Wash Report]
+        /// <summary>
+        /// Data Provider - Get Car Wash Report
+        /// </summary>
+        /// <param name="toDate"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="month"></param>
+        /// <returns></returns>
+        public List<CarWashModel> GetCarWashReport(DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    var Month = Convert.ToDateTime(DateTime.Now).Month;
+                    List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
+                    var result = db.tbl_CarWash.Select(cc => new
+                    {
+                        Date = cc.Date,
+                        Total = cc.Total,
+                        GSTCollected = cc.GSTCollected
+                    }).ToList();
+                    lstCarWashModel = result.AsEnumerable().Where(e =>
+                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate==null && toDate==null))
+                    ).Select(x => new CarWashModel()
+                    {
+                        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
+                        TotalCarWashSale = Convert.ToString(x.Total),
+                        GSTCollected = Convert.ToString(x.GSTCollected)
+                    }).ToList();
+                    return lstCarWashModel;
+                }
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CarWashModel>(); }
+        }
+        #endregion
     }
 }
 
