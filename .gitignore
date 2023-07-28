@@ -10,6 +10,8 @@
 *.bak
 *.exp
 *.dll.mdb
+*.dll
+*.pubxml
 *.pdb
 *.suo
 *.lastbuildstate
