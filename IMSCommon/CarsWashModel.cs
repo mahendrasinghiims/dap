@@ -37,5 +37,6 @@ namespace IMSCommon
         public decimal CarwashRentCalculation { get; set; }
         public decimal CarwashDiffLast { get; set; }
         public decimal TotalCarWashSale { get; set; }
+        public string StrDate { get; set; }
     }
 }

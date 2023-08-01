@@ -37,7 +37,7 @@
                                             <div class="form-group row">
                                                 <label class="col-sm-3 col-form-label">Date</label>
                                                 <div class="col-sm-9">
-                                                    <input type="text" onchange="resetFields()" id="txtDate" class="form-control form-control-sm" />
+                                                    <input type="text" onchange="getRecord()" id="txtDate" class="form-control form-control-sm" />
                                                 </div>
                                             </div>
                                             <div class="form-group row">
@@ -296,12 +296,13 @@
             <script type="text/javascript">
                 var sessionSiteCode = '<%= Session["SId"] %>';
                 var sessionDate = '<%= Session["DEODt"] %>';
+
                 $(function () {
                     //Initialize Select2 Elements
                     $(".select2").select2();
                     $('#txtDate').datepicker({
                         autoclose: true,
-                        format: 'd-M-yyyy'
+                        format: 'dd-M-yyyy'
                     });
                 });
                 $("#btnSubmit").on("click", function () {
@@ -327,7 +328,7 @@
                     var totalCoins = $("#txt_TotalCoins").val();
                     var cashDiff = $("#txt_PhyDiff").val();
                     var accupumpTapWash = $("#txt_AccupumpTapNWash").val();
-                    var accupumpCashIncomeIncludeDummy = $("#txt_AccupumpTapNWash").val();
+                    var accupumpCashIncomeIncludeDummy = $("#txt_AccupumpCashIncome").val();
                     var diffCashAccuVSActual = $("#txt_AccuDifference").val();
                     var carwasRentPDI = $("#txt_CarwashRent").val();
                     var carwashRentCalculation = $("#txt_CarWashRentCalculation").val();
