@@ -243,19 +243,19 @@ namespace IMSDataProvider
                             // itemModel.IsEditEnabled = item.IsEditEnabled;
                             physicalInventoryItemList.Add(itemModel);
                         }
-                        var Tbl_SalesDocVoucher = db.Tbl_SalesDocVoucher.Where(cc => cc.SiteId == SiteCode &&
+                        var Tbl_SalesDocVoucher = db.DEOSaleDocVouchers.Where(cc => cc.SiteId == SiteCode &&
                            EntityFunctions.TruncateTime(cc.SaleDocDate) == voucherDt).FirstOrDefault();
                         if (Tbl_SalesDocVoucher != null)
                         {
-                            var itemSoldInvetoryInfoForTobacco = db.SaleDocDetails.Where(cc => cc.ItemSubCategoryID == itemModel1.SubCategoryId && cc.SaleDocID == Tbl_SalesDocVoucher.SalesDocID &&
+                            var itemSoldInvetoryInfoForTobacco = db.SaleDocDetails.Where(cc => cc.ItemSubCategoryID == itemModel1.SubCategoryId && cc.SaleDocID == Tbl_SalesDocVoucher.SaleDocID &&
                                 EntityFunctions.TruncateTime(cc.SaleDocDate) == voucherDt).ToList();
                             if (categoryId == (int)ItemCategoryEnum.Tobacco)
                                 itemModel1.SoldQuantity = itemSoldInvetoryInfoForTobacco.Sum(ss => ss.Quantity);//Sold
                             itemModel1.TransferredQuantity = physicalInventoryItemList.Sum(tt => tt.TransferredQuantity);
-                            var itemFirstLastSoldInvetoryInfo = db.SaleDocDetails.Where(cc => cc.ItemSubCategoryID == itemModel1.SubCategoryId && cc.SaleDocID == Tbl_SalesDocVoucher.SalesDocID
+                            var itemFirstLastSoldInvetoryInfo = db.SaleDocDetails.Where(cc => cc.ItemSubCategoryID == itemModel1.SubCategoryId && cc.SaleDocID == Tbl_SalesDocVoucher.SaleDocID
                                   && EntityFunctions.TruncateTime(cc.SaleDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
                             itemModel1.SoldQuantityfordiff1 = itemFirstLastSoldInvetoryInfo.Sum(ss => ss.Quantity);//Sold
-                            var itemSecondLastSoldInvetoryInfo = db.SaleDocDetails.Where(cc => cc.ItemSubCategoryID == itemModel1.SubCategoryId && cc.SaleDocID == Tbl_SalesDocVoucher.SalesDocID
+                            var itemSecondLastSoldInvetoryInfo = db.SaleDocDetails.Where(cc => cc.ItemSubCategoryID == itemModel1.SubCategoryId && cc.SaleDocID == Tbl_SalesDocVoucher.SaleDocID
                               && EntityFunctions.TruncateTime(cc.SaleDocDate) == EntityFunctions.TruncateTime(dateTime1)).ToList();
                             itemModel1.SoldQuantityfordiff2 = itemSecondLastSoldInvetoryInfo.Sum(ss => ss.Quantity);//Sold
                                                                                                                     //itemModel1.SoldQuantity = physicalInventoryItemList.Sum(ss => ss.SoldQuantity);

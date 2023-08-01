@@ -40,13 +40,13 @@ namespace IMSDataProvider
         /// <param name="loginId"></param>
         /// <param name="sessionEntryDate"></param>
         /// <returns></returns>
-       public List<InvoiceModel> GetVendorItemsList(string loginId, string sessionEntryDate,string SiteCode)
+        public List<InvoiceModel> GetVendorItemsList(string loginId, string sessionEntryDate, string SiteCode)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.StrReceiptDate == sessionEntryDate && cc.IsCashPaid && cc.SiteId== SiteCode).ToList()
+                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.StrReceiptDate == sessionEntryDate && cc.IsCashPaid && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new InvoiceModel
                         {
                             InvoiceId = cc.InvoiceID,
@@ -404,7 +404,7 @@ namespace IMSDataProvider
                             Difference = cc.Difference ?? 0M,
                             CashOnHand = cc.CashOnHand ?? 0M,
                             CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
-                            CarWash=cc.CarWash??0M,
+                            CarWash = cc.CarWash ?? 0M,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {
                                 EODCashpayoutDetailId = ii.EODCashpayoutDetailID,
@@ -674,6 +674,7 @@ namespace IMSDataProvider
                             ToSafeDrop = cc.ToSafeDrop ?? 0M,
                             CashInHand = cc.CashInHand ?? 0M,
                             Difference = cc.Difference ?? 0M,
+                            CashOnHand = cc.CashOnHand ?? 0M,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {
                                 EODCashpayoutDetailId = ii.EODCashpayoutDetailID,
