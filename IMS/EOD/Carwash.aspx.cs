@@ -1,4 +1,6 @@
 ﻿using Data_Access;
+using IMSCommon;
+using IMSDataProvider;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -8,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Web;
 using System.Web.Script.Serialization;
+using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -19,110 +22,68 @@ namespace IMS.EOD
         {
 
         }
-        protected void btnSubmit_Click(object sender, EventArgs e)
+        [WebMethod]
+        public static string SaveRecord(CarsWashModel model)
         {
-            if (Query.ShowResult.DMLanguage("EXEC usp_insertCarwash " + txtItemSalePos.Text + "," + txtGSTCollected.Text + "," + txtTotalSalePos.Text + "," + txtTotalPos.Text + "," + txtTapWashPayment.Text + "," + txtCanadianCash.Text + "," + txtDiff.Text + "," + txtAutomativeProdOther.Text + "," + txtGSTOnAutomative.Text + "," + txtTapWash.Text + "," + txtOneMinCarWash.Text + "," + txtGSTOnOneMinCarWash.Text + "," + txtTotal.Text + "," + txtSaleDiff.Text + "," + txtDummyCoins.Text + "," + txtCarWashMoneyCoins.Text + "," + txtDummyCoins.Text + "," + txtTotalCoins.Text + "," + txtCashDiff.Text + ",'" + Session["SId"] + "','" + txtDate.Text + "'"))
+            if (Query.ShowResult.DMLanguage("EXEC usp_insertCarwash "
+                + model.ItemSalePos + ","
+                + model.GSTCollected + ","
+                + model.TotalSalePos + ","
+                + model.TotalPos + ","
+                + model.TapWashPayment + ","
+                + model.CanadianCash + ","
+                + model.Diff + ","
+                + model.AutomativeProdOther + ","
+                + model.GSTOnAutomative + ","
+                + model.TapWash + ","
+                + model.OneMinCarWash + ","
+                + model.GSTOnOneMinCarWash + ","
+                + model.Total + ","
+                + model.SaleDiff + ","
+                + model.DummyCoins + ","
+                + model.CarWashMoneyCoins + ","
+                + model.DummyCoins + ","
+                + model.TotalCoins + ","
+                + model.CashDiff + ",'"
+                + model.SiteCode + "','"
+                + model.Date + "','"
+                + model.AccupumpTapWash + "','"
+                + model.AccupumpCashIncomeIncludeDummy + "','"
+                + model.DiffCashAccuVSActual + "','"
+                + model.CarwasRentPDI + "','"
+                + model.CarwashRentCalculation + "','"
+                + model.CarwashDiffLast + "','"
+                + model.TotalCarWashSale+ "'"
+                ))
             {
-
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Car Wash Create Successfully.');", true);
+                if (model.Id == 0)
+                {
+                    return "Record Created Successfully.";
+                }
+                else
+                {
+                    return "Record Updated Successfully.";
+                }
             }
             else
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
-                return;
+                return "";
             }
+        }
+        [WebMethod]
+        public static string GetCarWashRecord(string sitecode, string date)
+        {
+            CarsWashModel model = new CarWashProvider().GetCarWash(Convert.ToDateTime(date), sitecode);
+            // Serialize the data into JSON format
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(model);
+
+            // Set the response content type to JSON
+            HttpContext.Current.Response.ContentType = "application/json";
+
+            // Write the JSON data to the response
+            return jsonData;
 
         }
-        private void TotalSalePos()
-        {
-            if (txtItemSalePos.Text != "" && txtGSTCollected.Text != "")
-            {
-                txtTotalSalePos.Text = (Convert.ToDecimal(txtItemSalePos.Text) + Convert.ToDecimal(txtGSTCollected.Text)).ToString();
-            }
-        }
-        private void TotalPosDiff()
-        {
-            if (txtTotalPos.Text != "" && txtTapWashPayment.Text != "" && txtCanadianCash.Text != "" && txtTotalSalePos.Text != "")
-            {
-                txtDiff.Text = (Convert.ToDecimal(txtTotalSalePos.Text) - (Convert.ToDecimal(txtTotalPos.Text) + Convert.ToDecimal(txtTapWashPayment.Text) + Convert.ToDecimal(txtCanadianCash.Text))).ToString();
-            }
-        }
-        private void TotalCarwash()
-        {
-            if (txtAutomativeProdOther.Text != "" && txtGSTOnAutomative.Text != "" && txtTapWash.Text != "" && txtOneMinCarWash.Text != "" && txtGSTOnOneMinCarWash.Text != "")
-            {
-                txtTotal.Text = (Convert.ToDecimal(txtAutomativeProdOther.Text) + Convert.ToDecimal(txtGSTOnAutomative.Text) + Convert.ToDecimal(txtTapWash.Text) + Convert.ToDecimal(txtOneMinCarWash.Text) + Convert.ToDecimal(txtGSTOnOneMinCarWash.Text)).ToString();
-            }
-            if(txtTotal.Text!=""&& txtDiff.Text!="")
-            {
-                txtSaleDiff.Text = (Convert.ToDecimal(txtTotal.Text)-Convert.ToDecimal(txtDiff.Text)).ToString();
-            }
-            
-        }
-        private void TotalCoins()
-        {
-            if (txtDummyCoins.Text != "" && txtCarWashMoneyCoins.Text != "")
-            {
-                txtTotalCoins.Text = (Convert.ToDecimal(txtDummyCoins.Text) + Convert.ToDecimal(txtCarWashMoneyCoins.Text)).ToString();
-                CashDiff();
-            }
-        }
-        private void CashDiff()
-        {
-            if (txtTotalCoins.Text != "" && txtOneMinCarWash.Text != "" && txtGSTOnOneMinCarWash.Text != "")
-            {
-                txtCashDiff.Text = (Convert.ToDecimal(txtTotalCoins.Text) - (Convert.ToDecimal(txtOneMinCarWash.Text) + Convert.ToDecimal(txtGSTOnOneMinCarWash.Text))).ToString();
-            }
-        }
-
-        protected void txtItemSalePos_TextChanged(object sender, EventArgs e)
-        {
-            TotalSalePos();
-        }
-        protected void txtGSTCollected_TextChanged(object sender, EventArgs e)
-        {
-            TotalSalePos();
-        }
-        protected void txtTotalPos_TextChanged(object sender, EventArgs e)
-        {
-            TotalPosDiff();
-        }
-        protected void txtTapWashPayment_TextChanged(object sender, EventArgs e)
-        {
-            TotalPosDiff();
-        }
-        protected void txtCanadianCash_TextChanged(object sender, EventArgs e)
-        {
-            TotalPosDiff();
-        }
-        protected void txtAutomativeProdOther_TextChanged(object sender, EventArgs e)
-        {
-            TotalCarwash();
-        }
-        protected void txtGSTOnAutomative_TextChanged(object sender, EventArgs e)
-        {
-            TotalCarwash();
-        }
-        protected void txtTapWash_TextChanged(object sender, EventArgs e)
-        {
-            TotalCarwash();
-        }
-        protected void txtOneMinCarWash_TextChanged(object sender, EventArgs e)
-        {
-            TotalCarwash();
-        }
-        protected void txtGSTOnOneMinCarWash_TextChanged(object sender, EventArgs e)
-        {
-            TotalCarwash();
-        }        
-        protected void txtCarWashMoneyCoins_TextChanged(object sender, EventArgs e)
-        {
-            TotalCoins();
-        }
-        protected void txtDummyCoins_TextChanged(object sender, EventArgs e)
-        {
-            TotalCoins();
-        }
-        
     }
 }
