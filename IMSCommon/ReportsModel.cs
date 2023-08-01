@@ -15,4 +15,13 @@ namespace IMSCommon
         public string TotalCarWashSale { get; set; }
         public string GSTCollected { get; set; }
     }
+
+
+    public class CStoreReportModel
+    {
+        public string CStoreDate { get; set; }
+        public string TotalCStoreSale { get; set; }
+        public string GSTCollected { get; set; }
+        public string PSTCollected { get; set; }
+    }
 }

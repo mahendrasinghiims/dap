@@ -9,12 +9,13 @@ using System.Data.Objects;
 using System.Linq;
 using PayrollDataAccess;
 using System.Data;
+using IMSCommon.Interfaces;
 
 #endregion
 
 namespace IMSDataProvider
 {
-    public class ReportsProvider
+    public class ReportsProvider : IReport
     {
 
         #region [Get Cash Bank Book Report]
@@ -25,7 +26,7 @@ namespace IMSDataProvider
         /// <param name="endDate"></param>
         /// <param name="ledgerId"></param>
         /// <returns></returns>
-        public List<CashBookReportModel> GetCashBankBookReport(DateTime startDate, DateTime endDate, int ledgerId,string SiteCode)
+        public List<CashBookReportModel> GetCashBankBookReport(DateTime startDate, DateTime endDate, int ledgerId, string SiteCode)
         {
             try
             {
@@ -35,7 +36,7 @@ namespace IMSDataProvider
                     List<CashBookReportModel> lstResultCashBookReportModel = new List<CashBookReportModel>();
                     CashBookReportModel reportRow = new CashBookReportModel();
 
-                    var previousTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && cc.SiteCode== SiteCode
+                    var previousTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && cc.SiteCode == SiteCode
                                                                && EntityFunctions.TruncateTime(cc.ReferenceDate) < startDate)
                                                                             .Select(cc => new
                                                                             {
@@ -136,7 +137,7 @@ namespace IMSDataProvider
         /// <param name="endDate"></param>
         /// <param name="ledgerId"></param>
         /// <returns></returns>
-        public List<CashBookReportModel> GetLedgerWiseReport(DateTime startDate, DateTime endDate, int ledgerId,string SiteCode)
+        public List<CashBookReportModel> GetLedgerWiseReport(DateTime startDate, DateTime endDate, int ledgerId, string SiteCode)
         {
             try
             {
@@ -146,7 +147,7 @@ namespace IMSDataProvider
                     List<CashBookReportModel> lstResultCashBookReportModel = new List<CashBookReportModel>();
                     CashBookReportModel reportRow = new CashBookReportModel();
 
-                    var previousTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && SiteCode==cc.SiteCode
+                    var previousTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && SiteCode == cc.SiteCode
                                                                && EntityFunctions.TruncateTime(cc.ReferenceDate) < startDate)
                                                                             .Select(cc => new
                                                                             {
@@ -183,7 +184,7 @@ namespace IMSDataProvider
                         LedgerName = LedgerDetail.LedgerAccountName;
                     }
                     // Getting Transactions Between The Dates
-                    var ledgerTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && SiteCode==cc.SiteCode
+                    var ledgerTransactions = db.Tbl_LedgerTransaction.Where(cc => cc.LedgerID == ledgerId && SiteCode == cc.SiteCode
                                                                                                    && EntityFunctions.TruncateTime(cc.ReferenceDate) >= startDate
                                                                                                    && EntityFunctions.TruncateTime(cc.ReferenceDate) <= endDate).ToList();
                     var ledgerTransactionsCr = db.Tbl_LedgerTransaction.Where(cc => EntityFunctions.TruncateTime(cc.ReferenceDate) >= startDate && SiteCode == cc.SiteCode
@@ -195,8 +196,8 @@ namespace IMSDataProvider
                     {
                         decimal LedgerTransactionID = ledgerTransaction.LedgerTransactionID;
                         string Particulars = "";
-                        DataTable dt=ERPDAL.ShowResult.FetchDataTable("exec usp_GetParticular " + LedgerTransactionID + "");
-                        if(dt.Rows.Count>0)
+                        DataTable dt = ERPDAL.ShowResult.FetchDataTable("exec usp_GetParticular " + LedgerTransactionID + "");
+                        if (dt.Rows.Count > 0)
                         {
                             Particulars = dt.Rows[0]["Particulars"].ToString();
                         }
@@ -261,7 +262,7 @@ namespace IMSDataProvider
         /// <param name="endDate"></param>
         /// <param name="pk_ItemId"></param>
         /// <returns></returns>
-        public List<CashBookReportModel> GetItemInventoryReport(DateTime startDate, DateTime endDate, decimal pk_ItemId,string SiteCode)
+        public List<CashBookReportModel> GetItemInventoryReport(DateTime startDate, DateTime endDate, decimal pk_ItemId, string SiteCode)
         {
             try
             {
@@ -270,7 +271,7 @@ namespace IMSDataProvider
                     startDate = startDate.Date; endDate = endDate.Date;
                     List<CashBookReportModel> lstResultCashBookReportModel = new List<CashBookReportModel>();
                     CashBookReportModel reportRow = new CashBookReportModel();
-                    var previousTransactions = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.SiteId==SiteCode
+                    var previousTransactions = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.SiteId == SiteCode
                                                                && EntityFunctions.TruncateTime(cc.CreatedDate) < startDate)
                                                                             .Select(cc => new
                                                                             {
@@ -309,7 +310,7 @@ namespace IMSDataProvider
                     lstResultCashBookReportModel.Add(reportRow);
 
                     // Getting Transactions Between The Dates
-                    var inventoryTransactions = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.SiteId==SiteCode
+                    var inventoryTransactions = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.SiteId == SiteCode
                                                                                                    && EntityFunctions.TruncateTime(cc.CreatedDate) >= startDate
                                                                                                    && EntityFunctions.TruncateTime(cc.CreatedDate) <= endDate).ToList();
                     decimal balanceQuantity = openingInventoryBalance;
@@ -384,7 +385,7 @@ namespace IMSDataProvider
                                                        join cashpayout in db.tbl_EODCashOut on consolidate.SaleDocDate equals cashpayout.TransactionDocDate
                                                        where consolidate.SiteId == siteId &&
                                                        EntityFunctions.TruncateTime(consolidate.SaleDocDate) >= EntityFunctions.TruncateTime(startDate)
-                                                       && EntityFunctions.TruncateTime(consolidate.SaleDocDate) <= EntityFunctions.TruncateTime(endDate)  
+                                                       && EntityFunctions.TruncateTime(consolidate.SaleDocDate) <= EntityFunctions.TruncateTime(endDate)
                                                        select new SummaryReportModel
                                                        {
                                                            Date = consolidate.SaleDate,
@@ -449,7 +450,7 @@ namespace IMSDataProvider
                         GSTCollected = cc.GSTCollected
                     }).ToList();
                     lstCarWashModel = result.AsEnumerable().Where(e =>
-                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate==null && toDate==null))
+                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
                     ).Select(x => new CarWashModel()
                     {
                         CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
@@ -462,6 +463,63 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CarWashModel>(); }
+        }
+        #endregion
+
+
+        #region [Get CStoreSale Report]
+        /// <summary>
+        /// Data Provider - Get CStoreSale Report
+        /// </summary>
+        /// <param name="SiteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<CStoreReportModel> GetCStoreSaleReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+
+                    return db.TenderDetails.Where(cc => cc.SiteCode == siteCode).AsEnumerable()
+                                    .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                    (fromDate == null || cc.SaleDocDate >= fromDate))
+                                    .Select(cc => new CStoreReportModel()
+                                    {
+                                        CStoreDate = cc.SaleDocDate.ToString("yyyy-MMM-dd"),
+                                        TotalCStoreSale = cc.CStoreSale.ToString(),
+                                        GSTCollected = cc.GSTCollected.ToString(),
+                                        PSTCollected = cc.PSTCollected.ToString()
+                                    })
+                                    .ToList();
+                }
+
+                //using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                //{
+                //    var Month = Convert.ToDateTime(DateTime.Now).Month;
+                //    List<CStoreReportModel> lstCStoreReportModel = new List<CStoreReportModel>();
+                //    var result = db.TenderDetails.Select(cc => new
+                //    {
+                //        Date = cc.SaleDocDate,
+                //        Total = cc.Total,
+                //        GSTCollected = cc.GSTCollected
+                //    }).ToList();
+                //    lstCStoreReportModel = result.AsEnumerable().Where(e =>
+                //    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
+                //    ).Select(x => new CarWashModel()
+                //    {
+                //        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
+                //        TotalCarWashSale = Convert.ToString(x.Total),
+                //        GSTCollected = Convert.ToString(x.GSTCollected)
+                //    }).ToList();
+                //    return lstCStoreReportModel;
+                //}
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CStoreReportModel>(); }
         }
         #endregion
     }
