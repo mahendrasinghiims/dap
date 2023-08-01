@@ -123,7 +123,6 @@ function getRecord() {
         dataType: 'json',
         async: true,
         success: function (response) {
-            debugger;;
             if (response != null && response.d != null) {
                 var data = response.d;
                 data = $.parseJSON(data);
