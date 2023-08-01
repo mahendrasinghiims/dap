@@ -173,19 +173,16 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="dvApp" runat="server">
-                                <div>
-                                    <asp:Label ID="lblInit" runat="server" Text="DEO"></asp:Label><br />
+                            <div class="col-md-12">
+                                <div id="dvApp" runat="server" class="col-md-6">
+                                    <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label><br />
                                     <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
                                 </div>
-                                <div>
-                                    <asp:Label ID="lblApp1" runat="server" Text="Audit"></asp:Label><br />
-                                    <asp:TextBox ID="txtApp1" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                   
-                                </div>
-                                <div>
-                                    <asp:Label ID="lblApp2" runat="server" Text="Management"></asp:Label> <br />
-                                    <asp:TextBox ID="txtApp2" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
+                                        <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
                                 </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
@@ -214,13 +211,11 @@
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
                                 <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
-                                    Text="Re Submit" OnClick="btnSubmit_Click"></asp:Button>
+                                    Text="Update And Forward" OnClick="btnSubmit_Click"></asp:Button>
                                 <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
-                                    Text="Approved" OnClick="btnApproved_Click" Visible="false"></asp:Button>&nbsp;&nbsp;
-                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                            Text="Return" OnClick="btnReturn_Click" Visible="false"></asp:Button>&nbsp;&nbsp;
+                                    Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;                     
                           <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
-                              Text="Forward To Management" OnClick="btnForwardToManagement_Click" Visible="false"></asp:Button>
+                              Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                                 <asp:HiddenField ID="PK_InvoiceId" runat="server" />
                                 <asp:HiddenField ID="pk_InvoiceDetailID" runat="server" />
                             </div>

@@ -35,3 +35,29 @@ D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSCommon\obj\Releas
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSCommon\obj\Release\IMSCommon.csproj.CopyComplete
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSCommon\obj\Release\IMSCommon.dll
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\IMSCommon\obj\Release\IMSCommon.pdb
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.dll.config
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.dll
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.pdb
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\AjaxControlToolkit.dll
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.dll
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.SqlServer.dll
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.xml
+D:\RND\uspl\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.SqlServer.xml
+D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csprojAssemblyReference.cache
+D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CoreCompileInputs.cache
+D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CopyComplete
+D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.dll
+D:\RND\uspl\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.pdb
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.dll.config
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.pdb
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\AjaxControlToolkit.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.SqlServer.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.xml
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.SqlServer.xml
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.AssemblyReference.cache
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CoreCompileInputs.cache
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CopyComplete
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.dll
+D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.pdb

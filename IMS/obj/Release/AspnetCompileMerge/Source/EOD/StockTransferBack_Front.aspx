@@ -7,7 +7,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
-    <div class="content-wrapper" style="min-height: 560px;">
+    <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
         <%-- <div class="box-header with-border">
             <h5 class="box-title">
                 <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
@@ -143,12 +143,12 @@
                                             <asp:Label ID="lblVoucherQuantity" runat="server"  Text='<%# Eval("VoucherQuantity") %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Stock In Hand" ItemStyle-Width="280">
+                                    <asp:TemplateField HeaderText="Stock In Hand(Pcs)" ItemStyle-Width="280">
                                         <ItemTemplate>
                                             <asp:Label ID="lblStockInHand" runat="server"  Text='<%# Eval("ItemQuantity") %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Converted Stock In Hand" ItemStyle-Width="280">
+                                    <asp:TemplateField HeaderText="Converted Stock In Hand(Pcs)" ItemStyle-Width="280">
                                         <ItemTemplate>
                                             <asp:Label ID="lblConvertedStockInHand" runat="server"  Text='<%# Eval("StrStockInHand") %>'></asp:Label>
                                         </ItemTemplate>

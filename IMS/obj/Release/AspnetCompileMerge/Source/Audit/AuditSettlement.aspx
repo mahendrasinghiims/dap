@@ -24,22 +24,13 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
-    <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
-    </asp:ScriptManager>--%>
     <div class="content-wrapper" style="min-height: 560px;">
-        <%-- <div class="box-header with-border">
-            <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
-        </div>--%>
         <section class="content-header">
             <h1>
                 <a href="DEOAudit.aspx">Settlement Advice</a>
-                <%--<small>Preview</small>--%>
             </h1>
             <ol class="breadcrumb">
                 <li><a href="DEOAudit.aspx"><i class="fa fa-home"></i>Home</a></li>
-                <%--<li><a href="#">Forms</a></li>--%>
-                <%--<li class="active">Settlement Advice</li>--%>
             </ol>
         </section>
         <section class="content">
@@ -310,16 +301,8 @@
                                 <div class="col-md-12">
                                     <div class="col-md-6">
                                         <div id="dvAppInit" runat="server">
-                                            <asp:Label ID="lblInit" runat="server" Text="DEO"></asp:Label>
+                                            <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label>
                                             <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Width="500px"></asp:TextBox>
-                                        </div>
-                                        <div id="dvApp1" runat="server">
-                                            <asp:Label ID="lblApp1" runat="server" Text="Audit"></asp:Label><br />
-                                            <asp:TextBox ID="txtApp1" runat="server" class="form-control" TextMode="MultiLine" Style="width: 500px"></asp:TextBox>
-                                        </div>
-                                        <div id="dvApp2" runat="server">
-                                            <asp:Label ID="lblApp2" runat="server" Text="Management"></asp:Label>
-                                            <asp:TextBox ID="txtApp2" runat="server" class="form-control" TextMode="MultiLine" Style="width: 500px"></asp:TextBox>
                                         </div>
                                     </div>
 
@@ -345,21 +328,30 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
+                                            <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="clearfix">&nbsp;</div>
                                 <div class="box-footer">
                                     <div class="col-md-12">
                                         <div class="col-md-6" style="text-align: left;">
                                             <asp:Button ID="btnReSubmit" runat="server" class="btn btn-primary"
-                                                Text="Re-Submit" OnClick="btnReSubmit_Click"></asp:Button>
+                                                Text="Update And Forward" OnClick="btnReSubmit_Click"></asp:Button>
                                             <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                                 Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
-                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                            Text="Return" OnClick="btnReturn_Click"></asp:Button>
-                                            &nbsp;<asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger" OnClick="btnForwardToManagement_Click" Text="Forward To Management" />
+                                            <%--                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
+                            Text="Return" OnClick="btnReturn_Click"></asp:Button>--%>
+                                            &nbsp;<asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger" OnClick="btnForwardToManagement_Click" Text="Forward" />
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label></div>
+                                        <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
+                                    </div>
                                 </div>
                             </div>
                         </div>

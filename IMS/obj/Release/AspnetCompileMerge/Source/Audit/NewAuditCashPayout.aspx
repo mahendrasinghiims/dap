@@ -158,7 +158,7 @@
                                     </div>
                                     <div class="input-group">
                                         <span class="input-group-addon"><i>Gift Certificate/US dollar</i></span>
-                                        <asp:TextBox ID="txtGiftCerti" runat="server" class="form-control" 
+                                        <asp:TextBox ID="txtGiftCerti" runat="server" class="form-control"
                                             Style="text-align: right;" AutoPostBack="True"
                                             OnTextChanged="txtGiftCerti_TextChanged"></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="fte7" runat="server" TargetControlID="txtGiftCerti" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
@@ -409,16 +409,8 @@
                             <div class="col-md-6">
                                 <div id="dvApp" runat="server">
                                     <div>
-                                        <asp:Label ID="lblInit" runat="server" Text="Store Supervisor"></asp:Label>
+                                        <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label>
                                         <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                    </div>
-                                    <div>
-                                        <asp:Label ID="lblApp1" runat="server" Text="Audit"></asp:Label><br />
-                                        <asp:TextBox ID="txtApp1" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                    </div>
-                                    <div>
-                                        <asp:Label ID="lblApp2" runat="server" Text="Management"></asp:Label>
-                                        <asp:TextBox ID="txtApp2" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
                                     </div>
                                 </div>
 
@@ -446,6 +438,14 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-12">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
+                                    <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
                         <br />
                         <br />
                         <br />
@@ -468,14 +468,12 @@
 
                         <div class="box-footer">
                             <asp:Button ID="btnUpdate" runat="server" class="btn btn-primary"
-                                Text="Re Submit" OnClick="btnUpdate_Click" Visible="false"></asp:Button>
+                                Text="Update And Forward" OnClick="btnUpdate_Click"></asp:Button>
                             <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
-                                Text="Approved" Visible="false" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
-                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                            Text="Return" Visible="false" OnClick="btnReturn_Click"></asp:Button>
-
+                                Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
+                        
                             <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
-                                Text="Forward To Management" Visible="false" OnClick="btnForwardToManagement_Click"></asp:Button>
+                                Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                             &nbsp;&nbsp;
                                 <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
                         </div>
@@ -500,7 +498,9 @@
         });
     </script>
 
+
     </i></i>
+
 
 </asp:Content>
 

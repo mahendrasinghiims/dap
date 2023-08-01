@@ -76,6 +76,22 @@ namespace IMSCommon
         public decimal DiffPOS { get; set; }
         public decimal DiffEFTNotification { get; set; }
         public decimal skpiCstoreGSTRefund { get; set; }
-        public decimal SiteCode { get; set; }
+        public string SiteCode { get; set; }
+        public decimal CarWashRent { get; set; }
+        public decimal GrandTotalGSTPaid { get; set; }
+        public decimal GstReceivedOnFuelCommission { get; set; }
+        public decimal UberCstoreSaleandGstRefund { get; set; }
+        public decimal TotalNonCashTransaction { get; set; }
+        public decimal TotalGstPaidOnRentableSales { get; set; }
+        public decimal SkipRentGST { get; set; }
+        public decimal SkipUberDoordashAdjustments { get; set; }
+        public decimal SkipCstoreSaleandGstRefund { get; set; }
+        public decimal DoordashCstoreSaleandGstRefund { get; set; }
+        public decimal TotalSettlementfromPDI { get; set; }
+        public decimal TotalFuelVolumeLiters { get; set; }
+        public decimal JournieFuelMerchReimbursement { get; set; }
+
+        public decimal TotalGstpaidonRentable { get; set; }
+        public string Remark { get; set; }
     }
 }

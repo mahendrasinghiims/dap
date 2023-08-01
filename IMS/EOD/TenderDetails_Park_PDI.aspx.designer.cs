@@ -303,13 +303,13 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.TextBox txtDoordashRentGst;
 
         /// <summary>
-        /// txtSkipUber control.
+        /// txtSkipUberDoordashAdjustments control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSkipUber;
+        protected global::System.Web.UI.WebControls.TextBox txtSkipUberDoordashAdjustments;
 
         /// <summary>
         /// txtGrandTotalGSTPaid control.
@@ -330,40 +330,40 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.TextBox txtFuelCommission;
 
         /// <summary>
-        /// txtTotalGST control.
+        /// txtGSTReceivedOnFuelcommission control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTotalGST;
+        protected global::System.Web.UI.WebControls.TextBox txtGSTReceivedOnFuelcommission;
 
         /// <summary>
-        /// txtGSTFuelCommission control.
+        /// txtSkipCstoreSaleandGstRefund control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGSTFuelCommission;
+        protected global::System.Web.UI.WebControls.TextBox txtSkipCstoreSaleandGstRefund;
 
         /// <summary>
-        /// txtSkpiCstoreGSTRefund control.
+        /// txtDoordashCstoresaleandGstRefund control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSkpiCstoreGSTRefund;
+        protected global::System.Web.UI.WebControls.TextBox txtDoordashCstoresaleandGstRefund;
 
         /// <summary>
-        /// txTotalSettlement control.
+        /// txUberCstoreSaleandGstRefund control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txTotalSettlement;
+        protected global::System.Web.UI.WebControls.TextBox txUberCstoreSaleandGstRefund;
 
         /// <summary>
         /// txtOtherCharges control.

@@ -70,15 +70,15 @@ namespace IMSDataProvider
                     //if (tenderDetailMdel.PhoneCardSale > 0M)
                     tenderDetail.PhoneCardSale = tenderDetailMdel.PhoneCardActivationFeesSale;
                     tenderDetail.MiscChargesDep = tenderDetailMdel.MiscChargesDep;
-                    
+
                     tenderDetail.TotalCStoreSale = tenderDetailMdel.TotalCStoreSale;
-                    
+
                     //tenderDetail.Shortage = tenderDetailMdel.Shortage;
                     tenderDetail.DEOComment = tenderDetailMdel.DEOComment;
                     tenderDetail.GSTCollected = tenderDetailMdel.GSTCollected;
                     tenderDetail.PSTCollected = tenderDetailMdel.PSTCollected;
                     tenderDetail.PDIvsCStoreSale = tenderDetailMdel.PDIvsCStoreSale;
-                    tenderDetail.TotalNonCash = tenderDetailMdel.TotalNonCash;                   
+                    tenderDetail.TotalNonCash = tenderDetailMdel.TotalNonCash;
                     if (tenderDetailMdel.App1 != null)
                         tenderDetail.App1 = tenderDetailMdel.App1;
                     if (tenderDetailMdel.App2 != null)
@@ -137,7 +137,7 @@ namespace IMSDataProvider
                    MiscChargesDep = cc.MiscChargesDep ?? 0M,
                    PDIvsCStoreSale = cc.PDIvsCStoreSale ?? 0M,
                    TotalNonCash = cc.TotalNonCash ?? 0M,
-                   TotalCStoreSale=cc.TotalCStoreSale??0M,
+                   TotalCStoreSale = cc.TotalCStoreSale ?? 0M,
                    OnlineLottoSale = cc.OnlineLottoSale ?? 0M,
                    //DifferenceOfCategory = cc.DifferenceOfCategory ?? 0M,
                    //MerchandiseSale = cc.MerchandiseSale ?? 0M,
@@ -160,9 +160,9 @@ namespace IMSDataProvider
                    InitiateBy = cc.InitiateBy,
                    //Shortage = cc.Shortage ?? 0M,
                    CigaretteSales = cc.CigaretteSales ?? 0M,
-                   GSTCollected=cc.GSTCollected??0M,
-                   PSTCollected=cc.PSTCollected??0M,
-                  // CarWash = cc.CarWash ?? 0M,
+                   GSTCollected = cc.GSTCollected ?? 0M,
+                   PSTCollected = cc.PSTCollected ?? 0M,
+                   // CarWash = cc.CarWash ?? 0M,
                }).FirstOrDefault();
                 return tenderDetail;
             }
@@ -181,26 +181,47 @@ namespace IMSDataProvider
                     tenderDetail.TenderDocNo = tenderDetailMdel.TenderDocNo;
                     tenderDetail.StrSessionDate = tenderDetailMdel.StrSessionDate;
                     tenderDetail.SaleDocDate = tenderDetailMdel.SaleDocDate;
-                    tenderDetail.TotalFuelVolume = tenderDetailMdel.TotalFuelVolume;
-                    tenderDetail.TotalFuelSale = tenderDetailMdel.TotalFuelSale;
-                    //tenderDetail.TotalNonCashTransactions = tenderDetailMdel.TotalNonCashTransactions;
-                    //tenderDetail.GiftCard = tenderDetailMdel.GiftCard;
-                    tenderDetail.RentableSaleGMRent = tenderDetailMdel.RentableSaleGMRent;
-                    tenderDetail.CigaretteSale = tenderDetailMdel.CigaretteSale;                    
-                    //tenderDetail.DEOComment = tenderDetailMdel.DEOComment;
-                    tenderDetail.DifferenceSettlements = tenderDetailMdel.DifferenceSettlements;
+                    tenderDetail.FuelSale = tenderDetailMdel.FuelSale;
+                    tenderDetail.TotalPOS = tenderDetailMdel.TotalPOS;
+                    tenderDetail.TotalFuelVolumeLiters = tenderDetailMdel.FuelVolumeLiters;
+                    tenderDetail.JournieFuelMerchReimbursement = tenderDetailMdel.JournieFuel;
+                    tenderDetail.DifferencePOS = tenderDetailMdel.DifferencePOS;
                     tenderDetail.TotalDailyRent = tenderDetailMdel.TotalDailyRent;
-                    tenderDetail.Settlements = tenderDetailMdel.Settlements;
                     tenderDetail.TotalDailyCharges = tenderDetailMdel.TotalDailyCharges;
                     tenderDetail.TotalDailyCredits = tenderDetailMdel.TotalDailyCredits;
+                    tenderDetail.Settlements = tenderDetailMdel.Settlements;
+                    tenderDetail.DifferenceSettlements = tenderDetailMdel.DifferenceSettlements;
                     tenderDetail.DifferenceEFTNotifications = tenderDetailMdel.DifferenceEFTNotifications;
-                    tenderDetail.DifferencePOS = tenderDetailMdel.DifferencePOS;
+
+                    tenderDetail.TotalFuelVolume = tenderDetailMdel.TotalFuelVolumePDI;
+                    tenderDetail.TotalFuelSale = tenderDetailMdel.TotalFuelSalePDI;
+                    tenderDetail.TotalNonCashTransaction = tenderDetailMdel.TotalNonCash;
+                    tenderDetail.GiftCardSale = tenderDetailMdel.GiftCardPDI;
+                    tenderDetail.RentableSaleGMRent = tenderDetailMdel.RentableSalesGMRent;
+                    tenderDetail.CigaretteSale = tenderDetailMdel.CigaretteSale;
+                    tenderDetail.CarWashRent = tenderDetailMdel.CarWashRent;                    
+                    tenderDetail.SkipRent = tenderDetailMdel.SkipRent;
+                    tenderDetail.SkipRentGST = tenderDetailMdel.SkipRentGst;
+                    tenderDetail.UberEatsRent = tenderDetailMdel.UberEatsRent;
+                    tenderDetail.UberEatsGst = tenderDetailMdel.UberEatsGst;
+                    tenderDetail.DoordashRent = tenderDetailMdel.DoordashRent;
+                    tenderDetail.DoordashRentGst = tenderDetailMdel.DoordashRentGst;                    
+                    tenderDetail.SkipUberDoordashAdjustments = tenderDetailMdel.SkipUberDoordashAdjustments;
+                    tenderDetail.FuelCommission = tenderDetailMdel.FuelCommission;
+                    tenderDetail.GstReceivedOnFuelCommission = tenderDetailMdel.GstReceivedOnFuelCommission;
+                    tenderDetail.SkipCstoreSaleandGstRefund = tenderDetailMdel.SkipCstoreSaleandGstRefund;
+                    tenderDetail.DoordashCstoreSaleandGstRefund = tenderDetailMdel.DoordashRentGst;
+                    tenderDetail.UberCstoreSaleandGstRefund = tenderDetailMdel.UberCstoreSaleandGstRefund;
+                    tenderDetail.OtherCharges = tenderDetailMdel.OtherCharges;
+                    tenderDetail.OtherCredits = tenderDetailMdel.OtherCredits;
+                    tenderDetail.TotalSettlementfromPDI = tenderDetailMdel.TotalSettlementfromPDI;
                     tenderDetail.EFTNotification = tenderDetailMdel.EFTNotification;
-                    //tenderDetail. = tenderDetailMdel.SiteCode;
+                    tenderDetail.SiteCode = tenderDetailMdel.SiteCode;
+                    tenderDetail.GrandTotalGSTPaid = tenderDetailMdel.GrandTotalGSTPaid;
+                    tenderDetail.Remark = tenderDetailMdel.Remark;
+                    tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGstpaidonRentable;
                     if (tenderDetailMdel.ParkTenderID == 0)
                     {
-                      //  tenderDetail.InitiateBy = tenderDetailMdel.InitiateBy;
-                      //  tenderDetail.InitiateDate = DateTime.Now;
                         db.TenderDetailsParks.AddObject(tenderDetail);
                     }
                     db.SaveChanges();
@@ -233,49 +254,48 @@ namespace IMSDataProvider
                 TenderDetailParkModel tenderDetail = db.TenderDetailsParks.Where(cc => cc.ParkTenderID == tenderId)
                .Select(cc => new TenderDetailParkModel
                {
-                   ParkTenderID = cc.ParkTenderID,
-                   StrSessionDate = cc.StrSessionDate,
-                   TotalFuelSale = cc.TotalFuelSale ?? 0M,
-                   TotalVolume = cc.TotalFuelVolume ?? 0M,
-                   
-                   SaleDocDate = cc.SaleDocDate,
-                   //CStoreSale = cc.CStoreSale ?? 0M,
-                   //TobaccoSale = cc.TobaccoSale ?? 0M,
-                   //OnlineLottoSale = cc.OnlineLottoSale ?? 0M,
-                   //ScratchandWin = cc.ScratchandWin ?? 0M,
-                   //BottleDepositSkipSale = cc.BottleDepositSkipSale ?? 0M,
-                   //SkipDishesSale = cc.SkipDishesSale ?? 0M,
-                   //PhoneCardActivationFeesSale = cc.PhoneCardActivationFeesSale ?? 0M,
-                   GiftCardSale = cc.GiftCardSale ?? 0M,
-                   //GiftCardGiftCertificates = cc.GiftCardGiftCertificates ?? 0M,
-                   //OtherSale = cc.OtherSale ?? 0M,
-                   TotalPOS = cc.TotalPOS ?? 0M,
-                   //Coupons = cc.Coupons ?? 0M,
-                   
-                   //TotalNonCashTransactions = cc.TotalNonCashTransactions ?? 0M,
-                   //GiftCardActivationFee = cc.GiftCardActivationFee ?? 0M,
-                   RentableSaleGMRent = cc.RentableSaleGMRent ?? 0M,
-                   //CigaretteGMRent = cc.CigaretteGMRent ?? 0M,
-                   //TotalGSTPaid = cc.TotalGSTPaid ?? 0M,
-                   FuelCommission = cc.FuelCommission ?? 0M,
-                   //GSTFuelCommision = cc.GSTFuelCommision ?? 0M,
-                   //SkipCStoreSaleAndGSTRefund = cc.SkipCStoreSaleAndGSTRefund ?? 0M,
-                   //TotalSettlement = cc.TotalSettlement ?? 0M,
-                   EFTNotification = cc.EFTNotification ?? 0M,
-                   OtherCharges = cc.OtherCharges ?? 0M,
-                   OtherCredits = cc.OtherCredits ?? 0M,
-                   DifferencePOS = cc.DifferencePOS ?? 0M,
-                   TotalDailyRent = cc.TotalDailyRent ?? 0M,
-                   TotalDailyCharges = cc.TotalDailyCharges ?? 0M,
-                   TotalDailyCredits = cc.TotalDailyCredits ?? 0M,
-                   Settlements = cc.Settlements ?? 0M,
-                   DifferenceSettlements = cc.DifferenceSettlements ?? 0M,
-                   DifferenceEFTNotifications = cc.DifferenceEFTNotifications ?? 0M,
-                   TotalFuelVolume = cc.TotalFuelVolume ?? 0M,
-                   //TotalFuelSalePDI = cc.TotalFuelSalePDI ?? 0M,
-                   //TotalFuelVolumePDI = cc.TotalFuelVolumePDI ?? 0M,
-                   //DEOComment = cc.DEOComment,
-                   //InitiateBy = cc.InitiateBy,
+                ParkTenderID=cc.ParkTenderID,
+                TenderDocNo=cc.TenderDocNo,
+                StrSessionDate=cc.StrSessionDate,
+                SaleDocDate=cc.SaleDocDate,
+                TotalFuelVolume=cc.TotalFuelVolume ?? 0M,
+                TotalFuelSale=cc.TotalFuelSale??0M,
+                TotalNonCashTransaction=cc.TotalNonCashTransaction??0M,
+                GiftCardSale=cc.GiftCardSale??0M,
+                RentableSaleGMRent=cc.RentableSaleGMRent??0M,
+                CigaretteSale=cc.CigaretteSale??0M,
+                CarWashRent=cc.CarWashRent??0M,
+                TotalGstPaidOnRentableSales=cc.TotalGstPaidOnRentableSales??0M,
+                SkipRent=cc.SkipRent??0M,
+                SkipRentGST=cc.SkipRentGST??0M,
+                UberEatsRent= cc.UberEatsRent??0M,
+                UberEatsGst=cc.UberEatsGst??0M,
+                DoordashRent=cc.DoordashRent??0M,
+                DoordashRentGst=cc.DoordashRentGst??0M,
+                SkipUberDoordashAdjustments=cc.SkipUberDoordashAdjustments??0M,
+                FuelCommission=cc.FuelCommission??0M,
+                GstReceivedOnFuelCommission=cc.GstReceivedOnFuelCommission??0M,
+                SkipCstoreSaleandGstRefund=cc.SkipCstoreSaleandGstRefund??0M,
+                DoordashCstoreSaleandGstRefund=cc.DoordashCstoreSaleandGstRefund??0M,
+                UberCstoreSaleandGstRefund=cc.UberCstoreSaleandGstRefund??0M,
+                OtherCharges=cc.OtherCharges??0M,
+                OtherCredits=cc.OtherCredits??0M,
+                TotalSettlementfromPDI=cc.TotalSettlementfromPDI??0M,
+                EFTNotification=cc.EFTNotification??0M,
+                FuelSale=cc.FuelSale??0M,
+                TotalPOS=cc.TotalPOS??0M,
+                TotalFuelVolumeLiters=cc.TotalFuelVolumeLiters??0M,
+                JournieFuelMerchReimbursement=cc.JournieFuelMerchReimbursement??0M,
+                DifferencePOS=cc.DifferencePOS??0M,
+                TotalDailyRent=cc.TotalDailyRent??0M,
+                TotalDailyCharges=cc.TotalDailyCharges??0M,
+                TotalDailyCredits=cc.TotalDailyCredits??0M,
+                Settlements=cc.Settlements??0M,
+                DifferenceSettlements= cc.DifferenceSettlements??0M,
+                DifferenceEFTNotifications=cc.DifferenceEFTNotifications??0M,
+                SiteCode=cc.SiteCode,
+                GrandTotalGSTPaid=cc.GrandTotalGSTPaid??0M,
+                Remark=cc.Remark
                }).FirstOrDefault();
                 return tenderDetail;
             }

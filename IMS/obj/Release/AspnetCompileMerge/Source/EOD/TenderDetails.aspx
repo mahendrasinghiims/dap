@@ -112,7 +112,7 @@
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
             <li class="active">Consolidate Sale</li>
         </ol>
-        <div class="row">
+        <div class="row" id="form" runat="server">
             <div class="col-md-12">
                 <div class="box box-primary">
                     <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">

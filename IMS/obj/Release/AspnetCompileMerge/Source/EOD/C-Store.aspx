@@ -381,7 +381,7 @@
                                     <div>
                                         <span>Tenders</span>
                                     </div>
-                                    
+
                                     <table class="table">
                                         <tr>
                                             <th style="width: 200px; background-color: #DEB886;">Tender Type

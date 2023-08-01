@@ -7,7 +7,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
-    <div class="content-wrapper" style="min-height: 560px;">
+    <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
         <section class="content-header">
             <h1>
                 <a href="Dashboard.aspx">Welcome To Payroll Management System</a>
@@ -62,6 +62,7 @@
                                             <ItemTemplate>
                                                 <asp:Label ID="lblEmp" runat="server" Text='<%# Eval("EmpName") %>' CssClass="form-control"></asp:Label>
                                                 <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>
+                                                <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Date">
@@ -120,6 +121,7 @@
                                             <ItemTemplate>
                                                 <asp:Label ID="lblEmp" runat="server" Text='<%# Eval("EmpName") %>' CssClass="form-control"></asp:Label>
                                                 <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>
+                                                <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Date">
@@ -165,13 +167,7 @@
                                     </Columns>
                                 </asp:GridView>
                             </div>
-                            <div class="col-md-12" style="text-align: center;">
-                                <div class="col-md-4">
-                                    <asp:TextBox ID="txttime" runat="server" Text="" class="form-control timepicker" CssClass="form-control"></asp:TextBox>
-                                    <asp:MaskedEditExtender ID="mske2" runat="server" TargetControlID="txttime" AcceptAMPM="true" MaskType="Time" Mask="99:99" AutoComplete="true" ClearTextOnInvalid="true"></asp:MaskedEditExtender>
-                                    <asp:MaskedEditValidator ID="mev2" runat="server" ControlToValidate="txttime" ControlExtender="mske2" IsValidEmpty="true" EmptyValueMessage="Input time" InvalidValueMessage="inputted time not valid"></asp:MaskedEditValidator>
-
-                                </div>
+                            <div class="col-md-12" style="text-align: center;">                                
                                 <asp:Button ID="btnSave" runat="server" Text="Save"
                                     CssClass="btn btn-primary" OnClick="btnSave_Click"></asp:Button>
                             </div>
@@ -260,5 +256,6 @@
                     });
                 });
             </script>
+    </div>
     </div>
 </asp:Content>

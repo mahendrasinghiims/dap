@@ -113,7 +113,7 @@
                                             Style="text-align: right;" AutoPostBack="true"
                                             OnTextChanged="txtInvAmt_TextChanged">
                                         </asp:TextBox>
-                                        <asp:FilteredTextBoxExtender ID="fteInvAmt" runat="server" TargetControlID="txtInvAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789." ></asp:FilteredTextBoxExtender>
+                                        <asp:FilteredTextBoxExtender ID="fteInvAmt" runat="server" TargetControlID="txtInvAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         <asp:RequiredFieldValidator ID="rftxtInvAmt" runat="server" ControlToValidate="txtInvAmt" ErrorMessage="required field !" Display="Dynamic" ForeColor="Red" ValidationGroup="save"></asp:RequiredFieldValidator>
                                     </div>
                                 </div>
@@ -128,7 +128,7 @@
                                             Style="text-align: right;" AutoPostBack="true"
                                             OnTextChanged="txtInvGSTAmt_TextChanged">
                                         </asp:TextBox>
-                                        <asp:FilteredTextBoxExtender ID="fteGstAmt" runat="server" TargetControlID="txtInvGSTAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789." ></asp:FilteredTextBoxExtender>
+                                        <asp:FilteredTextBoxExtender ID="fteGstAmt" runat="server" TargetControlID="txtInvGSTAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         <asp:RequiredFieldValidator ID="rftxtInvGSTAmt" runat="server" ControlToValidate="txtInvGSTAmt" ErrorMessage="required field !" Display="Dynamic" ForeColor="Red" ValidationGroup="save"></asp:RequiredFieldValidator>
                                     </div>
                                 </div>
@@ -148,7 +148,6 @@
                             <div class="col-md-12">
                                 <div class="col-md-4">
                                     <div class="input-group">
-                                        <%--  <asp:FileUpload ID="fuInv" runat="server" class="form-control" Style="padding: 0px 0px 0px 0px;" />--%>
                                         <span class="input-group-addon"><b id="b3" runat="server" style="color: red; font-size: 14px">*</b>Invoice</span>
                                         <asp:DropDownList ID="ddlInvoiceList" runat="server" class="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlInvoiceList_SelectedIndexChanged"></asp:DropDownList>
                                         <asp:RequiredFieldValidator ID="rfddlInvoiceList" runat="server" ControlToValidate="ddlInvoiceList" ErrorMessage="required field !" Display="Dynamic" ForeColor="Red" InitialValue="0" ValidationGroup="save"></asp:RequiredFieldValidator>
@@ -157,52 +156,48 @@
                             </div>
                             <div id="dvApp" runat="server">
                                 <div>
-                                    <asp:Label ID="lblInit" runat="server" Text="DEO"></asp:Label><br />
+                                    <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label><br />
                                     <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
                                 </div>
-                                <div>
-                                    <asp:Label ID="lblApp1" runat="server" Text="Audit"></asp:Label><br />
-                                    <asp:TextBox ID="txtApp1" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-
-                                </div>
-                                <div>
-                                    <asp:Label ID="lblApp2" runat="server" Text="Management"></asp:Label>
-                                    <br />
-                                    <asp:TextBox ID="txtApp2" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                </div>
                             </div>
-                            <div class="clearfix">&nbsp;</div>
-                            <div class="col-md-6">
-                                <div class="box-header with-border" style="color: #00C0EF">
-                                    <h3 class="box-title">Conversation On Invoice Shortage Settlement</h3>
-                                </div>
-                                <div style="height: 150px; width: 100%; overflow: scroll;">
-                                    <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
-                                        class="table table-bordered" ShowHeader="true">
-                                        <Columns>
-                                            <asp:TemplateField HeaderText="SNo">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="lblIconsno" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:BoundField HeaderText="Forwarded By" DataField="ForwardedBy" />
-                                            <asp:BoundField HeaderText="Forwarded To" DataField="ForwardedTo" />
-                                            <asp:BoundField HeaderText="Datetime" DataField="Datetime" />
-                                            <asp:BoundField HeaderText="Remarks" DataField="Remarks" />
-                                        </Columns>
-                                    </asp:GridView>
-                                </div>
-                            </div>
-
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <asp:Button ID="btnInvAttach" runat="server" Text="Re Submit" class="btn btn-info" OnClick="btnInvAttach_Click" ValidationGroup="save" />
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
+                                        <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="box-header with-border" style="color: #00C0EF">
+                                        <h3 class="box-title">Conversation On Invoice Shortage Settlement</h3>
+                                    </div>
+                                    <div style="height: 150px; width: 100%; overflow: scroll;">
+                                        <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
+                                            class="table table-bordered" ShowHeader="true">
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="SNo">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblIconsno" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField HeaderText="Forwarded By" DataField="ForwardedBy" />
+                                                <asp:BoundField HeaderText="Forwarded To" DataField="ForwardedTo" />
+                                                <asp:BoundField HeaderText="Datetime" DataField="Datetime" />
+                                                <asp:BoundField HeaderText="Remarks" DataField="Remarks" />
+                                            </Columns>
+                                        </asp:GridView>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
+                            <div class="col-md-12">
+                                <asp:Button ID="btnInvAttach" runat="server" Text="Update And Forward" class="btn btn-info" OnClick="btnInvAttach_Click" ValidationGroup="save" />
                                 <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
-                                    Text="Approved" OnClick="btnApproved_Click" Visible="false"></asp:Button>&nbsp;&nbsp;
-                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                            Text="Return" OnClick="btnReturn_Click" Visible="false"></asp:Button>&nbsp;&nbsp;
+                                    Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
+                        &nbsp;&nbsp;
                           <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
-                              Text="Forward To Management" OnClick="btnForwardToManagement_Click" Visible="false"></asp:Button>
+                              Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                             </div>
 
                         </div>

@@ -36,7 +36,7 @@
     <div class="content-wrapper" style="min-height: 560px;">
         <%-- <div class="box-header with-border">
             <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
+                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a></h5>
         </div>--%>
         <section class="content-header">
             <h1>
@@ -246,7 +246,7 @@
                         </div>
                         <div class="box-footer">
                             <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
-                                Text="Re Submit" OnClick="btnSubmit_Click" Visible="false"></asp:Button>
+                                Text="Update And Forward" OnClick="btnSubmit_Click" Visible="false"></asp:Button>
                             <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                 Text="Approved" OnClick="btnApproved_Click" Visible="false"></asp:Button>&nbsp;&nbsp;
                         <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
@@ -255,7 +255,7 @@
                         Text="Return To Auditor" Visible="false" OnClick="btnReturnAuditor_Click"></asp:Button>
                             &nbsp; 
                     <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
-                        Text="Forward To Management" Visible="false" OnClick="btnForwardToManagement_Click"></asp:Button>
+                        Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
 
 
                             <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>

@@ -3297,6 +3297,7 @@
     <EntitySetMapping Name="TenderDetailsParks">
       <EntityTypeMapping TypeName="RetailERPModel.TenderDetailsPark">
         <MappingFragment StoreEntitySet="TenderDetailsPark">
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
           <ScalarProperty Name="DifferenceEFTNotifications" ColumnName="DifferenceEFTNotifications" />
           <ScalarProperty Name="DifferenceSettlements" ColumnName="DifferenceSettlements" />
           <ScalarProperty Name="Settlements" ColumnName="Settlements" />

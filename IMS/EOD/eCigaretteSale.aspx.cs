@@ -76,18 +76,10 @@ namespace IMS.EOD
                         BindTobaccoGrid(Convert.ToDateTime(txtDate.Text));
                         var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.ECigarette, Session["SId"].ToString());
 
-                        if (Session["mDesig"].ToString().Trim() == "1")
-                        {
-                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                            //Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                            ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
-                            ddlSite.SelectedValue = Session["SId"].ToString();
+                        Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                        ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                        ddlSite.SelectedValue = Session["SId"].ToString();
 
-                        }
-                        else
-                        {
-                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                        }
                         bool _flag = false;
                         if (voucherRecord.SalesDocVoucherDetailModelList.Count > 0)
                         {

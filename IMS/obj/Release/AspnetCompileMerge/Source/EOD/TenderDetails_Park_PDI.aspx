@@ -63,13 +63,13 @@
     <div class="content-wrapper">
         <ol class="breadcrumb">
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-            <li class="active">Consolidate Sale</li>
+            <li class="active">Electronic Settlement</li>
         </ol>
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-primary">
-                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
-                        <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height:50px;width:100%;overflow:auto;">
+                        <asp:DataList ID="dlImg" runat="server" RepeatColumns="8" CellSpacing="2" RepeatLayout="Table" Height="20px" Width="100%">
                             <ItemTemplate>
                                 <table class="table">
                                     <tr>
@@ -88,7 +88,7 @@
                     <div class="box-body">
                         <div class="col-md-12">
                             <br />
-                            <asp:Panel ID="pCS" runat="server" class="form-control" Style="height: 900px;">
+                            <asp:Panel ID="pCS" runat="server" class="form-control" Style="height: 1100px;">
                                 <div class="col-md-5">
                                     <div class="col-md-6">
                                         <asp:Label ID="Label2" runat="server" Text="Sales Doc Id : "></asp:Label>
@@ -99,13 +99,51 @@
                                         <div class="input-group date">
                                             <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                             <asp:TextBox ID="txtDate" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
-                                           <%-- <asp:TextBox  ID="txtDate" runat="server" placeholder="Date" TextMode="Date" class="form-control pull-right" ClientIDMode="Static" ></asp:TextBox>--%>
+                                            <%-- <asp:TextBox  ID="txtDate" runat="server" placeholder="Date" TextMode="Date" class="form-control pull-right" ClientIDMode="Static" ></asp:TextBox>--%>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
-                                       
                                     </div>
                                     <div class="col-md-12">
+                                        <table class="table">
+                                            <tr>
+                                                <th style="width: 200px; background-color: #DEB886;">EOD Report
+                                                </th>
+                                                <th style="width: 100px; text-align: right; background-color: #DEB886;"></th>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span>Fuel Sale</span>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <asp:TextBox ID="txtFuelSale" class="form-control ttl1" Style="pointer-events: none" runat="server" ReadOnly="true" Text="0.000"></asp:TextBox>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span>Total POS</span>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <asp:TextBox ID="txtTotalPos" class="form-control ttl1" Style="pointer-events: none" runat="server" ReadOnly="true" Text="0.000"></asp:TextBox>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span>Fuel Volume Liters</span>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <asp:TextBox ID="txtFuelVolumeLiters" class="form-control ttl1" runat="server" ReadOnly="true" Text="0.000"></asp:TextBox>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span>Journie Fuel/Merch Reimbursement </span>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <asp:TextBox ID="txtJournieFuel" class="form-control ttl1" runat="server" ReadOnly="true" Text="0.000"></asp:TextBox>
+                                                </td>
+                                            </tr>
+                                        </table>
                                         <table class="table">
                                             <tr>
                                                 <th style="width: 200px; background-color: #DEB886;">Calculations
@@ -178,92 +216,129 @@
                                     <div class="row">
                                         <div class="col-md-10">
 
-                                    <div class="col-md-10">
-                                         <div class="input-group">
+                                            <div class="col-md-10">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----PDI
                                             -----</i></span>
                                                 </div>
-                                            <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Fuel
                                             Volume</i></span>
                                                     <asp:TextBox ID="txtTotalFuelVolumePDI" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                             <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Fuel
                                             Sale</i></span>
                                                     <asp:TextBox ID="txtTotalFuelSalePDI" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                             <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Non Cash
                                             Transaction</i></span>
                                                     <asp:TextBox ID="txtTotalNonCash" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                             <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gift
-                                            Card</i></span>
+                                            Cards</i></span>
                                                     <asp:TextBox ID="txtGiftCardPDI" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                             <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rentable Sales
-                                            Percentage GM Rent</i></span>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rentable Sales % GM Rent 
+                                                    </i></span>
                                                     <asp:TextBox ID="txtRentableSalesGMRent" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                         <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cigarette
-                                            Percentage GM Rent</i></span>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cig Sales % GM Rent</i></span>
                                                     <asp:TextBox ID="txtCigaretteGMRent" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                        <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total
-                                           GST Paid</i></span>
-                                                    <asp:TextBox ID="txtTotalGST" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Car Wash Rent </i></span>
+                                                    <asp:TextBox ID="txtCarWashRent" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                         <div class="input-group">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Gst paid on Rentable Sales, Cig and Car Wash </i></span>
+                                                    <asp:TextBox ID="txtTotalGstpaidonRentable" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" AutoPostBack="True" OnTextChanged="txtTotalGstpaidonRentable_TextChanged"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip Rent   </i></span>
+                                                    <asp:TextBox ID="txtSkipRent" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip Rent Gst  </i></span>
+                                                    <asp:TextBox ID="txtSkipRentGst" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uber Eats Rent    </i></span>
+                                                    <asp:TextBox ID="txtUberEatsRent" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uber Eats Gst   </i></span>
+                                                    <asp:TextBox ID="txtUberEatsGst" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Doordash Rent    </i></span>
+                                                    <asp:TextBox ID="txtDoordashRent" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Doordash Rent Gst    </i></span>
+                                                    <asp:TextBox ID="txtDoordashRentGst" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip/Uber/Doordash Adjustments</i></span>
+                                                    <asp:TextBox ID="txtSkipUber" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                 <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Grand Total GST Paid</i></span>
+                                                    <asp:TextBox ID="txtGrandTotalGSTPaid" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fuel
                                            Commission</i></span>
                                                     <asp:TextBox ID="txtFuelCommission" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                         <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;G.S.T Received on
-                                            Fuel Commission</i></span>
-                                                    <asp:TextBox ID="txtGSTFuelCommission" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gst Received on Fuel Commission </i></span>
+                                                    <asp:TextBox ID="txtGSTReceivedOnFuelcommission" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                        <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip C-Store Sales
-                                             and GST Refund</i></span>
+
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skip Cstore sale and Gst Refund </i></span>
+                                                    <asp:TextBox ID="txtSkipCstoreSaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Doordash Cstore sale and Gst Refund </i></span>
                                                     <asp:TextBox ID="txtSkpiCstoreGSTRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                        <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total
-                                            Settlement</i></span>
-                                                    <asp:TextBox ID="txTotalSettlement" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uber Cstore sale and Gst Refund </i></span>
+                                                    <asp:TextBox ID="txUberCstoreSaleandGstRefund" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                         <div class="input-group">
-                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EFT
-                                            Notification</i></span>
-                                                    <asp:TextBox ID="txtEFTNotification" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                                </div>
-                                        <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other
                                             Charges</i></span>
                                                     <asp:TextBox ID="txtOtherCharges" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                         <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other
                                             Credits</i></span>
                                                     <asp:TextBox ID="txtOtherCredits" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Total Settlement from PDI </i></span>
+                                                    <asp:TextBox ID="txtTotalSettlement" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EFT Notification </i></span>
+                                                    <asp:TextBox ID="txtEFTNotification" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                     </div>
-                                    <div class="col-md-4" style="margin-left: 1%">
+                                    <div class="col-md-4" style="margin-left: 1%;margin-top:20px;">
                                         <asp:Button ID="btnCalculate" runat="server" class="btn btn-primary" OnClick="btnCalculate_Click" Text="Calculate"></asp:Button>
-                                    </div>
+                                    </div>                                    
                                 </div>
-                        </div>
-                        <div class="col-md-5">
-                        </div>
-                        <div class="col-md-7">
-                        </div>
-                        </asp:Panel>
+                            </asp:Panel>
                             <div class="col-md-12">
                                 <div class="col-md-6">
                                     <div id="dvApp" runat="server">
@@ -278,22 +353,22 @@
                                 <div class="clearfix"></div>
                                 <br />
                             </div>
-                        <div class="clearfix"></div>
-                        <div class="col-md-4" style="margin-left: 1%">
-                            <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" OnClick="btnSubmit_Click" Text="Submit"></asp:Button>
+                            <div class="clearfix"></div>
+                            <div class="col-md-4" style="margin-left: 1%">
+                                <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" OnClick="btnSubmit_Click" Text="Submit"></asp:Button>
+                            </div>
+                            <div class="col-md-4">
+                                <asp:Label ID="lblMsg" runat="server"></asp:Label>
+                            </div>
+                            <div class="clearfix"></div>
+                            <br />
                         </div>
-                        <div class="col-md-4">
-                            <asp:Label ID="lblMsg" runat="server"></asp:Label>
-                        </div>
-                        <div class="clearfix"></div>
+                        <br />
                         <br />
                     </div>
-                    <br />
-                    <br />
                 </div>
             </div>
         </div>
-    </div>
     </div>
     <script>
         $(function () {

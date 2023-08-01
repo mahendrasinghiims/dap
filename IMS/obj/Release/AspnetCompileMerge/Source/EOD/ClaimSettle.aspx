@@ -58,14 +58,14 @@
                                 <div class="col-md-6">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b4" runat="server" style="color: red; font-size: 14px">*</b> Claim No</span>
-                                        <asp:TextBox ID="txtClaimNo" runat="server" class="form-control" ReadOnly="true"></asp:TextBox>
+                                        <asp:TextBox ID="txtClaimNo" runat="server" class="form-control" ></asp:TextBox>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b5" runat="server" style="color: red; font-size: 14px">*</b>Claim Date.</span>
-                                        <asp:TextBox ID="txtClaimDate" runat="server" class="form-control pull-right" ClientIDMode="Static" autocomplete="off" ReadOnly="true"></asp:TextBox>
+                                        <asp:TextBox ID="txtClaimDate" runat="server" class="form-control pull-right" ClientIDMode="Static" autocomplete="off" ></asp:TextBox>
                                     </div>
                                 </div>
                             </div>

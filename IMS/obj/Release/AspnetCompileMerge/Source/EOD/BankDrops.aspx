@@ -11,7 +11,7 @@
     </asp:ScriptManager>--%>
     <asp:UpdatePanel ID="pnl" runat="server">
         <ContentTemplate>
-            <div class="content-wrapper" style="min-height: 560px;">
+            <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
                 <section class="content-header">
                     <h1>
                         <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>

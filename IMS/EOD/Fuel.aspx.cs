@@ -73,16 +73,10 @@ namespace IMS.EOD
                             BindEODfile();
                         }
 
-                        if (Session["mDesig"].ToString().Trim() == "1")
-                        {
-                            //Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [DEO]='" + Session["EId"].ToString() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
-                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                            ddlSite.SelectedValue = Session["SId"].ToString();
-                        }
-                        else
-                        {
-                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                        }
+                        Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                        ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                        ddlSite.SelectedValue = Session["SId"].ToString();
+
                         if (!_flag)
                         {
                             gvbind();

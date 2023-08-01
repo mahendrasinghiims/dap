@@ -63,21 +63,15 @@
     </script>
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
-    <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
-    </asp:ScriptManager>--%>
+
     <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
-        <%-- <div class="box-header with-border">
-            <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
-        </div>--%>
         <section class="content-header">
             <h1>
                 <a href="Dashboard.aspx">Welcome To Retail ERP</a>
-                <%--<small>Preview</small>--%>
+               
       </h1>
             <ol class="breadcrumb">
-                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-                <%--<li><a href="#">Forms</a></li>--%>
+                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>              
                 <li class="active">Tobacco Sale</li>
             </ol>
         </section>
@@ -133,9 +127,7 @@
                                 <asp:Label ID="lblSubCat" runat="server" Text="Sub Category : "></asp:Label>
                                 <asp:DropDownList ID="ddlSubCat" runat="server" class="select2 form-control custom-select"
                                     AutoPostBack="true" OnSelectedIndexChanged="ddlSubCat_SelectedIndexChanged">
-                                </asp:DropDownList>
-                                <%--<asp:Label ID="lblCat" runat="server" Text="Category : "></asp:Label>
-            <asp:DropDownList ID="ddlCat" runat="server" class="select2 form-control custom-select"></asp:DropDownList>--%>
+                                </asp:DropDownList>                               
                             </div>
                             <div class="col-md-3">
                                 <asp:Label ID="lblSubSubCat" runat="server" Text="Sub Sub Category : "></asp:Label>
@@ -164,15 +156,10 @@
                                         <footertemplate>
                                             <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
                                         </footertemplate>
-                                    </asp:TemplateField>
-                                    <%--<asp:TemplateField HeaderText="Service Method" Visible="false">
-            <ItemTemplate>
-            <asp:Label ID="lblServiceMathod" runat="server" Text='<%# Eval("ServiceMehod") %>'></asp:Label>
-            </ItemTemplate>
-            </asp:TemplateField>--%>
+                                    </asp:TemplateField>                                    
                                     <asp:TemplateField HeaderText="Stock In hand">
                                         <itemtemplate>
-                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>' ReadOnly="true"></asp:TextBox>
+                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>' ReadOnly="true" Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteStockInhand" runat="server" TargetControlID="txtStockInhand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </itemtemplate>
                                         <footertemplate>
@@ -191,7 +178,7 @@
 
                                     <asp:TemplateField HeaderText="Balance Stock" Visible="false">
                                         <itemtemplate>
-                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>'></asp:TextBox>
+                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>' Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </itemtemplate>
                                         <footertemplate>
@@ -304,5 +291,5 @@
             });
 
         });
-     </script>
+    </script>
 </asp:Content>

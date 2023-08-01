@@ -51,41 +51,41 @@
                                         <div class="input-group">
                                             <span class="input-group-addon"><i><b>C-Store Sale (Item Sales) excluding Gst</b></i></span>
                                             <asp:TextBox ID="txtCStoreSale" runat="server" class="form-control ttl2"
-                                                Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                Text="0.000" ReadOnly="true" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i><b>Cigarettes
                                             Sale</b></i></span>
                                             <asp:TextBox ID="txtCigarettes" runat="server" class="form-control ttl2"
-                                                Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                Text="0.000" Style="text-align: right;" ReadOnly="true"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Tobacco + Cigars</i></span>
                                             <asp:TextBox ID="txtTobaccoSale" runat="server" class="form-control ttl "
-                                                Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                Text="0.000" Style="text-align: right;" ReadOnly="true"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Online Lotto 
                                             Sale</i></span>
                                             <asp:TextBox ID="txtOnlineLottoSale" runat="server" class="form-control ttl"
-                                                Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                Text="0.000" Style="text-align: right;" ReadOnly="true"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Lotto Scratch</i></span>
                                             <asp:TextBox ID="txtScratchandWin" runat="server" class="form-control ttl"
-                                                Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                Text="0.000" Style="text-align: right;" ReadOnly="true"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Btle Deposit Skip/Uber/Doordash  </i></span>
-                                            <asp:TextBox ID="txtBtlDepositSkipDish" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtBtlDepositSkipDish"  ReadOnly="true" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Skip/Uber/Doordesh Sale</i></span>
-                                            <asp:TextBox ID="txtSkipDishes" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtSkipDishes" runat="server"   ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Total online Sale</i></span>
-                                            <asp:TextBox ID="txtTotalonlineSale" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtTotalonlineSale" runat="server"  ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <%--<div class="input-group">
                                     <span class="input-group-addon"><i>Deposite & Levies</i></span>
@@ -93,23 +93,23 @@
                                 </div>--%>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Phone Cards/Gift Cards (Prepaid Cards+Act. Fee's) </i></span>
-                                            <asp:TextBox ID="txtPhoneCardSaleAndActFees" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtPhoneCardSaleAndActFees" runat="server"  ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Misc Charges and Dep </i></span>
-                                            <asp:TextBox ID="txtMiscChargesandDep" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtMiscChargesandDep" runat="server"  ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Tot C-Store Sale Gift Card&Gift Cert&Deposit </i></span>
-                                            <asp:TextBox ID="txtActivationFee" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtActivationFee" runat="server"  ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>GST Collected </i></span>
-                                            <asp:TextBox ID="txtGSTCollected" runat="server" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtGSTCollected" runat="server"  ReadOnly="true" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>PST Collected </i></span>
-                                            <asp:TextBox ID="txtPSTCollected" runat="server" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtPSTCollected" runat="server"  ReadOnly="true" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <%--<div class="input-group">
                                             <table class="table">

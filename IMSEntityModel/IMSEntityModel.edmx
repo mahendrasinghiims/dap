@@ -3632,6 +3632,11 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tblFuelEOD' does not have a p
           <Property Name="Settlements" Type="numeric" Precision="18" Scale="3" />
           <Property Name="DifferenceSettlements" Type="numeric" Precision="18" Scale="3" />
           <Property Name="DifferenceEFTNotifications" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="GrandTotalGSTPaid" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="SiteCode" Type="varchar" MaxLength="100" />
+          <Property Name="Remark" Type="varchar" MaxLength="200" />
+          <Property Name="App1" Type="varchar" MaxLength="50" />
+          <Property Name="App2" Type="varchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -10909,6 +10914,11 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="Settlements" Type="Decimal" Precision="18" Scale="3" />
           <Property Name="DifferenceSettlements" Type="Decimal" Precision="18" Scale="3" />
           <Property Name="DifferenceEFTNotifications" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="SiteCode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GrandTotalGSTPaid" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="BankTran">
           <Key>
@@ -16409,6 +16419,11 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="TenderDetailsParks">
             <EntityTypeMapping TypeName="RetailERPModel.TenderDetailsPark">
               <MappingFragment StoreEntitySet="TenderDetailsPark">
+                <ScalarProperty Name="App2" ColumnName="App2" />
+                <ScalarProperty Name="App1" ColumnName="App1" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="GrandTotalGSTPaid" ColumnName="GrandTotalGSTPaid" />
+                <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
                 <ScalarProperty Name="DifferenceEFTNotifications" ColumnName="DifferenceEFTNotifications" />
                 <ScalarProperty Name="DifferenceSettlements" ColumnName="DifferenceSettlements" />
                 <ScalarProperty Name="Settlements" ColumnName="Settlements" />
