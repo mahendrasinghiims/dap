@@ -46,7 +46,7 @@ namespace IMS.EOD
                 + model.TotalCoins + ","
                 + model.CashDiff + ",'"
                 + model.SiteCode + "','"
-                + model.Date + "','"
+                +Convert.ToDateTime(model.Date) + "','"
                 + model.AccupumpTapWash + "','"
                 + model.AccupumpCashIncomeIncludeDummy + "','"
                 + model.DiffCashAccuVSActual + "','"
