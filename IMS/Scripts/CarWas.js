@@ -2,11 +2,34 @@
 var cashWashId_pk = 0;
 
 $(document).ready(function () {
-    resetFields();
+    if (sessionDate !== "") {
+        $("#txtDate").val(sessionDate);
+    }
+    else {
+
+        var dateInput = $("#txtDate");
+        function formatDateToYYYYMMMDD(date) {
+            var year = date.getFullYear();
+            var monthNames = [
+                "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+            ];
+            var month = monthNames[date.getMonth()];
+            var day = String(date.getDate()).padStart(2, '0'); // Pad day with '0' if needed
+
+            return year + "-" + month + "-" + day;
+        }
+
+        var today = new Date();
+        var formattedDate = formatDateToYYYYMMMDD(today);
+
+        // Set the value of the textbox to the formatted date
+        dateInput.val(formattedDate);
+    }
     getRecord();
 });
 
 function resetFields() {
+    $("#btnSubmit").val("Submit");
     $("#txt_ItemSalePOS").val("");
     $("#txt_GSTCollected").val("");
     $("#txt_TotalSalePOS").val("");
@@ -113,7 +136,7 @@ function totalCarWashSale() {
 function getRecord() {
     var dataToSend = {
         sitecode: sessionSiteCode,
-        date: sessionDate
+        date: $("#txtDate").val()
     };
     $.ajax({
         type: 'POST',
@@ -123,10 +146,9 @@ function getRecord() {
         dataType: 'json',
         async: true,
         success: function (response) {
-            if (response != null && response.d != null) {
+            if (response != "null" && response.d != "null") {
                 var data = response.d;
                 data = $.parseJSON(data);
-                $("#txtDate").val(sessionDate);
                 $("#txt_ItemSalePOS").val(data.ItemSalePos.toFixed(2));
                 $("#txt_GSTCollected").val(data.GSTCollected.toFixed(2));
                 $("#txt_TotalSalePOS").val(data.TotalSalePos.toFixed(2));
@@ -161,6 +183,10 @@ function getRecord() {
                 $("#txt_RentDiff").val(data.CarwashDiffLast.toFixed(2));
 
                 $("#btnSubmit").val("Update");
+            }
+            else {
+
+                resetFields();
             }
         },
         error: function (error) {
