@@ -126,7 +126,7 @@ namespace IMS.EOD
                 }
                 txtDate.Text = txtDate.Text.Trim().Length == 10 ? "0" + txtDate.Text.Trim() : txtDate.Text.Trim();
                 //Session["EODDt"] = txtDate.Text.Trim();
-                if (Session["mRoleID"].ToString() == "2")
+                if (Session["mRoleID"].ToString() == "2"|| Session["mRoleID"].ToString() == "8")
                 {
                     ddlSite.Enabled = true;
                     dtAtten = PayrollQuery.ShowResult.FetchDataTable("EXEC usp_GetEmployeeListForAttendance'" + ddlSite.SelectedValue + "','" + datestr[2].ToString() + "','" + datestr[1].ToString() + "','" + datestr[0].ToString() + "','" + txtDate.Text + "'");
