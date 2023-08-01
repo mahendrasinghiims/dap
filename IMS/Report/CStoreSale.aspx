@@ -158,7 +158,6 @@
                 dataType: 'json',
                 async: true,
                 success: function (response) {
-                    debugger;
                     var tableBody = $('#tblCStoreReport tbody');
                     tableBody.empty();
                     if (response != null && response.d != null) {
