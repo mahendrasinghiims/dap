@@ -395,18 +395,18 @@ namespace IMS.EOD
                         decimal.TryParse(lblValueSold.Text, out soldAmount);
                         decimal.TryParse(txtVolume.Text, out soldQty);
                         decimal.TryParse(txtAdjustQty.Text, out AdjustQty);
-                        if (soldAmount > 0 && soldQty > 0)
+                        //if (soldAmount > 0 && soldQty > 0)
+                        //{
+                        decimal unitPirce = soldAmount / soldQty;
+                        salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(new SalesDocVoucherDetailModel
                         {
-                            decimal unitPirce = soldAmount / soldQty;
-                            salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(new SalesDocVoucherDetailModel
-                            {
-                                Pk_ItemId = pk_ItemId,
-                                UnitPrice = unitPirce,
-                                Quantity = soldQty,
-                                NetAmount = soldAmount,
-                                AdjustQty = AdjustQty,
-                            });
-                        }
+                            Pk_ItemId = pk_ItemId,
+                            UnitPrice = unitPirce,
+                            Quantity = soldQty,
+                            NetAmount = soldAmount,
+                            AdjustQty = AdjustQty,
+                        });
+                        //}
                     }
                     foreach (GridViewRow rw2 in gvUpload.Rows)
                     {
@@ -436,21 +436,21 @@ namespace IMS.EOD
                     if (!string.IsNullOrEmpty(txtApp3.Text))
                         salesDocVoucherModel.App3Comment = txtApp3.Text.Trim();
                     salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount);
-                    if (salesDocVoucherModel.TotalAmount > 0M)
-                    {
-                        int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Fuel);
-                        lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
-                        tran.Commit(); contran.Close();
-                        //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/EOD/Fuel.aspx';", true);
-                        return;
-                    }
-                    else
-                    {
-                        lblMsg.Text = "Oops! something went wrong.";
-                        ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Oops! something went wrong.');", true);
-                        return;
-                    }
+                    //if (salesDocVoucherModel.TotalAmount > 0M)
+                    //{
+                    int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Fuel);
+                    lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
+                    tran.Commit(); contran.Close();
+                    //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/EOD/Fuel.aspx';", true);
+                    return;
+                    //}
+                    //else
+                    //{
+                    //    lblMsg.Text = "Oops! something went wrong.";
+                    //    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Oops! something went wrong.');", true);
+                    //    return;
+                    //}
 
                 }
                 catch

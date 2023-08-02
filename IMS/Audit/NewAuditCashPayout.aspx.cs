@@ -190,7 +190,7 @@ namespace IMS.Audit
         {
             if (_CashPayoutId > 0M)
             {
-                var result = new CashPayOutProvider().GetCashPayoutForGrid(_CashPayoutId, _initiatedBy, _sessionEntryDate, Session["SId"].ToString());
+                var result = new CashPayOutProvider().GetCashPayoutForGrid(_CashPayoutId, _EmployeeId, _sessionEntryDate, Session["SId"].ToString());
                 txtCashReceived.Text = result.CashRecieved.ToString();
                 //txtTotCPGross.Text = (Convert.ToDecimal(result.GrandTotalCashPaid.ToString()) - Convert.ToDecimal(txtPaidFromSafe.Text)).ToString();
                 txtTotAvailDepositeBank.Text = result.AvailableCashToDepositInBank.ToString();
@@ -259,8 +259,11 @@ namespace IMS.Audit
                 txtSafeDrop.Text = result.ToSafeDrop.ToString();
                 txtCashInHand.Text = result.CashInHand.ToString();
                 txtDifference.Text = result.Difference.ToString();
+                txtCashOnHand.Text = result.CashOnHand.ToString();
+                txtCashReceivedRent.Text = result.CashReceivedRentOther.ToString();
+                txtCarWash.Text = result.CarWash.ToString();
                 Session["TotalAvailDepositeBank"] = result.AvailableCashToDepositInBank.ToString();
-                //btnSubmit.Text = "Update";
+                
             }
         }
 
@@ -342,7 +345,7 @@ namespace IMS.Audit
                 txtCashInHand.Text = result.CashInHand.ToString();
                 txtDifference.Text = result.Difference.ToString();
                 Session["TotalAvailDepositeBank"] = result.AvailableCashToDepositInBank.ToString();
-
+                txtCashOnHand.Text = result.CashOnHand.ToString();
             }
         }
         protected void btnApproved_Click(object sender, EventArgs e)
@@ -434,13 +437,13 @@ namespace IMS.Audit
         {
             //txtPayOut.Text = (Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.000") +
             //    Convert.ToDouble(txtCashLottoPayoutTill.Text.Trim() != "" ? txtCashLottoPayoutTill.Text : "0.000")).ToString("0.000");
-            txtPayOut.Text = (//Convert.ToDouble(txtCashPaidToSP.Text.Trim() != "" ? txtCashPaidToSP.Text : "0.000")
-                              //+ Convert.ToDouble(txtGiftCerti.Text.Trim() != "" ? txtGiftCerti.Text : "0.000")
-                              //+ Convert.ToDouble(txtCashShort.Text.Trim() != "" ? txtCashShort.Text : "0.000")
-                              //+ Convert.ToDouble(txtCashPaidToEmp.Text.Trim() != "" ? txtCashPaidToEmp.Text : "0.000")
-                              //+ Convert.ToDouble(txtCashPaidToMgt.Text.Trim() != "" ? txtCashPaidToMgt.Text : "0.000")
-                             +Convert.ToDouble(txtCashLottoPayoutTill.Text.Trim() != "" ? txtCashLottoPayoutTill.Text : "0.000")
-                             + Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.00")
+            txtPayOut.Text = (Convert.ToDouble(txtCashPaidToSP.Text.Trim() != "" ? txtCashPaidToSP.Text : "0.000")
+                             //+ Convert.ToDouble(txtGiftCerti.Text.Trim() != "" ? txtGiftCerti.Text : "0.000")
+                             //+ Convert.ToDouble(txtCashShort.Text.Trim() != "" ? txtCashShort.Text : "0.000")
+                             //+ Convert.ToDouble(txtCashPaidToEmp.Text.Trim() != "" ? txtCashPaidToEmp.Text : "0.000")
+                             //+ Convert.ToDouble(txtCashPaidToMgt.Text.Trim() != "" ? txtCashPaidToMgt.Text : "0.000")
+                             + Convert.ToDouble(txtCashLottoPayoutTill.Text.Trim() != "" ? txtCashLottoPayoutTill.Text : "0.000")
+                             //+ Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.00")
                              ).ToString("0.000");
             txtInternalPayOut.Text = (Convert.ToDouble(txtGiftCerti.Text.Trim() != "" ? txtGiftCerti.Text : "0.000")
                              + Convert.ToDouble(txtCashShort.Text.Trim() != "" ? txtCashShort.Text : "0.000")
@@ -490,7 +493,8 @@ namespace IMS.Audit
             //txtTotCPGross.Text = txtTotCashPaid.Text;
             if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
             {
-                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
+                //txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
+                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text) + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text))).ToString();
             }
             else
             {
@@ -1240,8 +1244,44 @@ namespace IMS.Audit
         }
         private void FillDiff()
         {
+
             if (txtCashInHand.Text != "" && txtTotAvailDepositeBank.Text != "")
-                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+
+        }
+        protected void txtCashReceivedRent_TextChanged(object sender, EventArgs e)
+        {
+            TotCashpaid();
+            CalculateCashInHand();
+            FillDiff();
+        }
+        protected void txtCashOnHand_TextChanged(object sender, EventArgs e)
+        {
+            CalculateCashInHand();
+            TotCashpaid();
+            FillDiff();
+        }
+        private void CalculateCashInHand()
+        {
+            try
+            {
+                txtCashInHand.Text = (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtCashOnHand.Text) + Convert.ToDecimal(txtCashReceivedRent.Text) - Convert.ToDecimal(txtInternalPayOut.Text)).ToString();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        protected void txtCarWash_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                FillDiff();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }
