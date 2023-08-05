@@ -765,7 +765,7 @@ namespace IMS.Audit
                 _ListCashDetail = new List<BankDropDetailModel>();
                 _ListChequeDetail = new List<BankDropDetailModel>();
                 //ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Bank drops saved successfully.');", true);
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "Audit/AuditBankDrops.aspx';", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
             }
             else
             {

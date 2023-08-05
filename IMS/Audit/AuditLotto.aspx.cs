@@ -454,7 +454,7 @@ namespace IMS.Audit
                 gvTLotto.DataBind();
                 BindSalesDocVoucherDetais();
                 //UpdateSalesStatus();
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "Audit/AuditLotto.aspx';", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
                 tran.Commit(); contran.Close();
             }
             catch

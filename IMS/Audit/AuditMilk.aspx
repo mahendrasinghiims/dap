@@ -333,7 +333,7 @@
                                     </div>
                                 </div>
                                 <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
-                                    Text="Save" OnClick="btnSubmit_Click"></asp:Button>
+                                    Text="Save and Update" OnClick="btnSubmit_Click"></asp:Button>
                                 <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                     Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;              
                  <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"

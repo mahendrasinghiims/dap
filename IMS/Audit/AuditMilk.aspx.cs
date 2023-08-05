@@ -392,7 +392,7 @@ namespace IMS.Audit
                     salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount);
                     int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Milk);
                     tran.Commit(); contran.Close();
-                    UpdateSalesStatus();
+                    //UpdateSalesStatus();
                     //lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
                 }
@@ -661,11 +661,11 @@ namespace IMS.Audit
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
                     //DisableControl();
-                    btnSubmit.Visible = false;
+                    //btnSubmit.Visible = false;
                 }
                 else
                 {
-                    btnSubmit.Visible = true;
+                    //btnSubmit.Visible = true;
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
