@@ -341,7 +341,7 @@
                                     <div class="col-md-12">
                                         <div class="col-md-6" style="text-align: left;">
                                             <asp:Button ID="btnReSubmit" runat="server" class="btn btn-primary"
-                                                Text="Update And Forward" OnClick="btnReSubmit_Click"></asp:Button>
+                                                Text="Save And Update" OnClick="btnReSubmit_Click"></asp:Button>
                                             <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                                 Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
                                             <%--                        <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"

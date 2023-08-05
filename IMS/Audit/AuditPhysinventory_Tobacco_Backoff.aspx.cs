@@ -363,8 +363,8 @@ namespace IMS.Audit
                 physicalInventoryModel.Status = 0;// for initial Record
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.Tobacco);
                 BindMilkGrid(physicalInventoryDocDate, Convert.ToInt32((int)ItemCategoryEnum.Tobacco));
-                UpdateStatus();
-                InsertConversation(0, "ATB", Session["EID"].ToString());
+                //UpdateStatus();
+                //InsertConversation(0, "ATB", Session["EID"].ToString());
                 tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
             }

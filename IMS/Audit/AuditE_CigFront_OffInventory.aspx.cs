@@ -355,8 +355,8 @@ namespace IMS.Audit
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.ECigarette);
                 BindMilkGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.ECigarette);
                 tran.Commit(); contran.Close();
-                UpdateStatus();
-                InsertConversation(0, "AECF", Session["EID"].ToString());
+                //UpdateStatus();
+                //InsertConversation(0, "AECF", Session["EID"].ToString());
                 tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
             }

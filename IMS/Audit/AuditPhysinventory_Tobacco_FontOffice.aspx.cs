@@ -349,7 +349,7 @@ namespace IMS.Audit
                 physicalInventoryModel.StockPointId = (int)StockPointEnum.FrontOffice;
                 physicalInventoryModel.TotalQuantity = physicalInventoryModel.FrontOfficePhysicalInventoryVoucherDetailModelList.Sum(cc => cc.Quantity);
                 int screenMsgCode = new FrontOfficePhysicalInventoryProvider().SaveFrontOfficePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.Tobacco);
-                UpdateStatus();
+                //UpdateStatus();
                 InsertConversation(0, "ATF", Session["EID"].ToString());
                 tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);

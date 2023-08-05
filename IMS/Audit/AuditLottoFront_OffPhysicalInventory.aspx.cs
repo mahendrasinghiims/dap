@@ -259,8 +259,8 @@ namespace IMS.Audit
                 physicalInventoryModel.TotalQuantity = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Sum(cc => cc.Quantity);
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.Lotto);
                 BindLottoGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.Lotto);
-                UpdateStatus();
-                InsertConversation(0, "ALF", Session["EID"].ToString());
+                //UpdateStatus();
+                //InsertConversation(0, "ALF", Session["EID"].ToString());
                 tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
             }

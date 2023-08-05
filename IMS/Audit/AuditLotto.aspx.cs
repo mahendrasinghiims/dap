@@ -453,7 +453,7 @@ namespace IMS.Audit
                 gvTLotto.DataSource = voucherRecord.SalesDocVoucherItemList.ToList();
                 gvTLotto.DataBind();
                 BindSalesDocVoucherDetais();
-                UpdateSalesStatus();
+                //UpdateSalesStatus();
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "Audit/AuditLotto.aspx';", true);
                 tran.Commit(); contran.Close();
             }

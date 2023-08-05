@@ -373,8 +373,8 @@ namespace IMS.Audit
                 BindMilkGrid(physicalInventoryDocDate, Convert.ToInt32((int)ItemCategoryEnum.ECigarette));
                 tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
-                UpdateStatus();
-                InsertConversation(0, "AECB", Session["EID"].ToString());
+                //UpdateStatus();
+                //InsertConversation(0, "AECB", Session["EID"].ToString());
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
             }
             catch (Exception ex)

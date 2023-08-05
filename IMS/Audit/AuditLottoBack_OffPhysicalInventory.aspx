@@ -200,7 +200,7 @@
                         </div>
                         <div class="box-footer">
                             <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" OnClick="btnSubmit_Click"
-                                Text="Update And Forward" ></asp:Button>
+                                Text="Save And Update" ></asp:Button>
                             <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                 Text="Approved" OnClick="btnApproved_Click" ></asp:Button>&nbsp;&nbsp;                       
                     <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"

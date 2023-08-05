@@ -192,7 +192,7 @@
                             </div>
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <asp:Button ID="btnInvAttach" runat="server" Text="Update And Forward" class="btn btn-info" OnClick="btnInvAttach_Click" ValidationGroup="save" />
+                                <asp:Button ID="btnInvAttach" runat="server" Text="Save And Update" class="btn btn-info" OnClick="btnInvAttach_Click" ValidationGroup="save" />
                                 <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                     Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
                         &nbsp;&nbsp;

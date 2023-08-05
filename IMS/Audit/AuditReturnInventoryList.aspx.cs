@@ -147,7 +147,7 @@ namespace IMS.Audit
                     //}
                     rowcount++;
                     Query.ShowResult.DMLanguage("INSERT INTO Tbl_ReturnInventory(PhysicalInventoryDetailID,InvoiceFile,InvoiceNo,InvoiceDate,InvoiceGST,InvoiceAmount,TotalInvoiceAmount,CreatedDate,EODFileID,ReturnSettleQty,Pk_ItemId,SiteCode,PhysicalInventoryDocDate) VALUES('" + item.Cells[8].Text + "','" + ddlInvoiceList.SelectedItem + "','" + txtInvNo.Text + "','" + txtInvDate.Text + "','" + txtInvGSTAmt.Text + "','" + txtInvAmt.Text + "','" + txtTotalInvAmount.Text + "','" + System.DateTime.Now.ToString("yyyy-MM-dd") + "','" + ddlInvoiceList.SelectedValue + "','" + ReturnSettleQty + "','" + lblItem.Text + "','" + Session["SId"].ToString() + "','" + item.Cells[7].Text + "')");
-                    UpdateSalesStatus();
+                    //UpdateSalesStatus();
                 }
 
             }

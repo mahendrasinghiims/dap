@@ -556,7 +556,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <asp:Button ID="btnUpdate" runat="server" class="btn btn-primary"
-                                    Text="Update And Forward" OnClick="btnUpdate_Click" ></asp:Button>
+                                    Text="Save And Update" OnClick="btnUpdate_Click" ></asp:Button>
                                 <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
                                     Text="Approved"  OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;                        
                                 <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"

@@ -225,15 +225,15 @@ namespace IMS.Audit
             try
             {
 
-                UpdateBankDrou();
-                sql = "update tbl_EODBankDrop set IsReturn=0,InitiateComment='" + txtInit.Text + "', Status=4 where  BankDropID=" + _BankDropId;
-                cmd = new SqlCommand(sql, contran);
-                cmd.Transaction = tran;
-                cmd.ExecuteNonQuery();
-                InsertConversation(1, "ABD", Session["EID"].ToString()); //Update by initiator
-                tran.Commit();
-                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
-                btnApproved.Visible = false;
+                UpdateBankDroup();
+                //sql = "update tbl_EODBankDrop set IsReturn=0,InitiateComment='" + txtInit.Text + "', Status=4 where  BankDropID=" + _BankDropId;
+                //cmd = new SqlCommand(sql, contran);
+                //cmd.Transaction = tran;
+                //cmd.ExecuteNonQuery();
+                //InsertConversation(1, "ABD", Session["EID"].ToString()); //Update by initiator
+                //tran.Commit();
+                //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is saved.');", true);
+                //btnApproved.Visible = false;
                 //btnReturn.Visible = false;
 
             }
@@ -705,7 +705,7 @@ namespace IMS.Audit
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter bank name of cheque...!');", true);
             }
         }
-        private void UpdateBankDrou()
+        private void UpdateBankDroup()
         {
             BankDropModel bankDropModel = new BankDropModel();
             BankDropDetailModel bankDropDetailModel = new BankDropDetailModel();

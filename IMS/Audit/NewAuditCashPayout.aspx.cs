@@ -871,20 +871,20 @@ namespace IMS.Audit
             try
             {
                 UpdateCashPayOut();
-                string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
-                contran = new SqlConnection(cmg);
-                contran.Open();
-                SqlTransaction tran = contran.BeginTransaction("mytran");
-                sql = "update tbl_EODCashOut set IsReturn=0,InitiateComment='" + txtInit.Text + "', Status=2 where  EODCashPayoutID=" + _CashPayoutId;
-                cmd = new SqlCommand(sql, contran);
-                cmd.Transaction = tran;
-                cmd.ExecuteNonQuery();
-                InsertConversation(2, "CRP", Session["EID"].ToString()); //Update by initiator
-                tran.Commit();
-                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
-                btnApproved.Visible = false;
-                //btnReturn.Visible = false;
-                btnForwardToManagement.Visible = false;
+                //string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
+                //contran = new SqlConnection(cmg);
+                //contran.Open();
+                //SqlTransaction tran = contran.BeginTransaction("mytran");
+                //sql = "update tbl_EODCashOut set IsReturn=0,InitiateComment='" + txtInit.Text + "', Status=2 where  EODCashPayoutID=" + _CashPayoutId;
+                //cmd = new SqlCommand(sql, contran);
+                //cmd.Transaction = tran;
+                //cmd.ExecuteNonQuery();
+                //InsertConversation(2, "CRP", Session["EID"].ToString()); //Update by initiator
+                //tran.Commit();
+                //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
+                //btnApproved.Visible = false;
+                ////btnReturn.Visible = false;
+                //btnForwardToManagement.Visible = false;
             }
             catch (Exception ex)
             {

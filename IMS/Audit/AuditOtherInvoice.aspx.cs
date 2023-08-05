@@ -416,7 +416,7 @@ namespace IMS.Audit
                 BindInvoicesForCurrentDate();
                 //btnUpdate.Style["display"] = "none";
                 btnSubmit.Style["display"] = "inline-block";
-                UpdateStatus();
+               // UpdateStatus();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Successfully saved !');", true);
 
             }

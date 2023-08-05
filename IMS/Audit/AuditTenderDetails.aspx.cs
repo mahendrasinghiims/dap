@@ -194,7 +194,7 @@ namespace IMS.Audit
                     //tenderDetailModel.CigaretteSales = CigaretteSales;
                     msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
 
-                    UpdateSalesStatus();
+                    //UpdateSalesStatus();
                     string msg = ScreenMessage.GetScreenMessage(msgCode);
                     Response.Write(msg);
                     //ClearScreen();

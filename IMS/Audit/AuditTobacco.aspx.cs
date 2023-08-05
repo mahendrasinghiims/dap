@@ -368,7 +368,7 @@ namespace IMS.Audit
                     salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SaleVoucherDetailModelList.Sum(cc => cc.NetAmount);
                     salesDocVoucherModel.TotalQuantity = salesDocVoucherModel.SaleVoucherDetailModelList.Sum(cc => cc.Quantity);
                     int screenMsgCode = new SubCategoryWiseSaleProvider().SaveSaleDocVoucherBySubcategory(salesDocVoucherModel, (int)ItemCategoryEnum.Tobacco);
-                    UpdateSalesStatus();
+                    //UpdateSalesStatus();
                     tran.Commit(); contran.Close();
                     btnSubmit.Enabled = false;
                     //lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);

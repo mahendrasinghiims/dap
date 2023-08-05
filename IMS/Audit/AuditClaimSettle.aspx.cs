@@ -116,7 +116,7 @@ namespace IMS.Audit
                     sql = "EXEC [dbo].[usp_InsertInvoiceShortageSettlement] " + pk_InvoiceDetailID.Value + "," + txtPaidClaimAmt.Text + ",'" + txtClaimInvoiceNo.Text + "','" + txtClaimInvoiceDate.Text + "'," + ddlStatus.SelectedValue + "," + PK_InvoiceId.Value + ",'" + ddlInvoice.SelectedValue + "'," + ShortageSettlementID + ",'" + Session["SId"].ToString() + "','" + Session["EId"].ToString() + "'";
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     fillDrop();
-                    UpdateSalesStatus();
+                    //UpdateSalesStatus();
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Record saved successfully!');", true);
                 }
                 else

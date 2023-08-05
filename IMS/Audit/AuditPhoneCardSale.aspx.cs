@@ -400,8 +400,8 @@ namespace IMS.Audit
                 sbmail.Append("')};");
                 sbmail.Append("</script>");
                 ClientScript.RegisterClientScriptBlock(this.GetType(), "alert", sbmail.ToString());
-                UpdateStatus();
-                InsertConversation(1, "PCS", Session["EId"].ToString());
+                //UpdateStatus();
+                //InsertConversation(1, "PCS", Session["EId"].ToString());
             }
             catch (Exception ex)
             {

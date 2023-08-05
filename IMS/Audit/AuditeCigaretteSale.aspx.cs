@@ -363,7 +363,7 @@ namespace IMS.Audit
 
                 salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount);
                 int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.ECigarette);
-                UpdateSalesStatus();
+                //UpdateSalesStatus();
                 tran.Commit(); contran.Close();
                 btnUpdate.Enabled = false;
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);

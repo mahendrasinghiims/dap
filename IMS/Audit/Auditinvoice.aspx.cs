@@ -442,7 +442,7 @@ namespace IMS.Audit
                     gvInventoryItems.DataSource = invoiceDetailList;
                     gvInventoryItems.DataBind();
                     btnUpdate.Style["display"] = "none";
-                    UpdateStatus();
+                    //UpdateStatus();
 
                 }
                 else

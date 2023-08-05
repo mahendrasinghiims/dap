@@ -382,8 +382,8 @@ namespace IMS.Audit
                 physicalInventoryModel.TotalQuantity = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Sum(cc => cc.Quantity);
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel,Convert.ToInt32(ddlCategoryId.SelectedValue));
                 BindMilkGrid(physicalInventoryDocDate, Convert.ToInt32(ddlCategoryId.SelectedValue));
-                UpdateStatus();
-                InsertConversation(1, "APIW", Session["EID"].ToString());
+                //UpdateStatus();
+                //InsertConversation(1, "APIW", Session["EID"].ToString());
                 tran.Commit(); contran.Close();
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "Audit/AuditPhysicalInventoryWWF.aspx';", true);
             }

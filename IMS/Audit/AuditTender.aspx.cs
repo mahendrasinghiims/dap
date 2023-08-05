@@ -413,7 +413,7 @@ namespace IMS.Audit
                     salesDocVoucherModel.TotalLotteryPayout = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.LotteryPayout);
                     salesDocVoucherModel.TotalSafeDrop = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.SafeDrop);
                     int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Tender);
-                    UpdateSalesStatus();
+                    //UpdateSalesStatus();
                     tran.Commit(); contran.Close();
                     lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
                 }

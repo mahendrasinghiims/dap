@@ -978,16 +978,16 @@ namespace IMS.Audit
             {
                 UpdateCashPayOut();
               
-                sql = "update tbl_EODCashOut set IsReturn=0,InitiateComment='" + txtInit.Text + "', Status=4 where  EODCashPayoutID=" + _CashPayoutId;
-                cmd = new SqlCommand(sql, contran);
-                cmd.Transaction = tran;
-                cmd.ExecuteNonQuery();
-                InsertConversation(1, "CRP", Session["EID"].ToString()); //Update by initiator
-                tran.Commit();
-                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
-                btnApproved.Visible = false;
-                //btnReturn.Visible = false;
-                btnForwardToManagement.Visible = false;
+                //sql = "update tbl_EODCashOut set IsReturn=0,InitiateComment='" + txtInit.Text + "', Status=4 where  EODCashPayoutID=" + _CashPayoutId;
+                //cmd = new SqlCommand(sql, contran);
+                //cmd.Transaction = tran;
+                //cmd.ExecuteNonQuery();
+                //InsertConversation(1, "CRP", Session["EID"].ToString()); //Update by initiator
+                //tran.Commit();
+                //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
+                //btnApproved.Visible = false;
+                ////btnReturn.Visible = false;
+                //btnForwardToManagement.Visible = false;
             }
             catch (Exception ex)
             {
