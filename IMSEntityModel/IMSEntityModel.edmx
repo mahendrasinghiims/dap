@@ -354,6 +354,13 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.FormulaMaster' does not have 
           <Property Name="FormName" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6013: The table/view 'RetailERPDb_Park.dbo.M_SalaryInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="M_SalaryInfo">
+          <Property Name="ID" Type="int" />
+          <Property Name="SalaryType" Type="varchar" MaxLength="50" />
+          <Property Name="SalaryDay" Type="int" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.MasterControl' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="MasterControl">
           <Key>
@@ -569,6 +576,22 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.ROLE_PRIVILEGE' does not have
           <Property Name="AccountGroupTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="IsDeleted" Type="bit" Nullable="false" />
         </EntityType>
+        <EntityType Name="Tbl_ApprovalFlow">
+          <Key>
+            <PropertyRef Name="ApprovalFlowID" />
+          </Key>
+          <Property Name="ApprovalFlowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ForwardedBy" Type="varchar" MaxLength="50" />
+          <Property Name="ForwardedTo" Type="varchar" MaxLength="50" />
+          <Property Name="FlowType" Type="varchar" MaxLength="50" />
+          <Property Name="ItemCategory" Type="varchar" MaxLength="50" />
+          <Property Name="AuditStatus" Type="int" />
+          <Property Name="AuditType" Type="varchar" MaxLength="50" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="Approver" Type="bit" />
+          <Property Name="SiteId" Type="varchar" MaxLength="50" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_Attendance' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="tbl_Attendance">
@@ -701,6 +724,40 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_BankMaster' does not have
           <Property Name="ItemName" Type="nvarchar" MaxLength="150" Nullable="false" />
           <Property Name="CardActivationID" Type="decimal" Precision="20" Scale="0" Nullable="false" />
           <Property Name="SoldAmount" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_CarWash">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemSalePos" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GSTCollected" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalSalePos" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalPos" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TapWashPayment" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CanadianCash" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Diff" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AutomativeProdOther" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GSTOnAutomative" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TapWash" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="OneMinCarWash" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GSTOnOneMinCarWash" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Total" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SaleDiff" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DummyCoinSold" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CarWashMoneyCoins" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DummyCoins" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalCoins" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CashDiff" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Date" Type="datetime" />
+          <Property Name="SiteCode" Type="varchar" MaxLength="50" />
+          <Property Name="AccupumpTapWash" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AccupumpCashIncomeIncludeDummy" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DiffCashAccuVSActual" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CarwasRentPDI" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CarwashRentCalculation" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CarwashDiffLast" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalCarWashSale" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="tbl_Category">
           <Key>
@@ -940,6 +997,76 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_CrCardPay' does not have 
           <Property Name="OverShort" Type="numeric" Precision="10" Scale="3" />
           <Property Name="CompId" Type="varchar" MaxLength="20" />
           <Property Name="SiteId" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="tbl_CStorPark">
+          <Key>
+            <PropertyRef Name="CStoreIDPark" />
+          </Key>
+          <Property Name="CStoreIDPark" Type="decimal" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SNo" Type="numeric" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CompId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SiteId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SaleDocId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SaleDocDate" Type="datetime" Nullable="false" />
+          <Property Name="CStoreSaleWithGst" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="CigarettesSale" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="TobaccoCigars" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="OnlineLottoSale" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="LottoScratch" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="BtleDepositSkipUberDoordash" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="SkipUberDoordeshSale" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="TotalonlineSale" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="PhoneCardsGiftCards" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="MiscChargesDep" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="TotalCStoreSaleGiftCard" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="GSTCollected" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="PSTCollected" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="TotalNonCashFuelSalesfromPDI" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="DiffPDICStoreSale" Type="numeric" Precision="12" Scale="3" />
+          <Property Name="TotalFuelVolume" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="TotalFuelSale" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="TotalNonCashTransaction" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="GiftCardSale" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="RentableSaleGMRent" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="CigaretteSale" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="CarWashRent" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="TotalGstPaidOnRentableSales" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="SkipRent" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="SkipRentGST" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="UberEatsRent" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="UberEatsGst" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="DoordashRent" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="DoordashRentGst" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="SkipUberDoordashAdjustments" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="FuelCommission" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="GstReceivedOnFuelCommission" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="SkipCstoreSaleandGstRefund" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="DoordashCstoreSaleandGstRefund" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="UberCstoreSaleandGstRefund" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="OtherCharges" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="OtherCredits" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="TotalSettlementfromPDI" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="EFTNotification" Type="numeric" Precision="18" Scale="3" />
+          <Property Name="InitiateBy" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="InitiateDate" Type="datetime" />
+          <Property Name="InitiateComment" Type="text" />
+          <Property Name="App1" Type="varchar" MaxLength="50" />
+          <Property Name="App1Date" Type="datetime" />
+          <Property Name="App1Comment" Type="text" />
+          <Property Name="App2" Type="varchar" MaxLength="50" />
+          <Property Name="App2Date" Type="datetime" />
+          <Property Name="App2Comment" Type="text" />
+          <Property Name="App3" Type="varchar" MaxLength="50" />
+          <Property Name="App3Date" Type="datetime" />
+          <Property Name="App3Comment" Type="text" />
+          <Property Name="App4" Type="varchar" MaxLength="50" />
+          <Property Name="App4Date" Type="datetime" />
+          <Property Name="App4Comment" Type="text" />
+          <Property Name="App5" Type="varchar" MaxLength="50" />
+          <Property Name="App5Date" Type="datetime" />
+          <Property Name="App5Comment" Type="text" />
+          <Property Name="PrintComment" Type="text" />
+          <Property Name="Status" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Tbl_DEOEntryDate">
           <Key>
@@ -5202,10 +5329,12 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <EntitySet Name="Tbl_AccountGroup" EntityType="Self.Tbl_AccountGroup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_AccountGroupBackUp" EntityType="Self.Tbl_AccountGroupBackUp" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_AccountGroupType" EntityType="Self.Tbl_AccountGroupType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tbl_ApprovalFlow" EntityType="Self.Tbl_ApprovalFlow" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_AuditFlow" EntityType="Self.Tbl_AuditFlow" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Bank" EntityType="Self.tbl_Bank" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Brand" EntityType="Self.tbl_Brand" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_CardSaleDocVoucherDetail" EntityType="Self.Tbl_CardSaleDocVoucherDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_CarWash" EntityType="Self.tbl_CarWash" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Category" EntityType="Self.tbl_Category" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_City" EntityType="Self.tbl_City" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_CompanyExtraProvincialDetails" EntityType="Self.tbl_CompanyExtraProvincialDetails" Schema="dbo" store:Type="Tables" />
@@ -5213,6 +5342,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <EntitySet Name="Tbl_Conversation" EntityType="Self.Tbl_Conversation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Country" EntityType="Self.tbl_Country" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_CStore" EntityType="Self.tbl_CStore" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_CStorPark" EntityType="Self.tbl_CStorPark" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_DEOEntryDate" EntityType="Self.Tbl_DEOEntryDate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Department" EntityType="Self.tbl_Department" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Designation" EntityType="Self.tbl_Designation" Schema="dbo" store:Type="Tables" />
@@ -7852,6 +7982,9 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <End Role="tbl_SubCategory" EntitySet="tbl_SubCategory" />
             <End Role="tbl_SubSubCategory" EntitySet="tbl_SubSubCategory" />
           </AssociationSet>
+          <EntitySet Name="Tbl_ApprovalFlow" EntityType="RetailERPModel.Tbl_ApprovalFlow" />
+          <EntitySet Name="tbl_CarWash" EntityType="RetailERPModel.tbl_CarWash" />
+          <EntitySet Name="tbl_CStorPark" EntityType="RetailERPModel.tbl_CStorPark" />
           </EntityContainer>
         <ComplexType Name="spGetUOMName_Result">
           <Property Type="Decimal" Name="CompoundValue" Nullable="true" Precision="18" Scale="2" />
@@ -13117,6 +13250,126 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="Tbl_ApprovalFlow">
+          <Key>
+            <PropertyRef Name="ApprovalFlowID" />
+          </Key>
+          <Property Name="ApprovalFlowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ForwardedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ForwardedTo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FlowType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ItemCategory" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AuditStatus" Type="Int32" />
+          <Property Name="AuditType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="Approver" Type="Boolean" />
+          <Property Name="SiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="tbl_CarWash">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemSalePos" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GSTCollected" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalSalePos" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalPos" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TapWashPayment" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CanadianCash" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Diff" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AutomativeProdOther" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GSTOnAutomative" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TapWash" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OneMinCarWash" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GSTOnOneMinCarWash" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Total" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SaleDiff" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DummyCoinSold" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CarWashMoneyCoins" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DummyCoins" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalCoins" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CashDiff" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+          <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AccupumpTapWash" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AccupumpCashIncomeIncludeDummy" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DiffCashAccuVSActual" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CarwasRentPDI" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CarwashRentCalculation" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CarwashDiffLast" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalCarWashSale" Type="Decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="tbl_CStorPark">
+          <Key>
+            <PropertyRef Name="CStoreIDPark" />
+          </Key>
+          <Property Name="CStoreIDPark" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SNo" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
+          <Property Name="CompId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SiteId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SaleDocId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SaleDocDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CStoreSaleWithGst" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="CigarettesSale" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="TobaccoCigars" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="OnlineLottoSale" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="LottoScratch" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="BtleDepositSkipUberDoordash" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="SkipUberDoordeshSale" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="TotalonlineSale" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="PhoneCardsGiftCards" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="MiscChargesDep" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="TotalCStoreSaleGiftCard" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="GSTCollected" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="PSTCollected" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="TotalNonCashFuelSalesfromPDI" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="DiffPDICStoreSale" Type="Decimal" Precision="12" Scale="3" />
+          <Property Name="TotalFuelVolume" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="TotalFuelSale" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="TotalNonCashTransaction" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="GiftCardSale" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="RentableSaleGMRent" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="CigaretteSale" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="CarWashRent" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="TotalGstPaidOnRentableSales" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="SkipRent" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="SkipRentGST" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="UberEatsRent" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="UberEatsGst" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="DoordashRent" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="DoordashRentGst" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="SkipUberDoordashAdjustments" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="FuelCommission" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="GstReceivedOnFuelCommission" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="SkipCstoreSaleandGstRefund" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="DoordashCstoreSaleandGstRefund" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="UberCstoreSaleandGstRefund" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="OtherCharges" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="OtherCredits" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="TotalSettlementfromPDI" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="EFTNotification" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="InitiateBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InitiateDate" Type="DateTime" Precision="3" />
+          <Property Name="InitiateComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App1Date" Type="DateTime" Precision="3" />
+          <Property Name="App1Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App2Date" Type="DateTime" Precision="3" />
+          <Property Name="App2Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App3Date" Type="DateTime" Precision="3" />
+          <Property Name="App3Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App4Date" Type="DateTime" Precision="3" />
+          <Property Name="App4Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App5Date" Type="DateTime" Precision="3" />
+          <Property Name="App5Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PrintComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -17768,6 +18021,129 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
                 <ScalarProperty Name="Bronze" ColumnName="Bronze" />
                 <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
                 <ScalarProperty Name="SaleDocId" ColumnName="SaleDocId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tbl_ApprovalFlow">
+            <EntityTypeMapping TypeName="RetailERPModel.Tbl_ApprovalFlow">
+              <MappingFragment StoreEntitySet="Tbl_ApprovalFlow">
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+                <ScalarProperty Name="Approver" ColumnName="Approver" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="AuditType" ColumnName="AuditType" />
+                <ScalarProperty Name="AuditStatus" ColumnName="AuditStatus" />
+                <ScalarProperty Name="ItemCategory" ColumnName="ItemCategory" />
+                <ScalarProperty Name="FlowType" ColumnName="FlowType" />
+                <ScalarProperty Name="ForwardedTo" ColumnName="ForwardedTo" />
+                <ScalarProperty Name="ForwardedBy" ColumnName="ForwardedBy" />
+                <ScalarProperty Name="ApprovalFlowID" ColumnName="ApprovalFlowID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_CarWash">
+            <EntityTypeMapping TypeName="RetailERPModel.tbl_CarWash">
+              <MappingFragment StoreEntitySet="tbl_CarWash">
+                <ScalarProperty Name="TotalCarWashSale" ColumnName="TotalCarWashSale" />
+                <ScalarProperty Name="CarwashDiffLast" ColumnName="CarwashDiffLast" />
+                <ScalarProperty Name="CarwashRentCalculation" ColumnName="CarwashRentCalculation" />
+                <ScalarProperty Name="CarwasRentPDI" ColumnName="CarwasRentPDI" />
+                <ScalarProperty Name="DiffCashAccuVSActual" ColumnName="DiffCashAccuVSActual" />
+                <ScalarProperty Name="AccupumpCashIncomeIncludeDummy" ColumnName="AccupumpCashIncomeIncludeDummy" />
+                <ScalarProperty Name="AccupumpTapWash" ColumnName="AccupumpTapWash" />
+                <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="CashDiff" ColumnName="CashDiff" />
+                <ScalarProperty Name="TotalCoins" ColumnName="TotalCoins" />
+                <ScalarProperty Name="DummyCoins" ColumnName="DummyCoins" />
+                <ScalarProperty Name="CarWashMoneyCoins" ColumnName="CarWashMoneyCoins" />
+                <ScalarProperty Name="DummyCoinSold" ColumnName="DummyCoinSold" />
+                <ScalarProperty Name="SaleDiff" ColumnName="SaleDiff" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="GSTOnOneMinCarWash" ColumnName="GSTOnOneMinCarWash" />
+                <ScalarProperty Name="OneMinCarWash" ColumnName="OneMinCarWash" />
+                <ScalarProperty Name="TapWash" ColumnName="TapWash" />
+                <ScalarProperty Name="GSTOnAutomative" ColumnName="GSTOnAutomative" />
+                <ScalarProperty Name="AutomativeProdOther" ColumnName="AutomativeProdOther" />
+                <ScalarProperty Name="Diff" ColumnName="Diff" />
+                <ScalarProperty Name="CanadianCash" ColumnName="CanadianCash" />
+                <ScalarProperty Name="TapWashPayment" ColumnName="TapWashPayment" />
+                <ScalarProperty Name="TotalPos" ColumnName="TotalPos" />
+                <ScalarProperty Name="TotalSalePos" ColumnName="TotalSalePos" />
+                <ScalarProperty Name="GSTCollected" ColumnName="GSTCollected" />
+                <ScalarProperty Name="ItemSalePos" ColumnName="ItemSalePos" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_CStorPark">
+            <EntityTypeMapping TypeName="RetailERPModel.tbl_CStorPark">
+              <MappingFragment StoreEntitySet="tbl_CStorPark">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PrintComment" ColumnName="PrintComment" />
+                <ScalarProperty Name="App5Comment" ColumnName="App5Comment" />
+                <ScalarProperty Name="App5Date" ColumnName="App5Date" />
+                <ScalarProperty Name="App5" ColumnName="App5" />
+                <ScalarProperty Name="App4Comment" ColumnName="App4Comment" />
+                <ScalarProperty Name="App4Date" ColumnName="App4Date" />
+                <ScalarProperty Name="App4" ColumnName="App4" />
+                <ScalarProperty Name="App3Comment" ColumnName="App3Comment" />
+                <ScalarProperty Name="App3Date" ColumnName="App3Date" />
+                <ScalarProperty Name="App3" ColumnName="App3" />
+                <ScalarProperty Name="App2Comment" ColumnName="App2Comment" />
+                <ScalarProperty Name="App2Date" ColumnName="App2Date" />
+                <ScalarProperty Name="App2" ColumnName="App2" />
+                <ScalarProperty Name="App1Comment" ColumnName="App1Comment" />
+                <ScalarProperty Name="App1Date" ColumnName="App1Date" />
+                <ScalarProperty Name="App1" ColumnName="App1" />
+                <ScalarProperty Name="InitiateComment" ColumnName="InitiateComment" />
+                <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
+                <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+                <ScalarProperty Name="EFTNotification" ColumnName="EFTNotification" />
+                <ScalarProperty Name="TotalSettlementfromPDI" ColumnName="TotalSettlementfromPDI" />
+                <ScalarProperty Name="OtherCredits" ColumnName="OtherCredits" />
+                <ScalarProperty Name="OtherCharges" ColumnName="OtherCharges" />
+                <ScalarProperty Name="UberCstoreSaleandGstRefund" ColumnName="UberCstoreSaleandGstRefund" />
+                <ScalarProperty Name="DoordashCstoreSaleandGstRefund" ColumnName="DoordashCstoreSaleandGstRefund" />
+                <ScalarProperty Name="SkipCstoreSaleandGstRefund" ColumnName="SkipCstoreSaleandGstRefund" />
+                <ScalarProperty Name="GstReceivedOnFuelCommission" ColumnName="GstReceivedOnFuelCommission" />
+                <ScalarProperty Name="FuelCommission" ColumnName="FuelCommission" />
+                <ScalarProperty Name="SkipUberDoordashAdjustments" ColumnName="SkipUberDoordashAdjustments" />
+                <ScalarProperty Name="DoordashRentGst" ColumnName="DoordashRentGst" />
+                <ScalarProperty Name="DoordashRent" ColumnName="DoordashRent" />
+                <ScalarProperty Name="UberEatsGst" ColumnName="UberEatsGst" />
+                <ScalarProperty Name="UberEatsRent" ColumnName="UberEatsRent" />
+                <ScalarProperty Name="SkipRentGST" ColumnName="SkipRentGST" />
+                <ScalarProperty Name="SkipRent" ColumnName="SkipRent" />
+                <ScalarProperty Name="TotalGstPaidOnRentableSales" ColumnName="TotalGstPaidOnRentableSales" />
+                <ScalarProperty Name="CarWashRent" ColumnName="CarWashRent" />
+                <ScalarProperty Name="CigaretteSale" ColumnName="CigaretteSale" />
+                <ScalarProperty Name="RentableSaleGMRent" ColumnName="RentableSaleGMRent" />
+                <ScalarProperty Name="GiftCardSale" ColumnName="GiftCardSale" />
+                <ScalarProperty Name="TotalNonCashTransaction" ColumnName="TotalNonCashTransaction" />
+                <ScalarProperty Name="TotalFuelSale" ColumnName="TotalFuelSale" />
+                <ScalarProperty Name="TotalFuelVolume" ColumnName="TotalFuelVolume" />
+                <ScalarProperty Name="DiffPDICStoreSale" ColumnName="DiffPDICStoreSale" />
+                <ScalarProperty Name="TotalNonCashFuelSalesfromPDI" ColumnName="TotalNonCashFuelSalesfromPDI" />
+                <ScalarProperty Name="PSTCollected" ColumnName="PSTCollected" />
+                <ScalarProperty Name="GSTCollected" ColumnName="GSTCollected" />
+                <ScalarProperty Name="TotalCStoreSaleGiftCard" ColumnName="TotalCStoreSaleGiftCard" />
+                <ScalarProperty Name="MiscChargesDep" ColumnName="MiscChargesDep" />
+                <ScalarProperty Name="PhoneCardsGiftCards" ColumnName="PhoneCardsGiftCards" />
+                <ScalarProperty Name="TotalonlineSale" ColumnName="TotalonlineSale" />
+                <ScalarProperty Name="SkipUberDoordeshSale" ColumnName="SkipUberDoordeshSale" />
+                <ScalarProperty Name="BtleDepositSkipUberDoordash" ColumnName="BtleDepositSkipUberDoordash" />
+                <ScalarProperty Name="LottoScratch" ColumnName="LottoScratch" />
+                <ScalarProperty Name="OnlineLottoSale" ColumnName="OnlineLottoSale" />
+                <ScalarProperty Name="TobaccoCigars" ColumnName="TobaccoCigars" />
+                <ScalarProperty Name="CigarettesSale" ColumnName="CigarettesSale" />
+                <ScalarProperty Name="CStoreSaleWithGst" ColumnName="CStoreSaleWithGst" />
+                <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+                <ScalarProperty Name="SaleDocId" ColumnName="SaleDocId" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="SNo" ColumnName="SNo" />
+                <ScalarProperty Name="CStoreIDPark" ColumnName="CStoreIDPark" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

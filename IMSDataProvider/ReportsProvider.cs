@@ -495,31 +495,121 @@ namespace IMSDataProvider
                                     })
                                     .ToList();
                 }
-
-                //using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
-                //{
-                //    var Month = Convert.ToDateTime(DateTime.Now).Month;
-                //    List<CStoreReportModel> lstCStoreReportModel = new List<CStoreReportModel>();
-                //    var result = db.TenderDetails.Select(cc => new
-                //    {
-                //        Date = cc.SaleDocDate,
-                //        Total = cc.Total,
-                //        GSTCollected = cc.GSTCollected
-                //    }).ToList();
-                //    lstCStoreReportModel = result.AsEnumerable().Where(e =>
-                //    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
-                //    ).Select(x => new CarWashModel()
-                //    {
-                //        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
-                //        TotalCarWashSale = Convert.ToString(x.Total),
-                //        GSTCollected = Convert.ToString(x.GSTCollected)
-                //    }).ToList();
-                //    return lstCStoreReportModel;
-                //}
-
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CStoreReportModel>(); }
+        }
+        #endregion
+        public List<TenderDetailParkModel> GetFuelReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+
+        {
+            try
+            {
+
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode).AsEnumerable()
+                                    .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                    (fromDate == null || cc.SaleDocDate >= fromDate))
+                                    .Select(cc => new TenderDetailParkModel()
+                                    {
+                                        StrSessionDate = cc.StrSessionDate,
+                                        TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                                        TotalVolume = cc.TotalFuelVolume ?? 0M,
+                                        FuelCommission = cc.FuelCommission ?? 0M,
+                                        GSTFuelCommision = cc.GstReceivedOnFuelCommission ?? 0M,
+
+                                        TotalNonCashTransaction = cc.TotalNonCashTransaction ?? 0M,
+                                        GiftCardSale = cc.GiftCardSale ?? 0M,
+                                        RentableSaleGMRent = cc.RentableSaleGMRent ?? 0M,
+                                        CigaretteSale = cc.CigaretteSale ?? 0M,
+                                        CarWashRent = cc.CarWashRent ?? 0M,
+                                        TotalGstPaidOnRentableSales = cc.TotalGstPaidOnRentableSales ?? 0M,
+                                        SkipRent = cc.SkipRent ?? 0M,
+                                        SkipRentGST = cc.SkipRentGST ?? 0M,
+                                        UberEatsRent = cc.UberEatsRent ?? 0M,
+                                        UberEatsGst = cc.UberEatsGst ?? 0M,
+                                        DoordashRent = cc.DoordashRent ?? 0M,
+                                        DoordashRentGst = cc.DoordashRentGst ?? 0M,
+                                        SkipUberDoordashAdjustments = cc.SkipUberDoordashAdjustments ?? 0M,
+                                        SkipCstoreSaleandGstRefund = cc.SkipCstoreSaleandGstRefund ?? 0M,
+                                        DoordashCstoreSaleandGstRefund = cc.DoordashCstoreSaleandGstRefund ?? 0M,
+                                        UberCstoreSaleandGstRefund = cc.UberCstoreSaleandGstRefund ?? 0M,
+                                        OtherCharges = cc.OtherCharges ?? 0M,
+                                        OtherCredits = cc.OtherCredits ?? 0M,
+                                        TotalSettlementfromPDI = cc.TotalSettlementfromPDI ?? 0M,
+                                        EFTNotification = cc.EFTNotification ?? 0M,
+                                        FuelSale = cc.FuelSale ?? 0M,
+                                        TotalPOS = cc.TotalPOS ?? 0M,
+                                        TotalFuelVolumeLiters = cc.TotalFuelVolumeLiters ?? 0M,
+                                        JournieFuelMerchReimbursement = cc.JournieFuelMerchReimbursement ?? 0M,
+                                        DifferencePOS = cc.DifferencePOS ?? 0M,
+                                        TotalDailyRent = cc.TotalDailyRent ?? 0M,
+                                        TotalDailyCharges = cc.TotalDailyCharges ?? 0M,
+                                        TotalDailyCredits = cc.TotalDailyCredits ?? 0M,
+                                        Settlements = cc.Settlements ?? 0M,
+                                        DifferenceSettlements = cc.DifferenceSettlements ?? 0M,
+                                        DifferenceEFTNotifications = cc.DifferenceEFTNotifications ?? 0M,
+                                        GrandTotalGSTPaid = cc.GrandTotalGSTPaid ?? 0M
+                                    })
+                                    .ToList();
+                }
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
+        }
+
+        #region [Get CashSettlement Report]
+        /// <summary>
+        /// Get CashSettlement Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<CashPayoutModel> GetCashSettlementReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode).AsEnumerable()
+                                    .Where(cc => (toDate == null || cc.TransactionDocDate <= toDate) &&
+                                    (fromDate == null || cc.TransactionDocDate >= fromDate))
+                                    .Select(cc => new CashPayoutModel()
+                                    {
+                                        StrTransactionDocDate=cc.TransactionDocDate.ToString("yyyy-MM-dd"),
+                                        PaymentBy = cc.PaymentBy,
+                                        CashRecieved = cc.CashRecieved,
+                                        AvailableCashToDepositInBank = cc.AvailableCashToDepositInBank ?? 0M,
+                                        ActualBankDeposit = cc.ActualBankDeposit ?? 0M,
+                                        CashPayOutFromTill = cc.CashPayOutFromTill ?? 0M,
+                                        CashPayoutFromDrawer = cc.CashPayoutFromDrawer ?? 0M,
+                                        CashLottoPayOutFromTill = cc.CashLottoPayOutFromTill ?? 0M,
+                                        TotalPayout = cc.TotalPayout ?? 0M,
+                                        CashPaidToStorePurchase = cc.CashPaidToStorePurchase ?? 0M,
+                                        CashPaidToEmployee = cc.CashPaidToEmployee ?? 0M,
+                                        CashPaidToManagement = cc.CashPaidToManagement ?? 0M,
+                                        CashShortAddedChange = cc.CashShortAddedChange ?? 0M,
+                                        TotalInternalCashPaid = cc.TotalInternalCashPaid ?? 0M,
+                                        CashPaidToEmmployeeName = cc.CashPaidToEmmployeeName,
+                                        CashPaidToManagementName = cc.CashPaidToManagementName,
+                                        GiftCertificateUSDollar = cc.GiftCertificateUSDollar ?? 0M,
+                                        GrandTotalCashPaid = cc.GrandTotalCashPaid ?? 0M,
+                                        ToSafeDrop = cc.ToSafeDrop ?? 0M,
+                                        CashInHand = cc.CashInHand ?? 0M,
+                                        Difference = cc.Difference ?? 0M,
+                                        CashOnHand = cc.CashOnHand ?? 0M,
+                                        CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
+                                        CarWash = cc.CarWash ?? 0M
+                                    })
+                                    .ToList();
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CashPayoutModel>(); }
         }
         #endregion
     }

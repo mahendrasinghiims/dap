@@ -20,7 +20,21 @@ namespace IMS.EOD
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+            {
+                DisableEnable();
+            }
+        }
+        private void DisableEnable()
+        {
+            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + Session["DEODt"].ToString() + "','" + Session["SId"].ToString() + "'");
+            if (dtCon.Rows[0][0].ToString() != "0")
+            {
+                if (Session["mRoleID"].ToString() != "8")
+                {
+                    form.Style["pointer-events"] = "none";
+                }
+            }
         }
         [WebMethod]
         public static string SaveRecord(CarsWashModel model)

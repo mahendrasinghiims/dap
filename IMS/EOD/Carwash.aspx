@@ -27,7 +27,7 @@
 
                     <div class="box-body">
                         <div class="container">
-                            <div class="row">
+                            <div class="row" id="form" runat="server">
                                 <div class="col-md-6" style="padding: 0%">
                                     <div class="panel panel-default">
                                         <div class="panel-heading text-center">
@@ -37,7 +37,7 @@
                                             <div class="form-group row">
                                                 <label class="col-sm-3 col-form-label">Date</label>
                                                 <div class="col-sm-9">
-                                                    <input type="text" onchange="getRecord()" id="txtDate" class="form-control form-control-sm" />
+                                                    <input type="text" onchange="getRecord()" id="txtDate"  class="form-control form-control-sm" />
                                                 </div>
                                             </div>
                                             <div class="form-group row">

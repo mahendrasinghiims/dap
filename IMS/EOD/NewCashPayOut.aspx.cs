@@ -98,7 +98,7 @@ namespace IMS.EOD
                     {
                         gvbind();
                         BindblankInvoiceGrid();
-                        if (Session["EODDt"].ToString() != "")
+                        if (Session["EODDt"]!=null)
                         {
                             txtDate.Text = Session["EODDt"].ToString();// DateTime.Now.ToString("dd-MMM-yyyy"); txtActualBankDeposite
                             txtDocDate.Text = Session["EODDt"].ToString();

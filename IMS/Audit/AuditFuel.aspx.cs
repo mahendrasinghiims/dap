@@ -99,7 +99,7 @@ namespace IMS.Audit
         #endregion
         private void fillForwardTo()
         {
-            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','"+ Session["SId"].ToString()+"'");
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
             if (dt.Rows.Count > 0)
             {
 
@@ -152,7 +152,7 @@ namespace IMS.Audit
         {
             SalesDocVoucherModel salesDocVoucherModel = new SalesDocVoucherModel();
             salesDocVoucherModel.SalesDocId = Pk_SalesDocId;
-            if (!string.IsNullOrWhiteSpace(txtInit.Text))
+            if (!string.IsNullOrWhiteSpace(txtInit.Text) && ddlForwardTo.SelectedIndex > 0)
             {
                 sql = "";
                 sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Fuel Sale' and [FromAmount]>='0' and [TOAmount] >='500000' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";

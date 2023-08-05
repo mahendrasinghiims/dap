@@ -386,12 +386,7 @@ namespace IMS.Audit
                 salesDocVoucherModel.TotalPayout = totalPayout;
                 salesDocVoucherModel.ShiftDiffSold = shiftDiffSold;
                 salesDocVoucherModel.ShiftDiffPayout = shiftDiffPayout;
-
-                //sql = "";
-                //sql = "INSERT INTO tbl_EODMilk([SaleDocId],[SaleDocDate],[SaleType],[InitiateBy],[InitiateDate],[InitiateComment],[App1],[App2],[App3],[App4],[App5],[App1Comment],[CompId],[SiteId]) VALUES('" + txtDocNo.Text + "','" + txtDate.Text.Trim() + "','Milk','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss") + "','','" + arr[0].ToString() + "','" + arr[1].ToString() + "','" + arr[2].ToString() + "','" + arr[3].ToString() + "','" + arr[4].ToString() + "','" + txtApp1.Text.Trim().Replace("'", "''") + "','" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "')";
-                //cmd = new SqlCommand(sql, contran);
-                //cmd.Transaction = tran;
-                //cmd.ExecuteNonQuery();
+                
                 foreach (GridViewRow rw in gvTLotto.Rows)
                 {
                     decimal pk_ItemId = 0;
@@ -412,14 +407,7 @@ namespace IMS.Audit
                     if (lblSoldAmt.Text.Trim() == "") lblSoldAmt.Text = "0";
                     if (lblNetSale.Text.Trim() == "") lblNetSale.Text = "0";
                     if (txtSoldQty.Text.Trim() == "") txtSoldQty.Text = "0";
-                    //if (txtRedn.Text.Trim() == "") txtRedn.Text = "0";
-                    //if (txtRefunds.Text.Trim() == "") txtRefunds.Text = "0";
-                    //sql = "";
-                    //sql = "INSERT INTO tbl_EODMilkdetail([SaleDocId],[SaleDocDate],[SaleType],[SaleItem],[AvgPrice],[PackSize],[SoldQty],[ItemRedn],[Refund],[NetSale],[CompId],[SiteId]) VALUES('" + txtDocNo.Text + "','" + txtDate.Text.Trim() + "','Milk','" + lblItem.Text.Replace("'", "''") + "','" + lblSellPrice.Text + "','" + lblPackSize.Text + "','" + txtSoldQty.Text + "','" + txtRedn.Text.Trim() + "','" + txtRefunds.Text.Trim() + "','" + lblNetSale.Text + "','" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "')";
-                    //cmd = new SqlCommand(sql, contran);
-                    //cmd.Transaction = tran;
-                    //cmd.ExecuteNonQuery();
-
+                    
                     decimal soldAmount = 0, soldQty = 0, salePrice = 0;
                     decimal.TryParse(lblSellPrice.Text, out salePrice);
                     decimal.TryParse(txtSoldQty.Text, out soldQty);
@@ -447,9 +435,7 @@ namespace IMS.Audit
                     cmd.Transaction = tran;
                     cmd.ExecuteNonQuery();
                 }
-                //if (_RoleId == "1")
-                //    salesDocVoucherModel.Status = 1;
-                //salesDocVoucherModel.Status = 0;
+                
                 /**************************** Saving To New Sales Doc Table ****************************************/
                 /*****************************************************************************************************/
                 salesDocVoucherModel.StrSaleDocDate = txtDate.Text;
