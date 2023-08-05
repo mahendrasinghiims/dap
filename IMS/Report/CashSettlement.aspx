@@ -7,10 +7,16 @@
 
     <script type="text/javascript">
         $(function () {
-            $("#fm_Datepicker").datepicker();
-        });
-        $(function () {
-            $("#to_Datepicker").datepicker();
+            //Initialize Select2 Elements
+            $(".select2").select2();
+            $('#fm_Datepicker').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
+            $('#to_Datepicker').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
         });
     </script>
     <style type="text/css">
@@ -76,13 +82,13 @@
                                     <div class="row mb-3 col-sm-3">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control form-control-sm" id="fm_Datepicker" />
+                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-3">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control form-control-sm" id="to_Datepicker" />
+                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
 
@@ -231,7 +237,6 @@
     </div>
     <script type="text/javascript">
         var GlbReport = {
-            PaymentBy: 0,
             CashRecieved: 0,
             AvailableCashToDepositInBank: 0,
             ActualBankDeposit: 0,
@@ -244,8 +249,6 @@
             CashPaidToManagement: 0,
             CashShortAddedChange: 0,
             TotalInternalCashPaid: 0,
-            CashPaidToEmmployeeName: 0,
-            CashPaidToManagementName: 0,
             GiftCertificateUSDollar: 0,
             GrandTotalCashPaid: 0,
             ToSafeDrop: 0,
@@ -258,8 +261,6 @@
 
         var sessionSiteCode = '<%= Session["SId"] %>';
         $(document).ready(function () {
-            bindMonths();
-            bindTable();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = (new Date()).getFullYear();
@@ -270,6 +271,9 @@
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
             });
+
+            bindMonths();
+            bindTable();
         });
         function formatDate(date) {
             var year = date.getFullYear();
@@ -278,6 +282,7 @@
             return `${year}-${month}-${day}`;
         }
         function bindTable() {
+            reset();
             var month = $("#ddlMonth").val();
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
@@ -399,81 +404,47 @@
         }
 
         function reset() {
-            $("#lbl_TotalVolume").text("");
-            $("#lbl_TotalFuelSale").text("");
-            $("#lbl_TotalNonCashTransaction").text("");
-            $("#lbl_GiftCardSale").text("");
-            $("#lbl_RentableSaleGMRent").text("");
-            $("#lbl_CigaretteSale").text("");
-            $("#lbl_CarWashRent").text("");
-            $("#lbl_TotalGstPaidOnRentableSales").text("");
-            $("#lbl_SkipRent").text("");
-            $("#lbl_SkipRentGST").text("");
-            $("#lbl_UberEatsRent").text("");
-            $("#lbl_UberEatsGst").text("");
-            $("#lbl_DoordashRent").text("");
-            $("#lbl_DoordashRentGst").text("");
-            $("#lbl_SkipUberDoordashAdjustments").text("");
-            $("#lbl_FuelCommission").text("");
-            $("#lbl_GSTFuelCommision").text("");
-            $("#lbl_SkipCstoreSaleandGstRefund").text("");
-            $("#lbl_DoordashCstoreSaleandGstRefund").text("");
-            $("#lbl_UberCstoreSaleandGstRefund").text("");
-            $("#lbl_OtherCharges").text("");
-            $("#lbl_OtherCredits").text("");
-            $("#lbl_TotalSettlementfromPDI").text("");
-            $("#lbl_EFTNotification").text("");
-            $("#lbl_FuelSale").text("");
-            $("#lbl_TotalPOS").text("");
-            $("#lbl_TotalFuelVolumeLiters").text("");
-            $("#lbl_JournieFuelMerchReimbursement").text("");
-            $("#lbl_DifferencePOS").text("");
-            $("#lbl_TotalDailyRent").text("");
-            $("#lbl_TotalDailyCharges").text("");
-            $("#lbl_TotalDailyCredits").text("");
-            $("#lbl_Settlements").text("");
-            $("#lbl_DifferenceSettlements").text("");
-            $("#lbl_DifferenceEFTNotifications").text("");
-            $("#lbl_GrandTotalGSTPaid").text("");
+            $("#lbl_CashRecieved").text("");
+            $("#lbl_AvailableCashToDepositInBank").text("");
+            $("#lbl_ActualBankDeposit").text("");
+            $("#lbl_CashPayOutFromTill").text("");
+            $("#lbl_CashPayoutFromDrawer").text("");
+            $("#lbl_CashLottoPayOutFromTill").text("");
+            $("#lbl_TotalPayout").text("");
+            $("#lbl_CashPaidToStorePurchase").text("");
+            $("#lbl_CashPaidToEmployee").text("");
+            $("#lbl_CashPaidToManagement").text("");
+            $("#lbl_CashShortAddedChange").text("");
+            $("#lbl_TotalInternalCashPaid").text("");
+            $("#lbl_GiftCertificateUSDollar").text("");
+            $("#lbl_GrandTotalCashPaid").text("");
+            $("#lbl_ToSafeDrop").text("");
+            $("#lbl_CashInHand").text("");
+            $("#lbl_Difference").text("");
+            $("#lbl_CashOnHand").text("");
+            $("#lbl_CashReceivedRentOther").text("");
+            $("#lbl_CarWash").text("");
             GlbReport = {
-                TotalVolume: 0,
-                TotalFuelSale: 0,
-                FuelCommission: 0,
-                GSTFuelCommision: 0,
-                TotalNonCashTransaction: 0,
-                GiftCardSale: 0,
-                RentableSaleGMRent: 0,
-                CigaretteSale: 0,
-                CarWashRent: 0,
-                TotalGstPaidOnRentableSales: 0,
-                SkipRent: 0,
-                SkipRentGST: 0,
-                UberEatsRent: 0,
-                UberEatsGst: 0,
-                DoordashRent: 0,
-                DoordashRentGst: 0,
-                SkipUberDoordashAdjustments: 0,
-                FuelCommission: 0,
-                GstReceivedOnFuelCommission: 0,
-                SkipCstoreSaleandGstRefund: 0,
-                DoordashCstoreSaleandGstRefund: 0,
-                UberCstoreSaleandGstRefund: 0,
-                OtherCharges: 0,
-                OtherCredits: 0,
-                TotalSettlementfromPDI: 0,
-                EFTNotification: 0,
-                FuelSale: 0,
-                TotalPOS: 0,
-                TotalFuelVolumeLiters: 0,
-                JournieFuelMerchReimbursement: 0,
-                DifferencePOS: 0,
-                TotalDailyRent: 0,
-                TotalDailyCharges: 0,
-                TotalDailyCredits: 0,
-                Settlements: 0,
-                DifferenceSettlements: 0,
-                DifferenceEFTNotifications: 0,
-                GrandTotalGSTPaid: 0
+                CashRecieved: 0,
+                AvailableCashToDepositInBank: 0,
+                ActualBankDeposit: 0,
+                CashPayOutFromTill: 0,
+                CashPayoutFromDrawer: 0,
+                CashLottoPayOutFromTill: 0,
+                TotalPayout: 0,
+                CashPaidToStorePurchase: 0,
+                CashPaidToEmployee: 0,
+                CashPaidToManagement: 0,
+                CashShortAddedChange: 0,
+                TotalInternalCashPaid: 0,
+                GiftCertificateUSDollar: 0,
+                GrandTotalCashPaid: 0,
+                ToSafeDrop: 0,
+                CashInHand: 0,
+                Difference: 0,
+                CashOnHand: 0,
+                CashReceivedRentOther: 0,
+                CarWash: 0
             };
         }
     </script>

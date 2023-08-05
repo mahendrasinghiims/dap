@@ -5,10 +5,16 @@
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
     <script type="text/javascript">
         $(function () {
-            $("#fm_Datepicker").datepicker();
-        });
-        $(function () {
-            $("#to_Datepicker").datepicker();
+            //Initialize Select2 Elements
+            $(".select2").select2();
+            $('#fm_Datepicker').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
+            $('#to_Datepicker').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
         });
     </script>
     <style type="text/css">
