@@ -5,16 +5,18 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-
     <script type="text/javascript">
         $(function () {
-            $("#fm_Datepicker").datepicker();
-        });
-        $(function () {
-            $("#to_Datepicker").datepicker();
+            //Initialize Select2 Elements
+            $(".select2").select2();
+            $('#fm_Datepicker').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
+            $('#to_Datepicker').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
         });
     </script>
 </asp:Content>

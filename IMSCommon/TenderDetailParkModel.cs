@@ -47,6 +47,7 @@ namespace IMSCommon
         public decimal FuelCommission { get; set; }
         public decimal GSTFuelCommision { get; set; }
         public decimal SkipCStoreSaleAndGSTRefund { get; set; }
+        public decimal SkipCstoreSaleandGstRefund { get; set; }
         public decimal TotalSettlement { get; set; }
         public decimal EFTNotification { get; set; }
         public decimal OtherCharges { get; set; }
@@ -63,6 +64,7 @@ namespace IMSCommon
         public decimal RentableSalesGMRent { get; set; }
         public decimal SkipRent { get; set; }
         public decimal SkipRentGst { get; set; }
+        public decimal SkipRentGST { get; set; }
         public decimal UberEatsRent { get; set; }
         public decimal UberEatsGst { get; set; }
         public decimal DoordashRent { get; set; }
@@ -77,5 +79,17 @@ namespace IMSCommon
         public decimal DiffEFTNotification { get; set; }
         public decimal skpiCstoreGSTRefund { get; set; }
         public decimal SiteCode { get; set; }
+        public decimal PSTFuelCommision { get; set; }
+        public decimal SkipUberDoordashAdjustments { get; set; }
+        public decimal GstReceivedOnFuelCommission { get; set; }
+        public decimal DoordashCstoreSaleandGstRefund { get; set; }
+        public decimal UberCstoreSaleandGstRefund { get; set; }
+        public decimal TotalSettlementfromPDI { get; set; }
+        public decimal TotalFuelVolumeLiters { get; set; }
+        public decimal JournieFuelMerchReimbursement { get; set; }
+        public decimal GrandTotalGSTPaid { get; set; }
+        public decimal TotalGstPaidOnRentableSales { get; set; }
+        public decimal CarWashRent { get; set; }
+        public decimal TotalNonCashTransaction { get; set; }
     }
 }
