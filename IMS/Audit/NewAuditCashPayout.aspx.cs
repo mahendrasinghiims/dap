@@ -344,6 +344,9 @@ namespace IMS.Audit
                 txtSafeDrop.Text = result.ToSafeDrop.ToString();
                 txtCashInHand.Text = result.CashInHand.ToString();
                 txtDifference.Text = result.Difference.ToString();
+                txtCashOnHand.Text = result.CashOnHand.ToString();
+                txtCashReceivedRent.Text = result.CashReceivedRentOther.ToString();
+                txtCarWash.Text = result.CarWash.ToString();
                 Session["TotalAvailDepositeBank"] = result.AvailableCashToDepositInBank.ToString();
                 txtCashOnHand.Text = result.CashOnHand.ToString();
             }
@@ -893,6 +896,152 @@ namespace IMS.Audit
         }
         private void UpdateCashPayOut()
         {
+            //try
+            //{
+            //    CashPayoutModel model = new CashPayoutModel();
+            //    CashPayoutDetailModel cashPayoutDetailModel = new CashPayoutDetailModel();
+            //    EODFileModel eodFileModel = new EODFileModel();
+            //    decimal cashRecieved, grandTotalCashPaid, availableCashToDepositInBank, actualBankDeposit, cashPayOutFromTill, cashLottoPayOutFromTill = 0M;
+            //    decimal totalPayout, cashPaidToStorePurchase, cashPaidToEmployee, cashPaidToManagement, cashShortAddedChange,
+            //        giftCertificateUSDollar, totalInternalCashPaid, ToSafeDrop, CashInHand, Difference, cashPaidFromSafe = 0M;
+            //    if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
+            //    {
+            //        db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+            //        sql = "";
+            //        sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Cashpayout' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
+            //        DataReader = db.ExecuteReader(CommandType.Text, sql);
+            //        if (DataReader.Read())
+            //        {
+            //            arr.Add(DataReader.GetValue(5).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(6).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(7).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(8).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(9).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(10).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(14).ToString().Trim());
+            //            arr.Add(DataReader.GetValue(15).ToString().Trim());
+
+            //        }
+            //        else
+            //        {
+            //            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
+            //            return;
+            //        }
+            //        DataReader.Close();
+
+            //        DateTime initiateDate, transactionDocDate = DateTime.MinValue;
+            //        decimal.TryParse(txtCashReceived.Text.Trim(), out cashRecieved);
+            //        decimal.TryParse(txtTotCPGross.Text.Trim(), out grandTotalCashPaid);
+            //        decimal.TryParse(txtTotAvailDepositeBank.Text.Trim(), out availableCashToDepositInBank);
+            //        decimal.TryParse(txtActualBankDeposite.Text.Trim(), out actualBankDeposit);
+            //        decimal.TryParse(txtCashPayOutTill.Text.Trim(), out cashPayOutFromTill);
+            //        decimal.TryParse(txtCashLottoPayoutTill.Text.Trim(), out cashLottoPayOutFromTill);
+            //        decimal.TryParse(txtPaidFromSafe.Text.Trim(), out cashPaidFromSafe);
+            //        decimal.TryParse(txtPayOut.Text.Trim(), out totalPayout);
+            //        decimal.TryParse(txtCashPaidToSP.Text.Trim(), out cashPaidToStorePurchase);
+            //        decimal.TryParse(txtCashPaidToEmp.Text.Trim(), out cashPaidToEmployee);
+            //        decimal.TryParse(txtCashPaidToMgt.Text.Trim(), out cashPaidToManagement);
+            //        decimal.TryParse(txtCashShort.Text.Trim(), out cashShortAddedChange);
+            //        decimal.TryParse(txtGiftCerti.Text.Trim(), out giftCertificateUSDollar);
+            //        decimal.TryParse(txtCashPaid.Text.Trim(), out totalInternalCashPaid);
+            //        decimal.TryParse(txtTotCashPaid.Text.Trim(), out totalInternalCashPaid);
+            //        decimal.TryParse(txtSafeDrop.Text.Trim(), out ToSafeDrop);
+            //        decimal.TryParse(txtCashInHand.Text.Trim(), out CashInHand);
+            //        decimal.TryParse(txtDifference.Text.Trim(), out Difference);
+
+            //        DateTime.TryParse(txtDate.Text.Trim(), out initiateDate);
+            //        model.EODCashpayoutId = _CashPayoutId;
+            //        model.CompId = _CompanyId;
+            //        model.SiteId = _SiteId;
+            //        model.CashRecieved = cashRecieved;
+            //        model.GrandTotalCashPaid = grandTotalCashPaid;
+            //        model.AvailableCashToDepositInBank = availableCashToDepositInBank;
+            //        model.ActualBankDeposit = actualBankDeposit;
+            //        model.InitiateDate = initiateDate;
+            //        model.TransactionDocId = txtDocNo.Text.Trim();
+            //        model.TransactionDocDate = _sessionEntryDate;
+            //        if (_lstCashPayoutDetail.Count > 0)
+            //            model.CashPayoutModelList.AddRange(_lstCashPayoutDetail);
+            //        model.CashPayOutFromTill = cashPayOutFromTill;
+            //        model.CashLottoPayOutFromTill = cashLottoPayOutFromTill;
+            //        model.CashPayoutFromDrawer = cashPaidFromSafe;
+            //        model.TotalPayout = totalPayout;
+            //        if (_lstCashPayoutInvoice.Count > 0)
+            //        {
+            //            foreach (var itemCashPayout in _lstCashPayoutInvoice)
+            //            {
+            //                eodFileModel.SaleLink = itemCashPayout.SaleLink;
+            //                eodFileModel.PhysicalName = itemCashPayout.PhysicalName;
+            //                eodFileModel.Description = itemCashPayout.Description;
+            //                model.EODFileModelList.Add(itemCashPayout);
+            //            }
+            //        }
+            //        if (_lstInternalCashPayoutInvoice.Count > 0)
+            //        {
+            //            foreach (var itemInternalCashPayout in _lstInternalCashPayoutInvoice)
+            //            {
+            //                eodFileModel.SaleLink = itemInternalCashPayout.SaleLink;
+            //                eodFileModel.PhysicalName = itemInternalCashPayout.PhysicalName;
+            //                eodFileModel.Description = itemInternalCashPayout.Description;
+            //                model.EODFileModelList.Add(itemInternalCashPayout);
+            //            }
+            //        }
+            //        if (lstEmp.Count > 0)
+            //        {
+            //            foreach (var employee in lstEmp)
+            //            {
+            //                model.CashPayoutEmployeeList.Add(employee);
+            //            }
+            //        }
+            //        if (lstManagementEmp.Count > 0)
+            //        {
+            //            foreach (var mgmtEmployee in lstManagementEmp)
+            //            {
+            //                model.CashPayoutManagementEmployeeList.Add(mgmtEmployee);
+            //            }
+            //        }
+            //        model.CashPaidToStorePurchase = cashPaidToStorePurchase;
+            //        model.CashPaidToEmployee = cashPaidToEmployee;
+            //        model.CashPaidToEmmployeeName = ddlThirdPartyEmp.SelectedValue.ToString();
+            //        model.CashPaidToManagement = cashPaidToManagement;
+            //        model.CashPaidToManagementName = ddlToManagement.SelectedValue.ToString();
+            //        model.CashShortAddedChange = cashShortAddedChange;
+            //        model.GiftCertificateUSDollar = giftCertificateUSDollar;
+            //        model.TotalInternalCashPaid = totalInternalCashPaid;
+            //        model.PaymentBy = txtPayBy.Text.Trim();
+            //        model.InitiateComment = txtInit.Text.Trim();
+            //        model.InitiateBy = Session["EId"].ToString();
+            //        model.InitiateDate = DateTime.Now;
+            //        model.App1 = arr[0].ToString();
+            //        model.App1Comment = null;
+            //        model.App2 = arr[1].ToString();
+            //        model.App2Comment = null;
+            //        model.App3 = arr[2].ToString();
+            //        model.App3Comment = null;
+            //        if (Session["mRoleID"].ToString() == "3")
+            //            model.IsApproved = true;
+            //        else
+            //            model.IsApproved = false;
+            //        model.ToSafeDrop = ToSafeDrop;
+            //        model.CashInHand = CashInHand;
+            //        model.Difference = Difference;
+            //        var msgCode = new CashPayOutProvider().SaveUpdateCashPayout(model);
+            //        _lstCashPayoutDetail = new List<CashPayoutDetailModel>();
+            //        _lstCashPayoutInvoice = new List<EODFileModel>();
+            //        _lstInternalCashPayoutInvoice = new List<EODFileModel>();
+            //        lstEmp = new List<CashPayoutDetailModel>();
+            //        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
+            //    }
+            //    else
+            //    {
+            //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter cash recieved!');", true);
+            //    }
+            //}
+            //catch (Exception)
+            //{
+
+            //    throw;
+            //}
             try
             {
                 CashPayoutModel model = new CashPayoutModel();
@@ -956,7 +1105,7 @@ namespace IMS.Audit
                     model.ActualBankDeposit = actualBankDeposit;
                     model.InitiateDate = initiateDate;
                     model.TransactionDocId = txtDocNo.Text.Trim();
-                    model.TransactionDocDate = _sessionEntryDate;
+                    model.TransactionDocDate = initiateDate;
                     if (_lstCashPayoutDetail.Count > 0)
                         model.CashPayoutModelList.AddRange(_lstCashPayoutDetail);
                     model.CashPayOutFromTill = cashPayOutFromTill;
@@ -1022,12 +1171,15 @@ namespace IMS.Audit
                     model.ToSafeDrop = ToSafeDrop;
                     model.CashInHand = CashInHand;
                     model.Difference = Difference;
+                    model.CashOnHand = Convert.ToDecimal(txtCashOnHand.Text);
+                    model.CarWash = Convert.ToDecimal(txtCarWash.Text);
+                    model.CashReceivedRentOther = Convert.ToDecimal(txtCashReceivedRent.Text);
                     var msgCode = new CashPayOutProvider().SaveUpdateCashPayout(model);
                     _lstCashPayoutDetail = new List<CashPayoutDetailModel>();
                     _lstCashPayoutInvoice = new List<EODFileModel>();
                     _lstInternalCashPayoutInvoice = new List<EODFileModel>();
                     lstEmp = new List<CashPayoutDetailModel>();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "EOD/NewCashPayOut.aspx';", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
                 }
                 else
                 {
