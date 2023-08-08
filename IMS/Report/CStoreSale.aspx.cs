@@ -14,45 +14,21 @@ namespace IMS.Report
 {
     public partial class CStoreSale : System.Web.UI.Page
     {
-
-
-        #region [Class Global Variable To Get Site Code]
-        /// <summary>
-        /// Class Global Variable To Get Site Code
-        /// </summary>
-        private string _SiteCode
-        {
-            get
-            {
-                return Session["SId"] == null ? string.Empty : Session["SId"].ToString();
-            }
-        }
-        #endregion
-
-        private static string staticSiteCode = string.Empty;
-
         static IReport report;
         protected void Page_Load(object sender, EventArgs e)
         {
-            staticSiteCode = _SiteCode;
             report = new ReportsProvider();
         }
 
 
         [WebMethod]
-        public static string GetCStoreSaleReport(DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetCStoreSaleReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<CStoreReportModel> lstCarwash = report.GetCStoreSaleReport(staticSiteCode, fromDate, toDate);
-            // Serialize the data into JSON format
+            List<CStoreReportModel> lstCStoreSale = report.GetCStoreSaleReport(siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
-            string jsonData = serializer.Serialize(lstCarwash);
-
-            // Set the response content type to JSON
+            string jsonData = serializer.Serialize(lstCStoreSale);
             HttpContext.Current.Response.ContentType = "application/json";
-
-            // Write the JSON data to the response
             return jsonData;
-
         }
     }
 }

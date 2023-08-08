@@ -435,7 +435,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="month"></param>
         /// <returns></returns>
-        public List<CarWashModel> GetCarWashReport(DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CarWashModel> GetCarWashReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
@@ -445,11 +445,12 @@ namespace IMSDataProvider
                     List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
                     var result = db.tbl_CarWash.Select(cc => new
                     {
+                        SiteCode=cc.SiteCode,
                         Date = cc.Date,
                         Total = cc.Total,
                         GSTCollected = cc.GSTCollected
                     }).ToList();
-                    lstCarWashModel = result.AsEnumerable().Where(e =>
+                    lstCarWashModel = result.AsEnumerable().Where(e =>(e.SiteCode==siteCode ||siteCode=="")&&
                     ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
                     ).Select(x => new CarWashModel()
                     {
@@ -475,7 +476,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CStoreReportModel> GetCStoreSaleReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CStoreReportModel> GetCStoreSaleReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
@@ -483,7 +484,7 @@ namespace IMSDataProvider
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
 
-                    return db.TenderDetails.Where(cc => cc.SiteCode == siteCode).AsEnumerable()
+                    return db.TenderDetails.Where(cc => cc.SiteCode == siteCode|| siteCode=="").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                     .Select(cc => new CStoreReportModel()
@@ -500,7 +501,7 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<CStoreReportModel>(); }
         }
         #endregion
-        public List<TenderDetailParkModel> GetFuelReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public List<TenderDetailParkModel> GetFuelReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
 
         {
             try
@@ -509,7 +510,7 @@ namespace IMSDataProvider
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
 
-                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode).AsEnumerable()
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode|| siteCode=="").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                     .Select(cc => new TenderDetailParkModel()
@@ -569,13 +570,13 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CashPayoutModel> GetCashSettlementReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CashPayoutModel> GetCashSettlementReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode).AsEnumerable()
+                    return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode||siteCode=="").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.TransactionDocDate <= toDate) &&
                                     (fromDate == null || cc.TransactionDocDate >= fromDate))
                                     .Select(cc => new CashPayoutModel()
