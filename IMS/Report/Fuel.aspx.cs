@@ -1,4 +1,5 @@
 ﻿using IMSCommon;
+using IMSCommon.Interfaces;
 using IMSDataProvider;
 using System;
 using System.Collections.Generic;
@@ -13,15 +14,16 @@ namespace IMS.Report
 {
     public partial class Fuel : System.Web.UI.Page
     {
+        static IReport report;
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            report = new ReportsProvider();
         }
 
         [WebMethod]
-        public static string GetFuelReport(string siteCode,DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetFuelReport(string siteCode="",DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<TenderDetailParkModel> lstFuel = new ReportsProvider().GetFuelReport(siteCode, fromDate, toDate);
+            List<TenderDetailParkModel> lstFuel = report.GetFuelReport(siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstFuel);
             HttpContext.Current.Response.ContentType = "application/json";

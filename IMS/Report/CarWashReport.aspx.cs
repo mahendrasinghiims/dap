@@ -1,4 +1,5 @@
 ﻿using IMSCommon;
+using IMSCommon.Interfaces;
 using IMSDataProvider;
 using System;
 using System.Collections.Generic;
@@ -13,14 +14,15 @@ namespace IMS.Report
 {
     public partial class CarWashReport : System.Web.UI.Page
     {
+        static IReport report;
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetCarWashReport( DateTime? fromDate = null,DateTime ? toDate = null)
+        public static string GetCarWashReport(string siteCode="", DateTime? fromDate = null,DateTime ? toDate = null)
         {
-            List<CarWashModel> lstCarwash = new ReportsProvider().GetCarWashReport(fromDate, toDate);
+            List<CarWashModel> lstCarwash = report.GetCarWashReport(siteCode,fromDate, toDate);
             // Serialize the data into JSON format
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCarwash);

@@ -1,4 +1,5 @@
 ﻿using IMSCommon;
+using IMSCommon.Interfaces;
 using IMSDataProvider;
 using System;
 using System.Collections.Generic;
@@ -13,18 +14,45 @@ namespace IMS.Report
 {
     public partial class CashSettlement : System.Web.UI.Page
     {
+        static IReport report;
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            report = new ReportsProvider();
         }
         [WebMethod]
         public static string GetCashSettlementReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<CashPayoutModel> lstCashPayout = new ReportsProvider().GetCashSettlementReport(siteCode, fromDate, toDate);
+            List<CashPayoutModel> lstCashPayout = report.GetCashSettlementReport(siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCashPayout);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
+        }
+        [WebMethod]
+        public static string GetSite()
+        {
+            List<CommonModel> lstSite = new CommonProvider().GetSite();
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(lstSite);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+
+        [WebMethod]
+        public static string GetCurrentMonthDateRange()
+        {
+            DateTime currentDate = DateTime.Today;
+            DateTime firstDateOfMonth = new DateTime(currentDate.Year, currentDate.Month, 1);
+            DateTime lastDateOfMonth = firstDateOfMonth.AddMonths(1).AddDays(-1);
+
+            var dateRange = new
+            {
+                FirstDate = firstDateOfMonth.ToString("yyyy-MMM-dd"),
+                LastDate = lastDateOfMonth.ToString("yyyy-MMM-dd")
+            };
+
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            return serializer.Serialize(dateRange);
         }
     }
 }
