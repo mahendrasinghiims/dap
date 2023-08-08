@@ -20,20 +20,26 @@
         });
     </script>
     <style type="text/css">
-        .table1 > thead > tr > th,
-        .table1 > tbody > tr > th,
-        .table1 > tfoot > tr > th,
-        .table1 > thead > tr > td,
-        .table1 > tbody > tr > td,
-        .table1 > tfoot > tr > td {
-            border-top: 1px solid #000000 !important;
-            border-bottom: 1px solid #000000 !important;
+        table>thead:first-child>tr:first-child>th{
+            border-top: 2px solid #000000 !important;
+            border-top:0px !important;
+        }
+        .div1 {
+            height: 450px;
+            overflow: auto
         }
 
+        table th {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+
         .thead1 {
-            border-top: 1px solid #000000;
-            border-bottom: 1px solid #000000;
-            border: 1px solid #000000;
+            border-top: 2px solid #000000 !important;
+            background-color: #3c8dbc !important;
+            color: #fff !important;
         }
 
         .table-bordered1 thead tr th,
@@ -42,7 +48,7 @@
         .table-bordered1 thead tr td,
         .table-bordered1 tbody tr td,
         .table-bordered1 tfoot tr td {
-            border: 1px solid #000000 !important;
+            border: 2px solid #000000 !important;
         }
 
         .tableAmount {
@@ -58,7 +64,7 @@
             </h1>
             <ol class="breadcrumb">
                 <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-                <li class="active">Fuel Report</li>
+                <li class="active">Cash Settlement Report</li>
             </ol>
         </section>
         <section class="content">
@@ -66,13 +72,19 @@
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title">Fuel Report</h3>
+                            <h3 class="box-title">Cash Settlement Report</h3>
                         </div>
                         <div class="box-body">
                             <div class="col-md-12">
 
                                 <div class="row mb-3">
                                     <br />
+                                    <div class="row mb-3 col-sm-3">
+                                        <label for="Site" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
+                                        </div>
+                                    </div>
                                     <div class="row mb-3 col-sm-3">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
@@ -91,18 +103,15 @@
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
-
-                                    <div class="row mb-3 col-sm-2">
-                                        <label for="" class="form-label">&nbsp;</label>
+                                    <div class="row mb-3 col-sm-1">
                                         <div class="col-sm-10">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
                                         </div>
                                     </div>
-
                                 </div>
                                 <br />
-                                <div class="table-responsive">
-                                    <table id="tblCashSettlementReport" class="table1 table table-striped table-hover table-bordered1 border-1 ">
+                                <div class="div1 table-responsive">
+                                    <table id="tblCashSettlementReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th class="thead1">#</th>
@@ -127,7 +136,7 @@
                                                 <th class="thead1">Safe Drop</th>
                                                 <th class="thead1">Cash In Hand</th>
                                                 <th class="thead1">Difference</th>
-                                                 <th class="thead1">Cash On Hand</th>
+                                                <th class="thead1">Cash On Hand</th>
                                                 <th class="thead1">Other</th>
                                                 <th class="thead1">Car Wash</th>
                                             </tr>
@@ -137,7 +146,7 @@
                                         <tfoot>
                                             <tr>
                                                 <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
-                                                
+
                                                 <td class="tableAmount">
                                                     <label id="lbl_CashRecieved"></label>
                                                 </td>
@@ -236,6 +245,8 @@
         </div>
     </div>
     <script type="text/javascript">
+
+        var sessionSiteCode = '<%= Session["SId"] %>';
         var GlbReport = {
             CashRecieved: 0,
             AvailableCashToDepositInBank: 0,
@@ -258,9 +269,10 @@
             CashReceivedRentOther: 0,
             CarWash: 0
         };
-
-        var sessionSiteCode = '<%= Session["SId"] %>';
         $(document).ready(function () {
+            getCurrentMonthDateRange();
+            getSiteList();
+            bindMonths();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = (new Date()).getFullYear();
@@ -272,8 +284,6 @@
                 $("#to_Datepicker").val(lastDateString);
             });
 
-            bindMonths();
-            bindTable();
         });
         function formatDate(date) {
             var year = date.getFullYear();
@@ -283,11 +293,11 @@
         }
         function bindTable() {
             reset();
-            var month = $("#ddlMonth").val();
+            var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
             var dataToSend = {
-                siteCode: sessionSiteCode,
+                siteCode: siteId,
                 fromDate: fromDate,
                 toDate: toDate
             };
@@ -402,7 +412,6 @@
                 monthDropdown.append(option);
             }
         }
-
         function reset() {
             $("#lbl_CashRecieved").text("");
             $("#lbl_AvailableCashToDepositInBank").text("");
@@ -446,6 +455,66 @@
                 CashReceivedRentOther: 0,
                 CarWash: 0
             };
+        }
+        function getSiteList() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetSite',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
+        }
+        function getCurrentMonthDateRange() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        $("#fm_Datepicker").val(data.FirstDate);
+                        $("#to_Datepicker").val(data.LastDate);
+                        bindTable();
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
         }
     </script>
 </asp:Content>

@@ -19,6 +19,36 @@
             });
         });
     </script>
+    <style type="text/css">
+        .table1 > thead > tr > th,
+        .table1 > tbody > tr > th,
+        .table1 > tfoot > tr > th,
+        .table1 > thead > tr > td,
+        .table1 > tbody > tr > td,
+        .table1 > tfoot > tr > td {
+            border-top: 1px solid #000000 !important;
+            border-bottom: 1px solid #000000 !important;
+        }
+
+        .thead1 {
+            border-top: 1px solid #000000;
+            border-bottom: 1px solid #000000;
+            border: 1px solid #000000;
+        }
+
+        .table-bordered1 thead tr th,
+        .table-bordered1 tbody tr th,
+        .table-bordered1 tfoot tr th,
+        .table-bordered1 thead tr td,
+        .table-bordered1 tbody tr td,
+        .table-bordered1 tfoot tr td {
+            border: 1px solid #000000 !important;
+        }
+
+        .tableAmount {
+            text-align: right; /* Set the alignment to right */
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="content-wrapper" style="min-height: 560px;">
@@ -40,51 +70,63 @@
                         </div>
                         <div class="box-body">
                             <div class="col-md-12">
-                                <div class="container">
-                                    <div class="row mb-3">
-                                        <br />
-                                         <div class="row mb-3 col-sm-3">
-                                            <label for="Month" title="Month" style="padding:5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
-                                            <div class="col-sm-10">
-                                                <select class="form-control" id="ddlMonth"></select>
-                                            </div>
-                                        </div>
-                                        <div class="row mb-3 col-sm-3">
-                                            <label for="From" title="From" style="padding:5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control form-control-sm" id="fm_Datepicker" />
-                                            </div>
-                                        </div>
-                                        <div class="row mb-3 col-sm-3">
-                                            <label for="To" title="To" style="padding:5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control form-control-sm" id="to_Datepicker" />
-                                            </div>
-                                        </div>
-                                       
-                                        <div class="row mb-3 col-sm-2">
-                                            <label for="" class="form-label">&nbsp;</label>
-                                            <div class="col-sm-10">
-                                                <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search"/>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                <div class="row mb-3">
                                     <br />
-                                    <table id="tblCarWashReport" class="table table-striped table-hover table-bordered border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Month</th>
-                                                <th>Total Car Wash Sale</th>
-                                                <th>GST Collected</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                    </table>
+                                    <div class="row mb-3 col-sm-3">
+                                        <label for="Site" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-3">
+                                        <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlMonth"></select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-3">
+                                        <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-3">
+                                        <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-1">
+                                        <div class="col-sm-10">
+                                            <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
+                                        </div>
+                                    </div>
                                 </div>
+                                <br />
+                                <table id="tblCarWashReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
+                                    <thead>
+                                        <tr >
+                                            <th style="text-align:center">#</th>
+                                            <th style="text-align:center">Month</th>
+                                            <th style="text-align:center">Total Car Wash Sale</th>
+                                            <th style="text-align:center">GST Collected</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="2" style="text-align:center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
 
+                                            <td class="tableAmount">
+                                                <label id="lbl_TotalCarWashSale"></label>
+                                            </td>
+                                            <td class="tableAmount">
+                                                <label id="lbl_GSTCollected"></label>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -93,28 +135,33 @@
         </section>
     </div>
     <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">Info</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p class="blockquote">No record found! Please check with other dates.</p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-      </div>
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Info</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="blockquote">No record found! Please check with other dates.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
     <script type="text/javascript">
-        $(document).ready(function () {
 
+        var GlbReport = {
+            TotalCarWashSale: 0,
+            GSTCollected: 0
+        };
+        $(document).ready(function () {
             bindMonths();
-            bindTable();
+            getCurrentMonthDateRange();
+            getSiteList();
             $('#ddlMonth').change(function () {
                 /*bindTable();*/
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
@@ -143,11 +190,12 @@
             return `${year}-${month}-${day}`;
         }
         function bindTable() {
-            var month = $("#ddlMonth").val();
+            reset();
+            var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
-            // var params = '{fromDate:' + fromDate + ',toDate:' + toDate + ',month:' + month + '}';
             var dataToSend = {
+                siteCode: siteId,
                 fromDate: fromDate,
                 toDate: toDate
             };
@@ -166,19 +214,23 @@
                         data = $.parseJSON(data);
                         if (data.length > 0) {
                             $.each(data, function (index, item) {
+                                GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
+                                GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
                                 var row = '<tr>' +
-                                    '<td>' + (index + 1) + '</td>' +
-                                    '<td>' + item.CarWashDate + '</td>' +
-                                    '<td>' + item.TotalCarWashSale + '</td>' +
-                                    '<td>' + item.GSTCollected + '</td>' +
+                                    '<td style="text-align:center">' + (index + 1) + '</td>' +
+                                    '<td style="text-align:center">' + item.CarWashDate + '</td>' +
+                                    '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
+                                    '<td style="text-align:right">' + item.GSTCollected + '</td>' +
                                     '</tr>';
                                 tableBody.append(row);
                             });
+                            $("#lbl_TotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
+                            $("#lbl_GSTCollected").text(GlbReport.GSTCollected.toFixed(2));
                         }
 
                         else {
+                            reset();
                             $("#exampleModalCenter").modal('show');
-                            /*toastr.success('This is a toast message!', 'Success', { timeOut: 3000 });*/
                         }
                     }
                 },
@@ -201,6 +253,75 @@
                 });
                 monthDropdown.append(option);
             }
+        }
+
+        function getSiteList() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetSite',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
+        }
+        function getCurrentMonthDateRange() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        $("#fm_Datepicker").val(data.FirstDate);
+                        $("#to_Datepicker").val(data.LastDate);
+                        bindTable();
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function reset() {
+            $("#lbl_TotalCarWashSale").text("");
+            $("#lbl_GSTCollected").text("");
+            GlbReport = {
+                TotalCarWashSale: 0,
+                GSTCollected: 0
+            };
         }
     </script>
 </asp:Content>
