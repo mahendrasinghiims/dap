@@ -152,111 +152,103 @@ namespace IMS.Audit
         {
             SalesDocVoucherModel salesDocVoucherModel = new SalesDocVoucherModel();
             salesDocVoucherModel.SalesDocId = Pk_SalesDocId;
-            if (!string.IsNullOrWhiteSpace(txtInit.Text) && ddlForwardTo.SelectedIndex > 0)
+
+            sql = "";
+            sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Fuel Sale' and [FromAmount]>='0' and [TOAmount] >='500000' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
+            DataReader = db.ExecuteReader(CommandType.Text, sql);
+            if (DataReader.Read())
             {
-                sql = "";
-                sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Fuel Sale' and [FromAmount]>='0' and [TOAmount] >='500000' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
-                DataReader = db.ExecuteReader(CommandType.Text, sql);
-                if (DataReader.Read())
-                {
-                    arr.Add(DataReader.GetValue(5).ToString().Trim());
-                    arr.Add(DataReader.GetValue(6).ToString().Trim());
-                    arr.Add(DataReader.GetValue(7).ToString().Trim());
-                    arr.Add(DataReader.GetValue(8).ToString().Trim());
-                    arr.Add(DataReader.GetValue(9).ToString().Trim());
-                    arr.Add(DataReader.GetValue(10).ToString().Trim());
-                    arr.Add(DataReader.GetValue(14).ToString().Trim());
-                    arr.Add(DataReader.GetValue(15).ToString().Trim());
-
-                }
-                else
-                {
-                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
-                    return;
-                }
-                DataReader.Close();
-
-                salesDocVoucherModel.InitiateBy = Session["EId"].ToString();
-                salesDocVoucherModel.App1Comment = txtInit.Text.Trim();
-
-
-                string NetSale = "", Redn = "", Refunds = "", PackSize = "";
-                contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                contran.Open();
-                SqlTransaction tran = contran.BeginTransaction("mytran");
-                try
-                {
-                    string txtFValueSold = ((TextBox)gvFuel.FooterRow.FindControl("lblFValueSold")).Text;
-                    decimal totalValue = 0;
-                    decimal.TryParse(txtFValueSold, out totalValue);
-                    DateTime salesDocDate = new DateTime();
-                    DateTime.TryParse(datepicker.Text, out salesDocDate);
-                    salesDocVoucherModel.SaleDocNo = txtDocNo.Text.Trim();
-                    salesDocVoucherModel.SaleDocDate = salesDocDate;
-                    salesDocVoucherModel.TotalAmount = totalValue;
-                    salesDocVoucherModel.CompId = Session["VId"] != null ? Session["VId"].ToString() : string.Empty;
-                    salesDocVoucherModel.SiteId = ddlSite.SelectedValue;
-
-                    foreach (GridViewRow rw in gvFuel.Rows)
-                    {
-                        decimal pk_ItemId = 0;
-                        HiddenField hdfPk_ItemId = (HiddenField)rw.FindControl("hdfItemId");//itemId
-                        decimal.TryParse(hdfPk_ItemId.Value, out pk_ItemId);
-                        Label lblFuelGrade = (Label)rw.FindControl("lblFuelGrade");//item
-                        Label lblSellPrice = (Label)rw.FindControl("lblSellPrice");
-                        TextBox lblValueSold = (TextBox)rw.FindControl("txtValueSold");//totamt
-                        TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");//qty
-                        if (lblSellPrice.Text.Trim() == "") lblSellPrice.Text = "0";
-                        if (lblValueSold.Text.Trim() == "") lblValueSold.Text = "0";
-                        if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
-                        NetSale = "0";
-                        decimal soldAmount = 0, soldQty = 0;
-                        decimal.TryParse(lblValueSold.Text, out soldAmount);
-                        decimal.TryParse(txtVolume.Text, out soldQty);
-                        if (soldAmount > 0 && soldQty > 0)
-                        {
-                            decimal unitPirce = soldAmount / soldQty;
-                            salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(new SalesDocVoucherDetailModel
-                            {
-                                Pk_ItemId = pk_ItemId,
-                                UnitPrice = unitPirce,
-                                Quantity = soldQty,
-                                NetAmount = soldAmount
-                            });
-                        }
-                    }
-                    foreach (GridViewRow rw2 in gvUpload.Rows)
-                    {
-                        HiddenField hfUpload = (HiddenField)rw2.FindControl("hfUpload");
-                        sql = "";
-                        sql = "UPDATE [tbl_EODlink] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + datepicker.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='Fuel'";
-                        cmd = new SqlCommand(sql, contran);
-                        cmd.Transaction = tran;
-                        cmd.ExecuteNonQuery();
-                    }
-                    if (_RoleId == "1")
-                        salesDocVoucherModel.Status = 1;
-
-                    /**************************** Saving To New Sales Doc Table ****************************************/
-                    /*****************************************************************************************************/
-
-                    salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount);
-                    int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Fuel);
-                    //UpdateSalesStatus();
-                    tran.Commit(); contran.Close();
-                    lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
-                }
-                catch
-                {
-                    tran.Rollback();
-                    lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
-                }
+                arr.Add(DataReader.GetValue(5).ToString().Trim());
+                arr.Add(DataReader.GetValue(6).ToString().Trim());
+                arr.Add(DataReader.GetValue(7).ToString().Trim());
+                arr.Add(DataReader.GetValue(8).ToString().Trim());
+                arr.Add(DataReader.GetValue(9).ToString().Trim());
+                arr.Add(DataReader.GetValue(10).ToString().Trim());
+                arr.Add(DataReader.GetValue(14).ToString().Trim());
+                arr.Add(DataReader.GetValue(15).ToString().Trim());
 
             }
             else
             {
-                lblMsg.Text = "Please Enter Comment...!";
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
                 return;
+            }
+            DataReader.Close();
+
+            salesDocVoucherModel.InitiateBy = Session["EId"].ToString();
+            salesDocVoucherModel.App1Comment = txtInit.Text.Trim();
+
+
+            string NetSale = "", Redn = "", Refunds = "", PackSize = "";
+            contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+            contran.Open();
+            SqlTransaction tran = contran.BeginTransaction("mytran");
+            try
+            {
+                string txtFValueSold = ((TextBox)gvFuel.FooterRow.FindControl("lblFValueSold")).Text;
+                decimal totalValue = 0;
+                decimal.TryParse(txtFValueSold, out totalValue);
+                DateTime salesDocDate = new DateTime();
+                DateTime.TryParse(datepicker.Text, out salesDocDate);
+                salesDocVoucherModel.SaleDocNo = txtDocNo.Text.Trim();
+                salesDocVoucherModel.SaleDocDate = salesDocDate;
+                salesDocVoucherModel.TotalAmount = totalValue;
+                salesDocVoucherModel.CompId = Session["VId"] != null ? Session["VId"].ToString() : string.Empty;
+                salesDocVoucherModel.SiteId = ddlSite.SelectedValue;
+
+                foreach (GridViewRow rw in gvFuel.Rows)
+                {
+                    decimal pk_ItemId = 0;
+                    HiddenField hdfPk_ItemId = (HiddenField)rw.FindControl("hdfItemId");//itemId
+                    decimal.TryParse(hdfPk_ItemId.Value, out pk_ItemId);
+                    Label lblFuelGrade = (Label)rw.FindControl("lblFuelGrade");//item
+                    Label lblSellPrice = (Label)rw.FindControl("lblSellPrice");
+                    TextBox lblValueSold = (TextBox)rw.FindControl("txtValueSold");//totamt
+                    TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");//qty
+                    if (lblSellPrice.Text.Trim() == "") lblSellPrice.Text = "0";
+                    if (lblValueSold.Text.Trim() == "") lblValueSold.Text = "0";
+                    if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
+                    NetSale = "0";
+                    decimal soldAmount = 0, soldQty = 0;
+                    decimal.TryParse(lblValueSold.Text, out soldAmount);
+                    decimal.TryParse(txtVolume.Text, out soldQty);
+                    if (soldAmount > 0 && soldQty > 0)
+                    {
+                        decimal unitPirce = soldAmount / soldQty;
+                        salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(new SalesDocVoucherDetailModel
+                        {
+                            Pk_ItemId = pk_ItemId,
+                            UnitPrice = unitPirce,
+                            Quantity = soldQty,
+                            NetAmount = soldAmount
+                        });
+                    }
+                }
+                foreach (GridViewRow rw2 in gvUpload.Rows)
+                {
+                    HiddenField hfUpload = (HiddenField)rw2.FindControl("hfUpload");
+                    sql = "";
+                    sql = "UPDATE [tbl_EODlink] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + datepicker.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='Fuel'";
+                    cmd = new SqlCommand(sql, contran);
+                    cmd.Transaction = tran;
+                    cmd.ExecuteNonQuery();
+                }
+                if (_RoleId == "1")
+                    salesDocVoucherModel.Status = 1;
+
+                /**************************** Saving To New Sales Doc Table ****************************************/
+                /*****************************************************************************************************/
+
+                salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount);
+                int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Fuel);
+                //UpdateSalesStatus();
+                tran.Commit(); contran.Close();
+                lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
+            }
+            catch
+            {
+                tran.Rollback();
+                lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
             }
 
         }

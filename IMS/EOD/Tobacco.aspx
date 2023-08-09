@@ -215,7 +215,7 @@
                                         </div>
                                         <div>
                                             <asp:Label ID="lblApp1" runat="server" Text="DEO"></asp:Label>
-                                            <asp:TextBox ID="txtApp1" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" style="width: 450px"></asp:TextBox>
+                                            <asp:TextBox ID="txtApp1" runat="server" class="form-control"  TextMode="MultiLine" style="width: 450px"></asp:TextBox>
                                         </div>
                                         <div>
                                             <asp:Label ID="lblApp2" runat="server" Text="Audit"></asp:Label>

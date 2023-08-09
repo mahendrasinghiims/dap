@@ -40,12 +40,7 @@ namespace IMS.EOD
                             txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                         if (!string.IsNullOrEmpty(txtDate.Text))
                         {
-                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
-                            if (result != null)
-                            {
-                                //txtTotalFuelSale.Text = result.TotalAmount.ToString();
-                                //txtTotalFuelVolume.Text = new TenderProvider().GetTotalFuelVolume(result.SalesDocId).ToString();
-                            }
+                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);                            
                             ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
                             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                             if (tenderId > 0M)
@@ -63,14 +58,7 @@ namespace IMS.EOD
                         }
 
                     }
-                    else
-                    {
-                        //Pk_SalesDocId = Convert.ToDecimal(Request.QueryString["VId"]);
-                        //if (Pk_SalesDocId > 0M)
-                        //{
-                        //    BindSalesDocVoucherDetais();
-                        //}
-                    }
+                    
                 }
                 else { Response.Redirect("../default.aspx"); }
                 DisableEnable();
@@ -85,15 +73,11 @@ namespace IMS.EOD
             if (ds.Tables[0].Rows.Count > 0)
             {
 
-                //txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["Milk"].ToString();
                 txtCigarettes.Text = ds.Tables[0].Rows[0]["ECigarette"].ToString();
                 txtTobaccoSale.Text = ds.Tables[0].Rows[0]["Tobacco"].ToString();
                 txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["TotalSold"].ToString();
                 txtScratchandWin.Text = ds.Tables[0].Rows[0]["ScratchWinQty"].ToString();
-                //txtWWF.Text = ds.Tables[0].Rows[0]["WWF"].ToString();
                 txtPhoneCardSaleAndActFees.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
-                //txtActivationFee.Text = ds.Tables[0].Rows[0]["ActivationFee"].ToString();
-                //txtCarWash.Text= ds.Tables[0].Rows[0]["CarWash"].ToString();
             }
         }
         public void BindMerchandisandFuelSaleAmount()
@@ -118,24 +102,7 @@ namespace IMS.EOD
                     form.Style["pointer-events"] = "none";
                 }
             }
-        }
-        //public void BindEODfile()
-        //{
-        //    string saleType = "Sale";
-        //    List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text));
-        //    dlImg.DataSource = result;
-        //    dlImg.DataBind();
-        //}
-        //public void BindMerchandisandFuelSaleAmount()
-        //{
-        //    salesDocDate = txtDate.Text.ToString();
-        //    ConsolidateModel model = new ConsolidateProvider().GetFuelandMerchandiseAMtForDeo(salesDocDate);
-        //    if (model != null)
-        //    {
-        //        txtMerchandise.Text = model.MerchandiseAmount.ToString();
-        //        txtFuel.Text = model.FuelSaleAmount.ToString();
-        //    }
-        //}
+        }        
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
@@ -206,18 +173,10 @@ namespace IMS.EOD
                 tenderDetailModel.TotalNonCash = Convert.ToDecimal(txtTotalNonCash.Text);
 
                 msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
-                string msg = ScreenMessage.GetScreenMessage(msgCode);
-                //Response.Write(msg);
-                //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
-                //ClearScreen();
+                string msg = ScreenMessage.GetScreenMessage(msgCode);                
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
                 Response.Redirect("~/EOD/TenderDetails_Park.aspx");
-                //}
-                //else
-                //{
-                //    msgCode = (int)ScreenMessageEnum.FieldsCannotBeLeftBlank;
-                //    lblMsg.Text = ScreenMessage.GetScreenMessage(msgCode);
-                //}
+                
             }
             catch (Exception ex)
             {
@@ -249,47 +208,11 @@ namespace IMS.EOD
                 txtTotalonlineSale.Text = model.TotalOnlineSale.ToString();
                 txtActivationFee.Text = model.TotalCStoreSale.ToString();
                 txtTotalNonCash.Text = model.TotalNonCash.ToString();
-                txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
-                //txtTotalFuelVolumePDI.Text = model.TotalFuelVolumePDI.ToString();
-                //txtTotalFuelSalePDI.Text = model.TotalFuelSalePDI.ToString();
-                //txtTotalNonCash.Text = model.TotalNonCashTransactions.ToString();
-                //txtGiftCardPDI.Text = model.GiftCardActivationFee.ToString();
-                //txtRentableSalesGMRent.Text = model.RentableSaleGMRent.ToString();
-                //txtCigaretteGMRent.Text = model.CigaretteGMRent.ToString();
-                //txtTotalGST.Text = model.TotalGSTPaid.ToString();
-                //txtFuelCommission.Text = model.FuelCommission.ToString();
-                //txtGSTFuelCommission.Text = model.GSTFuelCommision.ToString();
-                //txtSkpiCstoreGSTRefund.Text = model.SkipCStoreSaleAndGSTRefund.ToString();
-                //txTotalSettlement.Text = model.TotalSettlement.ToString();
-                //txtSettlements.Text = model.Settlements.ToString();
-                //txtEFTNotification.Text = model.EFTNotification.ToString();
-                //txtOtherCharges.Text = model.OtherCharges.ToString();
-                //txtOtherCredits.Text = model.OtherCredits.ToString();
-                //txtDiffPOS.Text = model.DifferencePOS.ToString();
-                //txtTotalDailyRent.Text = model.TotalDailyRent.ToString();
-                //txtTotalDailyCredits.Text = model.TotalDailyCredits.ToString();
-                //txtTotalDailyCharges.Text = model.TotalDailyCharges.ToString();
-                //txtDiffSettlements.Text = model.DifferenceSettlements.ToString();
-                //txtDiffEFTNotification.Text = model.DifferenceEFTNotifications.ToString();
+                txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();                
                 txtInit.Text = model.DEOComment;
             }
         }
-        //protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)
-        //{
-        //    txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
-        //}
-        //protected void txtDoordashRent_TextChanged(object sender, EventArgs e)
-        //{
-        //    txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
-        //}
-        //protected void txtUberEatsGst_TextChanged(object sender, EventArgs e)
-        //{
-        //    txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
-        //}
-        //protected void txtSkipRentGst_TextChanged(object sender, EventArgs e)
-        //{
-        //    txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
-        //}
+        
     }
 
 }

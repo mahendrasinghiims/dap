@@ -356,7 +356,7 @@ namespace IMS.Audit
                 if (ViewState["_InvoiceId"] != null)
                     decimal.TryParse(ViewState["_InvoiceId"].ToString(), out InvoiceId);
                 model.InvoiceId = InvoiceId;
-                model.CompanyId = companyId;
+                model.CompanyId = Session["VId"].ToString(); 
                 model.SiteId = siteId;
                 decimal drawerAmout, safeAmount, invoiceAmount, invoiceGSTAmount, totalInvoiceAmount = 0M;
                 decimal.TryParse(txtDrawerAmount.Text.Trim(), out drawerAmout);

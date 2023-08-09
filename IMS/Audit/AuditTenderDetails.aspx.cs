@@ -23,6 +23,11 @@ namespace IMS.Audit
         bool _flag = false;
         static string _SiteId = string.Empty;
         string salesDocDate = "";
+        decimal cStoreSale = 0M, cigarettes = 0M, btlDepositSkipDish = 0M, skipDishes = 0M, phoneCardSaleAndActFees = 0M, tobaccoSale = 0M, onlineLottoSale = 0M, scratchandwin = 0M, milkSale = 0M, wwfSale = 0M,
+                    giftCardSale = 0M, otherSale = 0M, giftCardGiftCertificates = 0M, totalPOS = 0M, coupons = 0M, totalFuelSale = 0M, totalFuelVolume = 0M, totalFuelVolumePDI = 0M, totalNonCash = 0M,
+                    giftCardPDI = 0M, rentableSalesGMRent = 0M, cigaretteGMRent = 0M, totalGST = 0M, fuelCommission = 0M, settlement = 0M, eFTNotification = 0M, otherCharges = 0M, otherCredits = 0M,
+                    skpiCstoreGSTRefund = 0M, gSTFuelCommission = 0M, totalFuelSalePDI = 0M, diffPOS = 0M, totalDailyRent = 0M, totalDailyCharges = 0M, totalDailyCredits = 0M, totalSettlements = 0M, diffEFTNotification = 0M, diffSettlements = 0M, TotalCStoreSale = 0M;
+        
         protected void Page_Load(object sender, EventArgs e)
         {
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
@@ -35,15 +40,13 @@ namespace IMS.Audit
                     {
 
                         ViewState["_tenderDetailId"] = Request.QueryString["vid"];
-                        txtDate.Text = Request.QueryString["Date"].ToString();
-
-                        // txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                        BindMerchandisandFuelSaleAmount();
-                        BindEODfile();
+                        txtDate.Text = Request.QueryString["Date"].ToString();                       
+                        BindMerchandisandFuelSaleAmount();                        
                         string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
-                        txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);
-                        GetTenderDetails();
-                    }
+                        txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);                        
+                    }                    
+                    GetSalesData();
+                    GetTenderDetails();
                     GetCurrentStatusOfTransaction();
                     FillConversation();
                     fillForwardTo();
@@ -51,26 +54,21 @@ namespace IMS.Audit
                 else { Response.Redirect("../default.aspx"); }
             }
         }
-        private void fillForwardTo()
+
+        void GetSalesData()
         {
-            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','"+ Session["SId"].ToString()+"'");
-            if (dt.Rows.Count > 0)
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetSalesData] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
             {
 
-                ddlForwardTo.Items.Clear();
-                ddlForwardTo.DataSource = dt;
-                ddlForwardTo.DataTextField = "EmpName";
-                ddlForwardTo.DataValueField = "ForwardedTo";
-                ddlForwardTo.DataBind();
-                ddlForwardTo.Items.Insert(0, "<-Select->");
+                txtCigarettes.Text = ds.Tables[0].Rows[0]["ECigarette"].ToString();
+                txtTobaccoSale.Text = ds.Tables[0].Rows[0]["Tobacco"].ToString();
+                txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["TotalSold"].ToString();
+                txtScratchandWin.Text = ds.Tables[0].Rows[0]["ScratchWinQty"].ToString();
+                txtPhoneCardSaleAndActFees.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
             }
-        }
-        public void BindEODfile()
-        {
-            string saleType = "Sale";
-            List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-            dlImg.DataSource = result;
-            dlImg.DataBind();
         }
         public void BindMerchandisandFuelSaleAmount()
         {
@@ -78,10 +76,12 @@ namespace IMS.Audit
             ConsolidateModel model = new ConsolidateProvider().GetFuelandMerchandiseAMtForDeo(salesDocDate, Session["SId"].ToString());
             if (model != null)
             {
-                txtMerchandise.Text = model.MerchandiseAmount.ToString();
-                txtFuel.Text = model.FuelSaleAmount.ToString();
+                txtCStoreSale.Text = model.MerchandiseAmount.ToString("0.00");
+                //txtFuel.Text = model.FuelSaleAmount.ToString("0.00");
+                //txtCStoreSale.Text = model.MerchandiseAmount.ToString("0.00");
+                //hdnTenderId.Value = model.ConsolidateFileId.ToString();
             }
-        }
+        }        
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
@@ -107,100 +107,55 @@ namespace IMS.Audit
                     return;
                 }
                 DataReader.Close();
-
+                if (!string.IsNullOrEmpty(txtDate.Text))
+                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                 int msgCode = 0;
-                decimal cStoreSale = 0M, tobaccoSale = 0M, onlineLottoSale = 0M, scratchandwin = 0M, milkSale = 0M, wwfSale = 0M,
-                    phoneCardSale = 0M, giftCardSale = 0M, activationFee = 0M, otherSale = 0M, totalofAllCategories = 0M, differenceOfCategories = 0M,
-                    merchandiseSale = 0M, fuelSale = 0M, tax = 0M, containerDeposits = 0M, discounts = 0M, totalofSalesandTax = 0M, airmileCash = 0M,
-                    airmileCollector = 0M, debit = 0M, credit = 0M, lotteryWinner = 0M, uberEats = 0M, cash = 0M, payouts = 0M, safeDrop = 0M, totalOfTender = 0M,
-                    shortage = 0M, giftCardActivation = 0M, CarWash = 0M;
-                decimal.TryParse(ViewState["_tenderDetailId"].ToString(), out decimal tenderDetailId);
                 decimal.TryParse(txtCStoreSale.Text, out cStoreSale);
                 decimal.TryParse(txtTobaccoSale.Text, out tobaccoSale);
                 decimal.TryParse(txtOnlineLottoSale.Text, out onlineLottoSale);
                 decimal.TryParse(txtScratchandWin.Text, out scratchandwin);
-                decimal.TryParse(txtMilkSale.Text, out milkSale);
-                decimal.TryParse(txtWWF.Text, out wwfSale);
-                decimal.TryParse(txtPhoneCardSale.Text, out phoneCardSale);
-                decimal.TryParse(txtGiftCardSale.Text, out giftCardSale);
-                decimal.TryParse(txtActivationFee.Text, out activationFee);
-                decimal.TryParse(TextOtherSale.Text, out otherSale);
-                decimal.TryParse(txtTotAllCat.Text, out totalofAllCategories);
-                decimal.TryParse(txtDifference.Text, out differenceOfCategories);
-                decimal.TryParse(txtMerchandise.Text, out merchandiseSale);
-                decimal.TryParse(txtFuel.Text, out fuelSale);
-                decimal.TryParse(txtTax.Text, out tax);
-                decimal.TryParse(txtContainerDep.Text, out containerDeposits);
-                decimal.TryParse(txtDiscount.Text, out discounts);
-                decimal.TryParse(txtSalesTaxTotal.Text, out totalofSalesandTax);
-                decimal.TryParse(txtAirmileCash.Text, out airmileCash);
-                decimal.TryParse(txtAirMilesCollector.Text, out airmileCollector);
-                decimal.TryParse(txtDebit.Text, out debit);
-                decimal.TryParse(txtCredit.Text, out credit);
-                decimal.TryParse(txtLottoWinner.Text, out lotteryWinner);
-                decimal.TryParse(txtUberEats.Text, out uberEats);
-                decimal.TryParse(txtCash.Text, out cash);
-                decimal.TryParse(txtPayout.Text, out payouts);
-                decimal.TryParse(txtSafeDrop.Text, out safeDrop);
-                decimal.TryParse(txttotalTender.Text, out totalOfTender);
-                decimal.TryParse(txtOverShort.Text, out shortage);
-                decimal.TryParse(txtGiftCardActivation.Text, out giftCardActivation);
-                decimal.TryParse(txtCarWash.Text, out CarWash);
-                if (totalofSalesandTax > 0M && totalOfTender > 0M)
-                {
-                    TenderDetailModel tenderDetailModel = new TenderDetailModel();
-                    tenderDetailModel.TenderId = tenderDetailId;
-                    tenderDetailModel.CStoreSale = cStoreSale;
-                    tenderDetailModel.TobaccoSale = tobaccoSale;
-                    tenderDetailModel.OnlineLottoSale = onlineLottoSale;
-                    tenderDetailModel.ScratchandWin = scratchandwin;
-                    tenderDetailModel.MilkSale = milkSale;
-                    tenderDetailModel.WWFSale = wwfSale;
-                    tenderDetailModel.PhoneCardSale = phoneCardSale;
-                    tenderDetailModel.GiftCardSale = giftCardSale;
-                    tenderDetailModel.ActivationFee = activationFee;
-                    tenderDetailModel.OtherSale = otherSale;
-                    tenderDetailModel.TotalOfCategoriesSale = totalofAllCategories;
-                    tenderDetailModel.DifferenceOfCategory = differenceOfCategories;
-                    tenderDetailModel.MerchandiseSale = merchandiseSale;
-                    tenderDetailModel.FuelSale = fuelSale;
-                    tenderDetailModel.Tax = tax;
-                    tenderDetailModel.ContainerDeposit = containerDeposits;
-                    tenderDetailModel.Discount = discounts;
-                    tenderDetailModel.GiftCardActivationFee = giftCardActivation;
-                    tenderDetailModel.TotalOfSaleandTax = totalofSalesandTax;
-                    tenderDetailModel.AirmileCash = airmileCash;
-                    tenderDetailModel.AirmileCollector = airmileCollector;
-                    tenderDetailModel.Debit = debit;
-                    tenderDetailModel.Credit = credit;
-                    tenderDetailModel.LotteryWinner = lotteryWinner;
-                    tenderDetailModel.UberEats = uberEats;
-                    tenderDetailModel.Cash = cash;
-                    tenderDetailModel.Payout = payouts;
-                    tenderDetailModel.SafeDrop = safeDrop;
-                    tenderDetailModel.Shortage = shortage;
-                    tenderDetailModel.TotalOfTender = totalOfTender;
-                    tenderDetailModel.DEOComment = txtInit.Text.Trim();
-                    tenderDetailModel.TenderDocNo = txtDocNo.Text.Trim();
-                    tenderDetailModel.SaleDocDate = Convert.ToDateTime(txtDate.Text);
-                    tenderDetailModel.StrSessionDate = txtDate.Text.Trim();
-                    tenderDetailModel.InitiateBy = Session["EId"].ToString();
-                    tenderDetailModel.SiteCode = Session["SId"].ToString();
-                    tenderDetailModel.App1 = arr[0].ToString();
-                    tenderDetailModel.App2 = arr[1].ToString();
-                    tenderDetailModel.App3 = arr[2].ToString();
-                    tenderDetailModel.Status = 0;
-                    tenderDetailModel.CarWash = CarWash;
-                    //tenderDetailModel.CigaretteSales = CigaretteSales;
-                    msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
+                decimal.TryParse(txtBtlDepositSkipDish.Text, out btlDepositSkipDish);
+                decimal.TryParse(txtCigarettes.Text, out cigarettes);
+                decimal.TryParse(txtSkipDishes.Text, out skipDishes);
+                decimal.TryParse(txtPhoneCardSaleAndActFees.Text, out phoneCardSaleAndActFees);
+                decimal.TryParse(txtGSTCollected.Text, out giftCardSale);
+                decimal.TryParse(txtActivationFee.Text, out TotalCStoreSale);
+                decimal.TryParse(txtPSTCollected.Text, out otherSale);
 
-                    //UpdateSalesStatus();
-                    string msg = ScreenMessage.GetScreenMessage(msgCode);
-                    Response.Write(msg);
-                    //ClearScreen();
-                }
-                else msgCode = (int)ScreenMessageEnum.FieldsCannotBeLeftBlank;
-                lblMsg.Text = ScreenMessage.GetScreenMessage(msgCode);
+                TenderDetailModel tenderDetailModel = new TenderDetailModel();
+                tenderDetailModel.TenderId = tenderId;
+                tenderDetailModel.CStoreSale = cStoreSale;
+                tenderDetailModel.CigaretteSales = cigarettes;
+                tenderDetailModel.TobaccoSale = tobaccoSale;
+                tenderDetailModel.OnlineLottoSale = onlineLottoSale;
+                tenderDetailModel.ScratchandWin = scratchandwin;
+                tenderDetailModel.BottleDepositSkipSale = btlDepositSkipDish;
+                tenderDetailModel.SkipDishesSale = skipDishes;
+                tenderDetailModel.TotalOnlineSale = Convert.ToDecimal(txtTotalonlineSale.Text);
+                tenderDetailModel.PhoneCardActivationFeesSale = phoneCardSaleAndActFees;
+                tenderDetailModel.MiscChargesDep = Convert.ToDecimal(txtMiscChargesandDep.Text);
+                tenderDetailModel.TotalCStoreSale = TotalCStoreSale;
+                tenderDetailModel.DEOComment = txtInit.Text.Trim();
+                tenderDetailModel.TenderDocNo = txtDocNo.Text.Trim();
+                tenderDetailModel.SaleDocDate = Convert.ToDateTime(txtDate.Text);
+                tenderDetailModel.StrSessionDate = txtDate.Text.Trim();
+                tenderDetailModel.InitiateBy = Session["EId"].ToString();
+                tenderDetailModel.SiteCode = Session["SId"].ToString();
+                tenderDetailModel.DEOComment = txtInit.Text;
+                tenderDetailModel.InitiateBy = "";
+                tenderDetailModel.InitiateDate = DateTime.Now;
+                tenderDetailModel.ApprovedDate = DateTime.Now;
+                tenderDetailModel.GSTCollected = Convert.ToDecimal(txtGSTCollected.Text);
+                tenderDetailModel.PSTCollected = Convert.ToDecimal(txtPSTCollected.Text);
+                tenderDetailModel.PDIvsCStoreSale = Convert.ToDecimal(txtDiffPDIvsCStoreSale.Text);
+                tenderDetailModel.TotalNonCash = Convert.ToDecimal(txtTotalNonCash.Text);
+
+                msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
+                string msg = ScreenMessage.GetScreenMessage(msgCode);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
+                Response.Redirect("~/EOD/TenderDetails_Park.aspx");
+
             }
             catch (Exception ex)
             {
@@ -208,53 +163,33 @@ namespace IMS.Audit
                 lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
             }
         }
-        void ClearScreen()
-        {
-            txtDocNo.Text = txtDate.Text = txtCStoreSale.Text = txtTobaccoSale.Text = txtOnlineLottoSale.Text =
-                txtScratchandWin.Text = txtMilkSale.Text = txtWWF.Text = txtPhoneCardSale.Text = txtGiftCardSale.Text =
-            txtActivationFee.Text = TextOtherSale.Text = txtTotAllCat.Text = txtDifference.Text = txtMerchandise.Text =
-            txtFuel.Text = txtTax.Text = txtContainerDep.Text = txtDiscount.Text = txtSalesTaxTotal.Text = txtAirmileCash.Text =
-            txtAirMilesCollector.Text = txtDebit.Text = txtCredit.Text = txtLottoWinner.Text = txtUberEats.Text =
-            txtCash.Text = txtPayout.Text = txtSafeDrop.Text = txttotalTender.Text = txtOverShort.Text = txtCarWash.Text = string.Empty;
-        }
+
         void GetTenderDetails()
         {
-            decimal tenderDetailId = Convert.ToDecimal(ViewState["_tenderDetailId"].ToString());
-            TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderDetailId, Session["SId"].ToString());
-            txtDocNo.Text = model.TenderDocNo;
-            txtDate.Text = model.StrSessionDate;
-            txtCStoreSale.Text = model.CStoreSale.ToString();
-            txtTobaccoSale.Text = model.TobaccoSale.ToString();
-            txtOnlineLottoSale.Text = model.OnlineLottoSale.ToString();
-            txtScratchandWin.Text = model.ScratchandWin.ToString();
-            txtMilkSale.Text = model.MilkSale.ToString();
-            txtWWF.Text = model.WWFSale.ToString();
-            txtPhoneCardSale.Text = model.PhoneCardSale.ToString();
-            txtGiftCardSale.Text = model.GiftCardSale.ToString();
-            txtActivationFee.Text = model.ActivationFee.ToString();
-            TextOtherSale.Text = model.OtherSale.ToString();
-            txtTotAllCat.Text = model.TotalOfCategoriesSale.ToString();
-            txtDifference.Text = model.DifferenceOfCategory.ToString();
-            txtMerchandise.Text = model.MerchandiseSale.ToString();
-            txtFuel.Text = model.FuelSale.ToString();
-            txtTax.Text = model.Tax.ToString();
-            txtContainerDep.Text = model.ContainerDeposit.ToString();
-            txtDiscount.Text = model.Discount.ToString();
-            txtSalesTaxTotal.Text = model.TotalOfSaleandTax.ToString();
-            txtAirmileCash.Text = model.AirmileCash.ToString();
-            txtAirMilesCollector.Text = model.AirmileCollector.ToString();
-            txtDebit.Text = model.Debit.ToString();
-            txtCredit.Text = model.Credit.ToString();
-            txtLottoWinner.Text = model.LotteryWinner.ToString();
-            txtUberEats.Text = model.UberEats.ToString();
-            txtCash.Text = model.Cash.ToString();
-            txtPayout.Text = model.Payout.ToString();
-            txtSafeDrop.Text = model.SafeDrop.ToString();
-            txttotalTender.Text = model.TotalOfTender.ToString();
-            txtOverShort.Text = model.Shortage.ToString();
-            txtGiftCardActivation.Text = model.ActivationFee.ToString();
-            txtCarWash.Text = model.CarWash.ToString();
-            txtInit.Text = "";
+            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+            decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
+            TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderId, Session["SId"].ToString());
+            if (model != null)
+            {
+                txtDate.Text = model.StrSessionDate;
+                txtCStoreSale.Text = model.CStoreSale.ToString();
+                //txtCigarettes.Text = model.CigaretteSale.ToString();
+                txtTobaccoSale.Text = model.TobaccoSale.ToString();
+                txtOnlineLottoSale.Text = model.OnlineLottoSale.ToString();
+                txtScratchandWin.Text = model.ScratchandWin.ToString();
+                txtBtlDepositSkipDish.Text = model.BottleDepositSkipSale.ToString();
+                txtSkipDishes.Text = model.SkipDishesSale.ToString();
+                txtPhoneCardSaleAndActFees.Text = model.PhoneCardActivationFeesSale.ToString();
+                txtGSTCollected.Text = model.GSTCollected.ToString();
+                txtCigarettes.Text = model.CigaretteSales.ToString();
+                txtPSTCollected.Text = model.PSTCollected.ToString();
+                txtMiscChargesandDep.Text = model.MiscChargesDep.ToString();
+                txtTotalonlineSale.Text = model.TotalOnlineSale.ToString();
+                txtActivationFee.Text = model.TotalCStoreSale.ToString();
+                txtTotalNonCash.Text = model.TotalNonCash.ToString();
+                txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
+                txtInit.Text = model.DEOComment;
+            }
         }
         private void UpdateSalesStatus()
         {
@@ -357,34 +292,7 @@ namespace IMS.Audit
             txtCStoreSale.Enabled = false;
             txtTobaccoSale.Enabled = false;
             txtOnlineLottoSale.Enabled = false;
-            txtScratchandWin.Enabled = false;
-            txtMilkSale.Enabled = false;
-            txtWWF.Enabled = false;
-            txtPhoneCardSale.Enabled = false;
-            txtGiftCardSale.Enabled = false;
-            txtActivationFee.Enabled = false;
-            TextOtherSale.Enabled = false;
-            txtTotAllCat.Enabled = false;
-            txtDifference.Enabled = false;
-            txtMerchandise.Enabled = false;
-            txtFuel.Enabled = false;
-            txtTax.Enabled = false;
-            txtContainerDep.Enabled = false;
-            txtDiscount.Enabled = false;
-            txtSalesTaxTotal.Enabled = false;
-            txtAirmileCash.Enabled = false;
-            txtAirMilesCollector.Enabled = false;
-            txtDebit.Enabled = false;
-            txtCredit.Enabled = false;
-            txtLottoWinner.Enabled = false;
-            txtUberEats.Enabled = false;
-            txtCash.Enabled = false;
-            txtPayout.Enabled = false;
-            txtSafeDrop.Enabled = false;
-            txttotalTender.Enabled = false;
-            txtOverShort.Enabled = false;
-            txtGiftCardActivation.Enabled = false;
-            txtCarWash.Enabled = false;
+            txtScratchandWin.Enabled = false;           
 
         }
         private void GetCurrentStatusOfTransaction()
@@ -405,7 +313,7 @@ namespace IMS.Audit
                         else { btnApproved.Visible = false; }
                     }
                     //DisableControl();
-                    btnSubmit.Visible = false;
+                    //btnSubmit.Visible = false;
                 }
                 else
                 {
@@ -484,6 +392,20 @@ namespace IMS.Audit
             {
 
                 throw;
+            }
+        }
+        private void fillForwardTo()
+        {
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
+            if (dt.Rows.Count > 0)
+            {
+
+                ddlForwardTo.Items.Clear();
+                ddlForwardTo.DataSource = dt;
+                ddlForwardTo.DataTextField = "EmpName";
+                ddlForwardTo.DataValueField = "ForwardedTo";
+                ddlForwardTo.DataBind();
+                ddlForwardTo.Items.Insert(0, "<-Select->");
             }
         }
     }

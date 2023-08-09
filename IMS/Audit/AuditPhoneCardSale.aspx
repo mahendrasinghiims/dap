@@ -47,7 +47,6 @@
             <ol class="breadcrumb">
                 <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
                 <%--<li><a href="#">Forms</a></li>--%>
-                
             </ol>
         </section>
         <section class="content">
@@ -56,7 +55,7 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title">Phone Card Sales</h3>
-                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow:auto;">
+                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                     <ItemTemplate>
                                         <table class="table">
@@ -196,20 +195,19 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-6">
-                                    <div id="dvApp" runat="server">                                        
+                                    <div id="dvApp" runat="server">
                                         <div>
                                             <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label><br />
                                             <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                        </div>                                        
+                                        </div>
                                     </div>
-                                    <div class="col-md-6">
-                                <div class="input-group">
-                                    <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
-                                    <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
                                 </div>
-                            </div>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Return/Forward To</span>
+                                        <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
                                 </div>
-
                             </div>
                         </div>
                         <div class="col-md-12">

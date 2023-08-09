@@ -72,18 +72,11 @@ namespace IMS.Audit
                     BindTobaccoGrid(Convert.ToDateTime(txtDate.Text));
                     var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
 
-                    if (Session["mDesig"].ToString().Trim() == "1")
-                    {
-                        Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                        //Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                        ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
-                        ddlSite.SelectedValue = Session["SId"].ToString();
+                    Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                    //Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                    ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                    ddlSite.SelectedValue = Session["SId"].ToString();
 
-                    }
-                    else
-                    {
-                        Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                    }
                     bool _flag = false;
                     if (voucherRecord.SalesDocVoucherDetailModelList.Count > 0)
                     {
@@ -119,7 +112,7 @@ namespace IMS.Audit
         #endregion
         private void fillForwardTo()
         {
-            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','"+ Session["SId"].ToString()+"'");
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
             if (dt.Rows.Count > 0)
             {
 
@@ -320,7 +313,7 @@ namespace IMS.Audit
                     salesDocVoucherModel.TotalAmount = totalValue;
                     salesDocVoucherModel.TotalQuantity = totalSoldQty;
                     salesDocVoucherModel.CompId = Session["VId"] != null ? Session["VId"].ToString() : string.Empty;
-                    salesDocVoucherModel.SiteId = ddlSite.SelectedValue;
+                    salesDocVoucherModel.SiteId = Session["SId"].ToString();
                     foreach (GridViewRow rw in gvTobacco.Rows)
                     {
                         int pk_ItemId = 0;

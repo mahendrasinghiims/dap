@@ -58,6 +58,7 @@ namespace IMS.Audit
                     Query.FillDDNon(ddlItem, "SELECT [ItemId],[Item] FROM [tbl_Item] WHERE [ItemCategoryID] IN('8','9') ORDER BY [Item]", "Item", "ItemId");
                     ddlItem.Items.Insert(0, new ListItem("---Select---", "0"));
                     bindgv();
+                    fillForwardTo();
                     BindUploadedEODfile();
                     GetCurrentStatusOfTransaction();
                     FillConversation();
@@ -65,6 +66,20 @@ namespace IMS.Audit
                 }
                 else { Response.Redirect("Default.aspx"); }
 
+            }
+        }
+        private void fillForwardTo()
+        {
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
+            if (dt.Rows.Count > 0)
+            {
+
+                ddlForwardTo.Items.Clear();
+                ddlForwardTo.DataSource = dt;
+                ddlForwardTo.DataTextField = "EmpName";
+                ddlForwardTo.DataValueField = "ForwardedTo";
+                ddlForwardTo.DataBind();
+                ddlForwardTo.Items.Insert(0, "<-Select->");
             }
         }
         public void BindUploadedEODfile()

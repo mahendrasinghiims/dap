@@ -87,6 +87,15 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.TextBox txtCStoreSale;
 
         /// <summary>
+        /// txtCigarettes control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCigarettes;
+
+        /// <summary>
         /// txtTobaccoSale control.
         /// </summary>
         /// <remarks>
@@ -114,40 +123,49 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.TextBox txtScratchandWin;
 
         /// <summary>
-        /// txtMilkSale control.
+        /// txtBtlDepositSkipDish control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMilkSale;
+        protected global::System.Web.UI.WebControls.TextBox txtBtlDepositSkipDish;
 
         /// <summary>
-        /// txtWWF control.
+        /// txtSkipDishes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtWWF;
+        protected global::System.Web.UI.WebControls.TextBox txtSkipDishes;
 
         /// <summary>
-        /// txtPhoneCardSale control.
+        /// txtTotalonlineSale control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPhoneCardSale;
+        protected global::System.Web.UI.WebControls.TextBox txtTotalonlineSale;
 
         /// <summary>
-        /// txtGiftCardSale control.
+        /// txtPhoneCardSaleAndActFees control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGiftCardSale;
+        protected global::System.Web.UI.WebControls.TextBox txtPhoneCardSaleAndActFees;
+
+        /// <summary>
+        /// txtMiscChargesandDep control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtMiscChargesandDep;
 
         /// <summary>
         /// txtActivationFee control.
@@ -159,202 +177,40 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.TextBox txtActivationFee;
 
         /// <summary>
-        /// TextOtherSale control.
+        /// txtGSTCollected control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextOtherSale;
+        protected global::System.Web.UI.WebControls.TextBox txtGSTCollected;
 
         /// <summary>
-        /// txtTotAllCat control.
+        /// txtPSTCollected control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTotAllCat;
+        protected global::System.Web.UI.WebControls.TextBox txtPSTCollected;
 
         /// <summary>
-        /// txtDifference control.
+        /// txtTotalNonCash control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDifference;
+        protected global::System.Web.UI.WebControls.TextBox txtTotalNonCash;
 
         /// <summary>
-        /// txtMerchandise control.
+        /// txtDiffPDIvsCStoreSale control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMerchandise;
-
-        /// <summary>
-        /// txtFuel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFuel;
-
-        /// <summary>
-        /// txtTax control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTax;
-
-        /// <summary>
-        /// txtContainerDep control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtContainerDep;
-
-        /// <summary>
-        /// txtDiscount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDiscount;
-
-        /// <summary>
-        /// txtGiftCardActivation control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGiftCardActivation;
-
-        /// <summary>
-        /// txtCarWash control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCarWash;
-
-        /// <summary>
-        /// txtSalesTaxTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSalesTaxTotal;
-
-        /// <summary>
-        /// txtOverShort control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtOverShort;
-
-        /// <summary>
-        /// txtAirmileCash control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtAirmileCash;
-
-        /// <summary>
-        /// txtAirMilesCollector control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtAirMilesCollector;
-
-        /// <summary>
-        /// txtDebit control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDebit;
-
-        /// <summary>
-        /// txtCredit control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCredit;
-
-        /// <summary>
-        /// txtLottoWinner control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtLottoWinner;
-
-        /// <summary>
-        /// txtUberEats control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtUberEats;
-
-        /// <summary>
-        /// txtCash control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCash;
-
-        /// <summary>
-        /// txtPayout control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPayout;
-
-        /// <summary>
-        /// txtSafeDrop control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSafeDrop;
-
-        /// <summary>
-        /// txttotalTender control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txttotalTender;
+        protected global::System.Web.UI.WebControls.TextBox txtDiffPDIvsCStoreSale;
 
         /// <summary>
         /// ddlForwardTo control.
