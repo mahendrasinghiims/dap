@@ -106,6 +106,7 @@ namespace IMSDataProvider
                                                                                               TotalVendorPayout = cc.TotalVendorPayout,
                                                                                               App1Comment = cc.App1Comment,
                                                                                               App1 = cc.App1,
+                                                                                              IsApproved=Convert.ToBoolean(cc.IsApproved),
                                                                                               SalesDocVoucherDetailModelList = cc.Tbl_SalesDocVoucherDetail
                                                                                               .Select(dd => new SalesDocVoucherDetailModel
                                                                                               {

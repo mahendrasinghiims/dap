@@ -78,6 +78,7 @@ namespace IMSDataProvider
                                                                                               CreatedDate = cc.CreatedDate,
                                                                                               CreatedBy = 1,
                                                                                               App1Comment = cc.App1Comment,
+                                                                                              IsApproved=Convert.ToBoolean(cc.IsApproved),
                                                                                               SaleVoucherDetailModelList = cc.SaleDocDetails
                                                                                               .Select(dd => new SubCategorySaleDocDetailModel
                                                                                               {

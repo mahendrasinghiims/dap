@@ -105,7 +105,7 @@ namespace IMS.Audit
                 else { Response.Redirect("../default.aspx"); }
                 fillForwardTo();
             } // Is Post Back Ends.
-            GetCurrentStatusOfTransaction();
+            
             FillConversation();
 
         }
@@ -202,6 +202,7 @@ namespace IMS.Audit
                 gvTobacco.DataSource = voucherRecord.SaleVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                         && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvTobacco.DataBind();
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 Pk_SalesDocId = voucherRecord.SaleDocId;
                 TextBox txtFStockInhand = (TextBox)gvTobacco.FooterRow.FindControl("lblFStockInhand");
                 TextBox txtFBalanceStock = (TextBox)gvTobacco.FooterRow.FindControl("lblFBalanceStock");
@@ -591,7 +592,7 @@ namespace IMS.Audit
                 ((TextBox)item.FindControl("txtValueSold")).Enabled = false;
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -609,8 +610,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableControl();
-                    btnSubmit.Visible = true;
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else
                 {
@@ -618,7 +623,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if(IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
+                }
             }
             catch (Exception ex)
             {

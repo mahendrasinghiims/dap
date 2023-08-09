@@ -29,7 +29,7 @@ namespace IMS.Audit
         CommonModel model = new CommonModel();
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["mRoleID"].ToString() == "3")
+            if (Session["mRoleID"]!=null && Session["mRoleID"].ToString() == "3")
             {
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                 if (!IsPostBack)

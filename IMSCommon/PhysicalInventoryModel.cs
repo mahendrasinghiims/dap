@@ -65,5 +65,6 @@ namespace IMSCommon
         public decimal ReturnQuantity { get; set; }
         public decimal ExternalStockTransfer { get; set; }
         public decimal ExternalStockReceived { get; set; }
+        public bool IsApproved { get; set; }
     }
 }

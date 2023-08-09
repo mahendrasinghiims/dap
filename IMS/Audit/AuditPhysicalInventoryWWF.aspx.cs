@@ -385,7 +385,7 @@ namespace IMS.Audit
                 //UpdateStatus();
                 //InsertConversation(1, "APIW", Session["EID"].ToString());
                 tran.Commit(); contran.Close();
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "Audit/AuditPhysicalInventoryWWF.aspx';", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
             }
             catch (Exception ex)
             {
@@ -494,8 +494,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //EnableDisable();
-                    btnSubmit.Visible = true;
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else if (Session["mRoleID"].ToString() == "1")
                 {

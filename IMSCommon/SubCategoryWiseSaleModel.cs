@@ -47,5 +47,6 @@ namespace IMSCommon
         public DateTime CreatedDate { get; set; }
         public decimal TotalAmount { get; set; }
         public string StrSaleDocVoucherDate { get; set; }
+        public bool IsApproved { get; set; }
     }
 }

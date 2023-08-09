@@ -1263,9 +1263,9 @@ namespace IMS.Audit
                     }
                     else
                     {
-                        //btnApproved.Visible = false;
-                        //btnForwardToManagement.Visible = false;
-                        //btnUpdate.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                        btnUpdate.Visible = false;
                     }
                     //EnableDisable();
 

@@ -472,101 +472,33 @@ namespace IMS.Audit
             try
             {
                 sql = "";
-                sql = "SELECT Status,InitiateBy,App1,App2,App3,App4,App5 FROM tbl_PhysicalInventory WHERE PhysicalInventoryID=" + PhysicalInventoryID + "";
+                sql = "EXEC usp_GetTransactionCurrentStatus " + PhysicalInventoryID + ",'AOPI'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
-                if (dt != null)
+                if (Session["mRoleID"].ToString() == "3" || Session["mRoleID"].ToString() == "4")
                 {
-                    if (dt.Rows[0]["Status"].ToString() == "0" || dt.Rows[0]["Status"].ToString() == "4") // 0 initial status.
+                    if (dt.Rows.Count > 0)
                     {
-                        if (Session["EId"].ToString() == dt.Rows[0]["App1"].ToString())
+                        if (Session["EId"].ToString() == dt.Rows[0]["ForwardedTo"].ToString())
                         {
                             btnApproved.Visible = true;
-                            btnReturn.Visible = true;
                             btnForwardToManagement.Visible = true;
-                            //btnUpdate.Visible = false;
-                            txtInit.Enabled = false;
-                            txtApp1.Enabled = true;
-                            txtApp2.Enabled = false;
-                            EnableDisable();
-                            //btnAddCashToManagement.Visible = false;
-                            //btnAddEmployee.Visible = false;
-                            //ddlThirdPartyEmp.Enabled = false;
-                            //txtPaidtoEmployee.Enabled = false;
-
-                            //txtCashPaidToManagement.Enabled = false;
-                            //ddlToManagement.Enabled = false;
-                            //txtGiftCerti.Enabled = false;
-                            //txtCashLottoPayoutTill.Enabled = false;
-                            //txtCashShort.Enabled = false;
-                            // txtPayBy.Enabled = false;
-
                         }
-                    }
-                    else if (dt.Rows[0]["Status"].ToString() == "2") // 2 Forward To Management status.
-                    {
-                        if (Session["EId"].ToString() == dt.Rows[0]["App2"].ToString())
-                        {
-                            btnApproved.Visible = true;
-                            btnReturn.Visible = true;
-                            btnReturnAuditor.Visible = true;
-                            txtInit.Enabled = false;
-                            txtApp1.Enabled = false;
-                            txtApp2.Enabled = true;
-                            btnForwardToManagement.Visible = false;
-                            EnableDisable();
-                            //btnAddCashToManagement.Visible = false;
-                            //btnAddEmployee.Visible = false;
-                            //txtCashPaidToManagement.Enabled = false;
-                            //ddlToManagement.Enabled = false;
-                            //txtGiftCerti.Enabled = false;
-                            //txtCashLottoPayoutTill.Enabled = false;
-                            //txtCashShort.Enabled = false;
-                            //txtPayBy.Enabled = false;
-                        }
-                    }
-                    else if (dt.Rows[0]["Status"].ToString() == "1")
-                    {
-                        if (Session["EId"].ToString() == dt.Rows[0]["InitiateBy"].ToString())
-                        {
-                            btnReturn.Visible = false;
-                            btnApproved.Visible = false;
-                            btnSubmit.Visible = true;
-                            btnForwardToManagement.Visible = false;
-                            txtInit.Enabled = true;
-                            txtApp1.Enabled = false;
-                            txtApp2.Enabled = false;
-                            //btnAddCashToManagement.Visible = true;
-                            //btnAddEmployee.Visible = true;
-                            //txtCashPaidToManagement.Enabled = true;
-                            //ddlToManagement.Enabled = true;
-                            //txtGiftCerti.Enabled = true;
-                            //txtCashLottoPayoutTill.Enabled = true;
-                            //txtCashShort.Enabled = true;
-                            //txtPayBy.Enabled = true;
-                        }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
                     else
                     {
-                        btnApproved.Visible = false;
-                        btnReturn.Visible = false;
                         btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
                         btnForwardToManagement.Visible = false;
-                        txtInit.Enabled = false;
-                        txtApp1.Enabled = false;
-                        txtApp2.Enabled = false;
-                        EnableDisable();
-                        //btnAddCashToManagement.Visible = false;
-                        //btnAddEmployee.Visible = false;
-                        //txtCashPaidToManagement.Enabled = false;
-                        //ddlToManagement.Enabled = false;
-                        //txtGiftCerti.Enabled = false;
-                        //txtCashLottoPayoutTill.Enabled = false;
-                        //txtCashShort.Enabled = false;
-                        //txtPayBy.Enabled = false;
-
                     }
-
                 }
+                else
+                {
+                    btnSubmit.Visible = true;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
+                }
+
             }
             catch (Exception ex)
             {

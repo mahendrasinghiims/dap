@@ -82,6 +82,7 @@ namespace IMSDataProvider
                                         CreatedDate = cc.CreatedDate,
                                         CreatedBy = 1,
                                         InitiateComment = cc.InitiateComment,
+                                        IsApproved=Convert.ToBoolean(cc.IsApproved),
                                         PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
                                                                                                               .Select(dd => new PhysicalInventoryDetailModel
                                                                                                               {
@@ -107,6 +108,7 @@ namespace IMSDataProvider
                         CreatedDate = cc.CreatedDate,
                         CreatedBy = 1,
                         InitiateComment = cc.InitiateComment,
+                        IsApproved = Convert.ToBoolean(cc.IsApproved),
                         PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
                                                                                               .Select(dd => new PhysicalInventoryDetailModel
                                                                                               {
@@ -320,6 +322,7 @@ namespace IMSDataProvider
                         CreatedDate = cc.CreatedDate,
                         CreatedBy = 1,
                         InitiateComment = cc.InitiateComment,
+                        IsApproved=Convert.ToBoolean(cc.IsApproved),
                         PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail.Where(dd => dd.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice)
                                                                                               .Select(dd => new PhysicalInventoryDetailModel
                                                                                               {
@@ -752,6 +755,7 @@ namespace IMSDataProvider
                                         CreatedDate = cc.CreatedDate,
                                         CreatedBy = 1,
                                         InitiateComment = cc.InitiateComment,
+                                        IsApproved=Convert.ToBoolean(cc.IsApproved),
                                         PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
                                                                                                               .Select(dd => new PhysicalInventoryDetailModel
                                                                                                               {

@@ -434,8 +434,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //EnableDisable();
-                    btnSubmit.Visible = true;
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else if (Session["mRoleID"].ToString() == "1")
                 {

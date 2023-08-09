@@ -56,7 +56,6 @@ namespace IMS.Audit
                         siteId = Request.QueryString["Siteid"].ToString();
                         gvbind();
                         BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Lotto, 0, 0);
-                        GetCurrentStatusOfTransaction();
                         FillConversation();
                         BindEODfile();
                         fillForwardTo();
@@ -67,7 +66,7 @@ namespace IMS.Audit
         }
         private void fillForwardTo()
         {
-            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','"+ Session["SId"].ToString()+"'");
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
             if (dt.Rows.Count > 0)
             {
 
@@ -212,7 +211,7 @@ namespace IMS.Audit
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId != 20)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
-
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
@@ -391,7 +390,7 @@ namespace IMS.Audit
                 throw ex;
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -409,8 +408,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //EnableDisable();
-                    btnSubmit.Visible = true;
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else if (Session["mRoleID"].ToString() == "1")
                 {
@@ -425,7 +428,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if (IsApproved == true)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

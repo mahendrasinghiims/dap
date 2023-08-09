@@ -347,7 +347,7 @@ namespace IMS.Audit
 
                 throw ex;
             }
-        }
+        }       
         private void GetCurrentStatusOfTransaction()
         {
             try
@@ -366,8 +366,18 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //EnableDisable();
+                    else
+                    {
+                        btnResubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
+                }
+                else if (Session["mRoleID"].ToString() == "1")
+                {                    
                     btnResubmit.Visible = true;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
                 }
                 else
                 {

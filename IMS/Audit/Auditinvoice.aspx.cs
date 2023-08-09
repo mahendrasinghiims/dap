@@ -1007,8 +1007,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableEnable();
-                    btnUpdate.Visible = true;
+                    else
+                    {
+                        btnUpdate.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else if (Session["mRoleID"].ToString() == "1")
                 {

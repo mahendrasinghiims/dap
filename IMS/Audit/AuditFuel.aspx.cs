@@ -88,7 +88,7 @@ namespace IMS.Audit
                         srch.Dispose(); srch.Clear(); srch = null;
                     }
                     Pk_SalesDocId = Convert.ToDecimal(Request.QueryString["VId"]);
-                    GetCurrentStatusOfTransaction();
+                  
                     FillConversation();
                     BindEODfile();
                     fillForwardTo();
@@ -120,6 +120,7 @@ namespace IMS.Audit
             gvFuel.DataSource = voucherRecord.SalesDocVoucherItemList;
             gvFuel.DataBind();
             txtInit.Text = voucherRecord.App1Comment;
+            GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
             if (voucherRecord.SalesDocVoucherItemList.Count > 0)
             {
                 TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
@@ -459,7 +460,7 @@ namespace IMS.Audit
                 contran.Close();
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -477,8 +478,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableControl();
-                    btnUpdate.Visible = true;
+                    else
+                    {
+                        btnUpdate.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else
                 {
@@ -486,7 +491,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if(IsApproved)
+                {
+                    btnUpdate.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

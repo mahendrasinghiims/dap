@@ -555,7 +555,7 @@ namespace IMS.Audit
             int subSubCategoryId = 0;
             int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
             BindTobaccoGrid(dt, 0, subSubCategoryId);
-        }
+        }        
         private void GetCurrentStatusOfTransaction()
         {
             try
@@ -570,17 +570,29 @@ namespace IMS.Audit
                         if (Session["EId"].ToString() == dt.Rows[0]["ForwardedTo"].ToString())
                         {
                             btnApproved.Visible = true;
+                            btnForwardToManagement.Visible = true;
                         }
-                        else { btnApproved.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableControl();
+                    else
+                    {
+                        btnUpdate.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
+                }
+                else if (Session["mRoleID"].ToString() == "1")
+                {
+                    //EnableDisable();
                     btnUpdate.Visible = true;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
                 }
                 else
                 {
                     btnUpdate.Visible = true;
                     btnApproved.Visible = false;
-
+                    btnForwardToManagement.Visible = true;
                 }
 
             }

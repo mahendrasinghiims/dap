@@ -56,7 +56,7 @@ namespace IMS.Audit
                         BindSubCategory();
                         gvbind();
                         BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.ECigarette, 0, 0);
-                        GetCurrentStatusOfTransaction();
+                        //GetCurrentStatusOfTransaction();
                         FillConversation();
                         BindEODfile();
                         fillForwardTo();
@@ -107,7 +107,7 @@ namespace IMS.Audit
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
-
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
@@ -372,10 +372,8 @@ namespace IMS.Audit
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.ECigarette);
                 BindMilkGrid(physicalInventoryDocDate, Convert.ToInt32((int)ItemCategoryEnum.ECigarette));
                 tran.Commit(); contran.Close();
-                lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
-                //UpdateStatus();
-                //InsertConversation(0, "AECB", Session["EID"].ToString());
-                lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
+                lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);               
+                
             }
             catch (Exception ex)
             {
@@ -459,7 +457,7 @@ namespace IMS.Audit
                 throw ex;
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -477,8 +475,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //EnableDisable();
-                    btnSubmit.Visible = true;
+                    else
+                    {
+                        btnApproved.Visible = false;
+                        btnSubmit.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }                    
                 }
                 else if (Session["mRoleID"].ToString() == "1")
                 {
@@ -493,7 +495,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if (IsApproved == true)
+                {
+                    btnApproved.Visible = false;
+                    btnSubmit.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

@@ -107,8 +107,8 @@ namespace IMS.Audit
                         {
                             gvbind();
                         }
-                        BindUploadedEODfile();                        
-                        GetCurrentStatusOfTransaction();
+                        BindUploadedEODfile();                       
+                      
                         FillConversation();
                         fillForwardTo();
                     }
@@ -183,6 +183,7 @@ namespace IMS.Audit
                 gvTLotto.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTLotto.DataBind();
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 Pk_SalesDocId = voucherRecord.SalesDocId;
                 TextBox txtFStockInhand = (TextBox)gvTLotto.FooterRow.FindControl("lblFStockInhand");
                 TextBox txtFBalanceStock = (TextBox)gvTLotto.FooterRow.FindControl("lblFBalanceStock");
@@ -762,14 +763,14 @@ namespace IMS.Audit
             txtShiftPayout.Enabled = false;
 
 
-        }
-        private void GetCurrentStatusOfTransaction()
+        }       
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
                 sql = "";
                 sql = "EXEC usp_GetTransactionCurrentStatus " + Pk_SalesDocId + ",'ALS'";
-                                DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (Session["mRoleID"].ToString() == "3" || Session["mRoleID"].ToString() == "4")
                 {
                     if (dt.Rows.Count > 0)
@@ -777,19 +778,37 @@ namespace IMS.Audit
                         if (Session["EId"].ToString() == dt.Rows[0]["ForwardedTo"].ToString())
                         {
                             btnApproved.Visible = true;
+                            btnForwardToManagement.Visible = true;
                         }
-                        else { btnApproved.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableControl();
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
+                }
+                else if (Session["mRoleID"].ToString() == "1")
+                {
+                    //EnableDisable();
                     btnSubmit.Visible = true;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
                 }
                 else
                 {
                     btnSubmit.Visible = true;
                     btnApproved.Visible = false;
-
+                    btnForwardToManagement.Visible = true;
                 }
-                
+                if(IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
+
             }
             catch (Exception ex)
             {
@@ -797,7 +816,6 @@ namespace IMS.Audit
                 throw ex;
             }
         }
-
         protected void btnForwardToManagement_Click(object sender, EventArgs e)
         {
             if (ddlForwardTo.SelectedIndex > 0 && txtInit.Text != "")

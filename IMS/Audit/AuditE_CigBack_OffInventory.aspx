@@ -251,12 +251,7 @@
                             <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
                                 Text="Save And Update" OnClick="btnSubmit_Click"></asp:Button>&nbsp;&nbsp;
                         <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
-                            Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;
-                        <%--<asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                            Text="Return" OnClick="btnReturn_Click" Visible="false"></asp:Button>&nbsp;
-               <asp:Button ID="btnReturnAuditor" runat="server" class="btn btn-danger"
-                   Text="Return To Auditor" Visible="false" OnClick="btnReturnAuditor_Click"></asp:Button>--%>
-                            &nbsp;
+                            Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;                       
               <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
                   Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                             <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
