@@ -973,6 +973,7 @@ namespace IMSDataProvider
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             IsCashPaid = cc.IsCashPaid,
+                            IsApproved = cc.IsApproved,
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
                             AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
                             EODFileID = cc.EODFileID,

@@ -145,7 +145,7 @@ namespace IMS.Audit
             try
             {
                 dt = dt.Date;
-                var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(dt.ToString(), ItemCategoryEnum.Milk, Session["SId"].ToString());
+                var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(dt.ToString("dd-MMM-yyyy"), ItemCategoryEnum.Milk, Session["SId"].ToString());
                 //Pk_SalesDocId = voucherRecord.SalesDocId;
                 _SiteId = voucherRecord.SiteId;
                 ddlSite.SelectedValue = _SiteId;

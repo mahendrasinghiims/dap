@@ -627,7 +627,7 @@ namespace IMS.Audit
                 {
                     btnSubmit.Visible = false;
                     btnApproved.Visible = false;
-                    btnForwardToManagement.Visible = true;
+                    btnForwardToManagement.Visible = false;
                 }
             }
             catch (Exception ex)

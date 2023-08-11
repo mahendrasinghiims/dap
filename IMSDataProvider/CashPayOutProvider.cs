@@ -405,6 +405,7 @@ namespace IMSDataProvider
                             CashOnHand = cc.CashOnHand ?? 0M,
                             CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
                             CarWash = cc.CarWash ?? 0M,
+                            IsApproved=cc.IsApproved,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {
                                 EODCashpayoutDetailId = ii.EODCashpayoutDetailID,
@@ -676,6 +677,7 @@ namespace IMSDataProvider
                             Difference = cc.Difference ?? 0M,
                             CashOnHand = cc.CashOnHand ?? 0M,
                             CarWash = cc.CarWash ?? 0M,
+                            IsApproved=cc.IsApproved,
                             CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {

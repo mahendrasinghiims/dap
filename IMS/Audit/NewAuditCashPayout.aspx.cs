@@ -147,7 +147,7 @@ namespace IMS.Audit
                         PopulateRecordForStatus();
                         //PopulateRecord();
                         BindVendorItemsGrid();
-                        GetCurrentStatusOfTransaction(_CashPayoutId);
+                        
                     }
                     if (txtCashReceived.Text != "" && txtCashInHand.Text != "")
                     {
@@ -277,6 +277,7 @@ namespace IMS.Audit
                 dlImg.DataSource = fileResult;
                 dlImg.DataBind();
                 txtCashReceived.Text = result.CashRecieved.ToString();
+                GetCurrentStatusOfTransaction(_CashPayoutId, result.IsApproved);
                 //txtTotCPGross.Text = (Convert.ToDecimal(result.GrandTotalCashPaid.ToString()) - Convert.ToDecimal(txtPaidFromSafe.Text)).ToString();
                 txtTotAvailDepositeBank.Text = result.AvailableCashToDepositInBank.ToString();
                 txtDate.Text = result.TransactionDocDate.ToString("dd-MMM-yyyy");
@@ -1243,7 +1244,7 @@ namespace IMS.Audit
             txtCashShort.ReadOnly = true;
             txtPayBy.Enabled = false;
         }
-        private void GetCurrentStatusOfTransaction(decimal EODCashpayoutID)
+        private void GetCurrentStatusOfTransaction(decimal EODCashpayoutID,bool IsApproved)
         {
             try
             {
@@ -1266,6 +1267,7 @@ namespace IMS.Audit
                         btnApproved.Visible = false;
                         btnForwardToManagement.Visible = false;
                         btnUpdate.Visible = false;
+                        EnableDisable();
                     }
                     //EnableDisable();
 
@@ -1282,6 +1284,13 @@ namespace IMS.Audit
                     btnUpdate.Visible = true;
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
+                }
+                if(IsApproved)
+                {
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                    btnUpdate.Visible = false;
+                    EnableDisable();
                 }
 
             }
@@ -1350,7 +1359,7 @@ namespace IMS.Audit
             {
                 sql = "";
                 //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
-                sql = "EXEC [dbo].[usp_InsertConversation]  " + _CashPayoutId + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','CPO'";
+                sql = "EXEC [dbo].[usp_InsertConversation]  " + _CashPayoutId + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','CRP'";
                 bool val = Query.ShowResult.DMLanguage(sql);
             }
             catch (Exception ex)
@@ -1364,7 +1373,7 @@ namespace IMS.Audit
             try
             {
                 sql = "";
-                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='CPO' AND TransactionID=" + _CashPayoutId;
+                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='CRP' AND TransactionID=" + _CashPayoutId;
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (dt.Rows.Count > 0)
                 {

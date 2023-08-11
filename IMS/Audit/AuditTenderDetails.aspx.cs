@@ -46,8 +46,7 @@ namespace IMS.Audit
                         txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);                        
                     }                    
                     GetSalesData();
-                    GetTenderDetails();
-                    GetCurrentStatusOfTransaction();
+                    GetTenderDetails();                    
                     FillConversation();
                     fillForwardTo();
                 }
@@ -189,6 +188,7 @@ namespace IMS.Audit
                 txtTotalNonCash.Text = model.TotalNonCash.ToString();
                 txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
                 txtInit.Text = model.DEOComment;
+                GetCurrentStatusOfTransaction(model.IsApproved);
             }
         }
         private void UpdateSalesStatus()
@@ -294,8 +294,8 @@ namespace IMS.Audit
             txtOnlineLottoSale.Enabled = false;
             txtScratchandWin.Enabled = false;           
 
-        }
-        private void GetCurrentStatusOfTransaction()
+        }       
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -309,17 +309,34 @@ namespace IMS.Audit
                         if (Session["EId"].ToString() == dt.Rows[0]["ForwardedTo"].ToString())
                         {
                             btnApproved.Visible = true;
+                            btnForwardToManagement.Visible = true;
                         }
-                        else { btnApproved.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableControl();
-                    //btnSubmit.Visible = false;
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
+                }
+                else if (Session["mRoleID"].ToString() == "1")
+                {                    
+                    btnSubmit.Visible = true;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
                 }
                 else
                 {
                     btnSubmit.Visible = true;
                     btnApproved.Visible = false;
-
+                    btnForwardToManagement.Visible = true;
+                }
+                if (IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
                 }
 
             }

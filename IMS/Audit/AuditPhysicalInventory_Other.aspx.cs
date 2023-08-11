@@ -55,7 +55,7 @@ namespace IMS.Audit
                         gvbind();
                         BindItemCategory();
                         btnSubmit.Visible = true;
-                        GetCurrentStatusOfTransaction();
+                        //GetCurrentStatusOfTransaction();
                         FillConversation();
                     }
                 }
@@ -83,6 +83,7 @@ namespace IMS.Audit
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
@@ -467,7 +468,7 @@ namespace IMS.Audit
                 throw ex;
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -498,7 +499,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if(IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

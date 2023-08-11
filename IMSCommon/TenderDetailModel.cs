@@ -68,5 +68,6 @@ namespace IMSCommon
         public decimal TotalOnlineSale { get; set; }
         public decimal MiscChargesDep { get; set; }
         public decimal TotalCStoreSale { get; set; }
+        public bool IsApproved { get; set; }
     }
 }

@@ -118,7 +118,7 @@ namespace IMS.Audit
                 txtDocDate.Text = result.SaleDocDate.ToString("dd-MMM-yyyy");
                 txtDocNo.Text = result.SaleDocId;
                 txtParticular.Text = result.Particular;
-
+                GetCurrentStatusOfTransaction(_BankDropId,result.IsApproved);
                 _ListChequeDetail = result.ChequeDetailList;
                 if (_ListChequeDetail.Count > 0)
                 {
@@ -150,7 +150,7 @@ namespace IMS.Audit
                 txtInit.Text = result.InitiateComment;
                 //txtApp1.Text = result.App1Comment;
                 //txtApp2.Text = result.App2Comment;
-                GetCurrentStatusOfTransaction(_BankDropId);
+                
             }
         }
 
@@ -163,7 +163,7 @@ namespace IMS.Audit
                 txtDocDate.Text = result.SaleDocDate.ToString("dd-MMM-yyyy");
                 txtDocNo.Text = result.SaleDocId;
                 txtParticular.Text = result.Particular;
-
+                GetCurrentStatusOfTransaction(_BankDropId,result.IsApproved);
                 _ListChequeDetail = result.ChequeDetailList;
                 if (_ListChequeDetail.Count > 0)
                 {
@@ -196,7 +196,7 @@ namespace IMS.Audit
                 txtInit.Text = result.InitiateComment;
                 //txtApp1.Text = result.App1Comment;
                 //txtApp2.Text = result.App2Comment;
-                GetCurrentStatusOfTransaction(_BankDropId);
+                
 
             }
         }
@@ -537,7 +537,7 @@ namespace IMS.Audit
             gvInternalPayment.DataSource = lstEmp;
             gvInternalPayment.DataBind();
         }
-        private void GetCurrentStatusOfTransaction(decimal BankDropsID)
+        private void GetCurrentStatusOfTransaction(decimal BankDropsID,bool IsApproved)
         {
             try
             {
@@ -553,7 +553,7 @@ namespace IMS.Audit
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
                         }
-                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnForward.Visible = false; }
                     }
                     else
                     {
@@ -575,7 +575,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if(IsApproved)
+                {
+                    btnForward.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {
@@ -589,7 +594,7 @@ namespace IMS.Audit
             {
                 sql = "";
                 //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
-                sql = "EXEC [dbo].[usp_InsertConversation]  " + _BankDropId + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','BPO'";
+                sql = "EXEC [dbo].[usp_InsertConversation]  " + _BankDropId + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','ABD'";
                 bool val = Query.ShowResult.DMLanguage(sql);
 
             }
@@ -604,7 +609,7 @@ namespace IMS.Audit
             try
             {
                 sql = "";
-                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='BPO' AND TransactionID=" + _BankDropId;
+                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='ABD' AND TransactionID=" + _BankDropId;
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (dt.Rows.Count > 0)
                 {

@@ -263,6 +263,7 @@ namespace IMSDataProvider
                             PrintDate = cc.PrintDate ?? default(DateTime),
                             CompId = cc.CompId,
                             SiteId = cc.SiteId,
+                            IsApproved=cc.IsApproved,
                             ChequeDetailList = cc.tbl_EODBankDropDetailA.Select(ii => new BankDropDetailModel
                             {
                                 BankDropChequeDetailId = ii.BankDropChequeDetailID,
@@ -441,6 +442,7 @@ namespace IMSDataProvider
                             PrintDate = cc.PrintDate ?? default(DateTime),
                             CompId = cc.CompId,
                             SiteId = cc.SiteId,
+                            IsApproved=cc.IsApproved,
                             CashAmount = cc.tbl_EODBankDropDetailB.Sum(bb => bb.CashAmount),
                             ChequeAmount = cc.tbl_EODBankDropDetailA.Sum(aa => aa.ChequeAmt),
                             ChequeDetailList = cc.tbl_EODBankDropDetailA.Select(ii => new BankDropDetailModel

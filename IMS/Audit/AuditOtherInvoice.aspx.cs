@@ -134,7 +134,7 @@ namespace IMS.Audit
                         txtReceiptNo.Text = new InvoiceProvider().GenerateRecieptNoBySiteId(str);
 
                         btnSubmit.Style["display"] = "inline-block";
-                        GetCurrentStatusOfTransaction();
+                        // GetCurrentStatusOfTransaction();
                         FillConversation();
                     }
                 }
@@ -214,6 +214,7 @@ namespace IMS.Audit
             InvoiceModel model = new InvoiceProvider().GetOtherInvoicesByInvoiceId(InvoiceId, Session["SId"].ToString());
             if (model != null)
             {
+                GetCurrentStatusOfTransaction(model.IsApproved);
                 BindInvoiceDropdown();
                 txtInvDate.Text = model.InvoiceDate.ToString("dd-MMM-yyyy");
                 txtInvNo.Text = model.InvoiceNo;
@@ -255,6 +256,7 @@ namespace IMS.Audit
                 {
                     //btnDelete.Style["display"] = "inline-block";
                 }
+
             }
         }
         void BindInvoicesForCurrentDate()
@@ -718,7 +720,7 @@ namespace IMS.Audit
             txtTotalInvAmount.Enabled = false;
             txtDlvDate.Enabled = false;
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -749,7 +751,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if(IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

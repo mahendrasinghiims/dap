@@ -58,7 +58,7 @@ namespace IMS.Audit
                         BindTransferredItemsGrid();
                         gvbind();
                         BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Tobacco, 0, 0);
-                        GetCurrentStatusOfTransaction();
+                        //GetCurrentStatusOfTransaction();
                         FillConversation();
                         BindEODfile();
                         fillForwardTo();
@@ -108,7 +108,7 @@ namespace IMS.Audit
                 gvFrontendTobaccoInventory.DataSource = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                         && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFrontendTobaccoInventory.DataBind();
-
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 if (voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFVolume");
@@ -416,7 +416,7 @@ namespace IMS.Audit
                 throw ex;
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -454,7 +454,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if (IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

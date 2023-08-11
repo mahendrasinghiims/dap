@@ -66,5 +66,6 @@ namespace IMSCommon
         public int StockPointId { get; set; }
         public decimal FrontDifference { get; set; }
         public decimal ReturnQuantity { get; set; }
+        public bool IsApproved { get; set; }
     }
 }

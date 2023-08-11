@@ -98,7 +98,7 @@ namespace IMS.Audit
                     }
 
                     BindUploadedEODfile();
-                    GetCurrentStatusOfTransaction();
+                    //GetCurrentStatusOfTransaction();
                     FillConversation();
                     fillForwardTo();
                 }
@@ -201,6 +201,7 @@ namespace IMS.Audit
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTobacco.DataBind();
                 Pk_SalesDocId = voucherRecord.SalesDocId;
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 TextBox txtFStockInhand = (TextBox)gvTobacco.FooterRow.FindControl("lblFStockInhand");
                 TextBox txtFBalanceStock = (TextBox)gvTobacco.FooterRow.FindControl("lblFBalanceStock");
                 txtFStockInhand.Text = voucherRecord.SalesDocVoucherItemList.Sum(cc => cc.StockInHand).ToString();
@@ -556,7 +557,7 @@ namespace IMS.Audit
             int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
             BindTobaccoGrid(dt, 0, subSubCategoryId);
         }        
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool isApproved)
         {
             try
             {
@@ -594,7 +595,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if(isApproved)
+                {
+                    btnUpdate.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

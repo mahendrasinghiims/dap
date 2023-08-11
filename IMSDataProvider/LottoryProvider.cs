@@ -222,6 +222,7 @@ namespace IMSDataProvider
                                                                                               ItemCategoryId = cc.ItemCategoryID,
                                                                                               CreatedDate = cc.CreatedDate,
                                                                                               CreatedBy = 1,
+                                                                                              IsApproved=Convert.ToBoolean(cc.IsApproved),
                                                                                               InitiateComment = cc.InitiateComment,
                                                                                               PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
                                                                                               .Select(dd => new PhysicalInventoryDetailModel

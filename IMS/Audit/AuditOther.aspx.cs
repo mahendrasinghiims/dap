@@ -148,8 +148,7 @@ namespace IMS.Audit
                         dlImg.DataBind();
                         srch.Dispose(); srch.Clear(); srch = null;
                     }
-                    FillConversation();
-                    GetCurrentStatusOfTransaction();
+                    FillConversation();                    
                     fillForwardTo();
                 }
                 else { Response.Redirect("../default.aspx"); }
@@ -323,6 +322,7 @@ namespace IMS.Audit
                 gvOthers.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvOthers.DataBind();
+                GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 Pk_SalesDocId = voucherRecord.SalesDocId;
                 TextBox txtFStockInhand = (TextBox)gvOthers.FooterRow.FindControl("lblFStockInhand");
                 TextBox txtFBalanceStock = (TextBox)gvOthers.FooterRow.FindControl("lblFBalanceStock");
@@ -556,7 +556,7 @@ namespace IMS.Audit
                 ((TextBox)item.FindControl("txtValueSold")).Enabled = false;
             }
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -586,6 +586,12 @@ namespace IMS.Audit
                     btnSubmit.Visible = true;
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
+                }
+                if(IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
                 }
 
             }

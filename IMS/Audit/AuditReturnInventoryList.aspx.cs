@@ -34,7 +34,7 @@ namespace IMS.Audit
                     ReturnInventoryID = Convert.ToDecimal(Request.QueryString["vid"].ToString());
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                     BindGridview();
-                    GetCurrentStatusOfTransaction();
+                    //GetCurrentStatusOfTransaction();
                     FillConversation();
                     fillForwardTo();
                 }
@@ -76,6 +76,7 @@ namespace IMS.Audit
             DataSet ds = Query.ShowResult.FetchDataSet(sql);
             if (ds.Tables[0].Rows.Count > 0)
             {
+                GetCurrentStatusOfTransaction(Convert.ToBoolean(ds.Tables[0].Rows[0]["isapproved"].ToString()));
                 gvReturnInventory.DataSource = ds.Tables[0];
                 gvReturnInventory.DataBind();
                 txtInvNo.Text = ds.Tables[0].Rows[0]["InvoiceNo"].ToString();
@@ -375,8 +376,8 @@ namespace IMS.Audit
             txtInvGSTAmt.Enabled = false;
             txtTotalInvAmount.Enabled = false;
             ddlInvoiceList.Enabled = false;
-        }
-        private void GetCurrentStatusOfTransaction()
+        }        
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -394,8 +395,12 @@ namespace IMS.Audit
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
-                    //DisableControl();
-                    btnInvAttach.Visible = false;
+                    else
+                    {
+                        btnInvAttach.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else
                 {
@@ -403,7 +408,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if (IsApproved)
+                {
+                    btnInvAttach.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {
