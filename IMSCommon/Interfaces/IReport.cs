@@ -9,5 +9,7 @@ namespace IMSCommon.Interfaces
         List<TenderDetailParkModel> GetFuelReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<CStoreReportModel> GetCStoreSaleReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null);
         List<CashPayoutModel> GetCashSettlementReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        List<CashPayoutModel> GetEmployeePaymentReport(string siteCode = "", string empId = "", DateTime? fromDate = null, DateTime? toDate = null);
+        List<CarsWashModel> GetDetailedCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
     }
 }
