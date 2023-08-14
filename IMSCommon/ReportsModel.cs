@@ -24,4 +24,14 @@ namespace IMSCommon
         public string GSTCollected { get; set; }
         public string PSTCollected { get; set; }
     }
+
+
+    public class FuelCommissionReportModel
+    {
+        public string MonthName { get; set; }
+        public decimal SumOfTotalFuelVolume{ get; set; }
+        public decimal SumOfTotalFuelSale { get; set; }
+        public decimal SumOfTotalFuelCommission { get; set; }
+        public decimal SumOfGSTReceivedOnFC { get; set; }
+    }
 }

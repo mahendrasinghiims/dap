@@ -11,5 +11,6 @@ namespace IMSCommon.Interfaces
         List<CashPayoutModel> GetCashSettlementReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<CashPayoutModel> GetEmployeePaymentReport(string siteCode = "", string empId = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<CarsWashModel> GetDetailedCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        List<FuelCommissionReportModel> GetFuelCommissionReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
     }
 }
