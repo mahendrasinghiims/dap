@@ -586,9 +586,9 @@ namespace IMS.Audit
                         if (Session["EId"].ToString() == dt.Rows[0]["ForwardedTo"].ToString())
                         {
                             btnApproved.Visible = true;
-                            btnForwardToManagement.Visible = true;
+                            btnForwardToManagement.Visible = true; btnSubmit.Visible = true;
                         }
-                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnSubmit.Visible = false; }
                     }
                     //DisableControl();
                     btnSubmit.Visible = false;

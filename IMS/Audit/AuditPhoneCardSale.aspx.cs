@@ -621,8 +621,9 @@ namespace IMS.Audit
                         {
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
+                            btnSubmit.Visible = true;
                         }
-                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnSubmit.Visible = false; }
                     }
                     else
                     {

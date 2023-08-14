@@ -356,7 +356,7 @@ namespace IMS.Audit
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.ECigarette);
                 BindMilkGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.ECigarette);
                 tran.Commit(); contran.Close();
-                tran.Commit(); contran.Close();
+                //tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
             }
             catch (Exception ex)
