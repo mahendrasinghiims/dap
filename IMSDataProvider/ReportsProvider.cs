@@ -10,6 +10,8 @@ using System.Linq;
 using PayrollDataAccess;
 using System.Data;
 using IMSCommon.Interfaces;
+using System.Data.SqlClient;
+using System.Configuration;
 
 #endregion
 
@@ -435,7 +437,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="month"></param>
         /// <returns></returns>
-        public List<CarWashModel> GetCarWashReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CarWashModel> GetCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
@@ -445,12 +447,12 @@ namespace IMSDataProvider
                     List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
                     var result = db.tbl_CarWash.Select(cc => new
                     {
-                        SiteCode=cc.SiteCode,
+                        SiteCode = cc.SiteCode,
                         Date = cc.Date,
                         Total = cc.Total,
                         GSTCollected = cc.GSTCollected
                     }).ToList();
-                    lstCarWashModel = result.AsEnumerable().Where(e =>(e.SiteCode==siteCode ||siteCode=="")&&
+                    lstCarWashModel = result.AsEnumerable().Where(e => (e.SiteCode == siteCode || siteCode == "") &&
                     ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
                     ).Select(x => new CarWashModel()
                     {
@@ -467,7 +469,6 @@ namespace IMSDataProvider
         }
         #endregion
 
-
         #region [Get CStoreSale Report]
         /// <summary>
         /// Data Provider - Get CStoreSale Report
@@ -476,7 +477,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CStoreReportModel> GetCStoreSaleReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CStoreReportModel> GetCStoreSaleReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
@@ -484,7 +485,7 @@ namespace IMSDataProvider
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
 
-                    return db.TenderDetails.Where(cc => cc.SiteCode == siteCode|| siteCode=="").AsEnumerable()
+                    return db.TenderDetails.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                     .Select(cc => new CStoreReportModel()
@@ -501,16 +502,14 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<CStoreReportModel>(); }
         }
         #endregion
-        public List<TenderDetailParkModel> GetFuelReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
-
+        public List<TenderDetailParkModel> GetFuelReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
-
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
 
-                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode|| siteCode=="").AsEnumerable()
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                     .Select(cc => new TenderDetailParkModel()
@@ -570,18 +569,18 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CashPayoutModel> GetCashSettlementReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CashPayoutModel> GetCashSettlementReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode||siteCode=="").AsEnumerable()
+                    return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode || siteCode == "").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.TransactionDocDate <= toDate) &&
                                     (fromDate == null || cc.TransactionDocDate >= fromDate))
                                     .Select(cc => new CashPayoutModel()
                                     {
-                                        StrTransactionDocDate=cc.TransactionDocDate.ToString("yyyy-MM-dd"),
+                                        StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
                                         PaymentBy = cc.PaymentBy,
                                         CashRecieved = cc.CashRecieved,
                                         AvailableCashToDepositInBank = cc.AvailableCashToDepositInBank ?? 0M,
@@ -611,6 +610,95 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CashPayoutModel>(); }
+        }
+        #endregion
+       
+        #region [Get Employee Payment Report]
+        /// <summary>
+        /// Get Employee Payment Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="empId"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<CashPayoutModel> GetEmployeePaymentReport(string siteCode = "", string empId = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                try
+                {
+                    List<CashPayoutModel> lstEmpCashOut = db.sp_Report(1, siteCode, empId, fromDate, toDate)
+                                .Select(cc => new CashPayoutModel
+                                {
+                                    StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
+                                    PaymentBy = cc.PaymentBy,
+                                    CashPaidToEmmployeeName = cc.EmpName,
+                                    CashPaidToEmployee = cc.CashPaidToEmployee ?? 0M,
+                                    SiteName = cc.SiteId
+                                }).ToList();
+                    return lstEmpCashOut;
+                }
+                catch (Exception ex)
+                {
+                    return new List<CashPayoutModel>();
+                }
+            }
+
+        }
+        #endregion
+
+        #region [Get Car Wash Report]
+        /// <summary>
+        /// Data Provider - Get Car Wash Report
+        /// </summary>
+        /// <param name="toDate"></param>
+        /// <param name="fromDate"></param>
+        /// <returns></returns>
+        public List<CarsWashModel> GetDetailedCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    List<CarsWashModel> lstCarWash = db.sp_DetailedCarWashReport(siteCode, fromDate, toDate)
+                                .Select(cc => new CarsWashModel
+                                {
+                                    StrDate = cc.Date?.ToString("yyyy-MM-dd"),
+                                    ItemSalePos=cc.ItemSalePos??0M,
+                                    GSTCollected=cc.GSTCollected??0M,
+                                    TotalSalePos=cc.TotalSalePos??0M,
+                                    TotalPos=cc.TotalPos??0M,
+                                    TapWashPayment=cc.TapWashPayment??0M,
+                                    CanadianCash=cc.CanadianCash??0M,
+                                    Diff=cc.Diff??0M,
+                                    AutomativeProdOther=cc.AutomativeProdOther??0M,
+                                    GSTOnAutomative=cc.GSTOnAutomative??0M,
+                                    TapWash=cc.TapWash??0M,
+                                    OneMinCarWash=cc.OneMinCarWash??0M,
+                                    GSTOnOneMinCarWash=cc.GSTOnOneMinCarWash??0M,
+                                    Total=cc.Total??0M,
+                                    SaleDiff=cc.SaleDiff??0M,
+                                    DummyCoinSold=cc.DummyCoinSold??0M,
+                                    CarWashMoneyCoins=cc.CarWashMoneyCoins??0M,
+                                    DummyCoins=cc.DummyCoins??0M,
+                                    TotalCoins=cc.TotalCoins??0M,
+                                    CashDiff=cc.CashDiff??0M,
+                                    SiteName=cc.SiteName,
+                                    AccupumpTapWash=cc.AccupumpTapWash??0M,
+                                    AccupumpCashIncomeIncludeDummy=cc.AccupumpCashIncomeIncludeDummy??0M,
+                                    DiffCashAccuVSActual=cc.DiffCashAccuVSActual??0M,
+                                    CarwasRentPDI=cc.CarwasRentPDI??0M,
+                                    CarwashRentCalculation=cc.CarwashRentCalculation??0M,
+                                    CarwashDiffLast=cc.CarwashDiffLast??0M,
+                                    TotalCarWashSale=cc.TotalCarWashSale??0M
+                                }).ToList();
+                    return lstCarWash;
+                }
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CarsWashModel>(); }
         }
         #endregion
     }
