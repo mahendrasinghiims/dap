@@ -296,7 +296,7 @@
             <script type="text/javascript">
                 var sessionSiteCode = '<%= Session["SId"] %>';
                 var sessionDate = '<%= Session["DEODt"] %>';
-
+                var empId='<%= Session["EId"]%>'
                 $(function () {
                     //Initialize Select2 Elements
                     $(".select2").select2();
@@ -334,6 +334,7 @@
                     var carwashRentCalculation = $("#txt_CarWashRentCalculation").val();
                     var carwashDiffLast = $("#txt_RentDiff").val();
                     var totalCarWashSale = $("#txt_TotalCarWashSale").val();
+                    var emp_Id = empId;
                     var dataToSend = {
                         model: {
                             Id: id || 0,
@@ -365,7 +366,9 @@
                             CarwashRentCalculation: carwashRentCalculation || 0.00,
                             CarwashDiffLast: carwashDiffLast || 0.00,
                             TotalCarWashSale: totalCarWashSale || 0.00,
-                            SiteCode: sessionSiteCode
+                            SiteCode: sessionSiteCode,
+
+                            InitiateBy: emp_Id
                         }
                     };
                     $.ajax({

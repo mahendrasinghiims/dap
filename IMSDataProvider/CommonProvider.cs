@@ -558,5 +558,46 @@ namespace IMSDataProvider
                 return new List<CommonModel>();
             }
         }
+        public List<CommonModel> GetEmployeesClockIn()
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                try
+                {
+                    List<CommonModel> lstEmployee = db.sp_GetEmployee()
+                                .Select(cc => new CommonModel
+                                {
+                                   EmpId=cc.EmpId,
+                                   EmpName=cc.EmpName
+                                }).ToList();
+                    return lstEmployee;
+                }
+                catch (Exception ex)
+                {
+                    return new List<CommonModel>();
+                }
+            }
+        }
+        public CommonModel GetApproversId(string formName, string siteId)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                try
+                {
+                    CommonModel lstApp = db.tbl_EmployeeApproval.Where(cc => cc.RequestedID == "1" &&
+                    cc.FORM_NAME == formName && cc.SiteId == siteId).Select(cc => new CommonModel
+                    {
+                       App1=cc.APP1,
+                       App2=cc.APP2
+                    }).FirstOrDefault();
+                    return lstApp;
+                }
+                catch (Exception ex)
+                {
+                    return new CommonModel();
+                }
+            }
+        }
+
     }
 }

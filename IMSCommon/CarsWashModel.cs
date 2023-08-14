@@ -38,5 +38,7 @@ namespace IMSCommon
         public decimal CarwashDiffLast { get; set; }
         public decimal TotalCarWashSale { get; set; }
         public string StrDate { get; set; }
+        public string SiteName { get; set; }
+        public string InitiateBy { get; set; }
     }
 }

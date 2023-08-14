@@ -1,7 +1,9 @@
 ﻿using Data_Access;
 using IMSCommon;
 using IMSDataProvider;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -39,6 +41,7 @@ namespace IMS.EOD
         [WebMethod]
         public static string SaveRecord(CarsWashModel model)
         {
+            var lst_App = new CommonProvider().GetApproversId("Lotto Sale", model.SiteCode);
             if (Query.ShowResult.DMLanguage("EXEC usp_insertCarwash "
                 + model.ItemSalePos + ","
                 + model.GSTCollected + ","
@@ -67,7 +70,12 @@ namespace IMS.EOD
                 + model.CarwasRentPDI + "','"
                 + model.CarwashRentCalculation + "','"
                 + model.CarwashDiffLast + "','"
-                + model.TotalCarWashSale+ "'"
+                + model.TotalCarWashSale + "','"
+                + model.InitiateBy + "','"
+                + DateTime.Now + "','"
+                + lst_App.App1 + "','"
+                + lst_App.App2 + "'"
+                //+ model.TotalCarWashSale + "'"
                 ))
             {
                 if (model.Id == 0)
@@ -81,23 +89,17 @@ namespace IMS.EOD
             }
             else
             {
-                return "";
+                return "Something went wrong!";
             }
         }
         [WebMethod]
         public static string GetCarWashRecord(string sitecode, string date)
         {
             CarsWashModel model = new CarWashProvider().GetCarWash(Convert.ToDateTime(date), sitecode);
-            // Serialize the data into JSON format
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(model);
-
-            // Set the response content type to JSON
             HttpContext.Current.Response.ContentType = "application/json";
-
-            // Write the JSON data to the response
             return jsonData;
-
         }
     }
 }

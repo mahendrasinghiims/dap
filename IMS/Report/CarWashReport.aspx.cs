@@ -23,16 +23,10 @@ namespace IMS.Report
         public static string GetCarWashReport(string siteCode="", DateTime? fromDate = null,DateTime ? toDate = null)
         {
             List<CarWashModel> lstCarwash = report.GetCarWashReport(siteCode,fromDate, toDate);
-            // Serialize the data into JSON format
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCarwash);
-
-            // Set the response content type to JSON
             HttpContext.Current.Response.ContentType = "application/json";
-
-            // Write the JSON data to the response
           return jsonData;
-
         }
     }
 }
