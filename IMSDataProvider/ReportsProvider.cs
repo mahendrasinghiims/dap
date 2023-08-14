@@ -612,7 +612,7 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<CashPayoutModel>(); }
         }
         #endregion
-       
+
         #region [Get Employee Payment Report]
         /// <summary>
         /// Get Employee Payment Report
@@ -665,33 +665,33 @@ namespace IMSDataProvider
                                 .Select(cc => new CarsWashModel
                                 {
                                     StrDate = cc.Date?.ToString("yyyy-MM-dd"),
-                                    ItemSalePos=cc.ItemSalePos??0M,
-                                    GSTCollected=cc.GSTCollected??0M,
-                                    TotalSalePos=cc.TotalSalePos??0M,
-                                    TotalPos=cc.TotalPos??0M,
-                                    TapWashPayment=cc.TapWashPayment??0M,
-                                    CanadianCash=cc.CanadianCash??0M,
-                                    Diff=cc.Diff??0M,
-                                    AutomativeProdOther=cc.AutomativeProdOther??0M,
-                                    GSTOnAutomative=cc.GSTOnAutomative??0M,
-                                    TapWash=cc.TapWash??0M,
-                                    OneMinCarWash=cc.OneMinCarWash??0M,
-                                    GSTOnOneMinCarWash=cc.GSTOnOneMinCarWash??0M,
-                                    Total=cc.Total??0M,
-                                    SaleDiff=cc.SaleDiff??0M,
-                                    DummyCoinSold=cc.DummyCoinSold??0M,
-                                    CarWashMoneyCoins=cc.CarWashMoneyCoins??0M,
-                                    DummyCoins=cc.DummyCoins??0M,
-                                    TotalCoins=cc.TotalCoins??0M,
-                                    CashDiff=cc.CashDiff??0M,
-                                    SiteName=cc.SiteName,
-                                    AccupumpTapWash=cc.AccupumpTapWash??0M,
-                                    AccupumpCashIncomeIncludeDummy=cc.AccupumpCashIncomeIncludeDummy??0M,
-                                    DiffCashAccuVSActual=cc.DiffCashAccuVSActual??0M,
-                                    CarwasRentPDI=cc.CarwasRentPDI??0M,
-                                    CarwashRentCalculation=cc.CarwashRentCalculation??0M,
-                                    CarwashDiffLast=cc.CarwashDiffLast??0M,
-                                    TotalCarWashSale=cc.TotalCarWashSale??0M
+                                    ItemSalePos = cc.ItemSalePos ?? 0M,
+                                    GSTCollected = cc.GSTCollected ?? 0M,
+                                    TotalSalePos = cc.TotalSalePos ?? 0M,
+                                    TotalPos = cc.TotalPos ?? 0M,
+                                    TapWashPayment = cc.TapWashPayment ?? 0M,
+                                    CanadianCash = cc.CanadianCash ?? 0M,
+                                    Diff = cc.Diff ?? 0M,
+                                    AutomativeProdOther = cc.AutomativeProdOther ?? 0M,
+                                    GSTOnAutomative = cc.GSTOnAutomative ?? 0M,
+                                    TapWash = cc.TapWash ?? 0M,
+                                    OneMinCarWash = cc.OneMinCarWash ?? 0M,
+                                    GSTOnOneMinCarWash = cc.GSTOnOneMinCarWash ?? 0M,
+                                    Total = cc.Total ?? 0M,
+                                    SaleDiff = cc.SaleDiff ?? 0M,
+                                    DummyCoinSold = cc.DummyCoinSold ?? 0M,
+                                    CarWashMoneyCoins = cc.CarWashMoneyCoins ?? 0M,
+                                    DummyCoins = cc.DummyCoins ?? 0M,
+                                    TotalCoins = cc.TotalCoins ?? 0M,
+                                    CashDiff = cc.CashDiff ?? 0M,
+                                    SiteName = cc.SiteName,
+                                    AccupumpTapWash = cc.AccupumpTapWash ?? 0M,
+                                    AccupumpCashIncomeIncludeDummy = cc.AccupumpCashIncomeIncludeDummy ?? 0M,
+                                    DiffCashAccuVSActual = cc.DiffCashAccuVSActual ?? 0M,
+                                    CarwasRentPDI = cc.CarwasRentPDI ?? 0M,
+                                    CarwashRentCalculation = cc.CarwashRentCalculation ?? 0M,
+                                    CarwashDiffLast = cc.CarwashDiffLast ?? 0M,
+                                    TotalCarWashSale = cc.TotalCarWashSale ?? 0M
                                 }).ToList();
                     return lstCarWash;
                 }
@@ -699,6 +699,37 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CarsWashModel>(); }
+        }
+        #endregion
+
+
+        #region [Get Fuel Commission Report]
+        /// <summary>
+        /// Data Provider - Get Fuel Commission Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<FuelCommissionReportModel> GetFuelCommissionReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    return db.sp_FuelCommissionReport(siteCode, fromDate, toDate)
+                                .Select(cc => new FuelCommissionReportModel
+                                {
+                                    MonthName = cc.MonthName,
+                                    SumOfTotalFuelSale = cc.SumTotalFuelSale ?? 0M,
+                                    SumOfTotalFuelVolume = cc.SumTotalFuelVolume ?? 0M,
+                                    SumOfTotalFuelCommission = cc.SumTotalFuelCommission ?? 0M,
+                                    SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
+                                }).ToList();
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<FuelCommissionReportModel>(); }
         }
         #endregion
     }
