@@ -18,28 +18,37 @@
         });
     </script>
     <style type="text/css">
-        .table1>thead>tr>th,
-        .table1>tbody>tr>th,
-        .table1>tfoot>tr>th,
-        .table1>thead>tr>td,
-        .table1>tbody>tr>td, 
-        .table1>tfoot>tr>td{
-            border-top:1px solid #000000 !important;
-            border-bottom:1px solid #000000 !important;
+        table>thead:first-child>tr:first-child>th{
+            border-top: 2px solid #000000 !important;
+            border-top:0px !important;
         }
-        .thead1{
-            border-top:1px solid #000000;
-            border-bottom:1px solid #000000;
-            border:1px solid #000000;
+        .div1 {
+            height: 450px;
+            overflow: auto
         }
+
+        table th {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+
+        .thead1 {
+            border-top: 2px solid #000000 !important;
+            background-color: #3c8dbc !important;
+            color: #fff !important;
+        }
+
         .table-bordered1 thead tr th,
         .table-bordered1 tbody tr th,
         .table-bordered1 tfoot tr th,
         .table-bordered1 thead tr td,
         .table-bordered1 tbody tr td,
-        .table-bordered1 tfoot tr td{
-            border:1px solid #000000 !important;
+        .table-bordered1 tfoot tr td {
+            border: 2px solid #000000 !important;
         }
+
         .tableAmount {
             text-align: right; /* Set the alignment to right */
         }

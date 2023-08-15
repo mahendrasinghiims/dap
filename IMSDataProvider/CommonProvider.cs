@@ -578,6 +578,26 @@ namespace IMSDataProvider
                 }
             }
         }
+        public CommonModel GetApproversId(string formName, string siteId)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                try
+                {
+                    CommonModel lstApp = db.tbl_EmployeeApproval.Where(cc => cc.RequestedID == "1" &&
+                    cc.FORM_NAME == formName && cc.SiteId == siteId).Select(cc => new CommonModel
+                    {
+                       App1=cc.APP1,
+                       App2=cc.APP2
+                    }).FirstOrDefault();
+                    return lstApp;
+                }
+                catch (Exception ex)
+                {
+                    return new CommonModel();
+                }
+            }
+        }
 
     }
 }

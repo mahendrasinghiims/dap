@@ -18,28 +18,37 @@
         });
     </script>
     <style type="text/css">
-        .table1>thead>tr>th,
-        .table1>tbody>tr>th,
-        .table1>tfoot>tr>th,
-        .table1>thead>tr>td,
-        .table1>tbody>tr>td, 
-        .table1>tfoot>tr>td{
-            border-top:1px solid #000000 !important;
-            border-bottom:1px solid #000000 !important;
+        table>thead:first-child>tr:first-child>th{
+            border-top: 2px solid #000000 !important;
+            border-top:0px !important;
         }
-        .thead1{
-            border-top:1px solid #000000;
-            border-bottom:1px solid #000000;
-            border:1px solid #000000;
+        .div1 {
+            height: 450px;
+            overflow: auto
         }
+
+        table th {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+
+        .thead1 {
+            border-top: 2px solid #000000 !important;
+            background-color: #3c8dbc !important;
+            color: #fff !important;
+        }
+
         .table-bordered1 thead tr th,
         .table-bordered1 tbody tr th,
         .table-bordered1 tfoot tr th,
         .table-bordered1 thead tr td,
         .table-bordered1 tbody tr td,
-        .table-bordered1 tfoot tr td{
-            border:1px solid #000000 !important;
+        .table-bordered1 tfoot tr td {
+            border: 2px solid #000000 !important;
         }
+
         .tableAmount {
             text-align: right; /* Set the alignment to right */
         }
@@ -101,12 +110,12 @@
                                 <table id="tblFuelReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
                                     <thead>
                                         <tr>
-                                            <th  style="text-align:center">#</th>
-                                            <th  style="text-align:center">Date</th>
-                                            <th  style="text-align:center">Total Fuel Volume(litres)</th>
-                                            <th  style="text-align:center">Total Fuel Sale</th>
-                                            <th  style="text-align:center">Total Commission</th>
-                                            <th  style="text-align:center">GST Recieved On Fuel Commission</th>
+                                            <th  style="text-align:center" class="thead1">#</th>
+                                            <th  style="text-align:center" class="thead1">Date</th>
+                                            <th  style="text-align:center" class="thead1">Total Fuel Volume(litres)</th>
+                                            <th  style="text-align:center" class="thead1">Total Fuel Sale</th>
+                                            <th  style="text-align:center" class="thead1">Total Commission</th>
+                                            <th  style="text-align:center" class="thead1">GST Recieved On Fuel Commission</th>
                                         </tr>
                                     </thead>
                                     <tbody>

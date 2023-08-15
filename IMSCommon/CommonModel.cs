@@ -45,5 +45,9 @@ namespace IMSCommon
         // Employee
         public string EmpId { get; set; }
         public string EmpName { get; set; }
+
+        // Approvers
+        public string App1 { get; set; }
+        public string App2 { get; set; }
     }
 }
