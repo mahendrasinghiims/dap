@@ -37,7 +37,7 @@ namespace IMSCommon
         public DateTime TransactionDate { get; set; }
         public string StrTransactionDate { get; set; }
         public decimal TotalFuelSale { get; set; }
-        public decimal FuelCommission { get; set; }
+        public decimal TotalFuelCommission { get; set; }
         public decimal GstReceivedOnFuelCommission { get; set; }
         public decimal TotalFuelVolume { get; set; }
 

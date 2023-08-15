@@ -731,7 +731,7 @@ namespace IMSDataProvider
                                                 }).ToList();
                     }
 
-                    return db.TenderDetailsParks
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
                          .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                                 .Select(cc => new FuelCommissionReportModel
@@ -740,9 +740,9 @@ namespace IMSDataProvider
                                                     StrTransactionDate = cc.SaleDocDate.ToString("yyyy-MM-dd"),
                                                     TotalFuelSale = cc.TotalFuelSale ?? 0M,
                                                     TotalFuelVolume = cc.TotalFuelVolume ?? 0M,
-                                                    FuelCommission = cc.FuelCommission ?? 0M,
+                                                    TotalFuelCommission = cc.FuelCommission ?? 0M,
                                                     GstReceivedOnFuelCommission = cc.GstReceivedOnFuelCommission ?? 0M
-                                                }).ToList();
+                                                }).OrderBy(cc => cc.TransactionDate).ToList();
                 }
             }
             catch (Exception ex)

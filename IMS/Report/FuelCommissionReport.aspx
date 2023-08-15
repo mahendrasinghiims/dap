@@ -4,6 +4,11 @@
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
+    <%-------------------  Toggle Reports-----------------%>
+    <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    <%-------------------  Toggle Reports-----------------%>
+
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -19,6 +24,14 @@
         });
     </script>
     <style type="text/css">
+        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
+            border-radius: 20px;
+        }
+
+            .toggle.ios .toggle-handle {
+                border-radius: 20px;
+            }
+
         table > thead:first-child > tr:first-child > th {
             border-top: 2px solid #000000 !important;
             border-top: 0px !important;
@@ -72,12 +85,16 @@
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title">Fuel Commission Report</h3>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <h3 class="box-title" style="padding: 4%;">Fuel Commission Report</h3>
+                                </div>
+                                <div class="col-sm-1">
+                                    <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
+                            </div>
+                        </div>
 
-                        </div>
-                        <div class="col-sm-10">
-                            <input type="checkbox" checked data-toggle="toggle" /> Monthly
-                        </div>
                         <div class="box-body">
                             <div class="col-md-12">
 
@@ -89,6 +106,15 @@
                                             <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
                                         </div>
                                     </div>
+
+                                      <div class="row mb-3 col-sm-3">
+                                        <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlMonth"></select>
+                                        </div>
+                                    </div>
+
+
                                     <div class="row mb-3 col-sm-3">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
@@ -111,15 +137,15 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblCashSettlementReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                    <table id="tblFuelCommissionMontlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Month</th>
-                                                <th class="thead1">Some Of Total Fuel Volume</th>
-                                                <th class="thead1">Some Of Total Fuel Sale</th>
-                                                <th class="thead1">Some Of Total Fuel Commission</th>
-                                                <th class="thead1">Some Of GST Received On F.C.</th>
+                                                <th class="thead1">Sum Of Total Fuel Volume</th>
+                                                <th class="thead1">Sum Of Total Fuel Sale</th>
+                                                <th class="thead1">Sum Of Total Fuel Commission</th>
+                                                <th class="thead1">Sum Of GST Received On F.C.</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -139,6 +165,39 @@
                                                 </td>
                                                 <td class="tableAmount">
                                                     <label id="lbl_SumOfGSTReceivedOnFC"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+
+                                    <table id="tblFuelCommissionDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th class="thead1">#</th>
+                                                <th class="thead1">Date</th>
+                                                <th class="thead1">Total Fuel Volume</th>
+                                                <th class="thead1">Total Fuel Sale</th>
+                                                <th class="thead1">Total Fuel Commission</th>
+                                                <th class="thead1">GST Received On F.C.</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+
+                                                <td class="tableAmount">
+                                                    <label id="lbl_TotalFuelVolumeSum"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_TotalFuelSaleSum"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_TotalFuelCommissionSum"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_GSTReceivedOnFCSum"></label>
                                                 </td>
                                             </tr>
                                         </tfoot>
@@ -173,18 +232,31 @@
     </div>
     <script type="text/javascript">
 
+        const tblFuelCommissionMontlyReportBody = $('#tblFuelCommissionMontlyReport tbody');
+        const tblFuelCommissionMontlyReport = $("#tblFuelCommissionMontlyReport");
+        const tblFuelCommissionDailyReportBody = $('#tblFuelCommissionDailyReport tbody');
+        const tblFuelCommissionDailyReport = $("#tblFuelCommissionDailyReport");
+
         var sessionSiteCode = '<%= Session["SId"] %>';
         var GlbReport = {
             SumOfTotalFuelVolume: 0,
             SumOfTotalFuelSale: 0,
             SumOfTotalFuelCommission: 0,
-            SumOfGSTReceivedOnFC: 0
+            SumOfGSTReceivedOnFC: 0,
+            TotalFuelVolume: 0,
+            TotalFuelSale: 0,
+            TotalFuelCommission: 0,
+            GstReceivedOnFuelCommission: 0
         };
+
         $(document).ready(function () {
+            reset();
+            showHideTables();
+
             getCurrentMonthDateRange();
             getSiteList();
-
             bindMonths();
+            toggle_Report();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = (new Date()).getFullYear();
@@ -197,78 +269,134 @@
             });
 
         });
+
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
             var day = String(date.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
         }
+
         function bindTable() {
+            let isChecked = $("#chkToggle").is(':checked');
             reset();
             var siteId = $("#ddlSite").val() || "";
             var empId = $("#ddlEmployee").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
             var dataToSend = {
+                isMonthly: isChecked,
                 siteCode: siteId,
                 empId: empId,
                 fromDate: fromDate,
                 toDate: toDate
             };
-            $.ajax({
-                type: 'POST',
-                url: 'FuelCommissionReport.aspx/GetFuelCommissionReport',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    var tableBody = $('#tblCashSettlementReport tbody');
-                    tableBody.empty();
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            $.each(data, function (index, item) {
-                                GlbReport.SumOfTotalFuelVolume = parseFloat(GlbReport.SumOfTotalFuelVolume) + parseFloat(item.SumOfTotalFuelVolume);
-                                GlbReport.SumOfTotalFuelSale = parseFloat(GlbReport.SumOfTotalFuelSale) + parseFloat(item.SumOfTotalFuelSale);
-                                GlbReport.SumOfTotalFuelCommission = parseFloat(GlbReport.SumOfTotalFuelCommission) + parseFloat(item.SumOfTotalFuelCommission);
-                                GlbReport.SumOfGSTReceivedOnFC = parseFloat(GlbReport.SumOfGSTReceivedOnFC) + parseFloat(item.SumOfGSTReceivedOnFC);
 
+            if (isChecked) {
+                $.ajax({
+                    type: 'POST',
+                    url: 'FuelCommissionReport.aspx/GetFuelCommissionReport',
+                    data: JSON.stringify(dataToSend),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    async: true,
+                    success: function (response) {
+                        tblFuelCommissionMontlyReportBody.empty();
+                        if (response != null && response.d != null) {
+                            var data = response.d;
+                            data = $.parseJSON(data);
+                            if (data.length > 0) {
+                                $.each(data, function (index, item) {
+                                    GlbReport.SumOfTotalFuelVolume = parseFloat(GlbReport.SumOfTotalFuelVolume) + parseFloat(item.SumOfTotalFuelVolume);
+                                    GlbReport.SumOfTotalFuelSale = parseFloat(GlbReport.SumOfTotalFuelSale) + parseFloat(item.SumOfTotalFuelSale);
+                                    GlbReport.SumOfTotalFuelCommission = parseFloat(GlbReport.SumOfTotalFuelCommission) + parseFloat(item.SumOfTotalFuelCommission);
+                                    GlbReport.SumOfGSTReceivedOnFC = parseFloat(GlbReport.SumOfGSTReceivedOnFC) + parseFloat(item.SumOfGSTReceivedOnFC);
 
+                                    var row = '<tr>' +
+                                        '<td>' + (index + 1) + '</td>' +
+                                        '<td>' + item.MonthName + '</td>' +
+                                        '<td class="tableAmount TotalVolume PaymentBy">' + item.SumOfTotalFuelVolume + '</td>' +
+                                        '<td class="tableAmount CashPaidToEmmployeeName">' + parseFloat(item.SumOfTotalFuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalFuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfGSTReceivedOnFC).toFixed(2) + '</td>' +
+                                        '</tr>';
+                                    tblFuelCommissionMontlyReportBody.append(row);
+                                });
+                                $("#lbl_SumOfTotalFuelVolume").text(GlbReport.SumOfTotalFuelVolume.toFixed(2));
+                                $("#lbl_SumOfTotalFuelSale").text(GlbReport.SumOfTotalFuelSale.toFixed(2));
+                                $("#lbl_SumOfTotalFuelCommission").text(GlbReport.SumOfTotalFuelCommission.toFixed(2));
+                                $("#lbl_SumOfGSTReceivedOnFC").text(GlbReport.SumOfGSTReceivedOnFC.toFixed(2));
+
+                            }
+                            else {
+                                reset();
+                                /*$("#exampleModalCenter").modal('show');*/
                                 var row = '<tr>' +
-                                    '<td>' + (index + 1) + '</td>' +
-                                    '<td>' + item.MonthName + '</td>' +
-                                    '<td class="TotalVolume PaymentBy">' + item.SumOfTotalFuelVolume + '</td>' +
-                                    '<td class="tableAmount CashPaidToEmmployeeName">' + parseFloat(item.SumOfTotalFuelSale).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalFuelCommission).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfGSTReceivedOnFC).toFixed(2) + '</td>' +
+                                    '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
-                                tableBody.append(row);
-                            });
-
-                            debugger;
-                            $("#lbl_SumOfTotalFuelVolume").text(GlbReport.SumOfTotalFuelVolume.toFixed(2));
-                            $("#lbl_SumOfTotalFuelSale").text(GlbReport.SumOfTotalFuelSale.toFixed(2));
-                            $("#lbl_SumOfTotalFuelCommission").text(GlbReport.SumOfTotalFuelCommission.toFixed(2));
-                            $("#lbl_SumOfGSTReceivedOnFC").text(GlbReport.SumOfGSTReceivedOnFC.toFixed(2));
-
+                                tblFuelCommissionMontlyReportBody.append(row);
+                            }
                         }
-                        else {
-                            reset();
-                            /*$("#exampleModalCenter").modal('show');*/
-                            var row = '<tr>' +
-                                '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
-                                '</tr>';
-                            tableBody.append(row);
-                        }
+                    },
+                    error: function (error) {
+                        console.log('Error:', error);
                     }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
-                }
-            });
+                });
+            }
+
+            else {
+                $.ajax({
+                    type: 'POST',
+                    url: 'FuelCommissionReport.aspx/GetFuelCommissionReport',
+                    data: JSON.stringify(dataToSend),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    async: true,
+                    success: function (response) {
+                        tblFuelCommissionDailyReportBody.empty();
+                        if (response != null && response.d != null) {
+                            var data = response.d;
+                            data = $.parseJSON(data);
+                            if (data.length > 0) {
+                                $.each(data, function (index, item) {
+                                    debugger;
+                                    GlbReport.TotalFuelVolume = parseFloat(GlbReport.TotalFuelVolume) + parseFloat(item.TotalFuelVolume);
+                                    GlbReport.TotalFuelSale = parseFloat(GlbReport.TotalFuelSale) + parseFloat(item.TotalFuelSale);
+                                    GlbReport.TotalFuelCommission = parseFloat(GlbReport.TotalFuelCommission) + parseFloat(item.TotalFuelCommission);
+                                    GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
+                                    var row = '<tr>' +
+                                        '<td>' + (index + 1) + '</td>' +
+                                        '<td>' + item.StrTransactionDate + '</td>' +
+                                        '<td class="tableAmount TotalVolume PaymentBy">' + item.TotalFuelVolume + '</td>' +
+                                        '<td class="tableAmount CashPaidToEmmployeeName">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.GstReceivedOnFuelCommission).toFixed(2) + '</td>' +
+                                        '</tr>';
+                                    tblFuelCommissionDailyReportBody.append(row);
+                                });
+                                $("#lbl_TotalFuelVolumeSum").text(GlbReport.TotalFuelVolume.toFixed(2));
+                                $("#lbl_TotalFuelSaleSum").text(GlbReport.TotalFuelSale.toFixed(2));
+                                $("#lbl_TotalFuelCommissionSum").text(GlbReport.GstReceivedOnFuelCommission.toFixed(2));
+                                $("#lbl_GSTReceivedOnFCSum").text(GlbReport.GstReceivedOnFuelCommission.toFixed(2));
+
+                            }
+                            else {
+                                reset();
+                                /*$("#exampleModalCenter").modal('show');*/
+                                var row = '<tr>' +
+                                    '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
+                                    '</tr>';
+                                tblFuelCommissionDailyReportBody.append(row);
+                            }
+                        }
+                    },
+                    error: function (error) {
+                        console.log('Error:', error);
+                    }
+                });
+            }
         }
+
         function bindMonths() {
             var monthDropdown = $('#ddlMonth');
             var months = [
@@ -284,6 +412,7 @@
                 monthDropdown.append(option);
             }
         }
+
         function reset() {
             $("#lbl_CashPaidToEmployee").text("");
 
@@ -296,9 +425,14 @@
                 SumOfTotalFuelVolume: 0,
                 SumOfTotalFuelSale: 0,
                 SumOfTotalFuelCommission: 0,
-                SumOfGSTReceivedOnFC: 0
+                SumOfGSTReceivedOnFC: 0,
+                TotalFuelVolume: 0,
+                TotalFuelSale: 0,
+                TotalFuelCommission: 0,
+                GstReceivedOnFuelCommission: 0
             };
         }
+
         function getSiteList() {
             $.ajax({
                 type: 'POST',
@@ -323,6 +457,7 @@
                 }
             });
         }
+
         function populateDropdown(data) {
             const dropdown = $('#ddlSite');
             dropdown.empty();
@@ -337,6 +472,7 @@
                 }));
             });
         }
+
         function getCurrentMonthDateRange() {
             $.ajax({
                 type: 'POST',
@@ -358,6 +494,27 @@
                     console.log('Error:', error);
                 }
             });
+        }
+
+        function toggle_Report() {
+
+            tblFuelCommissionDailyReportBody.empty();
+            tblFuelCommissionMontlyReportBody.empty();
+            reset();
+            showHideTables()
+            bindTable();
+        }
+
+        function showHideTables() {
+
+            let isChecked = $("#chkToggle").is(':checked');
+            if (isChecked) {
+                tblFuelCommissionDailyReport.hide();
+                tblFuelCommissionMontlyReport.show();
+            } else {
+                tblFuelCommissionMontlyReport.hide();
+                tblFuelCommissionDailyReport.show();
+            }
         }
 
     </script>
