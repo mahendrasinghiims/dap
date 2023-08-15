@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Web;
 using System.Web.Script.Serialization;
-using System.Web.Services; 
+using System.Web.Services;
 
 #endregion
 
@@ -34,12 +34,12 @@ namespace IMS.Report
         [WebMethod]
         public static string GetFuelCommissionReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<FuelCommissionReportModel> lstFuelCommissionReport = report.GetFuelCommissionReport(siteCode, fromDate, toDate);
+            List<FuelCommissionReportModel> lstFuelCommissionReport = report.GetFuelCommissionReport(StoredProcedureType.Mothly, siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstFuelCommissionReport);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
-        } 
+        }
         #endregion
     }
 }

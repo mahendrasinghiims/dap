@@ -707,25 +707,42 @@ namespace IMSDataProvider
         /// <summary>
         /// Data Provider - Get Fuel Commission Report
         /// </summary>
+        /// <param name="procedureType"></param>
         /// <param name="siteCode"></param>
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<FuelCommissionReportModel> GetFuelCommissionReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<FuelCommissionReportModel> GetFuelCommissionReport(StoredProcedureType procedureType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    return db.sp_FuelCommissionReport(siteCode, fromDate, toDate)
-                                .Select(cc => new FuelCommissionReportModel
-                                {
-                                    MonthName = cc.MonthName,
-                                    SumOfTotalFuelSale = cc.SumTotalFuelSale ?? 0M,
-                                    SumOfTotalFuelVolume = cc.SumTotalFuelVolume ?? 0M,
-                                    SumOfTotalFuelCommission = cc.SumTotalFuelCommission ?? 0M,
-                                    SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
-                                }).ToList();
+                    if (procedureType == StoredProcedureType.Mothly)
+                    {
+                        return db.sp_FuelCommissionReport((int)procedureType, siteCode, fromDate, toDate)
+                                                .Select(cc => new FuelCommissionReportModel
+                                                {
+                                                    MonthName = cc.MonthName,
+                                                    SumOfTotalFuelSale = cc.SumTotalFuelSale ?? 0M,
+                                                    SumOfTotalFuelVolume = cc.SumTotalFuelVolume ?? 0M,
+                                                    SumOfTotalFuelCommission = cc.SumTotalFuelCommission ?? 0M,
+                                                    SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
+                                                }).ToList();
+                    }
+
+                    return db.TenderDetailsParks
+                         .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                    (fromDate == null || cc.SaleDocDate >= fromDate))
+                                                .Select(cc => new FuelCommissionReportModel
+                                                {
+                                                    TransactionDate = cc.SaleDocDate,
+                                                    StrTransactionDate = cc.SaleDocDate.ToString("yyyy-MM-dd"),
+                                                    TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                                                    TotalFuelVolume = cc.TotalFuelVolume ?? 0M,
+                                                    FuelCommission = cc.FuelCommission ?? 0M,
+                                                    GstReceivedOnFuelCommission = cc.GstReceivedOnFuelCommission ?? 0M
+                                                }).ToList();
                 }
             }
             catch (Exception ex)

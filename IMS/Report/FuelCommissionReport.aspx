@@ -73,6 +73,10 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title">Fuel Commission Report</h3>
+
+                        </div>
+                        <div class="col-sm-10">
+                            <input type="checkbox" checked data-toggle="toggle" /> Monthly
                         </div>
                         <div class="box-body">
                             <div class="col-md-12">
