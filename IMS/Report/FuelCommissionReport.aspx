@@ -48,11 +48,11 @@
             top: 0;
         }
 
-
         .thead1 {
             border-top: 2px solid #000000 !important;
             background-color: #3c8dbc !important;
             color: #fff !important;
+            text-align: center
         }
 
         .table-bordered1 thead tr th,
@@ -107,7 +107,7 @@
                                         </div>
                                     </div>
 
-                                      <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-3">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlMonth"></select>
@@ -129,8 +129,8 @@
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
-                                        <div class="col-sm-10" style="margin-left: 17%;">
+                                    <div class="row mb-3 col-sm-1">
+                                        <div class="col-sm-10">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
                                         </div>
                                     </div>
@@ -266,6 +266,7 @@
                 var lastDateString = formatDate(lastDate);
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
+                bindTable();
             });
 
         });
@@ -291,7 +292,7 @@
                 fromDate: fromDate,
                 toDate: toDate
             };
-
+            if (fromDate !== "" && toDate !== "") {
             if (isChecked) {
                 $.ajax({
                     type: 'POST',
@@ -330,7 +331,6 @@
                             }
                             else {
                                 reset();
-                                /*$("#exampleModalCenter").modal('show');*/
                                 var row = '<tr>' +
                                     '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
@@ -343,7 +343,6 @@
                     }
                 });
             }
-
             else {
                 $.ajax({
                     type: 'POST',
@@ -359,7 +358,6 @@
                             data = $.parseJSON(data);
                             if (data.length > 0) {
                                 $.each(data, function (index, item) {
-                                    debugger;
                                     GlbReport.TotalFuelVolume = parseFloat(GlbReport.TotalFuelVolume) + parseFloat(item.TotalFuelVolume);
                                     GlbReport.TotalFuelSale = parseFloat(GlbReport.TotalFuelSale) + parseFloat(item.TotalFuelSale);
                                     GlbReport.TotalFuelCommission = parseFloat(GlbReport.TotalFuelCommission) + parseFloat(item.TotalFuelCommission);
@@ -367,10 +365,10 @@
                                     var row = '<tr>' +
                                         '<td>' + (index + 1) + '</td>' +
                                         '<td>' + item.StrTransactionDate + '</td>' +
-                                        '<td class="tableAmount TotalVolume PaymentBy">' + item.TotalFuelVolume + '</td>' +
-                                        '<td class="tableAmount CashPaidToEmmployeeName">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.GstReceivedOnFuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount">' + item.TotalFuelVolume.toFixed(2) + '</td>' +
+                                        '<td class="tableAmount">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount">' + parseFloat(item.GstReceivedOnFuelCommission).toFixed(2) + '</td>' +
                                         '</tr>';
                                     tblFuelCommissionDailyReportBody.append(row);
                                 });
@@ -382,7 +380,6 @@
                             }
                             else {
                                 reset();
-                                /*$("#exampleModalCenter").modal('show');*/
                                 var row = '<tr>' +
                                     '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
@@ -394,6 +391,7 @@
                         console.log('Error:', error);
                     }
                 });
+            }
             }
         }
 
@@ -487,7 +485,9 @@
                         data = $.parseJSON(data);
                         $("#fm_Datepicker").val(data.FirstDate);
                         $("#to_Datepicker").val(data.LastDate);
-                        bindTable();
+                        if (data.FirstDate !== "" && data.LastDate != "") {
+                            bindTable();
+                        }
                     }
                 },
                 error: function (error) {
@@ -502,7 +502,9 @@
             tblFuelCommissionMontlyReportBody.empty();
             reset();
             showHideTables()
-            bindTable();
+            if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
+                bindTable();
+            }
         }
 
         function showHideTables() {
