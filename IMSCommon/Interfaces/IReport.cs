@@ -7,7 +7,16 @@ namespace IMSCommon.Interfaces
     {
         List<CarWashModel> GetCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<TenderDetailParkModel> GetFuelReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
-        List<CStoreReportModel> GetCStoreSaleReport(string siteCode="", DateTime? fromDate = null, DateTime? toDate = null);
+
+        /// <summary>
+        /// Get CStore Sale Report
+        /// </summary>
+        /// <param name="procedureType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<CStoreReportModel> GetCStoreSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<CashPayoutModel> GetCashSettlementReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<CashPayoutModel> GetEmployeePaymentReport(string siteCode = "", string empId = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<CarsWashModel> GetDetailedCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
@@ -20,6 +29,6 @@ namespace IMSCommon.Interfaces
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        List<FuelCommissionReportModel> GetFuelCommissionReport(StoredProcedureType procedureType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        List<FuelCommissionReportModel> GetFuelCommissionReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
     }
 }
