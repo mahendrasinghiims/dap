@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IMSCommon
 {
-   public class ReportsModel
+    public class ReportsModel
     {
     }
     public class CarWashModel
@@ -28,10 +28,27 @@ namespace IMSCommon
 
     public class FuelCommissionReportModel
     {
+        public int MonthNumber { get; set; }
         public string MonthName { get; set; }
-        public decimal SumOfTotalFuelVolume{ get; set; }
+        public decimal SumOfTotalFuelVolume { get; set; }
         public decimal SumOfTotalFuelSale { get; set; }
         public decimal SumOfTotalFuelCommission { get; set; }
         public decimal SumOfGSTReceivedOnFC { get; set; }
+
+        public DateTime TransactionDate { get; set; }
+        public string StrTransactionDate { get; set; }
+        public decimal TotalFuelSale { get; set; }
+        public decimal TotalFuelCommission { get; set; }
+        public decimal GstReceivedOnFuelCommission { get; set; }
+        public decimal TotalFuelVolume { get; set; }
+
     }
+
+    public enum StoredProcedureType
+    {
+        Mothly = 1,
+        Daily = 2
+    }
+
+
 }
