@@ -153,7 +153,7 @@ namespace IMS.Audit
                 msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
-                Response.Redirect("~/EOD/TenderDetails_Park.aspx");
+                //Response.Redirect("~TenderDetails_Park.aspx");
 
             }
             catch (Exception ex)
@@ -310,8 +310,9 @@ namespace IMS.Audit
                         {
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
+                            btnSubmit.Visible = true;
                         }
-                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnSubmit.Visible = false; }
                     }
                     else
                     {

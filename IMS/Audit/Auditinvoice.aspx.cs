@@ -897,8 +897,7 @@ namespace IMS.Audit
                     string Remark = "";
                     Remark = txtInit.Text;
                     sql = "";
-                    //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
-                    sql = "EXEC [dbo].[usp_InsertConversation] " + InvoiceId + ",'" + Session["EId"].ToString() + "','" + dtFlow.Rows[0][0].ToString() + "','" + Remark + "','AI'";
+                    sql = "EXEC [dbo].[usp_InsertConversation] " + InvoiceId + ",'" + Session["EId"].ToString() + "','" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','AI'";
                     bool val = Query.ShowResult.DMLanguage(sql);
 
                 }

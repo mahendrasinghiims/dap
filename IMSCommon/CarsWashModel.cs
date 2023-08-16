@@ -40,5 +40,6 @@ namespace IMSCommon
         public string StrDate { get; set; }
         public string SiteName { get; set; }
         public string InitiateBy { get; set; }
+        public bool IsApproved { get; set; }
     }
 }

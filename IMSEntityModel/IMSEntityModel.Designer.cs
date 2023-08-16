@@ -6359,7 +6359,8 @@ namespace IMSEntityModel
         /// </summary>
         /// <param name="empId">No Metadata Documentation available.</param>
         /// <param name="roleId">No Metadata Documentation available.</param>
-        public ObjectResult<usp_GetOtherInventoryReturn_Result> usp_GetOtherInventoryReturn(global::System.String empId, Nullable<global::System.Int32> roleId)
+        /// <param name="siteId">No Metadata Documentation available.</param>
+        public ObjectResult<usp_GetOtherInventoryReturn_Result> usp_GetOtherInventoryReturn(global::System.String empId, Nullable<global::System.Int32> roleId, global::System.String siteId)
         {
             ObjectParameter empIdParameter;
             if (empId != null)
@@ -6381,7 +6382,17 @@ namespace IMSEntityModel
                 roleIdParameter = new ObjectParameter("RoleId", typeof(global::System.Int32));
             }
     
-            return base.ExecuteFunction<usp_GetOtherInventoryReturn_Result>("usp_GetOtherInventoryReturn", empIdParameter, roleIdParameter);
+            ObjectParameter siteIdParameter;
+            if (siteId != null)
+            {
+                siteIdParameter = new ObjectParameter("siteId", siteId);
+            }
+            else
+            {
+                siteIdParameter = new ObjectParameter("siteId", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction<usp_GetOtherInventoryReturn_Result>("usp_GetOtherInventoryReturn", empIdParameter, roleIdParameter, siteIdParameter);
         }
     
         /// <summary>
@@ -10276,6 +10287,1416 @@ namespace IMSEntityModel
             }
     
             return base.ExecuteFunction("usp_Delete_incomm", incommInvoiceIDParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="fromDate">No Metadata Documentation available.</param>
+        /// <param name="toDate">No Metadata Documentation available.</param>
+        public ObjectResult<sp_DetailedCarWashReport_Result> sp_DetailedCarWashReport(global::System.String siteCode, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
+        {
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter fromDateParameter;
+            if (fromDate.HasValue)
+            {
+                fromDateParameter = new ObjectParameter("FromDate", fromDate);
+            }
+            else
+            {
+                fromDateParameter = new ObjectParameter("FromDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter toDateParameter;
+            if (toDate.HasValue)
+            {
+                toDateParameter = new ObjectParameter("ToDate", toDate);
+            }
+            else
+            {
+                toDateParameter = new ObjectParameter("ToDate", typeof(global::System.DateTime));
+            }
+    
+            return base.ExecuteFunction<sp_DetailedCarWashReport_Result>("sp_DetailedCarWashReport", siteCodeParameter, fromDateParameter, toDateParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="fromDate">No Metadata Documentation available.</param>
+        /// <param name="toDate">No Metadata Documentation available.</param>
+        public ObjectResult<sp_FuelCommissionReport_Result> sp_FuelCommissionReport(global::System.String siteCode, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
+        {
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter fromDateParameter;
+            if (fromDate.HasValue)
+            {
+                fromDateParameter = new ObjectParameter("FromDate", fromDate);
+            }
+            else
+            {
+                fromDateParameter = new ObjectParameter("FromDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter toDateParameter;
+            if (toDate.HasValue)
+            {
+                toDateParameter = new ObjectParameter("ToDate", toDate);
+            }
+            else
+            {
+                toDateParameter = new ObjectParameter("ToDate", typeof(global::System.DateTime));
+            }
+    
+            return base.ExecuteFunction<sp_FuelCommissionReport_Result>("sp_FuelCommissionReport", siteCodeParameter, fromDateParameter, toDateParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        public ObjectResult<sp_GetEmployee_Result> sp_GetEmployee()
+        {
+            return base.ExecuteFunction<sp_GetEmployee_Result>("sp_GetEmployee");
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="reportType">No Metadata Documentation available.</param>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="employeeId">No Metadata Documentation available.</param>
+        /// <param name="fromDate">No Metadata Documentation available.</param>
+        /// <param name="toDate">No Metadata Documentation available.</param>
+        public ObjectResult<sp_Report_Result> sp_Report(Nullable<global::System.Int32> reportType, global::System.String siteCode, global::System.String employeeId, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
+        {
+            ObjectParameter reportTypeParameter;
+            if (reportType.HasValue)
+            {
+                reportTypeParameter = new ObjectParameter("ReportType", reportType);
+            }
+            else
+            {
+                reportTypeParameter = new ObjectParameter("ReportType", typeof(global::System.Int32));
+            }
+    
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter employeeIdParameter;
+            if (employeeId != null)
+            {
+                employeeIdParameter = new ObjectParameter("EmployeeId", employeeId);
+            }
+            else
+            {
+                employeeIdParameter = new ObjectParameter("EmployeeId", typeof(global::System.String));
+            }
+    
+            ObjectParameter fromDateParameter;
+            if (fromDate.HasValue)
+            {
+                fromDateParameter = new ObjectParameter("FromDate", fromDate);
+            }
+            else
+            {
+                fromDateParameter = new ObjectParameter("FromDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter toDateParameter;
+            if (toDate.HasValue)
+            {
+                toDateParameter = new ObjectParameter("ToDate", toDate);
+            }
+            else
+            {
+                toDateParameter = new ObjectParameter("ToDate", typeof(global::System.DateTime));
+            }
+    
+            return base.ExecuteFunction<sp_Report_Result>("sp_Report", reportTypeParameter, siteCodeParameter, employeeIdParameter, fromDateParameter, toDateParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="saleDocDate">No Metadata Documentation available.</param>
+        /// <param name="siteId">No Metadata Documentation available.</param>
+        public ObjectResult<usp_GetCStoreIDPark_Result> usp_GetCStoreIDPark(Nullable<global::System.DateTime> saleDocDate, global::System.String siteId)
+        {
+            ObjectParameter saleDocDateParameter;
+            if (saleDocDate.HasValue)
+            {
+                saleDocDateParameter = new ObjectParameter("SaleDocDate", saleDocDate);
+            }
+            else
+            {
+                saleDocDateParameter = new ObjectParameter("SaleDocDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter siteIdParameter;
+            if (siteId != null)
+            {
+                siteIdParameter = new ObjectParameter("SiteId", siteId);
+            }
+            else
+            {
+                siteIdParameter = new ObjectParameter("SiteId", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction<usp_GetCStoreIDPark_Result>("usp_GetCStoreIDPark", saleDocDateParameter, siteIdParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="saleDocDate">No Metadata Documentation available.</param>
+        /// <param name="sitecode">No Metadata Documentation available.</param>
+        /// <param name="invoiceID">No Metadata Documentation available.</param>
+        public ObjectResult<Nullable<global::System.Int32>> usp_GetCStoreStatusWithInvoice(Nullable<global::System.DateTime> saleDocDate, global::System.String sitecode, Nullable<global::System.Int32> invoiceID)
+        {
+            ObjectParameter saleDocDateParameter;
+            if (saleDocDate.HasValue)
+            {
+                saleDocDateParameter = new ObjectParameter("SaleDocDate", saleDocDate);
+            }
+            else
+            {
+                saleDocDateParameter = new ObjectParameter("SaleDocDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter sitecodeParameter;
+            if (sitecode != null)
+            {
+                sitecodeParameter = new ObjectParameter("Sitecode", sitecode);
+            }
+            else
+            {
+                sitecodeParameter = new ObjectParameter("Sitecode", typeof(global::System.String));
+            }
+    
+            ObjectParameter invoiceIDParameter;
+            if (invoiceID.HasValue)
+            {
+                invoiceIDParameter = new ObjectParameter("InvoiceID", invoiceID);
+            }
+            else
+            {
+                invoiceIDParameter = new ObjectParameter("InvoiceID", typeof(global::System.Int32));
+            }
+    
+            return base.ExecuteFunction<Nullable<global::System.Int32>>("usp_GetCStoreStatusWithInvoice", saleDocDateParameter, sitecodeParameter, invoiceIDParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="date">No Metadata Documentation available.</param>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        public ObjectResult<usp_GetElectronicSettlement_Result> usp_GetElectronicSettlement(Nullable<global::System.DateTime> date, global::System.String siteCode)
+        {
+            ObjectParameter dateParameter;
+            if (date.HasValue)
+            {
+                dateParameter = new ObjectParameter("Date", date);
+            }
+            else
+            {
+                dateParameter = new ObjectParameter("Date", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction<usp_GetElectronicSettlement_Result>("usp_GetElectronicSettlement", dateParameter, siteCodeParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="empId">No Metadata Documentation available.</param>
+        /// <param name="siteId">No Metadata Documentation available.</param>
+        public ObjectResult<usp_getforwardto_Result> usp_getforwardto(global::System.String empId, global::System.String siteId)
+        {
+            ObjectParameter empIdParameter;
+            if (empId != null)
+            {
+                empIdParameter = new ObjectParameter("EmpId", empId);
+            }
+            else
+            {
+                empIdParameter = new ObjectParameter("EmpId", typeof(global::System.String));
+            }
+    
+            ObjectParameter siteIdParameter;
+            if (siteId != null)
+            {
+                siteIdParameter = new ObjectParameter("SiteId", siteId);
+            }
+            else
+            {
+                siteIdParameter = new ObjectParameter("SiteId", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction<usp_getforwardto_Result>("usp_getforwardto", empIdParameter, siteIdParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="entryDate">No Metadata Documentation available.</param>
+        public ObjectResult<usp_getSkipSaleList_Result> usp_getSkipSaleList(global::System.String siteCode, Nullable<global::System.DateTime> entryDate)
+        {
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter entryDateParameter;
+            if (entryDate.HasValue)
+            {
+                entryDateParameter = new ObjectParameter("entryDate", entryDate);
+            }
+            else
+            {
+                entryDateParameter = new ObjectParameter("entryDate", typeof(global::System.DateTime));
+            }
+    
+            return base.ExecuteFunction<usp_getSkipSaleList_Result>("usp_getSkipSaleList", siteCodeParameter, entryDateParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="skipId">No Metadata Documentation available.</param>
+        public ObjectResult<usp_getSkipSaleListAudit_Result> usp_getSkipSaleListAudit(global::System.String siteCode, Nullable<global::System.Int32> skipId)
+        {
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter skipIdParameter;
+            if (skipId.HasValue)
+            {
+                skipIdParameter = new ObjectParameter("SkipId", skipId);
+            }
+            else
+            {
+                skipIdParameter = new ObjectParameter("SkipId", typeof(global::System.Int32));
+            }
+    
+            return base.ExecuteFunction<usp_getSkipSaleListAudit_Result>("usp_getSkipSaleListAudit", siteCodeParameter, skipIdParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="transactionID">No Metadata Documentation available.</param>
+        /// <param name="transactionType">No Metadata Documentation available.</param>
+        public ObjectResult<global::System.String> usp_GetTransactionCurrentStatus(Nullable<global::System.Int32> transactionID, global::System.String transactionType)
+        {
+            ObjectParameter transactionIDParameter;
+            if (transactionID.HasValue)
+            {
+                transactionIDParameter = new ObjectParameter("TransactionID", transactionID);
+            }
+            else
+            {
+                transactionIDParameter = new ObjectParameter("TransactionID", typeof(global::System.Int32));
+            }
+    
+            ObjectParameter transactionTypeParameter;
+            if (transactionType != null)
+            {
+                transactionTypeParameter = new ObjectParameter("TransactionType", transactionType);
+            }
+            else
+            {
+                transactionTypeParameter = new ObjectParameter("TransactionType", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction<global::System.String>("usp_GetTransactionCurrentStatus", transactionIDParameter, transactionTypeParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="itemSalePos">No Metadata Documentation available.</param>
+        /// <param name="gSTCollected">No Metadata Documentation available.</param>
+        /// <param name="totalSalePos">No Metadata Documentation available.</param>
+        /// <param name="totalPos">No Metadata Documentation available.</param>
+        /// <param name="tapWashPayment">No Metadata Documentation available.</param>
+        /// <param name="canadianCash">No Metadata Documentation available.</param>
+        /// <param name="diff">No Metadata Documentation available.</param>
+        /// <param name="automativeProdOther">No Metadata Documentation available.</param>
+        /// <param name="gSTOnAutomative">No Metadata Documentation available.</param>
+        /// <param name="tapWash">No Metadata Documentation available.</param>
+        /// <param name="oneMinCarWash">No Metadata Documentation available.</param>
+        /// <param name="gSTOnOneMinCarWash">No Metadata Documentation available.</param>
+        /// <param name="total">No Metadata Documentation available.</param>
+        /// <param name="saleDiff">No Metadata Documentation available.</param>
+        /// <param name="dummyCoinSold">No Metadata Documentation available.</param>
+        /// <param name="carWashMoneyCoins">No Metadata Documentation available.</param>
+        /// <param name="dummyCoins">No Metadata Documentation available.</param>
+        /// <param name="totalCoins">No Metadata Documentation available.</param>
+        /// <param name="cashDiff">No Metadata Documentation available.</param>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="date">No Metadata Documentation available.</param>
+        /// <param name="accupumpTapWash">No Metadata Documentation available.</param>
+        /// <param name="accupumpCashIncomeIncludeDummy">No Metadata Documentation available.</param>
+        /// <param name="diffCashAccuVSActual">No Metadata Documentation available.</param>
+        /// <param name="carwasRentPDI">No Metadata Documentation available.</param>
+        /// <param name="carwashRentCalculation">No Metadata Documentation available.</param>
+        /// <param name="carwashDiffLast">No Metadata Documentation available.</param>
+        /// <param name="totalCarWashSale">No Metadata Documentation available.</param>
+        /// <param name="initiateBy">No Metadata Documentation available.</param>
+        /// <param name="initiateDate">No Metadata Documentation available.</param>
+        /// <param name="initiateComment">No Metadata Documentation available.</param>
+        /// <param name="app1">No Metadata Documentation available.</param>
+        /// <param name="app2">No Metadata Documentation available.</param>
+        /// <param name="status">No Metadata Documentation available.</param>
+        /// <param name="approvedDate">No Metadata Documentation available.</param>
+        /// <param name="isApproved">No Metadata Documentation available.</param>
+        /// <param name="returnedDate">No Metadata Documentation available.</param>
+        /// <param name="isReturn">No Metadata Documentation available.</param>
+        public int usp_insertCarwash(Nullable<global::System.Decimal> itemSalePos, Nullable<global::System.Decimal> gSTCollected, Nullable<global::System.Decimal> totalSalePos, Nullable<global::System.Decimal> totalPos, Nullable<global::System.Decimal> tapWashPayment, Nullable<global::System.Decimal> canadianCash, Nullable<global::System.Decimal> diff, Nullable<global::System.Decimal> automativeProdOther, Nullable<global::System.Decimal> gSTOnAutomative, Nullable<global::System.Decimal> tapWash, Nullable<global::System.Decimal> oneMinCarWash, Nullable<global::System.Decimal> gSTOnOneMinCarWash, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> saleDiff, Nullable<global::System.Decimal> dummyCoinSold, Nullable<global::System.Decimal> carWashMoneyCoins, Nullable<global::System.Decimal> dummyCoins, Nullable<global::System.Decimal> totalCoins, Nullable<global::System.Decimal> cashDiff, global::System.String siteCode, Nullable<global::System.DateTime> date, Nullable<global::System.Decimal> accupumpTapWash, Nullable<global::System.Decimal> accupumpCashIncomeIncludeDummy, Nullable<global::System.Decimal> diffCashAccuVSActual, Nullable<global::System.Decimal> carwasRentPDI, Nullable<global::System.Decimal> carwashRentCalculation, Nullable<global::System.Decimal> carwashDiffLast, Nullable<global::System.Decimal> totalCarWashSale, global::System.String initiateBy, Nullable<global::System.DateTime> initiateDate, global::System.String initiateComment, global::System.String app1, global::System.String app2, Nullable<global::System.Int32> status, Nullable<global::System.DateTime> approvedDate, Nullable<global::System.Boolean> isApproved, Nullable<global::System.DateTime> returnedDate, Nullable<global::System.Boolean> isReturn)
+        {
+            ObjectParameter itemSalePosParameter;
+            if (itemSalePos.HasValue)
+            {
+                itemSalePosParameter = new ObjectParameter("ItemSalePos", itemSalePos);
+            }
+            else
+            {
+                itemSalePosParameter = new ObjectParameter("ItemSalePos", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter gSTCollectedParameter;
+            if (gSTCollected.HasValue)
+            {
+                gSTCollectedParameter = new ObjectParameter("GSTCollected", gSTCollected);
+            }
+            else
+            {
+                gSTCollectedParameter = new ObjectParameter("GSTCollected", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalSalePosParameter;
+            if (totalSalePos.HasValue)
+            {
+                totalSalePosParameter = new ObjectParameter("TotalSalePos", totalSalePos);
+            }
+            else
+            {
+                totalSalePosParameter = new ObjectParameter("TotalSalePos", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalPosParameter;
+            if (totalPos.HasValue)
+            {
+                totalPosParameter = new ObjectParameter("TotalPos", totalPos);
+            }
+            else
+            {
+                totalPosParameter = new ObjectParameter("TotalPos", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter tapWashPaymentParameter;
+            if (tapWashPayment.HasValue)
+            {
+                tapWashPaymentParameter = new ObjectParameter("TapWashPayment", tapWashPayment);
+            }
+            else
+            {
+                tapWashPaymentParameter = new ObjectParameter("TapWashPayment", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter canadianCashParameter;
+            if (canadianCash.HasValue)
+            {
+                canadianCashParameter = new ObjectParameter("CanadianCash", canadianCash);
+            }
+            else
+            {
+                canadianCashParameter = new ObjectParameter("CanadianCash", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter diffParameter;
+            if (diff.HasValue)
+            {
+                diffParameter = new ObjectParameter("Diff", diff);
+            }
+            else
+            {
+                diffParameter = new ObjectParameter("Diff", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter automativeProdOtherParameter;
+            if (automativeProdOther.HasValue)
+            {
+                automativeProdOtherParameter = new ObjectParameter("AutomativeProdOther", automativeProdOther);
+            }
+            else
+            {
+                automativeProdOtherParameter = new ObjectParameter("AutomativeProdOther", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter gSTOnAutomativeParameter;
+            if (gSTOnAutomative.HasValue)
+            {
+                gSTOnAutomativeParameter = new ObjectParameter("GSTOnAutomative", gSTOnAutomative);
+            }
+            else
+            {
+                gSTOnAutomativeParameter = new ObjectParameter("GSTOnAutomative", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter tapWashParameter;
+            if (tapWash.HasValue)
+            {
+                tapWashParameter = new ObjectParameter("TapWash", tapWash);
+            }
+            else
+            {
+                tapWashParameter = new ObjectParameter("TapWash", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter oneMinCarWashParameter;
+            if (oneMinCarWash.HasValue)
+            {
+                oneMinCarWashParameter = new ObjectParameter("OneMinCarWash", oneMinCarWash);
+            }
+            else
+            {
+                oneMinCarWashParameter = new ObjectParameter("OneMinCarWash", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter gSTOnOneMinCarWashParameter;
+            if (gSTOnOneMinCarWash.HasValue)
+            {
+                gSTOnOneMinCarWashParameter = new ObjectParameter("GSTOnOneMinCarWash", gSTOnOneMinCarWash);
+            }
+            else
+            {
+                gSTOnOneMinCarWashParameter = new ObjectParameter("GSTOnOneMinCarWash", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalParameter;
+            if (total.HasValue)
+            {
+                totalParameter = new ObjectParameter("Total", total);
+            }
+            else
+            {
+                totalParameter = new ObjectParameter("Total", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter saleDiffParameter;
+            if (saleDiff.HasValue)
+            {
+                saleDiffParameter = new ObjectParameter("SaleDiff", saleDiff);
+            }
+            else
+            {
+                saleDiffParameter = new ObjectParameter("SaleDiff", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter dummyCoinSoldParameter;
+            if (dummyCoinSold.HasValue)
+            {
+                dummyCoinSoldParameter = new ObjectParameter("DummyCoinSold", dummyCoinSold);
+            }
+            else
+            {
+                dummyCoinSoldParameter = new ObjectParameter("DummyCoinSold", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter carWashMoneyCoinsParameter;
+            if (carWashMoneyCoins.HasValue)
+            {
+                carWashMoneyCoinsParameter = new ObjectParameter("CarWashMoneyCoins", carWashMoneyCoins);
+            }
+            else
+            {
+                carWashMoneyCoinsParameter = new ObjectParameter("CarWashMoneyCoins", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter dummyCoinsParameter;
+            if (dummyCoins.HasValue)
+            {
+                dummyCoinsParameter = new ObjectParameter("DummyCoins", dummyCoins);
+            }
+            else
+            {
+                dummyCoinsParameter = new ObjectParameter("DummyCoins", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalCoinsParameter;
+            if (totalCoins.HasValue)
+            {
+                totalCoinsParameter = new ObjectParameter("TotalCoins", totalCoins);
+            }
+            else
+            {
+                totalCoinsParameter = new ObjectParameter("TotalCoins", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter cashDiffParameter;
+            if (cashDiff.HasValue)
+            {
+                cashDiffParameter = new ObjectParameter("CashDiff", cashDiff);
+            }
+            else
+            {
+                cashDiffParameter = new ObjectParameter("CashDiff", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter dateParameter;
+            if (date.HasValue)
+            {
+                dateParameter = new ObjectParameter("Date", date);
+            }
+            else
+            {
+                dateParameter = new ObjectParameter("Date", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter accupumpTapWashParameter;
+            if (accupumpTapWash.HasValue)
+            {
+                accupumpTapWashParameter = new ObjectParameter("AccupumpTapWash", accupumpTapWash);
+            }
+            else
+            {
+                accupumpTapWashParameter = new ObjectParameter("AccupumpTapWash", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter accupumpCashIncomeIncludeDummyParameter;
+            if (accupumpCashIncomeIncludeDummy.HasValue)
+            {
+                accupumpCashIncomeIncludeDummyParameter = new ObjectParameter("AccupumpCashIncomeIncludeDummy", accupumpCashIncomeIncludeDummy);
+            }
+            else
+            {
+                accupumpCashIncomeIncludeDummyParameter = new ObjectParameter("AccupumpCashIncomeIncludeDummy", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter diffCashAccuVSActualParameter;
+            if (diffCashAccuVSActual.HasValue)
+            {
+                diffCashAccuVSActualParameter = new ObjectParameter("DiffCashAccuVSActual", diffCashAccuVSActual);
+            }
+            else
+            {
+                diffCashAccuVSActualParameter = new ObjectParameter("DiffCashAccuVSActual", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter carwasRentPDIParameter;
+            if (carwasRentPDI.HasValue)
+            {
+                carwasRentPDIParameter = new ObjectParameter("CarwasRentPDI", carwasRentPDI);
+            }
+            else
+            {
+                carwasRentPDIParameter = new ObjectParameter("CarwasRentPDI", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter carwashRentCalculationParameter;
+            if (carwashRentCalculation.HasValue)
+            {
+                carwashRentCalculationParameter = new ObjectParameter("CarwashRentCalculation", carwashRentCalculation);
+            }
+            else
+            {
+                carwashRentCalculationParameter = new ObjectParameter("CarwashRentCalculation", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter carwashDiffLastParameter;
+            if (carwashDiffLast.HasValue)
+            {
+                carwashDiffLastParameter = new ObjectParameter("CarwashDiffLast", carwashDiffLast);
+            }
+            else
+            {
+                carwashDiffLastParameter = new ObjectParameter("CarwashDiffLast", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalCarWashSaleParameter;
+            if (totalCarWashSale.HasValue)
+            {
+                totalCarWashSaleParameter = new ObjectParameter("TotalCarWashSale", totalCarWashSale);
+            }
+            else
+            {
+                totalCarWashSaleParameter = new ObjectParameter("TotalCarWashSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter initiateByParameter;
+            if (initiateBy != null)
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", initiateBy);
+            }
+            else
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", typeof(global::System.String));
+            }
+    
+            ObjectParameter initiateDateParameter;
+            if (initiateDate.HasValue)
+            {
+                initiateDateParameter = new ObjectParameter("InitiateDate", initiateDate);
+            }
+            else
+            {
+                initiateDateParameter = new ObjectParameter("InitiateDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter initiateCommentParameter;
+            if (initiateComment != null)
+            {
+                initiateCommentParameter = new ObjectParameter("InitiateComment", initiateComment);
+            }
+            else
+            {
+                initiateCommentParameter = new ObjectParameter("InitiateComment", typeof(global::System.String));
+            }
+    
+            ObjectParameter app1Parameter;
+            if (app1 != null)
+            {
+                app1Parameter = new ObjectParameter("App1", app1);
+            }
+            else
+            {
+                app1Parameter = new ObjectParameter("App1", typeof(global::System.String));
+            }
+    
+            ObjectParameter app2Parameter;
+            if (app2 != null)
+            {
+                app2Parameter = new ObjectParameter("App2", app2);
+            }
+            else
+            {
+                app2Parameter = new ObjectParameter("App2", typeof(global::System.String));
+            }
+    
+            ObjectParameter statusParameter;
+            if (status.HasValue)
+            {
+                statusParameter = new ObjectParameter("Status", status);
+            }
+            else
+            {
+                statusParameter = new ObjectParameter("Status", typeof(global::System.Int32));
+            }
+    
+            ObjectParameter approvedDateParameter;
+            if (approvedDate.HasValue)
+            {
+                approvedDateParameter = new ObjectParameter("ApprovedDate", approvedDate);
+            }
+            else
+            {
+                approvedDateParameter = new ObjectParameter("ApprovedDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter isApprovedParameter;
+            if (isApproved.HasValue)
+            {
+                isApprovedParameter = new ObjectParameter("IsApproved", isApproved);
+            }
+            else
+            {
+                isApprovedParameter = new ObjectParameter("IsApproved", typeof(global::System.Boolean));
+            }
+    
+            ObjectParameter returnedDateParameter;
+            if (returnedDate.HasValue)
+            {
+                returnedDateParameter = new ObjectParameter("ReturnedDate", returnedDate);
+            }
+            else
+            {
+                returnedDateParameter = new ObjectParameter("ReturnedDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter isReturnParameter;
+            if (isReturn.HasValue)
+            {
+                isReturnParameter = new ObjectParameter("IsReturn", isReturn);
+            }
+            else
+            {
+                isReturnParameter = new ObjectParameter("IsReturn", typeof(global::System.Boolean));
+            }
+    
+            return base.ExecuteFunction("usp_insertCarwash", itemSalePosParameter, gSTCollectedParameter, totalSalePosParameter, totalPosParameter, tapWashPaymentParameter, canadianCashParameter, diffParameter, automativeProdOtherParameter, gSTOnAutomativeParameter, tapWashParameter, oneMinCarWashParameter, gSTOnOneMinCarWashParameter, totalParameter, saleDiffParameter, dummyCoinSoldParameter, carWashMoneyCoinsParameter, dummyCoinsParameter, totalCoinsParameter, cashDiffParameter, siteCodeParameter, dateParameter, accupumpTapWashParameter, accupumpCashIncomeIncludeDummyParameter, diffCashAccuVSActualParameter, carwasRentPDIParameter, carwashRentCalculationParameter, carwashDiffLastParameter, totalCarWashSaleParameter, initiateByParameter, initiateDateParameter, initiateCommentParameter, app1Parameter, app2Parameter, statusParameter, approvedDateParameter, isApprovedParameter, returnedDateParameter, isReturnParameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="compId">No Metadata Documentation available.</param>
+        /// <param name="siteId">No Metadata Documentation available.</param>
+        /// <param name="saleDocId">No Metadata Documentation available.</param>
+        /// <param name="saleDocDate">No Metadata Documentation available.</param>
+        /// <param name="cStoreSaleWithGst">No Metadata Documentation available.</param>
+        /// <param name="cigarettesSale">No Metadata Documentation available.</param>
+        /// <param name="tobaccoCigars">No Metadata Documentation available.</param>
+        /// <param name="onlineLottoSale">No Metadata Documentation available.</param>
+        /// <param name="lottoScratch">No Metadata Documentation available.</param>
+        /// <param name="btleDepositSkipUberDoordash">No Metadata Documentation available.</param>
+        /// <param name="skipUberDoordeshSale">No Metadata Documentation available.</param>
+        /// <param name="totalonlineSale">No Metadata Documentation available.</param>
+        /// <param name="phoneCardsGiftCards">No Metadata Documentation available.</param>
+        /// <param name="miscChargesDep">No Metadata Documentation available.</param>
+        /// <param name="totalCStoreSaleGiftCard">No Metadata Documentation available.</param>
+        /// <param name="gSTCollected">No Metadata Documentation available.</param>
+        /// <param name="pSTCollected">No Metadata Documentation available.</param>
+        /// <param name="totalNonCashFuelSalesfromPDI">No Metadata Documentation available.</param>
+        /// <param name="diffPDICStoreSale">No Metadata Documentation available.</param>
+        /// <param name="totalFuelVolume">No Metadata Documentation available.</param>
+        /// <param name="totalFuelSale">No Metadata Documentation available.</param>
+        /// <param name="totalNonCashTransaction">No Metadata Documentation available.</param>
+        /// <param name="giftCardSale">No Metadata Documentation available.</param>
+        /// <param name="rentableSaleGMRent">No Metadata Documentation available.</param>
+        /// <param name="cigaretteSale">No Metadata Documentation available.</param>
+        /// <param name="carWashRent">No Metadata Documentation available.</param>
+        /// <param name="totalGstPaidOnRentableSales">No Metadata Documentation available.</param>
+        /// <param name="skipRent">No Metadata Documentation available.</param>
+        /// <param name="skipRentGST">No Metadata Documentation available.</param>
+        /// <param name="uberEatsRent">No Metadata Documentation available.</param>
+        /// <param name="uberEatsGst">No Metadata Documentation available.</param>
+        /// <param name="doordashRent">No Metadata Documentation available.</param>
+        /// <param name="doordashRentGst">No Metadata Documentation available.</param>
+        /// <param name="skipUberDoordashAdjustments">No Metadata Documentation available.</param>
+        /// <param name="fuelCommission">No Metadata Documentation available.</param>
+        /// <param name="gstReceivedOnFuelCommission">No Metadata Documentation available.</param>
+        /// <param name="skipCstoreSaleandGstRefund">No Metadata Documentation available.</param>
+        /// <param name="doordashCstoreSaleandGstRefund">No Metadata Documentation available.</param>
+        /// <param name="uberCstoreSaleandGstRefund">No Metadata Documentation available.</param>
+        /// <param name="otherCharges">No Metadata Documentation available.</param>
+        /// <param name="otherCredits">No Metadata Documentation available.</param>
+        /// <param name="totalSettlementfromPDI">No Metadata Documentation available.</param>
+        /// <param name="eFTNotification">No Metadata Documentation available.</param>
+        /// <param name="initiateBy">No Metadata Documentation available.</param>
+        /// <param name="initiateComment">No Metadata Documentation available.</param>
+        /// <param name="app1">No Metadata Documentation available.</param>
+        public int usp_InsertCstoreConsolidate(global::System.String compId, global::System.String siteId, global::System.String saleDocId, Nullable<global::System.DateTime> saleDocDate, Nullable<global::System.Decimal> cStoreSaleWithGst, Nullable<global::System.Decimal> cigarettesSale, Nullable<global::System.Decimal> tobaccoCigars, Nullable<global::System.Decimal> onlineLottoSale, Nullable<global::System.Decimal> lottoScratch, Nullable<global::System.Decimal> btleDepositSkipUberDoordash, Nullable<global::System.Decimal> skipUberDoordeshSale, Nullable<global::System.Decimal> totalonlineSale, Nullable<global::System.Decimal> phoneCardsGiftCards, Nullable<global::System.Decimal> miscChargesDep, Nullable<global::System.Decimal> totalCStoreSaleGiftCard, Nullable<global::System.Decimal> gSTCollected, Nullable<global::System.Decimal> pSTCollected, Nullable<global::System.Decimal> totalNonCashFuelSalesfromPDI, Nullable<global::System.Decimal> diffPDICStoreSale, Nullable<global::System.Decimal> totalFuelVolume, Nullable<global::System.Decimal> totalFuelSale, Nullable<global::System.Decimal> totalNonCashTransaction, Nullable<global::System.Decimal> giftCardSale, Nullable<global::System.Decimal> rentableSaleGMRent, Nullable<global::System.Decimal> cigaretteSale, Nullable<global::System.Decimal> carWashRent, Nullable<global::System.Decimal> totalGstPaidOnRentableSales, Nullable<global::System.Decimal> skipRent, Nullable<global::System.Decimal> skipRentGST, Nullable<global::System.Decimal> uberEatsRent, Nullable<global::System.Decimal> uberEatsGst, Nullable<global::System.Decimal> doordashRent, Nullable<global::System.Decimal> doordashRentGst, Nullable<global::System.Decimal> skipUberDoordashAdjustments, Nullable<global::System.Decimal> fuelCommission, Nullable<global::System.Decimal> gstReceivedOnFuelCommission, Nullable<global::System.Decimal> skipCstoreSaleandGstRefund, Nullable<global::System.Decimal> doordashCstoreSaleandGstRefund, Nullable<global::System.Decimal> uberCstoreSaleandGstRefund, Nullable<global::System.Decimal> otherCharges, Nullable<global::System.Decimal> otherCredits, Nullable<global::System.Decimal> totalSettlementfromPDI, Nullable<global::System.Decimal> eFTNotification, global::System.String initiateBy, global::System.String initiateComment, global::System.String app1)
+        {
+            ObjectParameter compIdParameter;
+            if (compId != null)
+            {
+                compIdParameter = new ObjectParameter("CompId", compId);
+            }
+            else
+            {
+                compIdParameter = new ObjectParameter("CompId", typeof(global::System.String));
+            }
+    
+            ObjectParameter siteIdParameter;
+            if (siteId != null)
+            {
+                siteIdParameter = new ObjectParameter("SiteId", siteId);
+            }
+            else
+            {
+                siteIdParameter = new ObjectParameter("SiteId", typeof(global::System.String));
+            }
+    
+            ObjectParameter saleDocIdParameter;
+            if (saleDocId != null)
+            {
+                saleDocIdParameter = new ObjectParameter("SaleDocId", saleDocId);
+            }
+            else
+            {
+                saleDocIdParameter = new ObjectParameter("SaleDocId", typeof(global::System.String));
+            }
+    
+            ObjectParameter saleDocDateParameter;
+            if (saleDocDate.HasValue)
+            {
+                saleDocDateParameter = new ObjectParameter("SaleDocDate", saleDocDate);
+            }
+            else
+            {
+                saleDocDateParameter = new ObjectParameter("SaleDocDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter cStoreSaleWithGstParameter;
+            if (cStoreSaleWithGst.HasValue)
+            {
+                cStoreSaleWithGstParameter = new ObjectParameter("CStoreSaleWithGst", cStoreSaleWithGst);
+            }
+            else
+            {
+                cStoreSaleWithGstParameter = new ObjectParameter("CStoreSaleWithGst", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter cigarettesSaleParameter;
+            if (cigarettesSale.HasValue)
+            {
+                cigarettesSaleParameter = new ObjectParameter("CigarettesSale", cigarettesSale);
+            }
+            else
+            {
+                cigarettesSaleParameter = new ObjectParameter("CigarettesSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter tobaccoCigarsParameter;
+            if (tobaccoCigars.HasValue)
+            {
+                tobaccoCigarsParameter = new ObjectParameter("TobaccoCigars", tobaccoCigars);
+            }
+            else
+            {
+                tobaccoCigarsParameter = new ObjectParameter("TobaccoCigars", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter onlineLottoSaleParameter;
+            if (onlineLottoSale.HasValue)
+            {
+                onlineLottoSaleParameter = new ObjectParameter("OnlineLottoSale", onlineLottoSale);
+            }
+            else
+            {
+                onlineLottoSaleParameter = new ObjectParameter("OnlineLottoSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter lottoScratchParameter;
+            if (lottoScratch.HasValue)
+            {
+                lottoScratchParameter = new ObjectParameter("LottoScratch", lottoScratch);
+            }
+            else
+            {
+                lottoScratchParameter = new ObjectParameter("LottoScratch", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter btleDepositSkipUberDoordashParameter;
+            if (btleDepositSkipUberDoordash.HasValue)
+            {
+                btleDepositSkipUberDoordashParameter = new ObjectParameter("BtleDepositSkipUberDoordash", btleDepositSkipUberDoordash);
+            }
+            else
+            {
+                btleDepositSkipUberDoordashParameter = new ObjectParameter("BtleDepositSkipUberDoordash", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipUberDoordeshSaleParameter;
+            if (skipUberDoordeshSale.HasValue)
+            {
+                skipUberDoordeshSaleParameter = new ObjectParameter("SkipUberDoordeshSale", skipUberDoordeshSale);
+            }
+            else
+            {
+                skipUberDoordeshSaleParameter = new ObjectParameter("SkipUberDoordeshSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalonlineSaleParameter;
+            if (totalonlineSale.HasValue)
+            {
+                totalonlineSaleParameter = new ObjectParameter("TotalonlineSale", totalonlineSale);
+            }
+            else
+            {
+                totalonlineSaleParameter = new ObjectParameter("TotalonlineSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter phoneCardsGiftCardsParameter;
+            if (phoneCardsGiftCards.HasValue)
+            {
+                phoneCardsGiftCardsParameter = new ObjectParameter("PhoneCardsGiftCards", phoneCardsGiftCards);
+            }
+            else
+            {
+                phoneCardsGiftCardsParameter = new ObjectParameter("PhoneCardsGiftCards", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter miscChargesDepParameter;
+            if (miscChargesDep.HasValue)
+            {
+                miscChargesDepParameter = new ObjectParameter("MiscChargesDep", miscChargesDep);
+            }
+            else
+            {
+                miscChargesDepParameter = new ObjectParameter("MiscChargesDep", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalCStoreSaleGiftCardParameter;
+            if (totalCStoreSaleGiftCard.HasValue)
+            {
+                totalCStoreSaleGiftCardParameter = new ObjectParameter("TotalCStoreSaleGiftCard", totalCStoreSaleGiftCard);
+            }
+            else
+            {
+                totalCStoreSaleGiftCardParameter = new ObjectParameter("TotalCStoreSaleGiftCard", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter gSTCollectedParameter;
+            if (gSTCollected.HasValue)
+            {
+                gSTCollectedParameter = new ObjectParameter("GSTCollected", gSTCollected);
+            }
+            else
+            {
+                gSTCollectedParameter = new ObjectParameter("GSTCollected", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter pSTCollectedParameter;
+            if (pSTCollected.HasValue)
+            {
+                pSTCollectedParameter = new ObjectParameter("PSTCollected", pSTCollected);
+            }
+            else
+            {
+                pSTCollectedParameter = new ObjectParameter("PSTCollected", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalNonCashFuelSalesfromPDIParameter;
+            if (totalNonCashFuelSalesfromPDI.HasValue)
+            {
+                totalNonCashFuelSalesfromPDIParameter = new ObjectParameter("TotalNonCashFuelSalesfromPDI", totalNonCashFuelSalesfromPDI);
+            }
+            else
+            {
+                totalNonCashFuelSalesfromPDIParameter = new ObjectParameter("TotalNonCashFuelSalesfromPDI", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter diffPDICStoreSaleParameter;
+            if (diffPDICStoreSale.HasValue)
+            {
+                diffPDICStoreSaleParameter = new ObjectParameter("DiffPDICStoreSale", diffPDICStoreSale);
+            }
+            else
+            {
+                diffPDICStoreSaleParameter = new ObjectParameter("DiffPDICStoreSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalFuelVolumeParameter;
+            if (totalFuelVolume.HasValue)
+            {
+                totalFuelVolumeParameter = new ObjectParameter("TotalFuelVolume", totalFuelVolume);
+            }
+            else
+            {
+                totalFuelVolumeParameter = new ObjectParameter("TotalFuelVolume", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalFuelSaleParameter;
+            if (totalFuelSale.HasValue)
+            {
+                totalFuelSaleParameter = new ObjectParameter("TotalFuelSale", totalFuelSale);
+            }
+            else
+            {
+                totalFuelSaleParameter = new ObjectParameter("TotalFuelSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalNonCashTransactionParameter;
+            if (totalNonCashTransaction.HasValue)
+            {
+                totalNonCashTransactionParameter = new ObjectParameter("TotalNonCashTransaction", totalNonCashTransaction);
+            }
+            else
+            {
+                totalNonCashTransactionParameter = new ObjectParameter("TotalNonCashTransaction", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter giftCardSaleParameter;
+            if (giftCardSale.HasValue)
+            {
+                giftCardSaleParameter = new ObjectParameter("GiftCardSale", giftCardSale);
+            }
+            else
+            {
+                giftCardSaleParameter = new ObjectParameter("GiftCardSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter rentableSaleGMRentParameter;
+            if (rentableSaleGMRent.HasValue)
+            {
+                rentableSaleGMRentParameter = new ObjectParameter("RentableSaleGMRent", rentableSaleGMRent);
+            }
+            else
+            {
+                rentableSaleGMRentParameter = new ObjectParameter("RentableSaleGMRent", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter cigaretteSaleParameter;
+            if (cigaretteSale.HasValue)
+            {
+                cigaretteSaleParameter = new ObjectParameter("CigaretteSale", cigaretteSale);
+            }
+            else
+            {
+                cigaretteSaleParameter = new ObjectParameter("CigaretteSale", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter carWashRentParameter;
+            if (carWashRent.HasValue)
+            {
+                carWashRentParameter = new ObjectParameter("CarWashRent", carWashRent);
+            }
+            else
+            {
+                carWashRentParameter = new ObjectParameter("CarWashRent", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalGstPaidOnRentableSalesParameter;
+            if (totalGstPaidOnRentableSales.HasValue)
+            {
+                totalGstPaidOnRentableSalesParameter = new ObjectParameter("TotalGstPaidOnRentableSales", totalGstPaidOnRentableSales);
+            }
+            else
+            {
+                totalGstPaidOnRentableSalesParameter = new ObjectParameter("TotalGstPaidOnRentableSales", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipRentParameter;
+            if (skipRent.HasValue)
+            {
+                skipRentParameter = new ObjectParameter("SkipRent", skipRent);
+            }
+            else
+            {
+                skipRentParameter = new ObjectParameter("SkipRent", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipRentGSTParameter;
+            if (skipRentGST.HasValue)
+            {
+                skipRentGSTParameter = new ObjectParameter("SkipRentGST", skipRentGST);
+            }
+            else
+            {
+                skipRentGSTParameter = new ObjectParameter("SkipRentGST", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter uberEatsRentParameter;
+            if (uberEatsRent.HasValue)
+            {
+                uberEatsRentParameter = new ObjectParameter("UberEatsRent", uberEatsRent);
+            }
+            else
+            {
+                uberEatsRentParameter = new ObjectParameter("UberEatsRent", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter uberEatsGstParameter;
+            if (uberEatsGst.HasValue)
+            {
+                uberEatsGstParameter = new ObjectParameter("UberEatsGst", uberEatsGst);
+            }
+            else
+            {
+                uberEatsGstParameter = new ObjectParameter("UberEatsGst", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter doordashRentParameter;
+            if (doordashRent.HasValue)
+            {
+                doordashRentParameter = new ObjectParameter("DoordashRent", doordashRent);
+            }
+            else
+            {
+                doordashRentParameter = new ObjectParameter("DoordashRent", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter doordashRentGstParameter;
+            if (doordashRentGst.HasValue)
+            {
+                doordashRentGstParameter = new ObjectParameter("DoordashRentGst", doordashRentGst);
+            }
+            else
+            {
+                doordashRentGstParameter = new ObjectParameter("DoordashRentGst", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipUberDoordashAdjustmentsParameter;
+            if (skipUberDoordashAdjustments.HasValue)
+            {
+                skipUberDoordashAdjustmentsParameter = new ObjectParameter("SkipUberDoordashAdjustments", skipUberDoordashAdjustments);
+            }
+            else
+            {
+                skipUberDoordashAdjustmentsParameter = new ObjectParameter("SkipUberDoordashAdjustments", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter fuelCommissionParameter;
+            if (fuelCommission.HasValue)
+            {
+                fuelCommissionParameter = new ObjectParameter("FuelCommission", fuelCommission);
+            }
+            else
+            {
+                fuelCommissionParameter = new ObjectParameter("FuelCommission", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter gstReceivedOnFuelCommissionParameter;
+            if (gstReceivedOnFuelCommission.HasValue)
+            {
+                gstReceivedOnFuelCommissionParameter = new ObjectParameter("GstReceivedOnFuelCommission", gstReceivedOnFuelCommission);
+            }
+            else
+            {
+                gstReceivedOnFuelCommissionParameter = new ObjectParameter("GstReceivedOnFuelCommission", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipCstoreSaleandGstRefundParameter;
+            if (skipCstoreSaleandGstRefund.HasValue)
+            {
+                skipCstoreSaleandGstRefundParameter = new ObjectParameter("SkipCstoreSaleandGstRefund", skipCstoreSaleandGstRefund);
+            }
+            else
+            {
+                skipCstoreSaleandGstRefundParameter = new ObjectParameter("SkipCstoreSaleandGstRefund", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter doordashCstoreSaleandGstRefundParameter;
+            if (doordashCstoreSaleandGstRefund.HasValue)
+            {
+                doordashCstoreSaleandGstRefundParameter = new ObjectParameter("DoordashCstoreSaleandGstRefund", doordashCstoreSaleandGstRefund);
+            }
+            else
+            {
+                doordashCstoreSaleandGstRefundParameter = new ObjectParameter("DoordashCstoreSaleandGstRefund", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter uberCstoreSaleandGstRefundParameter;
+            if (uberCstoreSaleandGstRefund.HasValue)
+            {
+                uberCstoreSaleandGstRefundParameter = new ObjectParameter("UberCstoreSaleandGstRefund", uberCstoreSaleandGstRefund);
+            }
+            else
+            {
+                uberCstoreSaleandGstRefundParameter = new ObjectParameter("UberCstoreSaleandGstRefund", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter otherChargesParameter;
+            if (otherCharges.HasValue)
+            {
+                otherChargesParameter = new ObjectParameter("OtherCharges", otherCharges);
+            }
+            else
+            {
+                otherChargesParameter = new ObjectParameter("OtherCharges", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter otherCreditsParameter;
+            if (otherCredits.HasValue)
+            {
+                otherCreditsParameter = new ObjectParameter("OtherCredits", otherCredits);
+            }
+            else
+            {
+                otherCreditsParameter = new ObjectParameter("OtherCredits", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter totalSettlementfromPDIParameter;
+            if (totalSettlementfromPDI.HasValue)
+            {
+                totalSettlementfromPDIParameter = new ObjectParameter("TotalSettlementfromPDI", totalSettlementfromPDI);
+            }
+            else
+            {
+                totalSettlementfromPDIParameter = new ObjectParameter("TotalSettlementfromPDI", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter eFTNotificationParameter;
+            if (eFTNotification.HasValue)
+            {
+                eFTNotificationParameter = new ObjectParameter("EFTNotification", eFTNotification);
+            }
+            else
+            {
+                eFTNotificationParameter = new ObjectParameter("EFTNotification", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter initiateByParameter;
+            if (initiateBy != null)
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", initiateBy);
+            }
+            else
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", typeof(global::System.String));
+            }
+    
+            ObjectParameter initiateCommentParameter;
+            if (initiateComment != null)
+            {
+                initiateCommentParameter = new ObjectParameter("InitiateComment", initiateComment);
+            }
+            else
+            {
+                initiateCommentParameter = new ObjectParameter("InitiateComment", typeof(global::System.String));
+            }
+    
+            ObjectParameter app1Parameter;
+            if (app1 != null)
+            {
+                app1Parameter = new ObjectParameter("App1", app1);
+            }
+            else
+            {
+                app1Parameter = new ObjectParameter("App1", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction("usp_InsertCstoreConsolidate", compIdParameter, siteIdParameter, saleDocIdParameter, saleDocDateParameter, cStoreSaleWithGstParameter, cigarettesSaleParameter, tobaccoCigarsParameter, onlineLottoSaleParameter, lottoScratchParameter, btleDepositSkipUberDoordashParameter, skipUberDoordeshSaleParameter, totalonlineSaleParameter, phoneCardsGiftCardsParameter, miscChargesDepParameter, totalCStoreSaleGiftCardParameter, gSTCollectedParameter, pSTCollectedParameter, totalNonCashFuelSalesfromPDIParameter, diffPDICStoreSaleParameter, totalFuelVolumeParameter, totalFuelSaleParameter, totalNonCashTransactionParameter, giftCardSaleParameter, rentableSaleGMRentParameter, cigaretteSaleParameter, carWashRentParameter, totalGstPaidOnRentableSalesParameter, skipRentParameter, skipRentGSTParameter, uberEatsRentParameter, uberEatsGstParameter, doordashRentParameter, doordashRentGstParameter, skipUberDoordashAdjustmentsParameter, fuelCommissionParameter, gstReceivedOnFuelCommissionParameter, skipCstoreSaleandGstRefundParameter, doordashCstoreSaleandGstRefundParameter, uberCstoreSaleandGstRefundParameter, otherChargesParameter, otherCreditsParameter, totalSettlementfromPDIParameter, eFTNotificationParameter, initiateByParameter, initiateCommentParameter, app1Parameter);
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="skipSalefromReconcillation">No Metadata Documentation available.</param>
+        /// <param name="skipSaleFromPortal">No Metadata Documentation available.</param>
+        /// <param name="skipSaleDiff">No Metadata Documentation available.</param>
+        /// <param name="skipSettlement">No Metadata Documentation available.</param>
+        /// <param name="diffSettlement">No Metadata Documentation available.</param>
+        /// <param name="transactionDate">No Metadata Documentation available.</param>
+        /// <param name="initiateBy">No Metadata Documentation available.</param>
+        public int usp_InsertSkipSale(global::System.String siteCode, Nullable<global::System.Decimal> skipSalefromReconcillation, Nullable<global::System.Decimal> skipSaleFromPortal, Nullable<global::System.Decimal> skipSaleDiff, Nullable<global::System.Decimal> skipSettlement, Nullable<global::System.Decimal> diffSettlement, Nullable<global::System.DateTime> transactionDate, global::System.String initiateBy)
+        {
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter skipSalefromReconcillationParameter;
+            if (skipSalefromReconcillation.HasValue)
+            {
+                skipSalefromReconcillationParameter = new ObjectParameter("SkipSalefromReconcillation", skipSalefromReconcillation);
+            }
+            else
+            {
+                skipSalefromReconcillationParameter = new ObjectParameter("SkipSalefromReconcillation", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipSaleFromPortalParameter;
+            if (skipSaleFromPortal.HasValue)
+            {
+                skipSaleFromPortalParameter = new ObjectParameter("SkipSaleFromPortal", skipSaleFromPortal);
+            }
+            else
+            {
+                skipSaleFromPortalParameter = new ObjectParameter("SkipSaleFromPortal", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipSaleDiffParameter;
+            if (skipSaleDiff.HasValue)
+            {
+                skipSaleDiffParameter = new ObjectParameter("SkipSaleDiff", skipSaleDiff);
+            }
+            else
+            {
+                skipSaleDiffParameter = new ObjectParameter("SkipSaleDiff", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter skipSettlementParameter;
+            if (skipSettlement.HasValue)
+            {
+                skipSettlementParameter = new ObjectParameter("SkipSettlement", skipSettlement);
+            }
+            else
+            {
+                skipSettlementParameter = new ObjectParameter("SkipSettlement", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter diffSettlementParameter;
+            if (diffSettlement.HasValue)
+            {
+                diffSettlementParameter = new ObjectParameter("DiffSettlement", diffSettlement);
+            }
+            else
+            {
+                diffSettlementParameter = new ObjectParameter("DiffSettlement", typeof(global::System.Decimal));
+            }
+    
+            ObjectParameter transactionDateParameter;
+            if (transactionDate.HasValue)
+            {
+                transactionDateParameter = new ObjectParameter("TransactionDate", transactionDate);
+            }
+            else
+            {
+                transactionDateParameter = new ObjectParameter("TransactionDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter initiateByParameter;
+            if (initiateBy != null)
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", initiateBy);
+            }
+            else
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction("usp_InsertSkipSale", siteCodeParameter, skipSalefromReconcillationParameter, skipSaleFromPortalParameter, skipSaleDiffParameter, skipSettlementParameter, diffSettlementParameter, transactionDateParameter, initiateByParameter);
         }
 
         #endregion
@@ -23018,10 +24439,14 @@ namespace IMSEntityModel
         /// Create a new tbl_CarWash object.
         /// </summary>
         /// <param name="id">Initial value of the ID property.</param>
-        public static tbl_CarWash Createtbl_CarWash(global::System.Int32 id)
+        /// <param name="isApproved">Initial value of the IsApproved property.</param>
+        /// <param name="isReturn">Initial value of the IsReturn property.</param>
+        public static tbl_CarWash Createtbl_CarWash(global::System.Int32 id, global::System.Boolean isApproved, global::System.Boolean isReturn)
         {
             tbl_CarWash tbl_CarWash = new tbl_CarWash();
             tbl_CarWash.ID = id;
+            tbl_CarWash.IsApproved = isApproved;
+            tbl_CarWash.IsReturn = isReturn;
             return tbl_CarWash;
         }
 
@@ -23727,6 +25152,246 @@ namespace IMSEntityModel
         private Nullable<global::System.Decimal> _TotalCarWashSale;
         partial void OnTotalCarWashSaleChanging(Nullable<global::System.Decimal> value);
         partial void OnTotalCarWashSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String InitiateBy
+        {
+            get
+            {
+                return _InitiateBy;
+            }
+            set
+            {
+                OnInitiateByChanging(value);
+                ReportPropertyChanging("InitiateBy");
+                _InitiateBy = StructuralObject.SetValidValue(value, true, "InitiateBy");
+                ReportPropertyChanged("InitiateBy");
+                OnInitiateByChanged();
+            }
+        }
+        private global::System.String _InitiateBy;
+        partial void OnInitiateByChanging(global::System.String value);
+        partial void OnInitiateByChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> InitiateDate
+        {
+            get
+            {
+                return _InitiateDate;
+            }
+            set
+            {
+                OnInitiateDateChanging(value);
+                ReportPropertyChanging("InitiateDate");
+                _InitiateDate = StructuralObject.SetValidValue(value, "InitiateDate");
+                ReportPropertyChanged("InitiateDate");
+                OnInitiateDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _InitiateDate;
+        partial void OnInitiateDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnInitiateDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String InitiateComment
+        {
+            get
+            {
+                return _InitiateComment;
+            }
+            set
+            {
+                OnInitiateCommentChanging(value);
+                ReportPropertyChanging("InitiateComment");
+                _InitiateComment = StructuralObject.SetValidValue(value, true, "InitiateComment");
+                ReportPropertyChanged("InitiateComment");
+                OnInitiateCommentChanged();
+            }
+        }
+        private global::System.String _InitiateComment;
+        partial void OnInitiateCommentChanging(global::System.String value);
+        partial void OnInitiateCommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App1
+        {
+            get
+            {
+                return _App1;
+            }
+            set
+            {
+                OnApp1Changing(value);
+                ReportPropertyChanging("App1");
+                _App1 = StructuralObject.SetValidValue(value, true, "App1");
+                ReportPropertyChanged("App1");
+                OnApp1Changed();
+            }
+        }
+        private global::System.String _App1;
+        partial void OnApp1Changing(global::System.String value);
+        partial void OnApp1Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App2
+        {
+            get
+            {
+                return _App2;
+            }
+            set
+            {
+                OnApp2Changing(value);
+                ReportPropertyChanging("App2");
+                _App2 = StructuralObject.SetValidValue(value, true, "App2");
+                ReportPropertyChanged("App2");
+                OnApp2Changed();
+            }
+        }
+        private global::System.String _App2;
+        partial void OnApp2Changing(global::System.String value);
+        partial void OnApp2Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> Status
+        {
+            get
+            {
+                return _Status;
+            }
+            set
+            {
+                OnStatusChanging(value);
+                ReportPropertyChanging("Status");
+                _Status = StructuralObject.SetValidValue(value, "Status");
+                ReportPropertyChanged("Status");
+                OnStatusChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _Status;
+        partial void OnStatusChanging(Nullable<global::System.Int32> value);
+        partial void OnStatusChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> ApprovedDate
+        {
+            get
+            {
+                return _ApprovedDate;
+            }
+            set
+            {
+                OnApprovedDateChanging(value);
+                ReportPropertyChanging("ApprovedDate");
+                _ApprovedDate = StructuralObject.SetValidValue(value, "ApprovedDate");
+                ReportPropertyChanged("ApprovedDate");
+                OnApprovedDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _ApprovedDate;
+        partial void OnApprovedDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApprovedDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Boolean IsApproved
+        {
+            get
+            {
+                return _IsApproved;
+            }
+            set
+            {
+                OnIsApprovedChanging(value);
+                ReportPropertyChanging("IsApproved");
+                _IsApproved = StructuralObject.SetValidValue(value, "IsApproved");
+                ReportPropertyChanged("IsApproved");
+                OnIsApprovedChanged();
+            }
+        }
+        private global::System.Boolean _IsApproved;
+        partial void OnIsApprovedChanging(global::System.Boolean value);
+        partial void OnIsApprovedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> ReturnedDate
+        {
+            get
+            {
+                return _ReturnedDate;
+            }
+            set
+            {
+                OnReturnedDateChanging(value);
+                ReportPropertyChanging("ReturnedDate");
+                _ReturnedDate = StructuralObject.SetValidValue(value, "ReturnedDate");
+                ReportPropertyChanged("ReturnedDate");
+                OnReturnedDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _ReturnedDate;
+        partial void OnReturnedDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnReturnedDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Boolean IsReturn
+        {
+            get
+            {
+                return _IsReturn;
+            }
+            set
+            {
+                OnIsReturnChanging(value);
+                ReportPropertyChanging("IsReturn");
+                _IsReturn = StructuralObject.SetValidValue(value, "IsReturn");
+                ReportPropertyChanged("IsReturn");
+                OnIsReturnChanged();
+            }
+        }
+        private global::System.Boolean _IsReturn;
+        partial void OnIsReturnChanging(global::System.Boolean value);
+        partial void OnIsReturnChanged();
 
         #endregion
 
@@ -84234,6 +85899,865 @@ namespace IMSEntityModel
     /// <summary>
     /// No Metadata Documentation available.
     /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_DetailedCarWashReport_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class sp_DetailedCarWashReport_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new sp_DetailedCarWashReport_Result object.
+        /// </summary>
+        /// <param name="siteName">Initial value of the SiteName property.</param>
+        public static sp_DetailedCarWashReport_Result Createsp_DetailedCarWashReport_Result(global::System.String siteName)
+        {
+            sp_DetailedCarWashReport_Result sp_DetailedCarWashReport_Result = new sp_DetailedCarWashReport_Result();
+            sp_DetailedCarWashReport_Result.SiteName = siteName;
+            return sp_DetailedCarWashReport_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> ItemSalePos
+        {
+            get
+            {
+                return _ItemSalePos;
+            }
+            set
+            {
+                OnItemSalePosChanging(value);
+                ReportPropertyChanging("ItemSalePos");
+                _ItemSalePos = StructuralObject.SetValidValue(value, "ItemSalePos");
+                ReportPropertyChanged("ItemSalePos");
+                OnItemSalePosChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _ItemSalePos;
+        partial void OnItemSalePosChanging(Nullable<global::System.Decimal> value);
+        partial void OnItemSalePosChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GSTCollected
+        {
+            get
+            {
+                return _GSTCollected;
+            }
+            set
+            {
+                OnGSTCollectedChanging(value);
+                ReportPropertyChanging("GSTCollected");
+                _GSTCollected = StructuralObject.SetValidValue(value, "GSTCollected");
+                ReportPropertyChanged("GSTCollected");
+                OnGSTCollectedChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GSTCollected;
+        partial void OnGSTCollectedChanging(Nullable<global::System.Decimal> value);
+        partial void OnGSTCollectedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalSalePos
+        {
+            get
+            {
+                return _TotalSalePos;
+            }
+            set
+            {
+                OnTotalSalePosChanging(value);
+                ReportPropertyChanging("TotalSalePos");
+                _TotalSalePos = StructuralObject.SetValidValue(value, "TotalSalePos");
+                ReportPropertyChanged("TotalSalePos");
+                OnTotalSalePosChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalSalePos;
+        partial void OnTotalSalePosChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalSalePosChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalPos
+        {
+            get
+            {
+                return _TotalPos;
+            }
+            set
+            {
+                OnTotalPosChanging(value);
+                ReportPropertyChanging("TotalPos");
+                _TotalPos = StructuralObject.SetValidValue(value, "TotalPos");
+                ReportPropertyChanged("TotalPos");
+                OnTotalPosChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalPos;
+        partial void OnTotalPosChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalPosChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TapWashPayment
+        {
+            get
+            {
+                return _TapWashPayment;
+            }
+            set
+            {
+                OnTapWashPaymentChanging(value);
+                ReportPropertyChanging("TapWashPayment");
+                _TapWashPayment = StructuralObject.SetValidValue(value, "TapWashPayment");
+                ReportPropertyChanged("TapWashPayment");
+                OnTapWashPaymentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TapWashPayment;
+        partial void OnTapWashPaymentChanging(Nullable<global::System.Decimal> value);
+        partial void OnTapWashPaymentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CanadianCash
+        {
+            get
+            {
+                return _CanadianCash;
+            }
+            set
+            {
+                OnCanadianCashChanging(value);
+                ReportPropertyChanging("CanadianCash");
+                _CanadianCash = StructuralObject.SetValidValue(value, "CanadianCash");
+                ReportPropertyChanged("CanadianCash");
+                OnCanadianCashChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CanadianCash;
+        partial void OnCanadianCashChanging(Nullable<global::System.Decimal> value);
+        partial void OnCanadianCashChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> Diff
+        {
+            get
+            {
+                return _Diff;
+            }
+            set
+            {
+                OnDiffChanging(value);
+                ReportPropertyChanging("Diff");
+                _Diff = StructuralObject.SetValidValue(value, "Diff");
+                ReportPropertyChanged("Diff");
+                OnDiffChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _Diff;
+        partial void OnDiffChanging(Nullable<global::System.Decimal> value);
+        partial void OnDiffChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AutomativeProdOther
+        {
+            get
+            {
+                return _AutomativeProdOther;
+            }
+            set
+            {
+                OnAutomativeProdOtherChanging(value);
+                ReportPropertyChanging("AutomativeProdOther");
+                _AutomativeProdOther = StructuralObject.SetValidValue(value, "AutomativeProdOther");
+                ReportPropertyChanged("AutomativeProdOther");
+                OnAutomativeProdOtherChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AutomativeProdOther;
+        partial void OnAutomativeProdOtherChanging(Nullable<global::System.Decimal> value);
+        partial void OnAutomativeProdOtherChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GSTOnAutomative
+        {
+            get
+            {
+                return _GSTOnAutomative;
+            }
+            set
+            {
+                OnGSTOnAutomativeChanging(value);
+                ReportPropertyChanging("GSTOnAutomative");
+                _GSTOnAutomative = StructuralObject.SetValidValue(value, "GSTOnAutomative");
+                ReportPropertyChanged("GSTOnAutomative");
+                OnGSTOnAutomativeChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GSTOnAutomative;
+        partial void OnGSTOnAutomativeChanging(Nullable<global::System.Decimal> value);
+        partial void OnGSTOnAutomativeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TapWash
+        {
+            get
+            {
+                return _TapWash;
+            }
+            set
+            {
+                OnTapWashChanging(value);
+                ReportPropertyChanging("TapWash");
+                _TapWash = StructuralObject.SetValidValue(value, "TapWash");
+                ReportPropertyChanged("TapWash");
+                OnTapWashChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TapWash;
+        partial void OnTapWashChanging(Nullable<global::System.Decimal> value);
+        partial void OnTapWashChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OneMinCarWash
+        {
+            get
+            {
+                return _OneMinCarWash;
+            }
+            set
+            {
+                OnOneMinCarWashChanging(value);
+                ReportPropertyChanging("OneMinCarWash");
+                _OneMinCarWash = StructuralObject.SetValidValue(value, "OneMinCarWash");
+                ReportPropertyChanged("OneMinCarWash");
+                OnOneMinCarWashChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OneMinCarWash;
+        partial void OnOneMinCarWashChanging(Nullable<global::System.Decimal> value);
+        partial void OnOneMinCarWashChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GSTOnOneMinCarWash
+        {
+            get
+            {
+                return _GSTOnOneMinCarWash;
+            }
+            set
+            {
+                OnGSTOnOneMinCarWashChanging(value);
+                ReportPropertyChanging("GSTOnOneMinCarWash");
+                _GSTOnOneMinCarWash = StructuralObject.SetValidValue(value, "GSTOnOneMinCarWash");
+                ReportPropertyChanged("GSTOnOneMinCarWash");
+                OnGSTOnOneMinCarWashChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GSTOnOneMinCarWash;
+        partial void OnGSTOnOneMinCarWashChanging(Nullable<global::System.Decimal> value);
+        partial void OnGSTOnOneMinCarWashChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> Total
+        {
+            get
+            {
+                return _Total;
+            }
+            set
+            {
+                OnTotalChanging(value);
+                ReportPropertyChanging("Total");
+                _Total = StructuralObject.SetValidValue(value, "Total");
+                ReportPropertyChanged("Total");
+                OnTotalChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _Total;
+        partial void OnTotalChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SaleDiff
+        {
+            get
+            {
+                return _SaleDiff;
+            }
+            set
+            {
+                OnSaleDiffChanging(value);
+                ReportPropertyChanging("SaleDiff");
+                _SaleDiff = StructuralObject.SetValidValue(value, "SaleDiff");
+                ReportPropertyChanged("SaleDiff");
+                OnSaleDiffChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SaleDiff;
+        partial void OnSaleDiffChanging(Nullable<global::System.Decimal> value);
+        partial void OnSaleDiffChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DummyCoinSold
+        {
+            get
+            {
+                return _DummyCoinSold;
+            }
+            set
+            {
+                OnDummyCoinSoldChanging(value);
+                ReportPropertyChanging("DummyCoinSold");
+                _DummyCoinSold = StructuralObject.SetValidValue(value, "DummyCoinSold");
+                ReportPropertyChanged("DummyCoinSold");
+                OnDummyCoinSoldChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DummyCoinSold;
+        partial void OnDummyCoinSoldChanging(Nullable<global::System.Decimal> value);
+        partial void OnDummyCoinSoldChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CarWashMoneyCoins
+        {
+            get
+            {
+                return _CarWashMoneyCoins;
+            }
+            set
+            {
+                OnCarWashMoneyCoinsChanging(value);
+                ReportPropertyChanging("CarWashMoneyCoins");
+                _CarWashMoneyCoins = StructuralObject.SetValidValue(value, "CarWashMoneyCoins");
+                ReportPropertyChanged("CarWashMoneyCoins");
+                OnCarWashMoneyCoinsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CarWashMoneyCoins;
+        partial void OnCarWashMoneyCoinsChanging(Nullable<global::System.Decimal> value);
+        partial void OnCarWashMoneyCoinsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DummyCoins
+        {
+            get
+            {
+                return _DummyCoins;
+            }
+            set
+            {
+                OnDummyCoinsChanging(value);
+                ReportPropertyChanging("DummyCoins");
+                _DummyCoins = StructuralObject.SetValidValue(value, "DummyCoins");
+                ReportPropertyChanged("DummyCoins");
+                OnDummyCoinsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DummyCoins;
+        partial void OnDummyCoinsChanging(Nullable<global::System.Decimal> value);
+        partial void OnDummyCoinsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalCoins
+        {
+            get
+            {
+                return _TotalCoins;
+            }
+            set
+            {
+                OnTotalCoinsChanging(value);
+                ReportPropertyChanging("TotalCoins");
+                _TotalCoins = StructuralObject.SetValidValue(value, "TotalCoins");
+                ReportPropertyChanged("TotalCoins");
+                OnTotalCoinsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalCoins;
+        partial void OnTotalCoinsChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalCoinsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CashDiff
+        {
+            get
+            {
+                return _CashDiff;
+            }
+            set
+            {
+                OnCashDiffChanging(value);
+                ReportPropertyChanging("CashDiff");
+                _CashDiff = StructuralObject.SetValidValue(value, "CashDiff");
+                ReportPropertyChanged("CashDiff");
+                OnCashDiffChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CashDiff;
+        partial void OnCashDiffChanging(Nullable<global::System.Decimal> value);
+        partial void OnCashDiffChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> Date
+        {
+            get
+            {
+                return _Date;
+            }
+            set
+            {
+                OnDateChanging(value);
+                ReportPropertyChanging("Date");
+                _Date = StructuralObject.SetValidValue(value, "Date");
+                ReportPropertyChanged("Date");
+                OnDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _Date;
+        partial void OnDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String SiteName
+        {
+            get
+            {
+                return _SiteName;
+            }
+            set
+            {
+                OnSiteNameChanging(value);
+                ReportPropertyChanging("SiteName");
+                _SiteName = StructuralObject.SetValidValue(value, false, "SiteName");
+                ReportPropertyChanged("SiteName");
+                OnSiteNameChanged();
+            }
+        }
+        private global::System.String _SiteName;
+        partial void OnSiteNameChanging(global::System.String value);
+        partial void OnSiteNameChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AccupumpTapWash
+        {
+            get
+            {
+                return _AccupumpTapWash;
+            }
+            set
+            {
+                OnAccupumpTapWashChanging(value);
+                ReportPropertyChanging("AccupumpTapWash");
+                _AccupumpTapWash = StructuralObject.SetValidValue(value, "AccupumpTapWash");
+                ReportPropertyChanged("AccupumpTapWash");
+                OnAccupumpTapWashChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AccupumpTapWash;
+        partial void OnAccupumpTapWashChanging(Nullable<global::System.Decimal> value);
+        partial void OnAccupumpTapWashChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AccupumpCashIncomeIncludeDummy
+        {
+            get
+            {
+                return _AccupumpCashIncomeIncludeDummy;
+            }
+            set
+            {
+                OnAccupumpCashIncomeIncludeDummyChanging(value);
+                ReportPropertyChanging("AccupumpCashIncomeIncludeDummy");
+                _AccupumpCashIncomeIncludeDummy = StructuralObject.SetValidValue(value, "AccupumpCashIncomeIncludeDummy");
+                ReportPropertyChanged("AccupumpCashIncomeIncludeDummy");
+                OnAccupumpCashIncomeIncludeDummyChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AccupumpCashIncomeIncludeDummy;
+        partial void OnAccupumpCashIncomeIncludeDummyChanging(Nullable<global::System.Decimal> value);
+        partial void OnAccupumpCashIncomeIncludeDummyChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DiffCashAccuVSActual
+        {
+            get
+            {
+                return _DiffCashAccuVSActual;
+            }
+            set
+            {
+                OnDiffCashAccuVSActualChanging(value);
+                ReportPropertyChanging("DiffCashAccuVSActual");
+                _DiffCashAccuVSActual = StructuralObject.SetValidValue(value, "DiffCashAccuVSActual");
+                ReportPropertyChanged("DiffCashAccuVSActual");
+                OnDiffCashAccuVSActualChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DiffCashAccuVSActual;
+        partial void OnDiffCashAccuVSActualChanging(Nullable<global::System.Decimal> value);
+        partial void OnDiffCashAccuVSActualChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CarwasRentPDI
+        {
+            get
+            {
+                return _CarwasRentPDI;
+            }
+            set
+            {
+                OnCarwasRentPDIChanging(value);
+                ReportPropertyChanging("CarwasRentPDI");
+                _CarwasRentPDI = StructuralObject.SetValidValue(value, "CarwasRentPDI");
+                ReportPropertyChanged("CarwasRentPDI");
+                OnCarwasRentPDIChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CarwasRentPDI;
+        partial void OnCarwasRentPDIChanging(Nullable<global::System.Decimal> value);
+        partial void OnCarwasRentPDIChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CarwashRentCalculation
+        {
+            get
+            {
+                return _CarwashRentCalculation;
+            }
+            set
+            {
+                OnCarwashRentCalculationChanging(value);
+                ReportPropertyChanging("CarwashRentCalculation");
+                _CarwashRentCalculation = StructuralObject.SetValidValue(value, "CarwashRentCalculation");
+                ReportPropertyChanged("CarwashRentCalculation");
+                OnCarwashRentCalculationChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CarwashRentCalculation;
+        partial void OnCarwashRentCalculationChanging(Nullable<global::System.Decimal> value);
+        partial void OnCarwashRentCalculationChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CarwashDiffLast
+        {
+            get
+            {
+                return _CarwashDiffLast;
+            }
+            set
+            {
+                OnCarwashDiffLastChanging(value);
+                ReportPropertyChanging("CarwashDiffLast");
+                _CarwashDiffLast = StructuralObject.SetValidValue(value, "CarwashDiffLast");
+                ReportPropertyChanged("CarwashDiffLast");
+                OnCarwashDiffLastChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CarwashDiffLast;
+        partial void OnCarwashDiffLastChanging(Nullable<global::System.Decimal> value);
+        partial void OnCarwashDiffLastChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalCarWashSale
+        {
+            get
+            {
+                return _TotalCarWashSale;
+            }
+            set
+            {
+                OnTotalCarWashSaleChanging(value);
+                ReportPropertyChanging("TotalCarWashSale");
+                _TotalCarWashSale = StructuralObject.SetValidValue(value, "TotalCarWashSale");
+                ReportPropertyChanged("TotalCarWashSale");
+                OnTotalCarWashSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalCarWashSale;
+        partial void OnTotalCarWashSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalCarWashSaleChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_FuelCommissionReport_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class sp_FuelCommissionReport_Result : ComplexObject
+    {
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> MonthNumber
+        {
+            get
+            {
+                return _MonthNumber;
+            }
+            set
+            {
+                OnMonthNumberChanging(value);
+                ReportPropertyChanging("MonthNumber");
+                _MonthNumber = StructuralObject.SetValidValue(value, "MonthNumber");
+                ReportPropertyChanged("MonthNumber");
+                OnMonthNumberChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _MonthNumber;
+        partial void OnMonthNumberChanging(Nullable<global::System.Int32> value);
+        partial void OnMonthNumberChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String MonthName
+        {
+            get
+            {
+                return _MonthName;
+            }
+            set
+            {
+                OnMonthNameChanging(value);
+                ReportPropertyChanging("MonthName");
+                _MonthName = StructuralObject.SetValidValue(value, true, "MonthName");
+                ReportPropertyChanged("MonthName");
+                OnMonthNameChanged();
+            }
+        }
+        private global::System.String _MonthName;
+        partial void OnMonthNameChanging(global::System.String value);
+        partial void OnMonthNameChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SumTotalFuelSale
+        {
+            get
+            {
+                return _SumTotalFuelSale;
+            }
+            set
+            {
+                OnSumTotalFuelSaleChanging(value);
+                ReportPropertyChanging("SumTotalFuelSale");
+                _SumTotalFuelSale = StructuralObject.SetValidValue(value, "SumTotalFuelSale");
+                ReportPropertyChanged("SumTotalFuelSale");
+                OnSumTotalFuelSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SumTotalFuelSale;
+        partial void OnSumTotalFuelSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnSumTotalFuelSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SumTotalFuelCommission
+        {
+            get
+            {
+                return _SumTotalFuelCommission;
+            }
+            set
+            {
+                OnSumTotalFuelCommissionChanging(value);
+                ReportPropertyChanging("SumTotalFuelCommission");
+                _SumTotalFuelCommission = StructuralObject.SetValidValue(value, "SumTotalFuelCommission");
+                ReportPropertyChanged("SumTotalFuelCommission");
+                OnSumTotalFuelCommissionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SumTotalFuelCommission;
+        partial void OnSumTotalFuelCommissionChanging(Nullable<global::System.Decimal> value);
+        partial void OnSumTotalFuelCommissionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SumTotalGstReceivedOnFuelCommission
+        {
+            get
+            {
+                return _SumTotalGstReceivedOnFuelCommission;
+            }
+            set
+            {
+                OnSumTotalGstReceivedOnFuelCommissionChanging(value);
+                ReportPropertyChanging("SumTotalGstReceivedOnFuelCommission");
+                _SumTotalGstReceivedOnFuelCommission = StructuralObject.SetValidValue(value, "SumTotalGstReceivedOnFuelCommission");
+                ReportPropertyChanged("SumTotalGstReceivedOnFuelCommission");
+                OnSumTotalGstReceivedOnFuelCommissionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SumTotalGstReceivedOnFuelCommission;
+        partial void OnSumTotalGstReceivedOnFuelCommissionChanging(Nullable<global::System.Decimal> value);
+        partial void OnSumTotalGstReceivedOnFuelCommissionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SumTotalFuelVolume
+        {
+            get
+            {
+                return _SumTotalFuelVolume;
+            }
+            set
+            {
+                OnSumTotalFuelVolumeChanging(value);
+                ReportPropertyChanging("SumTotalFuelVolume");
+                _SumTotalFuelVolume = StructuralObject.SetValidValue(value, "SumTotalFuelVolume");
+                ReportPropertyChanged("SumTotalFuelVolume");
+                OnSumTotalFuelVolumeChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SumTotalFuelVolume;
+        partial void OnSumTotalFuelVolumeChanging(Nullable<global::System.Decimal> value);
+        partial void OnSumTotalFuelVolumeChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
     [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_GetAllIncommInvoice_Result")]
     [DataContractAttribute(IsReference=true)]
     [Serializable()]
@@ -85649,6 +88173,83 @@ namespace IMSEntityModel
     /// <summary>
     /// No Metadata Documentation available.
     /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_GetEmployee_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class sp_GetEmployee_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new sp_GetEmployee_Result object.
+        /// </summary>
+        /// <param name="empId">Initial value of the EmpId property.</param>
+        public static sp_GetEmployee_Result Createsp_GetEmployee_Result(global::System.String empId)
+        {
+            sp_GetEmployee_Result sp_GetEmployee_Result = new sp_GetEmployee_Result();
+            sp_GetEmployee_Result.EmpId = empId;
+            return sp_GetEmployee_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String EmpId
+        {
+            get
+            {
+                return _EmpId;
+            }
+            set
+            {
+                OnEmpIdChanging(value);
+                ReportPropertyChanging("EmpId");
+                _EmpId = StructuralObject.SetValidValue(value, false, "EmpId");
+                ReportPropertyChanged("EmpId");
+                OnEmpIdChanged();
+            }
+        }
+        private global::System.String _EmpId;
+        partial void OnEmpIdChanging(global::System.String value);
+        partial void OnEmpIdChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String EmpName
+        {
+            get
+            {
+                return _EmpName;
+            }
+            set
+            {
+                OnEmpNameChanging(value);
+                ReportPropertyChanging("EmpName");
+                _EmpName = StructuralObject.SetValidValue(value, true, "EmpName");
+                ReportPropertyChanged("EmpName");
+                OnEmpNameChanged();
+            }
+        }
+        private global::System.String _EmpName;
+        partial void OnEmpNameChanging(global::System.String value);
+        partial void OnEmpNameChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
     [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_GetPhoneCardVoucherDetail_Result")]
     [DataContractAttribute(IsReference=true)]
     [Serializable()]
@@ -86684,6 +89285,207 @@ namespace IMSEntityModel
         private Nullable<global::System.DateTime> _CreateDt;
         partial void OnCreateDtChanging(Nullable<global::System.DateTime> value);
         partial void OnCreateDtChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_Report_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class sp_Report_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new sp_Report_Result object.
+        /// </summary>
+        /// <param name="paymentBy">Initial value of the PaymentBy property.</param>
+        /// <param name="transactionDocDate">Initial value of the TransactionDocDate property.</param>
+        /// <param name="siteName">Initial value of the SiteName property.</param>
+        public static sp_Report_Result Createsp_Report_Result(global::System.String paymentBy, global::System.DateTime transactionDocDate, global::System.String siteName)
+        {
+            sp_Report_Result sp_Report_Result = new sp_Report_Result();
+            sp_Report_Result.PaymentBy = paymentBy;
+            sp_Report_Result.TransactionDocDate = transactionDocDate;
+            sp_Report_Result.SiteName = siteName;
+            return sp_Report_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String PaymentBy
+        {
+            get
+            {
+                return _PaymentBy;
+            }
+            set
+            {
+                OnPaymentByChanging(value);
+                ReportPropertyChanging("PaymentBy");
+                _PaymentBy = StructuralObject.SetValidValue(value, false, "PaymentBy");
+                ReportPropertyChanged("PaymentBy");
+                OnPaymentByChanged();
+            }
+        }
+        private global::System.String _PaymentBy;
+        partial void OnPaymentByChanging(global::System.String value);
+        partial void OnPaymentByChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String CashPaidToEmmployeeName
+        {
+            get
+            {
+                return _CashPaidToEmmployeeName;
+            }
+            set
+            {
+                OnCashPaidToEmmployeeNameChanging(value);
+                ReportPropertyChanging("CashPaidToEmmployeeName");
+                _CashPaidToEmmployeeName = StructuralObject.SetValidValue(value, true, "CashPaidToEmmployeeName");
+                ReportPropertyChanged("CashPaidToEmmployeeName");
+                OnCashPaidToEmmployeeNameChanged();
+            }
+        }
+        private global::System.String _CashPaidToEmmployeeName;
+        partial void OnCashPaidToEmmployeeNameChanging(global::System.String value);
+        partial void OnCashPaidToEmmployeeNameChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String EmpName
+        {
+            get
+            {
+                return _EmpName;
+            }
+            set
+            {
+                OnEmpNameChanging(value);
+                ReportPropertyChanging("EmpName");
+                _EmpName = StructuralObject.SetValidValue(value, true, "EmpName");
+                ReportPropertyChanged("EmpName");
+                OnEmpNameChanged();
+            }
+        }
+        private global::System.String _EmpName;
+        partial void OnEmpNameChanging(global::System.String value);
+        partial void OnEmpNameChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CashPaidToEmployee
+        {
+            get
+            {
+                return _CashPaidToEmployee;
+            }
+            set
+            {
+                OnCashPaidToEmployeeChanging(value);
+                ReportPropertyChanging("CashPaidToEmployee");
+                _CashPaidToEmployee = StructuralObject.SetValidValue(value, "CashPaidToEmployee");
+                ReportPropertyChanged("CashPaidToEmployee");
+                OnCashPaidToEmployeeChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CashPaidToEmployee;
+        partial void OnCashPaidToEmployeeChanging(Nullable<global::System.Decimal> value);
+        partial void OnCashPaidToEmployeeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String SiteId
+        {
+            get
+            {
+                return _SiteId;
+            }
+            set
+            {
+                OnSiteIdChanging(value);
+                ReportPropertyChanging("SiteId");
+                _SiteId = StructuralObject.SetValidValue(value, true, "SiteId");
+                ReportPropertyChanged("SiteId");
+                OnSiteIdChanged();
+            }
+        }
+        private global::System.String _SiteId;
+        partial void OnSiteIdChanging(global::System.String value);
+        partial void OnSiteIdChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.DateTime TransactionDocDate
+        {
+            get
+            {
+                return _TransactionDocDate;
+            }
+            set
+            {
+                OnTransactionDocDateChanging(value);
+                ReportPropertyChanging("TransactionDocDate");
+                _TransactionDocDate = StructuralObject.SetValidValue(value, "TransactionDocDate");
+                ReportPropertyChanged("TransactionDocDate");
+                OnTransactionDocDateChanged();
+            }
+        }
+        private global::System.DateTime _TransactionDocDate;
+        partial void OnTransactionDocDateChanging(global::System.DateTime value);
+        partial void OnTransactionDocDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String SiteName
+        {
+            get
+            {
+                return _SiteName;
+            }
+            set
+            {
+                OnSiteNameChanging(value);
+                ReportPropertyChanging("SiteName");
+                _SiteName = StructuralObject.SetValidValue(value, false, "SiteName");
+                ReportPropertyChanged("SiteName");
+                OnSiteNameChanged();
+            }
+        }
+        private global::System.String _SiteName;
+        partial void OnSiteNameChanging(global::System.String value);
+        partial void OnSiteNameChanged();
 
         #endregion
 
@@ -90781,6 +93583,1609 @@ namespace IMSEntityModel
     /// <summary>
     /// No Metadata Documentation available.
     /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_GetCStoreIDPark_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class usp_GetCStoreIDPark_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new usp_GetCStoreIDPark_Result object.
+        /// </summary>
+        /// <param name="cStoreIDPark">Initial value of the CStoreIDPark property.</param>
+        /// <param name="sNo">Initial value of the SNo property.</param>
+        /// <param name="compId">Initial value of the CompId property.</param>
+        /// <param name="siteId">Initial value of the SiteId property.</param>
+        /// <param name="saleDocId">Initial value of the SaleDocId property.</param>
+        /// <param name="saleDocDate">Initial value of the SaleDocDate property.</param>
+        /// <param name="initiateBy">Initial value of the InitiateBy property.</param>
+        /// <param name="status">Initial value of the Status property.</param>
+        public static usp_GetCStoreIDPark_Result Createusp_GetCStoreIDPark_Result(global::System.Decimal cStoreIDPark, global::System.Decimal sNo, global::System.String compId, global::System.String siteId, global::System.String saleDocId, global::System.DateTime saleDocDate, global::System.String initiateBy, global::System.Int32 status)
+        {
+            usp_GetCStoreIDPark_Result usp_GetCStoreIDPark_Result = new usp_GetCStoreIDPark_Result();
+            usp_GetCStoreIDPark_Result.CStoreIDPark = cStoreIDPark;
+            usp_GetCStoreIDPark_Result.SNo = sNo;
+            usp_GetCStoreIDPark_Result.CompId = compId;
+            usp_GetCStoreIDPark_Result.SiteId = siteId;
+            usp_GetCStoreIDPark_Result.SaleDocId = saleDocId;
+            usp_GetCStoreIDPark_Result.SaleDocDate = saleDocDate;
+            usp_GetCStoreIDPark_Result.InitiateBy = initiateBy;
+            usp_GetCStoreIDPark_Result.Status = status;
+            return usp_GetCStoreIDPark_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Decimal CStoreIDPark
+        {
+            get
+            {
+                return _CStoreIDPark;
+            }
+            set
+            {
+                OnCStoreIDParkChanging(value);
+                ReportPropertyChanging("CStoreIDPark");
+                _CStoreIDPark = StructuralObject.SetValidValue(value, "CStoreIDPark");
+                ReportPropertyChanged("CStoreIDPark");
+                OnCStoreIDParkChanged();
+            }
+        }
+        private global::System.Decimal _CStoreIDPark;
+        partial void OnCStoreIDParkChanging(global::System.Decimal value);
+        partial void OnCStoreIDParkChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Decimal SNo
+        {
+            get
+            {
+                return _SNo;
+            }
+            set
+            {
+                OnSNoChanging(value);
+                ReportPropertyChanging("SNo");
+                _SNo = StructuralObject.SetValidValue(value, "SNo");
+                ReportPropertyChanged("SNo");
+                OnSNoChanged();
+            }
+        }
+        private global::System.Decimal _SNo;
+        partial void OnSNoChanging(global::System.Decimal value);
+        partial void OnSNoChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String CompId
+        {
+            get
+            {
+                return _CompId;
+            }
+            set
+            {
+                OnCompIdChanging(value);
+                ReportPropertyChanging("CompId");
+                _CompId = StructuralObject.SetValidValue(value, false, "CompId");
+                ReportPropertyChanged("CompId");
+                OnCompIdChanged();
+            }
+        }
+        private global::System.String _CompId;
+        partial void OnCompIdChanging(global::System.String value);
+        partial void OnCompIdChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String SiteId
+        {
+            get
+            {
+                return _SiteId;
+            }
+            set
+            {
+                OnSiteIdChanging(value);
+                ReportPropertyChanging("SiteId");
+                _SiteId = StructuralObject.SetValidValue(value, false, "SiteId");
+                ReportPropertyChanged("SiteId");
+                OnSiteIdChanged();
+            }
+        }
+        private global::System.String _SiteId;
+        partial void OnSiteIdChanging(global::System.String value);
+        partial void OnSiteIdChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String SaleDocId
+        {
+            get
+            {
+                return _SaleDocId;
+            }
+            set
+            {
+                OnSaleDocIdChanging(value);
+                ReportPropertyChanging("SaleDocId");
+                _SaleDocId = StructuralObject.SetValidValue(value, false, "SaleDocId");
+                ReportPropertyChanged("SaleDocId");
+                OnSaleDocIdChanged();
+            }
+        }
+        private global::System.String _SaleDocId;
+        partial void OnSaleDocIdChanging(global::System.String value);
+        partial void OnSaleDocIdChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.DateTime SaleDocDate
+        {
+            get
+            {
+                return _SaleDocDate;
+            }
+            set
+            {
+                OnSaleDocDateChanging(value);
+                ReportPropertyChanging("SaleDocDate");
+                _SaleDocDate = StructuralObject.SetValidValue(value, "SaleDocDate");
+                ReportPropertyChanged("SaleDocDate");
+                OnSaleDocDateChanged();
+            }
+        }
+        private global::System.DateTime _SaleDocDate;
+        partial void OnSaleDocDateChanging(global::System.DateTime value);
+        partial void OnSaleDocDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CStoreSaleWithGst
+        {
+            get
+            {
+                return _CStoreSaleWithGst;
+            }
+            set
+            {
+                OnCStoreSaleWithGstChanging(value);
+                ReportPropertyChanging("CStoreSaleWithGst");
+                _CStoreSaleWithGst = StructuralObject.SetValidValue(value, "CStoreSaleWithGst");
+                ReportPropertyChanged("CStoreSaleWithGst");
+                OnCStoreSaleWithGstChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CStoreSaleWithGst;
+        partial void OnCStoreSaleWithGstChanging(Nullable<global::System.Decimal> value);
+        partial void OnCStoreSaleWithGstChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CigarettesSale
+        {
+            get
+            {
+                return _CigarettesSale;
+            }
+            set
+            {
+                OnCigarettesSaleChanging(value);
+                ReportPropertyChanging("CigarettesSale");
+                _CigarettesSale = StructuralObject.SetValidValue(value, "CigarettesSale");
+                ReportPropertyChanged("CigarettesSale");
+                OnCigarettesSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CigarettesSale;
+        partial void OnCigarettesSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnCigarettesSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TobaccoCigars
+        {
+            get
+            {
+                return _TobaccoCigars;
+            }
+            set
+            {
+                OnTobaccoCigarsChanging(value);
+                ReportPropertyChanging("TobaccoCigars");
+                _TobaccoCigars = StructuralObject.SetValidValue(value, "TobaccoCigars");
+                ReportPropertyChanged("TobaccoCigars");
+                OnTobaccoCigarsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TobaccoCigars;
+        partial void OnTobaccoCigarsChanging(Nullable<global::System.Decimal> value);
+        partial void OnTobaccoCigarsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OnlineLottoSale
+        {
+            get
+            {
+                return _OnlineLottoSale;
+            }
+            set
+            {
+                OnOnlineLottoSaleChanging(value);
+                ReportPropertyChanging("OnlineLottoSale");
+                _OnlineLottoSale = StructuralObject.SetValidValue(value, "OnlineLottoSale");
+                ReportPropertyChanged("OnlineLottoSale");
+                OnOnlineLottoSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OnlineLottoSale;
+        partial void OnOnlineLottoSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnOnlineLottoSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> LottoScratch
+        {
+            get
+            {
+                return _LottoScratch;
+            }
+            set
+            {
+                OnLottoScratchChanging(value);
+                ReportPropertyChanging("LottoScratch");
+                _LottoScratch = StructuralObject.SetValidValue(value, "LottoScratch");
+                ReportPropertyChanged("LottoScratch");
+                OnLottoScratchChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _LottoScratch;
+        partial void OnLottoScratchChanging(Nullable<global::System.Decimal> value);
+        partial void OnLottoScratchChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> BtleDepositSkipUberDoordash
+        {
+            get
+            {
+                return _BtleDepositSkipUberDoordash;
+            }
+            set
+            {
+                OnBtleDepositSkipUberDoordashChanging(value);
+                ReportPropertyChanging("BtleDepositSkipUberDoordash");
+                _BtleDepositSkipUberDoordash = StructuralObject.SetValidValue(value, "BtleDepositSkipUberDoordash");
+                ReportPropertyChanged("BtleDepositSkipUberDoordash");
+                OnBtleDepositSkipUberDoordashChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _BtleDepositSkipUberDoordash;
+        partial void OnBtleDepositSkipUberDoordashChanging(Nullable<global::System.Decimal> value);
+        partial void OnBtleDepositSkipUberDoordashChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipUberDoordeshSale
+        {
+            get
+            {
+                return _SkipUberDoordeshSale;
+            }
+            set
+            {
+                OnSkipUberDoordeshSaleChanging(value);
+                ReportPropertyChanging("SkipUberDoordeshSale");
+                _SkipUberDoordeshSale = StructuralObject.SetValidValue(value, "SkipUberDoordeshSale");
+                ReportPropertyChanged("SkipUberDoordeshSale");
+                OnSkipUberDoordeshSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipUberDoordeshSale;
+        partial void OnSkipUberDoordeshSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipUberDoordeshSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalonlineSale
+        {
+            get
+            {
+                return _TotalonlineSale;
+            }
+            set
+            {
+                OnTotalonlineSaleChanging(value);
+                ReportPropertyChanging("TotalonlineSale");
+                _TotalonlineSale = StructuralObject.SetValidValue(value, "TotalonlineSale");
+                ReportPropertyChanged("TotalonlineSale");
+                OnTotalonlineSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalonlineSale;
+        partial void OnTotalonlineSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalonlineSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> PhoneCardsGiftCards
+        {
+            get
+            {
+                return _PhoneCardsGiftCards;
+            }
+            set
+            {
+                OnPhoneCardsGiftCardsChanging(value);
+                ReportPropertyChanging("PhoneCardsGiftCards");
+                _PhoneCardsGiftCards = StructuralObject.SetValidValue(value, "PhoneCardsGiftCards");
+                ReportPropertyChanged("PhoneCardsGiftCards");
+                OnPhoneCardsGiftCardsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _PhoneCardsGiftCards;
+        partial void OnPhoneCardsGiftCardsChanging(Nullable<global::System.Decimal> value);
+        partial void OnPhoneCardsGiftCardsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> MiscChargesDep
+        {
+            get
+            {
+                return _MiscChargesDep;
+            }
+            set
+            {
+                OnMiscChargesDepChanging(value);
+                ReportPropertyChanging("MiscChargesDep");
+                _MiscChargesDep = StructuralObject.SetValidValue(value, "MiscChargesDep");
+                ReportPropertyChanged("MiscChargesDep");
+                OnMiscChargesDepChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _MiscChargesDep;
+        partial void OnMiscChargesDepChanging(Nullable<global::System.Decimal> value);
+        partial void OnMiscChargesDepChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalCStoreSaleGiftCard
+        {
+            get
+            {
+                return _TotalCStoreSaleGiftCard;
+            }
+            set
+            {
+                OnTotalCStoreSaleGiftCardChanging(value);
+                ReportPropertyChanging("TotalCStoreSaleGiftCard");
+                _TotalCStoreSaleGiftCard = StructuralObject.SetValidValue(value, "TotalCStoreSaleGiftCard");
+                ReportPropertyChanged("TotalCStoreSaleGiftCard");
+                OnTotalCStoreSaleGiftCardChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalCStoreSaleGiftCard;
+        partial void OnTotalCStoreSaleGiftCardChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalCStoreSaleGiftCardChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GSTCollected
+        {
+            get
+            {
+                return _GSTCollected;
+            }
+            set
+            {
+                OnGSTCollectedChanging(value);
+                ReportPropertyChanging("GSTCollected");
+                _GSTCollected = StructuralObject.SetValidValue(value, "GSTCollected");
+                ReportPropertyChanged("GSTCollected");
+                OnGSTCollectedChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GSTCollected;
+        partial void OnGSTCollectedChanging(Nullable<global::System.Decimal> value);
+        partial void OnGSTCollectedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> PSTCollected
+        {
+            get
+            {
+                return _PSTCollected;
+            }
+            set
+            {
+                OnPSTCollectedChanging(value);
+                ReportPropertyChanging("PSTCollected");
+                _PSTCollected = StructuralObject.SetValidValue(value, "PSTCollected");
+                ReportPropertyChanged("PSTCollected");
+                OnPSTCollectedChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _PSTCollected;
+        partial void OnPSTCollectedChanging(Nullable<global::System.Decimal> value);
+        partial void OnPSTCollectedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalNonCashFuelSalesfromPDI
+        {
+            get
+            {
+                return _TotalNonCashFuelSalesfromPDI;
+            }
+            set
+            {
+                OnTotalNonCashFuelSalesfromPDIChanging(value);
+                ReportPropertyChanging("TotalNonCashFuelSalesfromPDI");
+                _TotalNonCashFuelSalesfromPDI = StructuralObject.SetValidValue(value, "TotalNonCashFuelSalesfromPDI");
+                ReportPropertyChanged("TotalNonCashFuelSalesfromPDI");
+                OnTotalNonCashFuelSalesfromPDIChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalNonCashFuelSalesfromPDI;
+        partial void OnTotalNonCashFuelSalesfromPDIChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalNonCashFuelSalesfromPDIChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DiffPDICStoreSale
+        {
+            get
+            {
+                return _DiffPDICStoreSale;
+            }
+            set
+            {
+                OnDiffPDICStoreSaleChanging(value);
+                ReportPropertyChanging("DiffPDICStoreSale");
+                _DiffPDICStoreSale = StructuralObject.SetValidValue(value, "DiffPDICStoreSale");
+                ReportPropertyChanged("DiffPDICStoreSale");
+                OnDiffPDICStoreSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DiffPDICStoreSale;
+        partial void OnDiffPDICStoreSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnDiffPDICStoreSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalFuelVolume
+        {
+            get
+            {
+                return _TotalFuelVolume;
+            }
+            set
+            {
+                OnTotalFuelVolumeChanging(value);
+                ReportPropertyChanging("TotalFuelVolume");
+                _TotalFuelVolume = StructuralObject.SetValidValue(value, "TotalFuelVolume");
+                ReportPropertyChanged("TotalFuelVolume");
+                OnTotalFuelVolumeChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalFuelVolume;
+        partial void OnTotalFuelVolumeChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalFuelVolumeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalFuelSale
+        {
+            get
+            {
+                return _TotalFuelSale;
+            }
+            set
+            {
+                OnTotalFuelSaleChanging(value);
+                ReportPropertyChanging("TotalFuelSale");
+                _TotalFuelSale = StructuralObject.SetValidValue(value, "TotalFuelSale");
+                ReportPropertyChanged("TotalFuelSale");
+                OnTotalFuelSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalFuelSale;
+        partial void OnTotalFuelSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalFuelSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalNonCashTransaction
+        {
+            get
+            {
+                return _TotalNonCashTransaction;
+            }
+            set
+            {
+                OnTotalNonCashTransactionChanging(value);
+                ReportPropertyChanging("TotalNonCashTransaction");
+                _TotalNonCashTransaction = StructuralObject.SetValidValue(value, "TotalNonCashTransaction");
+                ReportPropertyChanged("TotalNonCashTransaction");
+                OnTotalNonCashTransactionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalNonCashTransaction;
+        partial void OnTotalNonCashTransactionChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalNonCashTransactionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GiftCardSale
+        {
+            get
+            {
+                return _GiftCardSale;
+            }
+            set
+            {
+                OnGiftCardSaleChanging(value);
+                ReportPropertyChanging("GiftCardSale");
+                _GiftCardSale = StructuralObject.SetValidValue(value, "GiftCardSale");
+                ReportPropertyChanged("GiftCardSale");
+                OnGiftCardSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GiftCardSale;
+        partial void OnGiftCardSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnGiftCardSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> RentableSaleGMRent
+        {
+            get
+            {
+                return _RentableSaleGMRent;
+            }
+            set
+            {
+                OnRentableSaleGMRentChanging(value);
+                ReportPropertyChanging("RentableSaleGMRent");
+                _RentableSaleGMRent = StructuralObject.SetValidValue(value, "RentableSaleGMRent");
+                ReportPropertyChanged("RentableSaleGMRent");
+                OnRentableSaleGMRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _RentableSaleGMRent;
+        partial void OnRentableSaleGMRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnRentableSaleGMRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CigaretteSale
+        {
+            get
+            {
+                return _CigaretteSale;
+            }
+            set
+            {
+                OnCigaretteSaleChanging(value);
+                ReportPropertyChanging("CigaretteSale");
+                _CigaretteSale = StructuralObject.SetValidValue(value, "CigaretteSale");
+                ReportPropertyChanged("CigaretteSale");
+                OnCigaretteSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CigaretteSale;
+        partial void OnCigaretteSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnCigaretteSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CarWashRent
+        {
+            get
+            {
+                return _CarWashRent;
+            }
+            set
+            {
+                OnCarWashRentChanging(value);
+                ReportPropertyChanging("CarWashRent");
+                _CarWashRent = StructuralObject.SetValidValue(value, "CarWashRent");
+                ReportPropertyChanged("CarWashRent");
+                OnCarWashRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CarWashRent;
+        partial void OnCarWashRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnCarWashRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalGstPaidOnRentableSales
+        {
+            get
+            {
+                return _TotalGstPaidOnRentableSales;
+            }
+            set
+            {
+                OnTotalGstPaidOnRentableSalesChanging(value);
+                ReportPropertyChanging("TotalGstPaidOnRentableSales");
+                _TotalGstPaidOnRentableSales = StructuralObject.SetValidValue(value, "TotalGstPaidOnRentableSales");
+                ReportPropertyChanged("TotalGstPaidOnRentableSales");
+                OnTotalGstPaidOnRentableSalesChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalGstPaidOnRentableSales;
+        partial void OnTotalGstPaidOnRentableSalesChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalGstPaidOnRentableSalesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipRent
+        {
+            get
+            {
+                return _SkipRent;
+            }
+            set
+            {
+                OnSkipRentChanging(value);
+                ReportPropertyChanging("SkipRent");
+                _SkipRent = StructuralObject.SetValidValue(value, "SkipRent");
+                ReportPropertyChanged("SkipRent");
+                OnSkipRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipRent;
+        partial void OnSkipRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipRentGST
+        {
+            get
+            {
+                return _SkipRentGST;
+            }
+            set
+            {
+                OnSkipRentGSTChanging(value);
+                ReportPropertyChanging("SkipRentGST");
+                _SkipRentGST = StructuralObject.SetValidValue(value, "SkipRentGST");
+                ReportPropertyChanged("SkipRentGST");
+                OnSkipRentGSTChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipRentGST;
+        partial void OnSkipRentGSTChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipRentGSTChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> UberEatsRent
+        {
+            get
+            {
+                return _UberEatsRent;
+            }
+            set
+            {
+                OnUberEatsRentChanging(value);
+                ReportPropertyChanging("UberEatsRent");
+                _UberEatsRent = StructuralObject.SetValidValue(value, "UberEatsRent");
+                ReportPropertyChanged("UberEatsRent");
+                OnUberEatsRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _UberEatsRent;
+        partial void OnUberEatsRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnUberEatsRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> UberEatsGst
+        {
+            get
+            {
+                return _UberEatsGst;
+            }
+            set
+            {
+                OnUberEatsGstChanging(value);
+                ReportPropertyChanging("UberEatsGst");
+                _UberEatsGst = StructuralObject.SetValidValue(value, "UberEatsGst");
+                ReportPropertyChanged("UberEatsGst");
+                OnUberEatsGstChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _UberEatsGst;
+        partial void OnUberEatsGstChanging(Nullable<global::System.Decimal> value);
+        partial void OnUberEatsGstChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DoordashRent
+        {
+            get
+            {
+                return _DoordashRent;
+            }
+            set
+            {
+                OnDoordashRentChanging(value);
+                ReportPropertyChanging("DoordashRent");
+                _DoordashRent = StructuralObject.SetValidValue(value, "DoordashRent");
+                ReportPropertyChanged("DoordashRent");
+                OnDoordashRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DoordashRent;
+        partial void OnDoordashRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnDoordashRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DoordashRentGst
+        {
+            get
+            {
+                return _DoordashRentGst;
+            }
+            set
+            {
+                OnDoordashRentGstChanging(value);
+                ReportPropertyChanging("DoordashRentGst");
+                _DoordashRentGst = StructuralObject.SetValidValue(value, "DoordashRentGst");
+                ReportPropertyChanged("DoordashRentGst");
+                OnDoordashRentGstChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DoordashRentGst;
+        partial void OnDoordashRentGstChanging(Nullable<global::System.Decimal> value);
+        partial void OnDoordashRentGstChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipUberDoordashAdjustments
+        {
+            get
+            {
+                return _SkipUberDoordashAdjustments;
+            }
+            set
+            {
+                OnSkipUberDoordashAdjustmentsChanging(value);
+                ReportPropertyChanging("SkipUberDoordashAdjustments");
+                _SkipUberDoordashAdjustments = StructuralObject.SetValidValue(value, "SkipUberDoordashAdjustments");
+                ReportPropertyChanged("SkipUberDoordashAdjustments");
+                OnSkipUberDoordashAdjustmentsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipUberDoordashAdjustments;
+        partial void OnSkipUberDoordashAdjustmentsChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipUberDoordashAdjustmentsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> FuelCommission
+        {
+            get
+            {
+                return _FuelCommission;
+            }
+            set
+            {
+                OnFuelCommissionChanging(value);
+                ReportPropertyChanging("FuelCommission");
+                _FuelCommission = StructuralObject.SetValidValue(value, "FuelCommission");
+                ReportPropertyChanged("FuelCommission");
+                OnFuelCommissionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _FuelCommission;
+        partial void OnFuelCommissionChanging(Nullable<global::System.Decimal> value);
+        partial void OnFuelCommissionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GstReceivedOnFuelCommission
+        {
+            get
+            {
+                return _GstReceivedOnFuelCommission;
+            }
+            set
+            {
+                OnGstReceivedOnFuelCommissionChanging(value);
+                ReportPropertyChanging("GstReceivedOnFuelCommission");
+                _GstReceivedOnFuelCommission = StructuralObject.SetValidValue(value, "GstReceivedOnFuelCommission");
+                ReportPropertyChanged("GstReceivedOnFuelCommission");
+                OnGstReceivedOnFuelCommissionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GstReceivedOnFuelCommission;
+        partial void OnGstReceivedOnFuelCommissionChanging(Nullable<global::System.Decimal> value);
+        partial void OnGstReceivedOnFuelCommissionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipCstoreSaleandGstRefund
+        {
+            get
+            {
+                return _SkipCstoreSaleandGstRefund;
+            }
+            set
+            {
+                OnSkipCstoreSaleandGstRefundChanging(value);
+                ReportPropertyChanging("SkipCstoreSaleandGstRefund");
+                _SkipCstoreSaleandGstRefund = StructuralObject.SetValidValue(value, "SkipCstoreSaleandGstRefund");
+                ReportPropertyChanged("SkipCstoreSaleandGstRefund");
+                OnSkipCstoreSaleandGstRefundChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipCstoreSaleandGstRefund;
+        partial void OnSkipCstoreSaleandGstRefundChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipCstoreSaleandGstRefundChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DoordashCstoreSaleandGstRefund
+        {
+            get
+            {
+                return _DoordashCstoreSaleandGstRefund;
+            }
+            set
+            {
+                OnDoordashCstoreSaleandGstRefundChanging(value);
+                ReportPropertyChanging("DoordashCstoreSaleandGstRefund");
+                _DoordashCstoreSaleandGstRefund = StructuralObject.SetValidValue(value, "DoordashCstoreSaleandGstRefund");
+                ReportPropertyChanged("DoordashCstoreSaleandGstRefund");
+                OnDoordashCstoreSaleandGstRefundChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DoordashCstoreSaleandGstRefund;
+        partial void OnDoordashCstoreSaleandGstRefundChanging(Nullable<global::System.Decimal> value);
+        partial void OnDoordashCstoreSaleandGstRefundChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> UberCstoreSaleandGstRefund
+        {
+            get
+            {
+                return _UberCstoreSaleandGstRefund;
+            }
+            set
+            {
+                OnUberCstoreSaleandGstRefundChanging(value);
+                ReportPropertyChanging("UberCstoreSaleandGstRefund");
+                _UberCstoreSaleandGstRefund = StructuralObject.SetValidValue(value, "UberCstoreSaleandGstRefund");
+                ReportPropertyChanged("UberCstoreSaleandGstRefund");
+                OnUberCstoreSaleandGstRefundChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _UberCstoreSaleandGstRefund;
+        partial void OnUberCstoreSaleandGstRefundChanging(Nullable<global::System.Decimal> value);
+        partial void OnUberCstoreSaleandGstRefundChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OtherCharges
+        {
+            get
+            {
+                return _OtherCharges;
+            }
+            set
+            {
+                OnOtherChargesChanging(value);
+                ReportPropertyChanging("OtherCharges");
+                _OtherCharges = StructuralObject.SetValidValue(value, "OtherCharges");
+                ReportPropertyChanged("OtherCharges");
+                OnOtherChargesChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OtherCharges;
+        partial void OnOtherChargesChanging(Nullable<global::System.Decimal> value);
+        partial void OnOtherChargesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OtherCredits
+        {
+            get
+            {
+                return _OtherCredits;
+            }
+            set
+            {
+                OnOtherCreditsChanging(value);
+                ReportPropertyChanging("OtherCredits");
+                _OtherCredits = StructuralObject.SetValidValue(value, "OtherCredits");
+                ReportPropertyChanged("OtherCredits");
+                OnOtherCreditsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OtherCredits;
+        partial void OnOtherCreditsChanging(Nullable<global::System.Decimal> value);
+        partial void OnOtherCreditsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalSettlementfromPDI
+        {
+            get
+            {
+                return _TotalSettlementfromPDI;
+            }
+            set
+            {
+                OnTotalSettlementfromPDIChanging(value);
+                ReportPropertyChanging("TotalSettlementfromPDI");
+                _TotalSettlementfromPDI = StructuralObject.SetValidValue(value, "TotalSettlementfromPDI");
+                ReportPropertyChanged("TotalSettlementfromPDI");
+                OnTotalSettlementfromPDIChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalSettlementfromPDI;
+        partial void OnTotalSettlementfromPDIChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalSettlementfromPDIChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> EFTNotification
+        {
+            get
+            {
+                return _EFTNotification;
+            }
+            set
+            {
+                OnEFTNotificationChanging(value);
+                ReportPropertyChanging("EFTNotification");
+                _EFTNotification = StructuralObject.SetValidValue(value, "EFTNotification");
+                ReportPropertyChanged("EFTNotification");
+                OnEFTNotificationChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _EFTNotification;
+        partial void OnEFTNotificationChanging(Nullable<global::System.Decimal> value);
+        partial void OnEFTNotificationChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String InitiateBy
+        {
+            get
+            {
+                return _InitiateBy;
+            }
+            set
+            {
+                OnInitiateByChanging(value);
+                ReportPropertyChanging("InitiateBy");
+                _InitiateBy = StructuralObject.SetValidValue(value, false, "InitiateBy");
+                ReportPropertyChanged("InitiateBy");
+                OnInitiateByChanged();
+            }
+        }
+        private global::System.String _InitiateBy;
+        partial void OnInitiateByChanging(global::System.String value);
+        partial void OnInitiateByChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> InitiateDate
+        {
+            get
+            {
+                return _InitiateDate;
+            }
+            set
+            {
+                OnInitiateDateChanging(value);
+                ReportPropertyChanging("InitiateDate");
+                _InitiateDate = StructuralObject.SetValidValue(value, "InitiateDate");
+                ReportPropertyChanged("InitiateDate");
+                OnInitiateDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _InitiateDate;
+        partial void OnInitiateDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnInitiateDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String InitiateComment
+        {
+            get
+            {
+                return _InitiateComment;
+            }
+            set
+            {
+                OnInitiateCommentChanging(value);
+                ReportPropertyChanging("InitiateComment");
+                _InitiateComment = StructuralObject.SetValidValue(value, true, "InitiateComment");
+                ReportPropertyChanged("InitiateComment");
+                OnInitiateCommentChanged();
+            }
+        }
+        private global::System.String _InitiateComment;
+        partial void OnInitiateCommentChanging(global::System.String value);
+        partial void OnInitiateCommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App1
+        {
+            get
+            {
+                return _App1;
+            }
+            set
+            {
+                OnApp1Changing(value);
+                ReportPropertyChanging("App1");
+                _App1 = StructuralObject.SetValidValue(value, true, "App1");
+                ReportPropertyChanged("App1");
+                OnApp1Changed();
+            }
+        }
+        private global::System.String _App1;
+        partial void OnApp1Changing(global::System.String value);
+        partial void OnApp1Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> App1Date
+        {
+            get
+            {
+                return _App1Date;
+            }
+            set
+            {
+                OnApp1DateChanging(value);
+                ReportPropertyChanging("App1Date");
+                _App1Date = StructuralObject.SetValidValue(value, "App1Date");
+                ReportPropertyChanged("App1Date");
+                OnApp1DateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _App1Date;
+        partial void OnApp1DateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApp1DateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App1Comment
+        {
+            get
+            {
+                return _App1Comment;
+            }
+            set
+            {
+                OnApp1CommentChanging(value);
+                ReportPropertyChanging("App1Comment");
+                _App1Comment = StructuralObject.SetValidValue(value, true, "App1Comment");
+                ReportPropertyChanged("App1Comment");
+                OnApp1CommentChanged();
+            }
+        }
+        private global::System.String _App1Comment;
+        partial void OnApp1CommentChanging(global::System.String value);
+        partial void OnApp1CommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App2
+        {
+            get
+            {
+                return _App2;
+            }
+            set
+            {
+                OnApp2Changing(value);
+                ReportPropertyChanging("App2");
+                _App2 = StructuralObject.SetValidValue(value, true, "App2");
+                ReportPropertyChanged("App2");
+                OnApp2Changed();
+            }
+        }
+        private global::System.String _App2;
+        partial void OnApp2Changing(global::System.String value);
+        partial void OnApp2Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> App2Date
+        {
+            get
+            {
+                return _App2Date;
+            }
+            set
+            {
+                OnApp2DateChanging(value);
+                ReportPropertyChanging("App2Date");
+                _App2Date = StructuralObject.SetValidValue(value, "App2Date");
+                ReportPropertyChanged("App2Date");
+                OnApp2DateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _App2Date;
+        partial void OnApp2DateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApp2DateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App2Comment
+        {
+            get
+            {
+                return _App2Comment;
+            }
+            set
+            {
+                OnApp2CommentChanging(value);
+                ReportPropertyChanging("App2Comment");
+                _App2Comment = StructuralObject.SetValidValue(value, true, "App2Comment");
+                ReportPropertyChanged("App2Comment");
+                OnApp2CommentChanged();
+            }
+        }
+        private global::System.String _App2Comment;
+        partial void OnApp2CommentChanging(global::System.String value);
+        partial void OnApp2CommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App3
+        {
+            get
+            {
+                return _App3;
+            }
+            set
+            {
+                OnApp3Changing(value);
+                ReportPropertyChanging("App3");
+                _App3 = StructuralObject.SetValidValue(value, true, "App3");
+                ReportPropertyChanged("App3");
+                OnApp3Changed();
+            }
+        }
+        private global::System.String _App3;
+        partial void OnApp3Changing(global::System.String value);
+        partial void OnApp3Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> App3Date
+        {
+            get
+            {
+                return _App3Date;
+            }
+            set
+            {
+                OnApp3DateChanging(value);
+                ReportPropertyChanging("App3Date");
+                _App3Date = StructuralObject.SetValidValue(value, "App3Date");
+                ReportPropertyChanged("App3Date");
+                OnApp3DateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _App3Date;
+        partial void OnApp3DateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApp3DateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App3Comment
+        {
+            get
+            {
+                return _App3Comment;
+            }
+            set
+            {
+                OnApp3CommentChanging(value);
+                ReportPropertyChanging("App3Comment");
+                _App3Comment = StructuralObject.SetValidValue(value, true, "App3Comment");
+                ReportPropertyChanged("App3Comment");
+                OnApp3CommentChanged();
+            }
+        }
+        private global::System.String _App3Comment;
+        partial void OnApp3CommentChanging(global::System.String value);
+        partial void OnApp3CommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App4
+        {
+            get
+            {
+                return _App4;
+            }
+            set
+            {
+                OnApp4Changing(value);
+                ReportPropertyChanging("App4");
+                _App4 = StructuralObject.SetValidValue(value, true, "App4");
+                ReportPropertyChanged("App4");
+                OnApp4Changed();
+            }
+        }
+        private global::System.String _App4;
+        partial void OnApp4Changing(global::System.String value);
+        partial void OnApp4Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> App4Date
+        {
+            get
+            {
+                return _App4Date;
+            }
+            set
+            {
+                OnApp4DateChanging(value);
+                ReportPropertyChanging("App4Date");
+                _App4Date = StructuralObject.SetValidValue(value, "App4Date");
+                ReportPropertyChanged("App4Date");
+                OnApp4DateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _App4Date;
+        partial void OnApp4DateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApp4DateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App4Comment
+        {
+            get
+            {
+                return _App4Comment;
+            }
+            set
+            {
+                OnApp4CommentChanging(value);
+                ReportPropertyChanging("App4Comment");
+                _App4Comment = StructuralObject.SetValidValue(value, true, "App4Comment");
+                ReportPropertyChanged("App4Comment");
+                OnApp4CommentChanged();
+            }
+        }
+        private global::System.String _App4Comment;
+        partial void OnApp4CommentChanging(global::System.String value);
+        partial void OnApp4CommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App5
+        {
+            get
+            {
+                return _App5;
+            }
+            set
+            {
+                OnApp5Changing(value);
+                ReportPropertyChanging("App5");
+                _App5 = StructuralObject.SetValidValue(value, true, "App5");
+                ReportPropertyChanged("App5");
+                OnApp5Changed();
+            }
+        }
+        private global::System.String _App5;
+        partial void OnApp5Changing(global::System.String value);
+        partial void OnApp5Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> App5Date
+        {
+            get
+            {
+                return _App5Date;
+            }
+            set
+            {
+                OnApp5DateChanging(value);
+                ReportPropertyChanging("App5Date");
+                _App5Date = StructuralObject.SetValidValue(value, "App5Date");
+                ReportPropertyChanged("App5Date");
+                OnApp5DateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _App5Date;
+        partial void OnApp5DateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApp5DateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App5Comment
+        {
+            get
+            {
+                return _App5Comment;
+            }
+            set
+            {
+                OnApp5CommentChanging(value);
+                ReportPropertyChanging("App5Comment");
+                _App5Comment = StructuralObject.SetValidValue(value, true, "App5Comment");
+                ReportPropertyChanged("App5Comment");
+                OnApp5CommentChanged();
+            }
+        }
+        private global::System.String _App5Comment;
+        partial void OnApp5CommentChanging(global::System.String value);
+        partial void OnApp5CommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String PrintComment
+        {
+            get
+            {
+                return _PrintComment;
+            }
+            set
+            {
+                OnPrintCommentChanging(value);
+                ReportPropertyChanging("PrintComment");
+                _PrintComment = StructuralObject.SetValidValue(value, true, "PrintComment");
+                ReportPropertyChanged("PrintComment");
+                OnPrintCommentChanged();
+            }
+        }
+        private global::System.String _PrintComment;
+        partial void OnPrintCommentChanging(global::System.String value);
+        partial void OnPrintCommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 Status
+        {
+            get
+            {
+                return _Status;
+            }
+            set
+            {
+                OnStatusChanging(value);
+                ReportPropertyChanging("Status");
+                _Status = StructuralObject.SetValidValue(value, "Status");
+                ReportPropertyChanged("Status");
+                OnStatusChanged();
+            }
+        }
+        private global::System.Int32 _Status;
+        partial void OnStatusChanging(global::System.Int32 value);
+        partial void OnStatusChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
     [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_GetCurrentInvoiceStatus_Result")]
     [DataContractAttribute(IsReference=true)]
     [Serializable()]
@@ -91317,6 +95722,999 @@ namespace IMSEntityModel
     /// <summary>
     /// No Metadata Documentation available.
     /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_GetElectronicSettlement_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class usp_GetElectronicSettlement_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new usp_GetElectronicSettlement_Result object.
+        /// </summary>
+        /// <param name="parkTenderID">Initial value of the ParkTenderID property.</param>
+        /// <param name="strSessionDate">Initial value of the StrSessionDate property.</param>
+        /// <param name="saleDocDate">Initial value of the SaleDocDate property.</param>
+        public static usp_GetElectronicSettlement_Result Createusp_GetElectronicSettlement_Result(global::System.Decimal parkTenderID, global::System.String strSessionDate, global::System.DateTime saleDocDate)
+        {
+            usp_GetElectronicSettlement_Result usp_GetElectronicSettlement_Result = new usp_GetElectronicSettlement_Result();
+            usp_GetElectronicSettlement_Result.ParkTenderID = parkTenderID;
+            usp_GetElectronicSettlement_Result.StrSessionDate = strSessionDate;
+            usp_GetElectronicSettlement_Result.SaleDocDate = saleDocDate;
+            return usp_GetElectronicSettlement_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Decimal ParkTenderID
+        {
+            get
+            {
+                return _ParkTenderID;
+            }
+            set
+            {
+                OnParkTenderIDChanging(value);
+                ReportPropertyChanging("ParkTenderID");
+                _ParkTenderID = StructuralObject.SetValidValue(value, "ParkTenderID");
+                ReportPropertyChanged("ParkTenderID");
+                OnParkTenderIDChanged();
+            }
+        }
+        private global::System.Decimal _ParkTenderID;
+        partial void OnParkTenderIDChanging(global::System.Decimal value);
+        partial void OnParkTenderIDChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String TenderDocNo
+        {
+            get
+            {
+                return _TenderDocNo;
+            }
+            set
+            {
+                OnTenderDocNoChanging(value);
+                ReportPropertyChanging("TenderDocNo");
+                _TenderDocNo = StructuralObject.SetValidValue(value, true, "TenderDocNo");
+                ReportPropertyChanged("TenderDocNo");
+                OnTenderDocNoChanged();
+            }
+        }
+        private global::System.String _TenderDocNo;
+        partial void OnTenderDocNoChanging(global::System.String value);
+        partial void OnTenderDocNoChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String StrSessionDate
+        {
+            get
+            {
+                return _StrSessionDate;
+            }
+            set
+            {
+                OnStrSessionDateChanging(value);
+                ReportPropertyChanging("StrSessionDate");
+                _StrSessionDate = StructuralObject.SetValidValue(value, false, "StrSessionDate");
+                ReportPropertyChanged("StrSessionDate");
+                OnStrSessionDateChanged();
+            }
+        }
+        private global::System.String _StrSessionDate;
+        partial void OnStrSessionDateChanging(global::System.String value);
+        partial void OnStrSessionDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.DateTime SaleDocDate
+        {
+            get
+            {
+                return _SaleDocDate;
+            }
+            set
+            {
+                OnSaleDocDateChanging(value);
+                ReportPropertyChanging("SaleDocDate");
+                _SaleDocDate = StructuralObject.SetValidValue(value, "SaleDocDate");
+                ReportPropertyChanged("SaleDocDate");
+                OnSaleDocDateChanged();
+            }
+        }
+        private global::System.DateTime _SaleDocDate;
+        partial void OnSaleDocDateChanging(global::System.DateTime value);
+        partial void OnSaleDocDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalFuelVolume
+        {
+            get
+            {
+                return _TotalFuelVolume;
+            }
+            set
+            {
+                OnTotalFuelVolumeChanging(value);
+                ReportPropertyChanging("TotalFuelVolume");
+                _TotalFuelVolume = StructuralObject.SetValidValue(value, "TotalFuelVolume");
+                ReportPropertyChanged("TotalFuelVolume");
+                OnTotalFuelVolumeChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalFuelVolume;
+        partial void OnTotalFuelVolumeChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalFuelVolumeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalFuelSale
+        {
+            get
+            {
+                return _TotalFuelSale;
+            }
+            set
+            {
+                OnTotalFuelSaleChanging(value);
+                ReportPropertyChanging("TotalFuelSale");
+                _TotalFuelSale = StructuralObject.SetValidValue(value, "TotalFuelSale");
+                ReportPropertyChanged("TotalFuelSale");
+                OnTotalFuelSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalFuelSale;
+        partial void OnTotalFuelSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalFuelSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalNonCashTransaction
+        {
+            get
+            {
+                return _TotalNonCashTransaction;
+            }
+            set
+            {
+                OnTotalNonCashTransactionChanging(value);
+                ReportPropertyChanging("TotalNonCashTransaction");
+                _TotalNonCashTransaction = StructuralObject.SetValidValue(value, "TotalNonCashTransaction");
+                ReportPropertyChanged("TotalNonCashTransaction");
+                OnTotalNonCashTransactionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalNonCashTransaction;
+        partial void OnTotalNonCashTransactionChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalNonCashTransactionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GiftCardSale
+        {
+            get
+            {
+                return _GiftCardSale;
+            }
+            set
+            {
+                OnGiftCardSaleChanging(value);
+                ReportPropertyChanging("GiftCardSale");
+                _GiftCardSale = StructuralObject.SetValidValue(value, "GiftCardSale");
+                ReportPropertyChanged("GiftCardSale");
+                OnGiftCardSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GiftCardSale;
+        partial void OnGiftCardSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnGiftCardSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> RentableSaleGMRent
+        {
+            get
+            {
+                return _RentableSaleGMRent;
+            }
+            set
+            {
+                OnRentableSaleGMRentChanging(value);
+                ReportPropertyChanging("RentableSaleGMRent");
+                _RentableSaleGMRent = StructuralObject.SetValidValue(value, "RentableSaleGMRent");
+                ReportPropertyChanged("RentableSaleGMRent");
+                OnRentableSaleGMRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _RentableSaleGMRent;
+        partial void OnRentableSaleGMRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnRentableSaleGMRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CigaretteSale
+        {
+            get
+            {
+                return _CigaretteSale;
+            }
+            set
+            {
+                OnCigaretteSaleChanging(value);
+                ReportPropertyChanging("CigaretteSale");
+                _CigaretteSale = StructuralObject.SetValidValue(value, "CigaretteSale");
+                ReportPropertyChanged("CigaretteSale");
+                OnCigaretteSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CigaretteSale;
+        partial void OnCigaretteSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnCigaretteSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> CarWashRent
+        {
+            get
+            {
+                return _CarWashRent;
+            }
+            set
+            {
+                OnCarWashRentChanging(value);
+                ReportPropertyChanging("CarWashRent");
+                _CarWashRent = StructuralObject.SetValidValue(value, "CarWashRent");
+                ReportPropertyChanged("CarWashRent");
+                OnCarWashRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _CarWashRent;
+        partial void OnCarWashRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnCarWashRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalGstPaidOnRentableSales
+        {
+            get
+            {
+                return _TotalGstPaidOnRentableSales;
+            }
+            set
+            {
+                OnTotalGstPaidOnRentableSalesChanging(value);
+                ReportPropertyChanging("TotalGstPaidOnRentableSales");
+                _TotalGstPaidOnRentableSales = StructuralObject.SetValidValue(value, "TotalGstPaidOnRentableSales");
+                ReportPropertyChanged("TotalGstPaidOnRentableSales");
+                OnTotalGstPaidOnRentableSalesChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalGstPaidOnRentableSales;
+        partial void OnTotalGstPaidOnRentableSalesChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalGstPaidOnRentableSalesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipRent
+        {
+            get
+            {
+                return _SkipRent;
+            }
+            set
+            {
+                OnSkipRentChanging(value);
+                ReportPropertyChanging("SkipRent");
+                _SkipRent = StructuralObject.SetValidValue(value, "SkipRent");
+                ReportPropertyChanged("SkipRent");
+                OnSkipRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipRent;
+        partial void OnSkipRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipRentGST
+        {
+            get
+            {
+                return _SkipRentGST;
+            }
+            set
+            {
+                OnSkipRentGSTChanging(value);
+                ReportPropertyChanging("SkipRentGST");
+                _SkipRentGST = StructuralObject.SetValidValue(value, "SkipRentGST");
+                ReportPropertyChanged("SkipRentGST");
+                OnSkipRentGSTChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipRentGST;
+        partial void OnSkipRentGSTChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipRentGSTChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> UberEatsRent
+        {
+            get
+            {
+                return _UberEatsRent;
+            }
+            set
+            {
+                OnUberEatsRentChanging(value);
+                ReportPropertyChanging("UberEatsRent");
+                _UberEatsRent = StructuralObject.SetValidValue(value, "UberEatsRent");
+                ReportPropertyChanged("UberEatsRent");
+                OnUberEatsRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _UberEatsRent;
+        partial void OnUberEatsRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnUberEatsRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> UberEatsGst
+        {
+            get
+            {
+                return _UberEatsGst;
+            }
+            set
+            {
+                OnUberEatsGstChanging(value);
+                ReportPropertyChanging("UberEatsGst");
+                _UberEatsGst = StructuralObject.SetValidValue(value, "UberEatsGst");
+                ReportPropertyChanged("UberEatsGst");
+                OnUberEatsGstChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _UberEatsGst;
+        partial void OnUberEatsGstChanging(Nullable<global::System.Decimal> value);
+        partial void OnUberEatsGstChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DoordashRent
+        {
+            get
+            {
+                return _DoordashRent;
+            }
+            set
+            {
+                OnDoordashRentChanging(value);
+                ReportPropertyChanging("DoordashRent");
+                _DoordashRent = StructuralObject.SetValidValue(value, "DoordashRent");
+                ReportPropertyChanged("DoordashRent");
+                OnDoordashRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DoordashRent;
+        partial void OnDoordashRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnDoordashRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DoordashRentGst
+        {
+            get
+            {
+                return _DoordashRentGst;
+            }
+            set
+            {
+                OnDoordashRentGstChanging(value);
+                ReportPropertyChanging("DoordashRentGst");
+                _DoordashRentGst = StructuralObject.SetValidValue(value, "DoordashRentGst");
+                ReportPropertyChanged("DoordashRentGst");
+                OnDoordashRentGstChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DoordashRentGst;
+        partial void OnDoordashRentGstChanging(Nullable<global::System.Decimal> value);
+        partial void OnDoordashRentGstChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipUberDoordashAdjustments
+        {
+            get
+            {
+                return _SkipUberDoordashAdjustments;
+            }
+            set
+            {
+                OnSkipUberDoordashAdjustmentsChanging(value);
+                ReportPropertyChanging("SkipUberDoordashAdjustments");
+                _SkipUberDoordashAdjustments = StructuralObject.SetValidValue(value, "SkipUberDoordashAdjustments");
+                ReportPropertyChanged("SkipUberDoordashAdjustments");
+                OnSkipUberDoordashAdjustmentsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipUberDoordashAdjustments;
+        partial void OnSkipUberDoordashAdjustmentsChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipUberDoordashAdjustmentsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> FuelCommission
+        {
+            get
+            {
+                return _FuelCommission;
+            }
+            set
+            {
+                OnFuelCommissionChanging(value);
+                ReportPropertyChanging("FuelCommission");
+                _FuelCommission = StructuralObject.SetValidValue(value, "FuelCommission");
+                ReportPropertyChanged("FuelCommission");
+                OnFuelCommissionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _FuelCommission;
+        partial void OnFuelCommissionChanging(Nullable<global::System.Decimal> value);
+        partial void OnFuelCommissionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GstReceivedOnFuelCommission
+        {
+            get
+            {
+                return _GstReceivedOnFuelCommission;
+            }
+            set
+            {
+                OnGstReceivedOnFuelCommissionChanging(value);
+                ReportPropertyChanging("GstReceivedOnFuelCommission");
+                _GstReceivedOnFuelCommission = StructuralObject.SetValidValue(value, "GstReceivedOnFuelCommission");
+                ReportPropertyChanged("GstReceivedOnFuelCommission");
+                OnGstReceivedOnFuelCommissionChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GstReceivedOnFuelCommission;
+        partial void OnGstReceivedOnFuelCommissionChanging(Nullable<global::System.Decimal> value);
+        partial void OnGstReceivedOnFuelCommissionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipCstoreSaleandGstRefund
+        {
+            get
+            {
+                return _SkipCstoreSaleandGstRefund;
+            }
+            set
+            {
+                OnSkipCstoreSaleandGstRefundChanging(value);
+                ReportPropertyChanging("SkipCstoreSaleandGstRefund");
+                _SkipCstoreSaleandGstRefund = StructuralObject.SetValidValue(value, "SkipCstoreSaleandGstRefund");
+                ReportPropertyChanged("SkipCstoreSaleandGstRefund");
+                OnSkipCstoreSaleandGstRefundChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipCstoreSaleandGstRefund;
+        partial void OnSkipCstoreSaleandGstRefundChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipCstoreSaleandGstRefundChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DoordashCstoreSaleandGstRefund
+        {
+            get
+            {
+                return _DoordashCstoreSaleandGstRefund;
+            }
+            set
+            {
+                OnDoordashCstoreSaleandGstRefundChanging(value);
+                ReportPropertyChanging("DoordashCstoreSaleandGstRefund");
+                _DoordashCstoreSaleandGstRefund = StructuralObject.SetValidValue(value, "DoordashCstoreSaleandGstRefund");
+                ReportPropertyChanged("DoordashCstoreSaleandGstRefund");
+                OnDoordashCstoreSaleandGstRefundChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DoordashCstoreSaleandGstRefund;
+        partial void OnDoordashCstoreSaleandGstRefundChanging(Nullable<global::System.Decimal> value);
+        partial void OnDoordashCstoreSaleandGstRefundChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> UberCstoreSaleandGstRefund
+        {
+            get
+            {
+                return _UberCstoreSaleandGstRefund;
+            }
+            set
+            {
+                OnUberCstoreSaleandGstRefundChanging(value);
+                ReportPropertyChanging("UberCstoreSaleandGstRefund");
+                _UberCstoreSaleandGstRefund = StructuralObject.SetValidValue(value, "UberCstoreSaleandGstRefund");
+                ReportPropertyChanged("UberCstoreSaleandGstRefund");
+                OnUberCstoreSaleandGstRefundChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _UberCstoreSaleandGstRefund;
+        partial void OnUberCstoreSaleandGstRefundChanging(Nullable<global::System.Decimal> value);
+        partial void OnUberCstoreSaleandGstRefundChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OtherCharges
+        {
+            get
+            {
+                return _OtherCharges;
+            }
+            set
+            {
+                OnOtherChargesChanging(value);
+                ReportPropertyChanging("OtherCharges");
+                _OtherCharges = StructuralObject.SetValidValue(value, "OtherCharges");
+                ReportPropertyChanged("OtherCharges");
+                OnOtherChargesChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OtherCharges;
+        partial void OnOtherChargesChanging(Nullable<global::System.Decimal> value);
+        partial void OnOtherChargesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OtherCredits
+        {
+            get
+            {
+                return _OtherCredits;
+            }
+            set
+            {
+                OnOtherCreditsChanging(value);
+                ReportPropertyChanging("OtherCredits");
+                _OtherCredits = StructuralObject.SetValidValue(value, "OtherCredits");
+                ReportPropertyChanged("OtherCredits");
+                OnOtherCreditsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OtherCredits;
+        partial void OnOtherCreditsChanging(Nullable<global::System.Decimal> value);
+        partial void OnOtherCreditsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalSettlementfromPDI
+        {
+            get
+            {
+                return _TotalSettlementfromPDI;
+            }
+            set
+            {
+                OnTotalSettlementfromPDIChanging(value);
+                ReportPropertyChanging("TotalSettlementfromPDI");
+                _TotalSettlementfromPDI = StructuralObject.SetValidValue(value, "TotalSettlementfromPDI");
+                ReportPropertyChanged("TotalSettlementfromPDI");
+                OnTotalSettlementfromPDIChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalSettlementfromPDI;
+        partial void OnTotalSettlementfromPDIChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalSettlementfromPDIChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> EFTNotification
+        {
+            get
+            {
+                return _EFTNotification;
+            }
+            set
+            {
+                OnEFTNotificationChanging(value);
+                ReportPropertyChanging("EFTNotification");
+                _EFTNotification = StructuralObject.SetValidValue(value, "EFTNotification");
+                ReportPropertyChanged("EFTNotification");
+                OnEFTNotificationChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _EFTNotification;
+        partial void OnEFTNotificationChanging(Nullable<global::System.Decimal> value);
+        partial void OnEFTNotificationChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> FuelSale
+        {
+            get
+            {
+                return _FuelSale;
+            }
+            set
+            {
+                OnFuelSaleChanging(value);
+                ReportPropertyChanging("FuelSale");
+                _FuelSale = StructuralObject.SetValidValue(value, "FuelSale");
+                ReportPropertyChanged("FuelSale");
+                OnFuelSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _FuelSale;
+        partial void OnFuelSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnFuelSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalPOS
+        {
+            get
+            {
+                return _TotalPOS;
+            }
+            set
+            {
+                OnTotalPOSChanging(value);
+                ReportPropertyChanging("TotalPOS");
+                _TotalPOS = StructuralObject.SetValidValue(value, "TotalPOS");
+                ReportPropertyChanged("TotalPOS");
+                OnTotalPOSChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalPOS;
+        partial void OnTotalPOSChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalPOSChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalFuelVolumeLiters
+        {
+            get
+            {
+                return _TotalFuelVolumeLiters;
+            }
+            set
+            {
+                OnTotalFuelVolumeLitersChanging(value);
+                ReportPropertyChanging("TotalFuelVolumeLiters");
+                _TotalFuelVolumeLiters = StructuralObject.SetValidValue(value, "TotalFuelVolumeLiters");
+                ReportPropertyChanged("TotalFuelVolumeLiters");
+                OnTotalFuelVolumeLitersChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalFuelVolumeLiters;
+        partial void OnTotalFuelVolumeLitersChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalFuelVolumeLitersChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> JournieFuelMerchReimbursement
+        {
+            get
+            {
+                return _JournieFuelMerchReimbursement;
+            }
+            set
+            {
+                OnJournieFuelMerchReimbursementChanging(value);
+                ReportPropertyChanging("JournieFuelMerchReimbursement");
+                _JournieFuelMerchReimbursement = StructuralObject.SetValidValue(value, "JournieFuelMerchReimbursement");
+                ReportPropertyChanged("JournieFuelMerchReimbursement");
+                OnJournieFuelMerchReimbursementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _JournieFuelMerchReimbursement;
+        partial void OnJournieFuelMerchReimbursementChanging(Nullable<global::System.Decimal> value);
+        partial void OnJournieFuelMerchReimbursementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DifferencePOS
+        {
+            get
+            {
+                return _DifferencePOS;
+            }
+            set
+            {
+                OnDifferencePOSChanging(value);
+                ReportPropertyChanging("DifferencePOS");
+                _DifferencePOS = StructuralObject.SetValidValue(value, "DifferencePOS");
+                ReportPropertyChanged("DifferencePOS");
+                OnDifferencePOSChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DifferencePOS;
+        partial void OnDifferencePOSChanging(Nullable<global::System.Decimal> value);
+        partial void OnDifferencePOSChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalDailyRent
+        {
+            get
+            {
+                return _TotalDailyRent;
+            }
+            set
+            {
+                OnTotalDailyRentChanging(value);
+                ReportPropertyChanging("TotalDailyRent");
+                _TotalDailyRent = StructuralObject.SetValidValue(value, "TotalDailyRent");
+                ReportPropertyChanged("TotalDailyRent");
+                OnTotalDailyRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalDailyRent;
+        partial void OnTotalDailyRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalDailyRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalDailyCharges
+        {
+            get
+            {
+                return _TotalDailyCharges;
+            }
+            set
+            {
+                OnTotalDailyChargesChanging(value);
+                ReportPropertyChanging("TotalDailyCharges");
+                _TotalDailyCharges = StructuralObject.SetValidValue(value, "TotalDailyCharges");
+                ReportPropertyChanged("TotalDailyCharges");
+                OnTotalDailyChargesChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalDailyCharges;
+        partial void OnTotalDailyChargesChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalDailyChargesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> TotalDailyCredits
+        {
+            get
+            {
+                return _TotalDailyCredits;
+            }
+            set
+            {
+                OnTotalDailyCreditsChanging(value);
+                ReportPropertyChanging("TotalDailyCredits");
+                _TotalDailyCredits = StructuralObject.SetValidValue(value, "TotalDailyCredits");
+                ReportPropertyChanged("TotalDailyCredits");
+                OnTotalDailyCreditsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _TotalDailyCredits;
+        partial void OnTotalDailyCreditsChanging(Nullable<global::System.Decimal> value);
+        partial void OnTotalDailyCreditsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> Settlements
+        {
+            get
+            {
+                return _Settlements;
+            }
+            set
+            {
+                OnSettlementsChanging(value);
+                ReportPropertyChanging("Settlements");
+                _Settlements = StructuralObject.SetValidValue(value, "Settlements");
+                ReportPropertyChanged("Settlements");
+                OnSettlementsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _Settlements;
+        partial void OnSettlementsChanging(Nullable<global::System.Decimal> value);
+        partial void OnSettlementsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DifferenceSettlements
+        {
+            get
+            {
+                return _DifferenceSettlements;
+            }
+            set
+            {
+                OnDifferenceSettlementsChanging(value);
+                ReportPropertyChanging("DifferenceSettlements");
+                _DifferenceSettlements = StructuralObject.SetValidValue(value, "DifferenceSettlements");
+                ReportPropertyChanged("DifferenceSettlements");
+                OnDifferenceSettlementsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DifferenceSettlements;
+        partial void OnDifferenceSettlementsChanging(Nullable<global::System.Decimal> value);
+        partial void OnDifferenceSettlementsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DifferenceEFTNotifications
+        {
+            get
+            {
+                return _DifferenceEFTNotifications;
+            }
+            set
+            {
+                OnDifferenceEFTNotificationsChanging(value);
+                ReportPropertyChanging("DifferenceEFTNotifications");
+                _DifferenceEFTNotifications = StructuralObject.SetValidValue(value, "DifferenceEFTNotifications");
+                ReportPropertyChanged("DifferenceEFTNotifications");
+                OnDifferenceEFTNotificationsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DifferenceEFTNotifications;
+        partial void OnDifferenceEFTNotificationsChanging(Nullable<global::System.Decimal> value);
+        partial void OnDifferenceEFTNotificationsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GrandTotalGSTPaid
+        {
+            get
+            {
+                return _GrandTotalGSTPaid;
+            }
+            set
+            {
+                OnGrandTotalGSTPaidChanging(value);
+                ReportPropertyChanging("GrandTotalGSTPaid");
+                _GrandTotalGSTPaid = StructuralObject.SetValidValue(value, "GrandTotalGSTPaid");
+                ReportPropertyChanged("GrandTotalGSTPaid");
+                OnGrandTotalGSTPaidChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GrandTotalGSTPaid;
+        partial void OnGrandTotalGSTPaidChanging(Nullable<global::System.Decimal> value);
+        partial void OnGrandTotalGSTPaidChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
     [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_GetEmployeeApp_Result")]
     [DataContractAttribute(IsReference=true)]
     [Serializable()]
@@ -91542,6 +96940,68 @@ namespace IMSEntityModel
         private global::System.String _FormName;
         partial void OnFormNameChanging(global::System.String value);
         partial void OnFormNameChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_getforwardto_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class usp_getforwardto_Result : ComplexObject
+    {
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String ForwardedTo
+        {
+            get
+            {
+                return _ForwardedTo;
+            }
+            set
+            {
+                OnForwardedToChanging(value);
+                ReportPropertyChanging("ForwardedTo");
+                _ForwardedTo = StructuralObject.SetValidValue(value, true, "ForwardedTo");
+                ReportPropertyChanged("ForwardedTo");
+                OnForwardedToChanged();
+            }
+        }
+        private global::System.String _ForwardedTo;
+        partial void OnForwardedToChanging(global::System.String value);
+        partial void OnForwardedToChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String EmpName
+        {
+            get
+            {
+                return _EmpName;
+            }
+            set
+            {
+                OnEmpNameChanging(value);
+                ReportPropertyChanging("EmpName");
+                _EmpName = StructuralObject.SetValidValue(value, true, "EmpName");
+                ReportPropertyChanged("EmpName");
+                OnEmpNameChanged();
+            }
+        }
+        private global::System.String _EmpName;
+        partial void OnEmpNameChanging(global::System.String value);
+        partial void OnEmpNameChanged();
 
         #endregion
 
@@ -102755,6 +108215,474 @@ namespace IMSEntityModel
         private Nullable<global::System.Int32> _SiteCity;
         partial void OnSiteCityChanging(Nullable<global::System.Int32> value);
         partial void OnSiteCityChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_getSkipSaleList_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class usp_getSkipSaleList_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new usp_getSkipSaleList_Result object.
+        /// </summary>
+        /// <param name="skipID">Initial value of the SkipID property.</param>
+        /// <param name="isApproved">Initial value of the IsApproved property.</param>
+        public static usp_getSkipSaleList_Result Createusp_getSkipSaleList_Result(global::System.Int32 skipID, global::System.Boolean isApproved)
+        {
+            usp_getSkipSaleList_Result usp_getSkipSaleList_Result = new usp_getSkipSaleList_Result();
+            usp_getSkipSaleList_Result.SkipID = skipID;
+            usp_getSkipSaleList_Result.IsApproved = isApproved;
+            return usp_getSkipSaleList_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 SkipID
+        {
+            get
+            {
+                return _SkipID;
+            }
+            set
+            {
+                OnSkipIDChanging(value);
+                ReportPropertyChanging("SkipID");
+                _SkipID = StructuralObject.SetValidValue(value, "SkipID");
+                ReportPropertyChanged("SkipID");
+                OnSkipIDChanged();
+            }
+        }
+        private global::System.Int32 _SkipID;
+        partial void OnSkipIDChanging(global::System.Int32 value);
+        partial void OnSkipIDChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String SiteCode
+        {
+            get
+            {
+                return _SiteCode;
+            }
+            set
+            {
+                OnSiteCodeChanging(value);
+                ReportPropertyChanging("SiteCode");
+                _SiteCode = StructuralObject.SetValidValue(value, true, "SiteCode");
+                ReportPropertyChanged("SiteCode");
+                OnSiteCodeChanged();
+            }
+        }
+        private global::System.String _SiteCode;
+        partial void OnSiteCodeChanging(global::System.String value);
+        partial void OnSiteCodeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSalefromReconcillation
+        {
+            get
+            {
+                return _SkipSalefromReconcillation;
+            }
+            set
+            {
+                OnSkipSalefromReconcillationChanging(value);
+                ReportPropertyChanging("SkipSalefromReconcillation");
+                _SkipSalefromReconcillation = StructuralObject.SetValidValue(value, "SkipSalefromReconcillation");
+                ReportPropertyChanged("SkipSalefromReconcillation");
+                OnSkipSalefromReconcillationChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSalefromReconcillation;
+        partial void OnSkipSalefromReconcillationChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSalefromReconcillationChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSaleFromPortal
+        {
+            get
+            {
+                return _SkipSaleFromPortal;
+            }
+            set
+            {
+                OnSkipSaleFromPortalChanging(value);
+                ReportPropertyChanging("SkipSaleFromPortal");
+                _SkipSaleFromPortal = StructuralObject.SetValidValue(value, "SkipSaleFromPortal");
+                ReportPropertyChanged("SkipSaleFromPortal");
+                OnSkipSaleFromPortalChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSaleFromPortal;
+        partial void OnSkipSaleFromPortalChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSaleFromPortalChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSaleDiff
+        {
+            get
+            {
+                return _SkipSaleDiff;
+            }
+            set
+            {
+                OnSkipSaleDiffChanging(value);
+                ReportPropertyChanging("SkipSaleDiff");
+                _SkipSaleDiff = StructuralObject.SetValidValue(value, "SkipSaleDiff");
+                ReportPropertyChanged("SkipSaleDiff");
+                OnSkipSaleDiffChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSaleDiff;
+        partial void OnSkipSaleDiffChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSaleDiffChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSettlement
+        {
+            get
+            {
+                return _SkipSettlement;
+            }
+            set
+            {
+                OnSkipSettlementChanging(value);
+                ReportPropertyChanging("SkipSettlement");
+                _SkipSettlement = StructuralObject.SetValidValue(value, "SkipSettlement");
+                ReportPropertyChanged("SkipSettlement");
+                OnSkipSettlementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSettlement;
+        partial void OnSkipSettlementChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSettlementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DiffSettlement
+        {
+            get
+            {
+                return _DiffSettlement;
+            }
+            set
+            {
+                OnDiffSettlementChanging(value);
+                ReportPropertyChanging("DiffSettlement");
+                _DiffSettlement = StructuralObject.SetValidValue(value, "DiffSettlement");
+                ReportPropertyChanged("DiffSettlement");
+                OnDiffSettlementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DiffSettlement;
+        partial void OnDiffSettlementChanging(Nullable<global::System.Decimal> value);
+        partial void OnDiffSettlementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> TransactionDate
+        {
+            get
+            {
+                return _TransactionDate;
+            }
+            set
+            {
+                OnTransactionDateChanging(value);
+                ReportPropertyChanging("TransactionDate");
+                _TransactionDate = StructuralObject.SetValidValue(value, "TransactionDate");
+                ReportPropertyChanged("TransactionDate");
+                OnTransactionDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _TransactionDate;
+        partial void OnTransactionDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnTransactionDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Boolean IsApproved
+        {
+            get
+            {
+                return _IsApproved;
+            }
+            set
+            {
+                OnIsApprovedChanging(value);
+                ReportPropertyChanging("IsApproved");
+                _IsApproved = StructuralObject.SetValidValue(value, "IsApproved");
+                ReportPropertyChanged("IsApproved");
+                OnIsApprovedChanged();
+            }
+        }
+        private global::System.Boolean _IsApproved;
+        partial void OnIsApprovedChanging(global::System.Boolean value);
+        partial void OnIsApprovedChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="usp_getSkipSaleListAudit_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class usp_getSkipSaleListAudit_Result : ComplexObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new usp_getSkipSaleListAudit_Result object.
+        /// </summary>
+        /// <param name="skipID">Initial value of the SkipID property.</param>
+        public static usp_getSkipSaleListAudit_Result Createusp_getSkipSaleListAudit_Result(global::System.Int32 skipID)
+        {
+            usp_getSkipSaleListAudit_Result usp_getSkipSaleListAudit_Result = new usp_getSkipSaleListAudit_Result();
+            usp_getSkipSaleListAudit_Result.SkipID = skipID;
+            return usp_getSkipSaleListAudit_Result;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 SkipID
+        {
+            get
+            {
+                return _SkipID;
+            }
+            set
+            {
+                OnSkipIDChanging(value);
+                ReportPropertyChanging("SkipID");
+                _SkipID = StructuralObject.SetValidValue(value, "SkipID");
+                ReportPropertyChanged("SkipID");
+                OnSkipIDChanged();
+            }
+        }
+        private global::System.Int32 _SkipID;
+        partial void OnSkipIDChanging(global::System.Int32 value);
+        partial void OnSkipIDChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String SiteCode
+        {
+            get
+            {
+                return _SiteCode;
+            }
+            set
+            {
+                OnSiteCodeChanging(value);
+                ReportPropertyChanging("SiteCode");
+                _SiteCode = StructuralObject.SetValidValue(value, true, "SiteCode");
+                ReportPropertyChanged("SiteCode");
+                OnSiteCodeChanged();
+            }
+        }
+        private global::System.String _SiteCode;
+        partial void OnSiteCodeChanging(global::System.String value);
+        partial void OnSiteCodeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSalefromReconcillation
+        {
+            get
+            {
+                return _SkipSalefromReconcillation;
+            }
+            set
+            {
+                OnSkipSalefromReconcillationChanging(value);
+                ReportPropertyChanging("SkipSalefromReconcillation");
+                _SkipSalefromReconcillation = StructuralObject.SetValidValue(value, "SkipSalefromReconcillation");
+                ReportPropertyChanged("SkipSalefromReconcillation");
+                OnSkipSalefromReconcillationChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSalefromReconcillation;
+        partial void OnSkipSalefromReconcillationChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSalefromReconcillationChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSaleFromPortal
+        {
+            get
+            {
+                return _SkipSaleFromPortal;
+            }
+            set
+            {
+                OnSkipSaleFromPortalChanging(value);
+                ReportPropertyChanging("SkipSaleFromPortal");
+                _SkipSaleFromPortal = StructuralObject.SetValidValue(value, "SkipSaleFromPortal");
+                ReportPropertyChanged("SkipSaleFromPortal");
+                OnSkipSaleFromPortalChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSaleFromPortal;
+        partial void OnSkipSaleFromPortalChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSaleFromPortalChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSaleDiff
+        {
+            get
+            {
+                return _SkipSaleDiff;
+            }
+            set
+            {
+                OnSkipSaleDiffChanging(value);
+                ReportPropertyChanging("SkipSaleDiff");
+                _SkipSaleDiff = StructuralObject.SetValidValue(value, "SkipSaleDiff");
+                ReportPropertyChanged("SkipSaleDiff");
+                OnSkipSaleDiffChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSaleDiff;
+        partial void OnSkipSaleDiffChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSaleDiffChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SkipSettlement
+        {
+            get
+            {
+                return _SkipSettlement;
+            }
+            set
+            {
+                OnSkipSettlementChanging(value);
+                ReportPropertyChanging("SkipSettlement");
+                _SkipSettlement = StructuralObject.SetValidValue(value, "SkipSettlement");
+                ReportPropertyChanged("SkipSettlement");
+                OnSkipSettlementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SkipSettlement;
+        partial void OnSkipSettlementChanging(Nullable<global::System.Decimal> value);
+        partial void OnSkipSettlementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> DiffSettlement
+        {
+            get
+            {
+                return _DiffSettlement;
+            }
+            set
+            {
+                OnDiffSettlementChanging(value);
+                ReportPropertyChanging("DiffSettlement");
+                _DiffSettlement = StructuralObject.SetValidValue(value, "DiffSettlement");
+                ReportPropertyChanged("DiffSettlement");
+                OnDiffSettlementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _DiffSettlement;
+        partial void OnDiffSettlementChanging(Nullable<global::System.Decimal> value);
+        partial void OnDiffSettlementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> TransactionDate
+        {
+            get
+            {
+                return _TransactionDate;
+            }
+            set
+            {
+                OnTransactionDateChanging(value);
+                ReportPropertyChanging("TransactionDate");
+                _TransactionDate = StructuralObject.SetValidValue(value, "TransactionDate");
+                ReportPropertyChanged("TransactionDate");
+                OnTransactionDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _TransactionDate;
+        partial void OnTransactionDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnTransactionDateChanged();
 
         #endregion
 

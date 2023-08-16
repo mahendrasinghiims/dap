@@ -619,7 +619,7 @@ namespace IMS.Audit
                     cmd.ExecuteNonQuery();
                     InsertConversation(2, "AFS", Session["mRoleID"].ToString()); //Forward to management
                     tran.Commit();
-                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
+                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('WWF is forward to next level.');", true);
                     btnApproved.Visible = false;
                     //btnReturn.Visible = false;
 
