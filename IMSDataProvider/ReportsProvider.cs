@@ -17,7 +17,7 @@ using System.Configuration;
 
 namespace IMSDataProvider
 {
-    public class ReportsProvider : IReport
+    public class ReportsProvider : BaseDataProvider, IReport
     {
 
         #region [Get Cash Bank Book Report]
@@ -707,26 +707,41 @@ namespace IMSDataProvider
         /// <summary>
         /// Data Provider - Get Fuel Commission Report
         /// </summary>
+        /// <param name="procedureType"></param>
         /// <param name="siteCode"></param>
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<FuelCommissionReportModel> GetFuelCommissionReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<FuelCommissionReportModel> GetFuelCommissionReport(StoredProcedureType procedureType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    return db.sp_FuelCommissionReport(siteCode, fromDate, toDate)
-                                .Select(cc => new FuelCommissionReportModel
-                                {
-                                    MonthName = cc.MonthName,
-                                    SumOfTotalFuelSale = cc.SumTotalFuelSale ?? 0M,
-                                    SumOfTotalFuelVolume = cc.SumTotalFuelVolume ?? 0M,
-                                    SumOfTotalFuelCommission = cc.SumTotalFuelCommission ?? 0M,
-                                    SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
-                                }).ToList();
+                    if (procedureType == StoredProcedureType.Mothly)
+                    {
+                        return db.sp_FuelCommissionReport((int)procedureType, siteCode, fromDate, toDate)
+                                                .Select(cc => new FuelCommissionReportModel
+                                                {
+                                                    MonthName = cc.MonthName,
+                                                    SumOfTotalFuelSale = cc.SumTotalFuelSale ?? 0M,
+                                                    SumOfTotalFuelVolume = cc.SumTotalFuelVolume ?? 0M,
+                                                    SumOfTotalFuelCommission = cc.SumTotalFuelCommission ?? 0M,
+                                                    SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
+                                                }).ToList();
+                    }
                 }
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)procedureType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+              };
+                var _proc = @"sp_FuelCommissionReport @spTypeId,@SiteCode,@FromDate,@ToDate";
+                var result = ExecuteSQLQueryToList<FuelCommissionReportModel>(_proc, sqlparams);
+                result.ForEach(cc => cc.StrTransactionDate = cc.TransactionDate.ToString("yyyy-MM-dd"));
+                return result;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<FuelCommissionReportModel>(); }

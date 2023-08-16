@@ -5,6 +5,11 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+
+  <%-------------------  Toggle Reports-----------------%>
+    <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -20,20 +25,32 @@
         });
     </script>
     <style type="text/css">
-        .table1 > thead > tr > th,
-        .table1 > tbody > tr > th,
-        .table1 > tfoot > tr > th,
-        .table1 > thead > tr > td,
-        .table1 > tbody > tr > td,
-        .table1 > tfoot > tr > td {
-            border-top: 1px solid #000000 !important;
-            border-bottom: 1px solid #000000 !important;
+         .toggle.ios, .toggle-on.ios, .toggle-off.ios {
+            border-radius: 20px;
+        }
+        .toggle.ios .toggle-handle {
+                border-radius: 20px;
+            }
+        table>thead:first-child>tr:first-child>th{
+            border-top: 2px solid #000000 !important;
+            border-top:0px !important;
+        }
+        .div1 {
+            height: 450px;
+            overflow: auto
         }
 
+        table th {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+
         .thead1 {
-            border-top: 1px solid #000000;
-            border-bottom: 1px solid #000000;
-            border: 1px solid #000000;
+            border-top: 2px solid #000000 !important;
+            background-color: #3c8dbc !important;
+            color: #fff !important;
         }
 
         .table-bordered1 thead tr th,
@@ -42,7 +59,7 @@
         .table-bordered1 thead tr td,
         .table-bordered1 tbody tr td,
         .table-bordered1 tfoot tr td {
-            border: 1px solid #000000 !important;
+            border: 2px solid #000000 !important;
         }
 
         .tableAmount {
@@ -66,7 +83,16 @@
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title">Car Wash Report</h3>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <h3 class="box-title" style="padding: 4%;">Car Wash Report</h3>
+                                </div>
+
+                                <div class="col-sm-1">
+                                    <input id="chkToggle" checked onchange="toggle_Report(this)" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
+
+                            </div>
                         </div>
                         <div class="box-body">
                             <div class="col-md-12">
@@ -103,30 +129,56 @@
                                     </div>
                                 </div>
                                 <br />
-                                <table id="tblCarWashReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
-                                    <thead>
-                                        <tr >
-                                            <th style="text-align:center">#</th>
-                                            <th style="text-align:center">Month</th>
-                                            <th style="text-align:center">Total Car Wash Sale</th>
-                                            <th style="text-align:center">GST Collected</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="2" style="text-align:center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                <div class="div1 table-responsive">
+                                    <table id="tblCarWashReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Date</th>
+                                                <th style="text-align: center" class="thead1">Total Car Wash Sale</th>
+                                                <th style="text-align: center" class="thead1">Total GST Collected</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
 
-                                            <td class="tableAmount">
-                                                <label id="lbl_TotalCarWashSale"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lbl_GSTCollected"></label>
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_TotalCarWashSale"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_GSTCollected"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                               <table id="tblCarWash_DayWiseReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Date</th>
+                                                <th style="text-align: center" class="thead1">Car Wash Sale</th>
+                                                <th style="text-align: center" class="thead1">GST Collected</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+
+                                                <td class="tableAmount">
+                                                    <label id="lbl_DayTotalCarWashSale"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_DayGSTCollected"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                    </div>
                             </div>
                         </div>
                     </div>
@@ -159,26 +211,17 @@
             GSTCollected: 0
         };
         $(document).ready(function () {
+            $("#tblCarWash_DayWiseReport").hide();
             bindMonths();
             getCurrentMonthDateRange();
             getSiteList();
             $('#ddlMonth').change(function () {
-                /*bindTable();*/
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
-                // Get the current year
                 var currentYear = (new Date()).getFullYear();
-
-                // Calculate the first date of the selected month in the current year
                 var firstDate = new Date(currentYear, selectedMonth - 1, 1);
-
-                // Calculate the last date of the selected month in the current year
                 var lastDate = new Date(currentYear, selectedMonth, 0);
-
-                // Format the dates as strings (assuming "YYYY-MM-DD" format)
                 var firstDateString = formatDate(firstDate);
                 var lastDateString = formatDate(lastDate);
-
-                // Display the dates in the HTML
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
             });
@@ -239,6 +282,56 @@
                 }
             });
         }
+        function bindDayWiseReport() {
+            reset();
+            var siteId = $("#ddlSite").val() || "";
+            var fromDate = $("#fm_Datepicker").val();
+            var toDate = $("#to_Datepicker").val();
+            var dataToSend = {
+                siteCode: siteId,
+                fromDate: fromDate,
+                toDate: toDate
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'CarWashReport.aspx/GetCarWashReport',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    var tableDayWiseBody = $('#tblCarWash_DayWiseReport tbody');
+                    tableDayWiseBody.empty();
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            $.each(data, function (index, item) {
+                                GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
+                                GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
+                                var row = '<tr>' +
+                                    '<td style="text-align:center">' + (index + 1) + '</td>' +
+                                    '<td style="text-align:center">' + item.CarWashDate + '</td>' +
+                                    '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
+                                    '<td style="text-align:right">' + item.GSTCollected + '</td>' +
+                                    '</tr>';
+                                tableDayWiseBody.append(row);
+                            });
+                            $("#lbl_DayTotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
+                            $("#lbl_DayGSTCollected").text(GlbReport.GSTCollected.toFixed(2));
+                        }
+
+                        else {
+                            reset();
+                            $("#exampleModalCenter").modal('show');
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
         function bindMonths() {
             var monthDropdown = $('#ddlMonth');
             var months = [
@@ -254,7 +347,6 @@
                 monthDropdown.append(option);
             }
         }
-
         function getSiteList() {
             $.ajax({
                 type: 'POST',
@@ -322,6 +414,22 @@
                 TotalCarWashSale: 0,
                 GSTCollected: 0
             };
+        }
+        function toggle_Report(e) {
+            var isChecked = $("#chkToggle").is(':checked');
+            console.log('isChecked: ' + isChecked);
+            if (isChecked) {
+                bindTable();
+                $("#tblCarWash_DayWiseReport").hide();
+                $("#tblCarWashReport").show();
+            } else {
+                reset();
+                var tableBody = $('#tblCarWashReport tbody');
+                tableBody.empty();
+                bindDayWiseReport();
+                $("#tblCarWashReport").hide();
+                $("#tblCarWash_DayWiseReport").show();
+            }
         }
     </script>
 </asp:Content>

@@ -188,7 +188,15 @@
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
             });
+            $('#fm_Datepicker, #to_Datepicker').change(function () {
+                const fromDate = new Date($('#fm_Datepicker').val());
+                const toDate = new Date($('#to_Datepicker').val());
 
+                if (fromDate > toDate) {
+                    alert("To date should be greater than from date.");
+                    $('#to_Datepicker').val('');
+                }
+            });
         });
         function formatDate(date) {
             var year = date.getFullYear();
