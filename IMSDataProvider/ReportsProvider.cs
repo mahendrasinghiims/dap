@@ -17,7 +17,7 @@ using System.Configuration;
 
 namespace IMSDataProvider
 {
-    public class ReportsProvider : IReport
+    public class ReportsProvider : BaseDataProvider, IReport
     {
 
         #region [Get Cash Bank Book Report]
@@ -730,20 +730,18 @@ namespace IMSDataProvider
                                                     SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
                                                 }).ToList();
                     }
-
-                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
-                         .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
-                                    (fromDate == null || cc.SaleDocDate >= fromDate))
-                                                .Select(cc => new FuelCommissionReportModel
-                                                {
-                                                    TransactionDate = cc.SaleDocDate,
-                                                    StrTransactionDate = cc.SaleDocDate.ToString("yyyy-MM-dd"),
-                                                    TotalFuelSale = cc.TotalFuelSale ?? 0M,
-                                                    TotalFuelVolume = cc.TotalFuelVolume ?? 0M,
-                                                    TotalFuelCommission = cc.FuelCommission ?? 0M,
-                                                    GstReceivedOnFuelCommission = cc.GstReceivedOnFuelCommission ?? 0M
-                                                }).OrderBy(cc => cc.TransactionDate).ToList();
                 }
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)procedureType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+              };
+                var _proc = @"sp_FuelCommissionReport @spTypeId,@SiteCode,@FromDate,@ToDate";
+                var result = ExecuteSQLQueryToList<FuelCommissionReportModel>(_proc, sqlparams);
+                result.ForEach(cc => cc.StrTransactionDate = cc.TransactionDate.ToString("yyyy-MM-dd"));
+                return result;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<FuelCommissionReportModel>(); }

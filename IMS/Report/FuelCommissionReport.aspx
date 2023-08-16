@@ -376,7 +376,7 @@
                                 });
                                 $("#lbl_TotalFuelVolumeSum").text(GlbReport.TotalFuelVolume.toFixed(2));
                                 $("#lbl_TotalFuelSaleSum").text(GlbReport.TotalFuelSale.toFixed(2));
-                                $("#lbl_TotalFuelCommissionSum").text(GlbReport.GstReceivedOnFuelCommission.toFixed(2));
+                                $("#lbl_TotalFuelCommissionSum").text(GlbReport.TotalFuelCommission.toFixed(2));
                                 $("#lbl_GSTReceivedOnFCSum").text(GlbReport.GstReceivedOnFuelCommission.toFixed(2));
 
                             }

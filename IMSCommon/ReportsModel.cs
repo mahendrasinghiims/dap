@@ -28,6 +28,7 @@ namespace IMSCommon
 
     public class FuelCommissionReportModel
     {
+        public int MonthNumber { get; set; }
         public string MonthName { get; set; }
         public decimal SumOfTotalFuelVolume { get; set; }
         public decimal SumOfTotalFuelSale { get; set; }
