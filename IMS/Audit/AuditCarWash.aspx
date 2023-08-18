@@ -275,7 +275,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12" style="padding: 0%">
-                                    <div class="col-md-2">
+                                    <div class="col-md-2" id="divbtnSubmit" runat="server">
                                         <input type="button" class="btn btn-primary btn-block" id="btnSubmit" value="Submit" />
                                     </div>
                                     <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
@@ -719,6 +719,5 @@
                 }
             });
         });
-    </script>
-    </div>
+    </script>    
 </asp:Content>

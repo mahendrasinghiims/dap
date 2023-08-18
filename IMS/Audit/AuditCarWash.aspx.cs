@@ -164,13 +164,13 @@ namespace IMS.Audit
                         {
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
-                            //btnSubmit.Visible = true;
+                            divbtnSubmit.Visible = true;
                         }
-                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; divbtnSubmit.Visible = false; }
                     }
                     else
                     {
-                        //btnSubmit.Visible = false;
+                        divbtnSubmit.Visible = false;
                         btnApproved.Visible = false;
                         btnForwardToManagement.Visible = false;
                     }
@@ -178,23 +178,22 @@ namespace IMS.Audit
                 else if (Session["mRoleID"].ToString() == "1")
                 {
                     //EnableDisable();
-                    //btnSubmit.Visible = true;
+                    divbtnSubmit.Visible = true;
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
                 else
                 {
-                    //btnSubmit.Visible = true;
+                    divbtnSubmit.Visible = true;
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
                 if (IsApproved)
                 {
-                    //btnSubmit.Visible = false;
+                    divbtnSubmit.Visible = false;
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = false;
                 }
-
             }
             catch (Exception ex)
             {
@@ -212,7 +211,6 @@ namespace IMS.Audit
                 SqlTransaction tran = contran.BeginTransaction("mytran");
                 try
                 {
-
                     sql = "update tbl_carwash set IsReturn=0,Status=2 where  ID=" + Request.QueryString["vid"];
                     cmd = new SqlCommand(sql, contran);
                     cmd.Transaction = tran;
@@ -221,8 +219,6 @@ namespace IMS.Audit
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Car Wash is forward to next lavel.');", true);
                     btnApproved.Visible = false;
-
-
                 }
                 catch (Exception ex)
                 {
@@ -235,7 +231,6 @@ namespace IMS.Audit
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please select forward to and enter remark');", true);
             }
         }
-
         private void InsertConversation(int Status, string FlowType, string ForwardedBy)
         {
             try
@@ -245,10 +240,6 @@ namespace IMS.Audit
                 //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
                 sql = "EXEC [dbo].[usp_InsertConversation]  " + Request.QueryString["vid"] + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','ACW'";
                 bool val = Query.ShowResult.DMLanguage(sql);
-
-
-
-
             }
             catch (Exception ex)
             {

@@ -889,18 +889,11 @@ namespace IMS.Audit
         {
             try
             {
-                sql = "";
-                sql = "SELECT ForwardedTo FROM Tbl_AuditFlow WHERE FlowType='" + FlowType + "' AND ForwardedBy='" + ForwardedBy + "' and AuditStatus=" + Status;
-                DataTable dtFlow = Query.ShowResult.FetchDataTable(sql);
-                if (dtFlow.Rows.Count > 0)
-                {
-                    string Remark = "";
-                    Remark = txtInit.Text;
-                    sql = "";
+                
                     sql = "EXEC [dbo].[usp_InsertConversation] " + InvoiceId + ",'" + Session["EId"].ToString() + "','" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','AI'";
                     bool val = Query.ShowResult.DMLanguage(sql);
 
-                }
+                
             }
             catch (Exception ex)
             {
