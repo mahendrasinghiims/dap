@@ -10333,11 +10333,22 @@ namespace IMSEntityModel
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
+        /// <param name="spTypeId">No Metadata Documentation available.</param>
         /// <param name="siteCode">No Metadata Documentation available.</param>
         /// <param name="fromDate">No Metadata Documentation available.</param>
         /// <param name="toDate">No Metadata Documentation available.</param>
-        public ObjectResult<sp_FuelCommissionReport_Result> sp_FuelCommissionReport(global::System.String siteCode, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
+        public ObjectResult<sp_FuelCommissionReport_Result> sp_FuelCommissionReport(Nullable<global::System.Int32> spTypeId, global::System.String siteCode, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
         {
+            ObjectParameter spTypeIdParameter;
+            if (spTypeId.HasValue)
+            {
+                spTypeIdParameter = new ObjectParameter("spTypeId", spTypeId);
+            }
+            else
+            {
+                spTypeIdParameter = new ObjectParameter("spTypeId", typeof(global::System.Int32));
+            }
+    
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
             {
@@ -10368,7 +10379,7 @@ namespace IMSEntityModel
                 toDateParameter = new ObjectParameter("ToDate", typeof(global::System.DateTime));
             }
     
-            return base.ExecuteFunction<sp_FuelCommissionReport_Result>("sp_FuelCommissionReport", siteCodeParameter, fromDateParameter, toDateParameter);
+            return base.ExecuteFunction<sp_FuelCommissionReport_Result>("sp_FuelCommissionReport", spTypeIdParameter, siteCodeParameter, fromDateParameter, toDateParameter);
         }
     
         /// <summary>

@@ -115,12 +115,12 @@ namespace IMSCommon
 
 
 
-        public int MonthNumber { get; set; }
-        public string MonthName { get; set; }
-        public decimal SumOfTotalFuelSale { get; set; }
-        public decimal SumOfTotalFuelVolume { get; set; }
-        public decimal SumOfFuelCommission { get; set; }
-        public decimal SumOfGSTFuelCommision { get; set; }
+        //public int MonthNumber { get; set; }
+        //public string MonthName { get; set; }
+        //public decimal SumOfTotalFuelSale { get; set; }
+        //public decimal SumOfTotalFuelVolume { get; set; }
+        //public decimal SumOfFuelCommission { get; set; }
+        //public decimal SumOfGSTFuelCommision { get; set; }
 
 
     }
