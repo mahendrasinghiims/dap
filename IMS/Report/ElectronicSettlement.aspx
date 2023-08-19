@@ -278,26 +278,9 @@
             </div>
         </section>
     </div>
-    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Info</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <p class="blockquote">No record found! Please check with other dates.</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
     <script type="text/javascript">
-
+        const tableBody = $('#tblElectronicSettlementReport tbody');
         var GlbReport = {
             TotalVolume: 0,
             TotalFuelSale: 0,
@@ -341,7 +324,6 @@
 
         var sessionSiteCode = '<%= Session["SId"] %>';
         $(document).ready(function () {
-
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
@@ -354,6 +336,7 @@
                 var lastDateString = formatDate(lastDate);
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
+                bindTable()
             });
         });
         function formatDate(date) {
@@ -372,150 +355,155 @@
                 fromDate: fromDate,
                 toDate: toDate
             };
-            $.ajax({
-                type: 'POST',
-                url: 'Fuel.aspx/GetFuelReport',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    var tableBody = $('#tblElectronicSettlementReport tbody');
-                    tableBody.empty();
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            $.each(data, function (index, item) {
+            if (fromDate !== "" && toDate !== "") {
+                $.ajax({
+                    type: 'POST',
+                    url: 'ElectronicSettlement.aspx/GetElectronicSettlementReport',
+                    data: JSON.stringify(dataToSend),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    async: true,
+                    success: function (response) {
 
-                                GlbReport.TotalFuelSale = parseFloat(GlbReport.TotalFuelSale) + parseFloat(item.TotalFuelSale);
-                                GlbReport.TotalVolume = parseFloat(GlbReport.TotalVolume) + parseFloat(item.TotalVolume);
-                                GlbReport.TotalNonCashTransaction = parseFloat(GlbReport.TotalNonCashTransaction) + parseFloat(item.TotalNonCashTransaction);
-                                GlbReport.FuelCommission = parseFloat(GlbReport.FuelCommission) + parseFloat(item.FuelCommission);
-                                GlbReport.GSTFuelCommision = parseFloat(GlbReport.GSTFuelCommision) + parseFloat(item.GSTFuelCommision);
-                                GlbReport.GiftCardSale = parseFloat(GlbReport.GiftCardSale) + parseFloat(item.GiftCardSale);
-                                GlbReport.RentableSaleGMRent = parseFloat(GlbReport.RentableSaleGMRent) + parseFloat(item.RentableSaleGMRent);
-                                GlbReport.CigaretteSale = parseFloat(GlbReport.CigaretteSale) + parseFloat(item.CigaretteSale);
-                                GlbReport.CarWashRent = parseFloat(GlbReport.CarWashRent) + parseFloat(item.CarWashRent);
-                                GlbReport.TotalGstPaidOnRentableSales = parseFloat(GlbReport.TotalGstPaidOnRentableSales) + parseFloat(item.TotalGstPaidOnRentableSales);
-                                GlbReport.SkipRent = parseFloat(GlbReport.SkipRent) + parseFloat(item.SkipRent);
-                                GlbReport.SkipRentGST = parseFloat(GlbReport.SkipRentGST) + parseFloat(item.SkipRentGST);
-                                GlbReport.UberEatsRent = parseFloat(GlbReport.UberEatsRent) + parseFloat(item.UberEatsRent);
-                                GlbReport.UberEatsGst = parseFloat(GlbReport.UberEatsGst) + parseFloat(item.UberEatsGst);
-                                GlbReport.DoordashRent = parseFloat(GlbReport.DoordashRent) + parseFloat(item.DoordashRent);
-                                GlbReport.DoordashRentGst = parseFloat(GlbReport.DoordashRentGst) + parseFloat(item.DoordashRentGst);
-                                GlbReport.SkipUberDoordashAdjustments = parseFloat(GlbReport.SkipUberDoordashAdjustments) + parseFloat(item.SkipUberDoordashAdjustments);
-                                GlbReport.FuelCommission = parseFloat(GlbReport.FuelCommission) + parseFloat(item.FuelCommission);
-                                GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
-                                GlbReport.SkipCstoreSaleandGstRefund = parseFloat(GlbReport.SkipCstoreSaleandGstRefund) + parseFloat(item.SkipCstoreSaleandGstRefund);
-                                GlbReport.DoordashCstoreSaleandGstRefund = parseFloat(GlbReport.DoordashCstoreSaleandGstRefund) + parseFloat(item.DoordashCstoreSaleandGstRefund);
-                                GlbReport.UberCstoreSaleandGstRefund = parseFloat(GlbReport.UberCstoreSaleandGstRefund) + parseFloat(item.UberCstoreSaleandGstRefund);
-                                GlbReport.OtherCharges = parseFloat(GlbReport.OtherCharges) + parseFloat(item.OtherCharges);
-                                GlbReport.OtherCredits = parseFloat(GlbReport.OtherCredits) + parseFloat(item.OtherCredits);
-                                GlbReport.TotalSettlementfromPDI = parseFloat(GlbReport.TotalSettlementfromPDI) + parseFloat(item.TotalSettlementfromPDI);
-                                GlbReport.EFTNotification = parseFloat(GlbReport.EFTNotification) + parseFloat(item.EFTNotification);
-                                GlbReport.FuelSale = parseFloat(GlbReport.FuelSale) + parseFloat(item.FuelSale);
-                                GlbReport.TotalPOS = parseFloat(GlbReport.TotalPOS) + parseFloat(item.TotalPOS);
-                                GlbReport.TotalFuelVolumeLiters = parseFloat(GlbReport.TotalFuelVolumeLiters) + parseFloat(item.TotalFuelVolumeLiters);
-                                GlbReport.JournieFuelMerchReimbursement = parseFloat(GlbReport.JournieFuelMerchReimbursement) + parseFloat(item.JournieFuelMerchReimbursement);
-                                GlbReport.DifferencePOS = parseFloat(GlbReport.DifferencePOS) + parseFloat(item.DifferencePOS);
-                                GlbReport.TotalDailyRent = parseFloat(GlbReport.TotalDailyRent) + parseFloat(item.TotalDailyRent);
-                                GlbReport.TotalDailyCharges = parseFloat(GlbReport.TotalDailyCharges) + parseFloat(item.TotalDailyCharges);
-                                GlbReport.TotalDailyCredits = parseFloat(GlbReport.TotalDailyCredits) + parseFloat(item.TotalDailyCredits);
-                                GlbReport.Settlements = parseFloat(GlbReport.Settlements) + parseFloat(item.Settlements);
-                                GlbReport.DifferenceSettlements = parseFloat(GlbReport.DifferenceSettlements) + parseFloat(item.DifferenceSettlements);
-                                GlbReport.DifferenceEFTNotifications = parseFloat(GlbReport.DifferenceEFTNotifications) + parseFloat(item.DifferenceEFTNotifications);
-                                GlbReport.GrandTotalGSTPaid = parseFloat(GlbReport.GrandTotalGSTPaid) + parseFloat(item.GrandTotalGSTPaid);
+                        tableBody.empty();
+                        if (response != null && response.d != null) {
+                            var data = response.d;
+                            data = $.parseJSON(data);
+                            if (data.length > 0) {
+                                $.each(data, function (index, item) {
 
+                                    GlbReport.TotalFuelSale = parseFloat(GlbReport.TotalFuelSale) + parseFloat(item.TotalFuelSale);
+                                    GlbReport.TotalVolume = parseFloat(GlbReport.TotalVolume) + parseFloat(item.TotalVolume);
+                                    GlbReport.TotalNonCashTransaction = parseFloat(GlbReport.TotalNonCashTransaction) + parseFloat(item.TotalNonCashTransaction);
+                                    GlbReport.FuelCommission = parseFloat(GlbReport.FuelCommission) + parseFloat(item.FuelCommission);
+                                    GlbReport.GSTFuelCommision = parseFloat(GlbReport.GSTFuelCommision) + parseFloat(item.GSTFuelCommision);
+                                    GlbReport.GiftCardSale = parseFloat(GlbReport.GiftCardSale) + parseFloat(item.GiftCardSale);
+                                    GlbReport.RentableSaleGMRent = parseFloat(GlbReport.RentableSaleGMRent) + parseFloat(item.RentableSaleGMRent);
+                                    GlbReport.CigaretteSale = parseFloat(GlbReport.CigaretteSale) + parseFloat(item.CigaretteSale);
+                                    GlbReport.CarWashRent = parseFloat(GlbReport.CarWashRent) + parseFloat(item.CarWashRent);
+                                    GlbReport.TotalGstPaidOnRentableSales = parseFloat(GlbReport.TotalGstPaidOnRentableSales) + parseFloat(item.TotalGstPaidOnRentableSales);
+                                    GlbReport.SkipRent = parseFloat(GlbReport.SkipRent) + parseFloat(item.SkipRent);
+                                    GlbReport.SkipRentGST = parseFloat(GlbReport.SkipRentGST) + parseFloat(item.SkipRentGST);
+                                    GlbReport.UberEatsRent = parseFloat(GlbReport.UberEatsRent) + parseFloat(item.UberEatsRent);
+                                    GlbReport.UberEatsGst = parseFloat(GlbReport.UberEatsGst) + parseFloat(item.UberEatsGst);
+                                    GlbReport.DoordashRent = parseFloat(GlbReport.DoordashRent) + parseFloat(item.DoordashRent);
+                                    GlbReport.DoordashRentGst = parseFloat(GlbReport.DoordashRentGst) + parseFloat(item.DoordashRentGst);
+                                    GlbReport.SkipUberDoordashAdjustments = parseFloat(GlbReport.SkipUberDoordashAdjustments) + parseFloat(item.SkipUberDoordashAdjustments);
+                                    GlbReport.FuelCommission = parseFloat(GlbReport.FuelCommission) + parseFloat(item.FuelCommission);
+                                    GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
+                                    GlbReport.SkipCstoreSaleandGstRefund = parseFloat(GlbReport.SkipCstoreSaleandGstRefund) + parseFloat(item.SkipCstoreSaleandGstRefund);
+                                    GlbReport.DoordashCstoreSaleandGstRefund = parseFloat(GlbReport.DoordashCstoreSaleandGstRefund) + parseFloat(item.DoordashCstoreSaleandGstRefund);
+                                    GlbReport.UberCstoreSaleandGstRefund = parseFloat(GlbReport.UberCstoreSaleandGstRefund) + parseFloat(item.UberCstoreSaleandGstRefund);
+                                    GlbReport.OtherCharges = parseFloat(GlbReport.OtherCharges) + parseFloat(item.OtherCharges);
+                                    GlbReport.OtherCredits = parseFloat(GlbReport.OtherCredits) + parseFloat(item.OtherCredits);
+                                    GlbReport.TotalSettlementfromPDI = parseFloat(GlbReport.TotalSettlementfromPDI) + parseFloat(item.TotalSettlementfromPDI);
+                                    GlbReport.EFTNotification = parseFloat(GlbReport.EFTNotification) + parseFloat(item.EFTNotification);
+                                    GlbReport.FuelSale = parseFloat(GlbReport.FuelSale) + parseFloat(item.FuelSale);
+                                    GlbReport.TotalPOS = parseFloat(GlbReport.TotalPOS) + parseFloat(item.TotalPOS);
+                                    GlbReport.TotalFuelVolumeLiters = parseFloat(GlbReport.TotalFuelVolumeLiters) + parseFloat(item.TotalFuelVolumeLiters);
+                                    GlbReport.JournieFuelMerchReimbursement = parseFloat(GlbReport.JournieFuelMerchReimbursement) + parseFloat(item.JournieFuelMerchReimbursement);
+                                    GlbReport.DifferencePOS = parseFloat(GlbReport.DifferencePOS) + parseFloat(item.DifferencePOS);
+                                    GlbReport.TotalDailyRent = parseFloat(GlbReport.TotalDailyRent) + parseFloat(item.TotalDailyRent);
+                                    GlbReport.TotalDailyCharges = parseFloat(GlbReport.TotalDailyCharges) + parseFloat(item.TotalDailyCharges);
+                                    GlbReport.TotalDailyCredits = parseFloat(GlbReport.TotalDailyCredits) + parseFloat(item.TotalDailyCredits);
+                                    GlbReport.Settlements = parseFloat(GlbReport.Settlements) + parseFloat(item.Settlements);
+                                    GlbReport.DifferenceSettlements = parseFloat(GlbReport.DifferenceSettlements) + parseFloat(item.DifferenceSettlements);
+                                    GlbReport.DifferenceEFTNotifications = parseFloat(GlbReport.DifferenceEFTNotifications) + parseFloat(item.DifferenceEFTNotifications);
+                                    GlbReport.GrandTotalGSTPaid = parseFloat(GlbReport.GrandTotalGSTPaid) + parseFloat(item.GrandTotalGSTPaid);
+
+                                    var row = '<tr>' +
+                                        '<td>' + (index + 1) + '</td>' +
+                                        '<td>' + item.StrSessionDate + '</td>' +
+                                        '<td class="TotalVolume tableAmount">' + parseFloat(item.TotalVolume).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalFuelSale">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalNonCashTransaction">' + parseFloat(item.TotalNonCashTransaction).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount GiftCardSale">' + parseFloat(item.GiftCardSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount RentableSaleGMRent">' + parseFloat(item.RentableSaleGMRent).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount CigaretteSale">' + parseFloat(item.CigaretteSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount CarWashRent">' + parseFloat(item.CarWashRent).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalGstPaidOnRentableSales">' + parseFloat(item.TotalGstPaidOnRentableSales).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount SkipRent">' + parseFloat(item.SkipRent).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount SkipRentGST">' + parseFloat(item.SkipRentGST).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount UberEatsRent">' + parseFloat(item.UberEatsRent).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount UberEatsGst">' + parseFloat(item.UberEatsGst).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount DoordashRent">' + parseFloat(item.DoordashRent).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount DoordashRentGst">' + parseFloat(item.DoordashRentGst).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount SkipUberDoordashAdjustments">' + parseFloat(item.SkipUberDoordashAdjustments).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount FuelCommission">' + parseFloat(item.FuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount GSTFuelCommision">' + parseFloat(item.GSTFuelCommision).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount SkipCstoreSaleandGstRefund">' + parseFloat(item.SkipCstoreSaleandGstRefund).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount DoordashCstoreSaleandGstRefund">' + parseFloat(item.DoordashCstoreSaleandGstRefund).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount UberCstoreSaleandGstRefund">' + parseFloat(item.UberCstoreSaleandGstRefund).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount OtherCharges">' + parseFloat(item.OtherCharges).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount OtherCredits">' + parseFloat(item.OtherCredits).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalSettlementfromPDI">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount FuelSale">' + parseFloat(item.FuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalPOS">' + parseFloat(item.TotalPOS).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalFuelVolumeLiters">' + parseFloat(item.TotalFuelVolumeLiters).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount JournieFuelMerchReimbursement">' + parseFloat(item.JournieFuelMerchReimbursement).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount DifferencePOS">' + parseFloat(item.DifferencePOS).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalDailyRent">' + parseFloat(item.TotalDailyRent).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.TotalDailyCharges).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.TotalDailyCredits).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount Settlements">' + parseFloat(item.Settlements).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount DifferenceSettlements">' + parseFloat(item.DifferenceSettlements).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount DifferenceEFTNotifications">' + parseFloat(item.DifferenceEFTNotifications).toFixed(2) + '</td>' +
+                                        '<td class="tableAmount GrandTotalGSTPaid">' + parseFloat(item.GrandTotalGSTPaid).toFixed(2) + '</td>' +
+                                        '</tr>';
+                                    tableBody.append(row);
+                                });
+                                $("#lbl_TotalVolume").text(GlbReport.TotalVolume.toFixed(2));
+                                $("#lbl_TotalFuelSale").text(GlbReport.TotalFuelSale.toFixed(2));
+                                $("#lbl_TotalNonCashTransaction").text(GlbReport.TotalNonCashTransaction.toFixed(2));
+                                $("#lbl_GiftCardSale").text(GlbReport.GiftCardSale.toFixed(2));
+                                $("#lbl_RentableSaleGMRent").text(GlbReport.RentableSaleGMRent.toFixed(2));
+                                $("#lbl_CigaretteSale").text(GlbReport.CigaretteSale.toFixed(2));
+                                $("#lbl_CarWashRent").text(GlbReport.CarWashRent.toFixed(2));
+                                $("#lbl_TotalGstPaidOnRentableSales").text(GlbReport.TotalGstPaidOnRentableSales.toFixed(2));
+                                $("#lbl_SkipRent").text(GlbReport.SkipRent.toFixed(2));
+                                $("#lbl_SkipRentGST").text(GlbReport.SkipRentGST.toFixed(2));
+                                $("#lbl_UberEatsRent").text(GlbReport.UberEatsRent.toFixed(2));
+                                $("#lbl_UberEatsGst").text(GlbReport.UberEatsGst.toFixed(2));
+                                $("#lbl_DoordashRent").text(GlbReport.DoordashRent.toFixed(2));
+                                $("#lbl_DoordashRentGst").text(GlbReport.DoordashRentGst.toFixed(2));
+                                $("#lbl_SkipUberDoordashAdjustments").text(GlbReport.SkipUberDoordashAdjustments.toFixed(2));
+                                $("#lbl_FuelCommission").text(GlbReport.FuelCommission.toFixed(2));
+                                $("#lbl_GSTFuelCommision").text(GlbReport.GSTFuelCommision.toFixed(2));
+                                $("#lbl_SkipCstoreSaleandGstRefund").text(GlbReport.SkipCstoreSaleandGstRefund.toFixed(2));
+                                $("#lbl_DoordashCstoreSaleandGstRefund").text(GlbReport.DoordashCstoreSaleandGstRefund.toFixed(2));
+                                $("#lbl_UberCstoreSaleandGstRefund").text(GlbReport.UberCstoreSaleandGstRefund.toFixed(2));
+                                $("#lbl_OtherCharges").text(GlbReport.OtherCharges.toFixed(2));
+                                $("#lbl_OtherCredits").text(GlbReport.OtherCredits.toFixed(2));
+                                $("#lbl_TotalSettlementfromPDI").text(GlbReport.TotalSettlementfromPDI.toFixed(2));
+                                $("#lbl_EFTNotification").text(GlbReport.EFTNotification.toFixed(2));
+                                $("#lbl_FuelSale").text(GlbReport.FuelSale.toFixed(2));
+                                $("#lbl_TotalPOS").text(GlbReport.TotalPOS.toFixed(2));
+                                $("#lbl_TotalFuelVolumeLiters").text(GlbReport.TotalFuelVolumeLiters.toFixed(2));
+                                $("#lbl_JournieFuelMerchReimbursement").text(GlbReport.JournieFuelMerchReimbursement.toFixed(2));
+                                $("#lbl_DifferencePOS").text(GlbReport.DifferencePOS.toFixed(2));
+                                $("#lbl_TotalDailyRent").text(GlbReport.TotalDailyRent.toFixed(2));
+                                $("#lbl_TotalDailyCharges").text(GlbReport.TotalDailyCharges.toFixed(2));
+                                $("#lbl_TotalDailyCredits").text(GlbReport.TotalDailyCredits.toFixed(2));
+                                $("#lbl_Settlements").text(GlbReport.Settlements.toFixed(2));
+                                $("#lbl_DifferenceSettlements").text(GlbReport.DifferenceSettlements.toFixed(2));
+                                $("#lbl_DifferenceEFTNotifications").text(GlbReport.DifferenceEFTNotifications.toFixed(2));
+                                $("#lbl_GrandTotalGSTPaid").text(GlbReport.GrandTotalGSTPaid.toFixed(2));
+                            }
+                            else {
+                                reset();
                                 var row = '<tr>' +
-                                    '<td>' + (index + 1) + '</td>' +
-                                    '<td>' + item.StrSessionDate + '</td>' +
-                                    '<td class="TotalVolume tableAmount">' + parseFloat(item.TotalVolume).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalFuelSale">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalNonCashTransaction">' + parseFloat(item.TotalNonCashTransaction).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount GiftCardSale">' + parseFloat(item.GiftCardSale).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount RentableSaleGMRent">' + parseFloat(item.RentableSaleGMRent).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CigaretteSale">' + parseFloat(item.CigaretteSale).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CarWashRent">' + parseFloat(item.CarWashRent).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalGstPaidOnRentableSales">' + parseFloat(item.TotalGstPaidOnRentableSales).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount SkipRent">' + parseFloat(item.SkipRent).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount SkipRentGST">' + parseFloat(item.SkipRentGST).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount UberEatsRent">' + parseFloat(item.UberEatsRent).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount UberEatsGst">' + parseFloat(item.UberEatsGst).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount DoordashRent">' + parseFloat(item.DoordashRent).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount DoordashRentGst">' + parseFloat(item.DoordashRentGst).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount SkipUberDoordashAdjustments">' + parseFloat(item.SkipUberDoordashAdjustments).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount FuelCommission">' + parseFloat(item.FuelCommission).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount GSTFuelCommision">' + parseFloat(item.GSTFuelCommision).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount SkipCstoreSaleandGstRefund">' + parseFloat(item.SkipCstoreSaleandGstRefund).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount DoordashCstoreSaleandGstRefund">' + parseFloat(item.DoordashCstoreSaleandGstRefund).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount UberCstoreSaleandGstRefund">' + parseFloat(item.UberCstoreSaleandGstRefund).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount OtherCharges">' + parseFloat(item.OtherCharges).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount OtherCredits">' + parseFloat(item.OtherCredits).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalSettlementfromPDI">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount FuelSale">' + parseFloat(item.FuelSale).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalPOS">' + parseFloat(item.TotalPOS).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalFuelVolumeLiters">' + parseFloat(item.TotalFuelVolumeLiters).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount JournieFuelMerchReimbursement">' + parseFloat(item.JournieFuelMerchReimbursement).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount DifferencePOS">' + parseFloat(item.DifferencePOS).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalDailyRent">' + parseFloat(item.TotalDailyRent).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.TotalDailyCharges).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.TotalDailyCredits).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount Settlements">' + parseFloat(item.Settlements).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount DifferenceSettlements">' + parseFloat(item.DifferenceSettlements).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount DifferenceEFTNotifications">' + parseFloat(item.DifferenceEFTNotifications).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount GrandTotalGSTPaid">' + parseFloat(item.GrandTotalGSTPaid).toFixed(2) + '</td>' +
+                                    '<td colspan="38"> NO RECORDS FOUND </td>' +
                                     '</tr>';
                                 tableBody.append(row);
-                            });
-                            $("#lbl_TotalVolume").text(GlbReport.TotalVolume.toFixed(2));
-                            $("#lbl_TotalFuelSale").text(GlbReport.TotalFuelSale.toFixed(2));
-                            $("#lbl_TotalNonCashTransaction").text(GlbReport.TotalNonCashTransaction.toFixed(2));
-                            $("#lbl_GiftCardSale").text(GlbReport.GiftCardSale.toFixed(2));
-                            $("#lbl_RentableSaleGMRent").text(GlbReport.RentableSaleGMRent.toFixed(2));
-                            $("#lbl_CigaretteSale").text(GlbReport.CigaretteSale.toFixed(2));
-                            $("#lbl_CarWashRent").text(GlbReport.CarWashRent.toFixed(2));
-                            $("#lbl_TotalGstPaidOnRentableSales").text(GlbReport.TotalGstPaidOnRentableSales.toFixed(2));
-                            $("#lbl_SkipRent").text(GlbReport.SkipRent.toFixed(2));
-                            $("#lbl_SkipRentGST").text(GlbReport.SkipRentGST.toFixed(2));
-                            $("#lbl_UberEatsRent").text(GlbReport.UberEatsRent.toFixed(2));
-                            $("#lbl_UberEatsGst").text(GlbReport.UberEatsGst.toFixed(2));
-                            $("#lbl_DoordashRent").text(GlbReport.DoordashRent.toFixed(2));
-                            $("#lbl_DoordashRentGst").text(GlbReport.DoordashRentGst.toFixed(2));
-                            $("#lbl_SkipUberDoordashAdjustments").text(GlbReport.SkipUberDoordashAdjustments.toFixed(2));
-                            $("#lbl_FuelCommission").text(GlbReport.FuelCommission.toFixed(2));
-                            $("#lbl_GSTFuelCommision").text(GlbReport.GSTFuelCommision.toFixed(2));
-                            $("#lbl_SkipCstoreSaleandGstRefund").text(GlbReport.SkipCstoreSaleandGstRefund.toFixed(2));
-                            $("#lbl_DoordashCstoreSaleandGstRefund").text(GlbReport.DoordashCstoreSaleandGstRefund.toFixed(2));
-                            $("#lbl_UberCstoreSaleandGstRefund").text(GlbReport.UberCstoreSaleandGstRefund.toFixed(2));
-                            $("#lbl_OtherCharges").text(GlbReport.OtherCharges.toFixed(2));
-                            $("#lbl_OtherCredits").text(GlbReport.OtherCredits.toFixed(2));
-                            $("#lbl_TotalSettlementfromPDI").text(GlbReport.TotalSettlementfromPDI.toFixed(2));
-                            $("#lbl_EFTNotification").text(GlbReport.EFTNotification.toFixed(2));
-                            $("#lbl_FuelSale").text(GlbReport.FuelSale.toFixed(2));
-                            $("#lbl_TotalPOS").text(GlbReport.TotalPOS.toFixed(2));
-                            $("#lbl_TotalFuelVolumeLiters").text(GlbReport.TotalFuelVolumeLiters.toFixed(2));
-                            $("#lbl_JournieFuelMerchReimbursement").text(GlbReport.JournieFuelMerchReimbursement.toFixed(2));
-                            $("#lbl_DifferencePOS").text(GlbReport.DifferencePOS.toFixed(2));
-                            $("#lbl_TotalDailyRent").text(GlbReport.TotalDailyRent.toFixed(2));
-                            $("#lbl_TotalDailyCharges").text(GlbReport.TotalDailyCharges.toFixed(2));
-                            $("#lbl_TotalDailyCredits").text(GlbReport.TotalDailyCredits.toFixed(2));
-                            $("#lbl_Settlements").text(GlbReport.Settlements.toFixed(2));
-                            $("#lbl_DifferenceSettlements").text(GlbReport.DifferenceSettlements.toFixed(2));
-                            $("#lbl_DifferenceEFTNotifications").text(GlbReport.DifferenceEFTNotifications.toFixed(2));
-                            $("#lbl_GrandTotalGSTPaid").text(GlbReport.GrandTotalGSTPaid.toFixed(2));
+                            }
                         }
-                        else {
-                            reset();
-                            $("#exampleModalCenter").modal('show');
-                        }
+                    },
+                    error: function (error) {
+                        console.log('Error:', error);
                     }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
-                }
-            });
+                });
+            }
         }
         function bindMonths() {
             var monthDropdown = $('#ddlMonth');

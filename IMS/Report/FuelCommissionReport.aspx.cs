@@ -34,8 +34,8 @@ namespace IMS.Report
         [WebMethod]
         public static string GetFuelCommissionReport(string isMonthly, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            StoredProcedureType storedProcedureType = isMonthly == "False" ? StoredProcedureType.Daily : StoredProcedureType.Mothly;
-            List<FuelCommissionReportModel> lstFuelCommissionReport = report.GetFuelCommissionReport(storedProcedureType, siteCode, fromDate, toDate);
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.Mothly;
+            List<FuelCommissionReportModel> lstFuelCommissionReport = report.GetFuelCommissionReport(reportType, siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstFuelCommissionReport);
             HttpContext.Current.Response.ContentType = "application/json";

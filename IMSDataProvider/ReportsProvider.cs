@@ -2,16 +2,16 @@
 #region [ Namespaces ]
 
 using IMSCommon;
+using IMSCommon.Interfaces;
 using IMSEntityModel;
+using PayrollDataAccess;
 using System;
 using System.Collections.Generic;
-using System.Data.Objects;
-using System.Linq;
-using PayrollDataAccess;
 using System.Data;
-using IMSCommon.Interfaces;
+using System.Data.Objects;
 using System.Data.SqlClient;
-using System.Configuration;
+using System.Linq;
+using static System.Data.Entity.Infrastructure.Design.Executor;
 
 #endregion
 
@@ -19,6 +19,7 @@ namespace IMSDataProvider
 {
     public class ReportsProvider : BaseDataProvider, IReport
     {
+
 
         #region [Get Cash Bank Book Report]
         /// <summary>
@@ -477,24 +478,31 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CStoreReportModel> GetCStoreSaleReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CStoreReportModel> GetCStoreSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
 
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
+                    // This code will send CStore Monthly Report
+                    if (reportType == ReportTypeEnum.CStoreMonthlyReport)
+                        return ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode, fromDate, toDate);
 
+
+                    // This code will send CStore Daily Report
                     return db.TenderDetails.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                     .Select(cc => new CStoreReportModel()
                                     {
+                                        SaleDocDate = cc.SaleDocDate,
                                         CStoreDate = cc.SaleDocDate.ToString("yyyy-MMM-dd"),
                                         TotalCStoreSale = cc.CStoreSale.ToString(),
                                         GSTCollected = cc.GSTCollected.ToString(),
                                         PSTCollected = cc.PSTCollected.ToString()
                                     })
+                                    .OrderBy(cc => cc.SaleDocDate)
                                     .ToList();
                 }
             }
@@ -580,6 +588,8 @@ namespace IMSDataProvider
                                     (fromDate == null || cc.TransactionDocDate >= fromDate))
                                     .Select(cc => new CashPayoutModel()
                                     {
+
+                                        TransactionDocDate = cc.TransactionDocDate,
                                         StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
                                         PaymentBy = cc.PaymentBy,
                                         CashRecieved = cc.CashRecieved,
@@ -605,6 +615,7 @@ namespace IMSDataProvider
                                         CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
                                         CarWash = cc.CarWash ?? 0M
                                     })
+                                    .OrderBy(cc => cc.TransactionDocDate)
                                     .ToList();
                 }
             }
@@ -631,12 +642,15 @@ namespace IMSDataProvider
                     List<CashPayoutModel> lstEmpCashOut = db.sp_Report(1, siteCode, empId, fromDate, toDate)
                                 .Select(cc => new CashPayoutModel
                                 {
+                                    TransactionDocDate = cc.TransactionDocDate,
                                     StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
                                     PaymentBy = cc.PaymentBy,
                                     CashPaidToEmmployeeName = cc.EmpName,
                                     CashPaidToEmployee = cc.CashPaidToEmployee ?? 0M,
                                     SiteName = cc.SiteId
-                                }).ToList();
+                                })
+                                .OrderBy(cc => cc.TransactionDocDate)
+                                .ToList();
                     return lstEmpCashOut;
                 }
                 catch (Exception ex)
@@ -707,20 +721,21 @@ namespace IMSDataProvider
         /// <summary>
         /// Data Provider - Get Fuel Commission Report
         /// </summary>
-        /// <param name="procedureType"></param>
+        /// <param name="reportType"></param>
         /// <param name="siteCode"></param>
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<FuelCommissionReportModel> GetFuelCommissionReport(StoredProcedureType procedureType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<FuelCommissionReportModel> GetFuelCommissionReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
-                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+
+                if (reportType == ReportTypeEnum.Mothly)
                 {
-                    if (procedureType == StoredProcedureType.Mothly)
+                    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                     {
-                        return db.sp_FuelCommissionReport((int)procedureType, siteCode, fromDate, toDate)
+                        return db.sp_FuelCommissionReport((int)reportType, siteCode, fromDate, toDate)
                                                 .Select(cc => new FuelCommissionReportModel
                                                 {
                                                     MonthName = cc.MonthName,
@@ -733,7 +748,7 @@ namespace IMSDataProvider
                 }
 
                 var sqlparams = new SqlParameter[]{
-                          new SqlParameter {ParameterName="@spTypeId",Value=(int)procedureType},
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
                           new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
                           new SqlParameter {ParameterName="@FromDate",Value=fromDate},
                           new SqlParameter {ParameterName="@ToDate",Value=toDate}
@@ -747,6 +762,121 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<FuelCommissionReportModel>(); }
         }
         #endregion
+
+
+        #region [Execute Common Report Procedure]
+        /// <summary>
+        /// Execute Common Report Procedure
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        private List<T> ExecuteCommonReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "",
+                                                       DateTime? fromDate = null, DateTime? toDate = null) where T : class
+        {
+            var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=string.Empty},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+            var _proc = @"sp_Report @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate";
+            return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+        }
+        #endregion
+
+        #region [Get Fuel Report]
+        /// <summary>
+        /// Data Provider - Get Fuel Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<TenderDetailParkModel> GetFuelReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    // This code will send Fuel Mothly Report
+                    if (reportType == ReportTypeEnum.FuelMonthlyReport)
+                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, fromDate, toDate);
+
+                    // This code will send Fuel Daily Report
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
+                                                   .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                                   (fromDate == null || cc.SaleDocDate >= fromDate))
+                                                   .Select(cc => new TenderDetailParkModel()
+                                                   {
+                                                       StrSessionDate = cc.StrSessionDate,
+                                                       TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                                                       TotalVolume = cc.TotalFuelVolume ?? 0M,
+                                                       FuelCommission = cc.FuelCommission ?? 0M,
+                                                       GSTFuelCommision = cc.GstReceivedOnFuelCommission ?? 0M,
+                                                   })
+                                                   .ToList();
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
+        }
+        #endregion
+
+
+
+        #region [Get Car Wash Report]
+        /// <summary>
+        /// Data Provider - Get Car Wash Report
+        /// </summary>
+        /// <param name="toDate"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="month"></param>
+        /// <returns></returns>
+        public List<CarWashModel> GetCarWashReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+
+                // This code will send Fuel Mothly Report
+                if (reportType == ReportTypeEnum.CarWashMonthlyReport)
+                    return ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode, fromDate, toDate);
+
+                // This code will send Fuel Daily Report
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    var Month = Convert.ToDateTime(DateTime.Now).Month;
+                    List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
+                    var result = db.tbl_CarWash.Select(cc => new
+                    {
+                        SiteCode = cc.SiteCode,
+                        Date = cc.Date,
+                        Total = cc.Total,
+                        GSTCollected = cc.GSTCollected
+                    }).ToList();
+                    lstCarWashModel = result.AsEnumerable().Where(e => (e.SiteCode == siteCode || siteCode == "") &&
+                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
+                    ).Select(x => new CarWashModel()
+                    {
+                        TransactionDate = x.Date,
+                        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
+                        TotalCarWashSale = Convert.ToString(x.Total),
+                        GSTCollected = Convert.ToString(x.GSTCollected)
+                    }).OrderBy(cc => cc.TransactionDate).ToList();
+                    return lstCarWashModel;
+                }
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CarWashModel>(); }
+        }
+        #endregion
+
     }
 }
 

@@ -3,12 +3,9 @@ using IMSCommon.Interfaces;
 using IMSDataProvider;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web;
 using System.Web.Script.Serialization;
 using System.Web.Services;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace IMS.Report
 {
@@ -22,9 +19,10 @@ namespace IMS.Report
 
 
         [WebMethod]
-        public static string GetCStoreSaleReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetCStoreSaleReport(string isMonthly, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<CStoreReportModel> lstCStoreSale = report.GetCStoreSaleReport(siteCode, fromDate, toDate);
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.CStoreMonthlyReport;
+            List<CStoreReportModel> lstCStoreSale = report.GetCStoreSaleReport(reportType, siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCStoreSale);
             HttpContext.Current.Response.ContentType = "application/json";

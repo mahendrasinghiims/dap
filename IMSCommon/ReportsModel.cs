@@ -14,15 +14,26 @@ namespace IMSCommon
         public string CarWashDate { get; set; }
         public string TotalCarWashSale { get; set; }
         public string GSTCollected { get; set; }
+        public DateTime? TransactionDate { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal SumOfTotalCarWashSale { get; set; }
+        public decimal SumOfTotalGSTCollected { get; set; }
     }
 
 
     public class CStoreReportModel
     {
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
         public string CStoreDate { get; set; }
+        public DateTime SaleDocDate { get; set; }
         public string TotalCStoreSale { get; set; }
         public string GSTCollected { get; set; }
         public string PSTCollected { get; set; }
+        public decimal SumOfTotalCStoreSale { get; set; }
+        public decimal SumOfGSTCollected { get; set; }
+        public decimal SumOfPSTCollected { get; set; }
     }
 
 
@@ -44,10 +55,13 @@ namespace IMSCommon
 
     }
 
-    public enum StoredProcedureType
+    public enum ReportTypeEnum
     {
         Mothly = 1,
-        Daily = 2
+        Daily = 2,
+        CStoreMonthlyReport = 3,
+        FuelMonthlyReport = 4,
+        CarWashMonthlyReport = 5
     }
 
 
