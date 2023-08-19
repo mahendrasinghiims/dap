@@ -496,11 +496,13 @@ namespace IMSDataProvider
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
                                     .Select(cc => new CStoreReportModel()
                                     {
+                                        SaleDocDate = cc.SaleDocDate,
                                         CStoreDate = cc.SaleDocDate.ToString("yyyy-MMM-dd"),
                                         TotalCStoreSale = cc.CStoreSale.ToString(),
                                         GSTCollected = cc.GSTCollected.ToString(),
                                         PSTCollected = cc.PSTCollected.ToString()
                                     })
+                                    .OrderBy(cc => cc.SaleDocDate)
                                     .ToList();
                 }
             }
@@ -586,6 +588,8 @@ namespace IMSDataProvider
                                     (fromDate == null || cc.TransactionDocDate >= fromDate))
                                     .Select(cc => new CashPayoutModel()
                                     {
+
+                                        TransactionDocDate = cc.TransactionDocDate,
                                         StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
                                         PaymentBy = cc.PaymentBy,
                                         CashRecieved = cc.CashRecieved,
@@ -611,6 +615,7 @@ namespace IMSDataProvider
                                         CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
                                         CarWash = cc.CarWash ?? 0M
                                     })
+                                    .OrderBy(cc => cc.TransactionDocDate)
                                     .ToList();
                 }
             }
@@ -637,12 +642,15 @@ namespace IMSDataProvider
                     List<CashPayoutModel> lstEmpCashOut = db.sp_Report(1, siteCode, empId, fromDate, toDate)
                                 .Select(cc => new CashPayoutModel
                                 {
+                                    TransactionDocDate = cc.TransactionDocDate,
                                     StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
                                     PaymentBy = cc.PaymentBy,
                                     CashPaidToEmmployeeName = cc.EmpName,
                                     CashPaidToEmployee = cc.CashPaidToEmployee ?? 0M,
                                     SiteName = cc.SiteId
-                                }).ToList();
+                                })
+                                .OrderBy(cc => cc.TransactionDocDate)
+                                .ToList();
                     return lstEmpCashOut;
                 }
                 catch (Exception ex)
@@ -781,6 +789,15 @@ namespace IMSDataProvider
         }
         #endregion
 
+        #region [Get Fuel Report]
+        /// <summary>
+        /// Data Provider - Get Fuel Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
         public List<TenderDetailParkModel> GetFuelReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
@@ -809,6 +826,57 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
         }
+        #endregion
+
+
+
+        #region [Get Car Wash Report]
+        /// <summary>
+        /// Data Provider - Get Car Wash Report
+        /// </summary>
+        /// <param name="toDate"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="month"></param>
+        /// <returns></returns>
+        public List<CarWashModel> GetCarWashReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+
+                // This code will send Fuel Mothly Report
+                if (reportType == ReportTypeEnum.CarWashMonthlyReport)
+                    return ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode, fromDate, toDate);
+
+                // This code will send Fuel Daily Report
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    var Month = Convert.ToDateTime(DateTime.Now).Month;
+                    List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
+                    var result = db.tbl_CarWash.Select(cc => new
+                    {
+                        SiteCode = cc.SiteCode,
+                        Date = cc.Date,
+                        Total = cc.Total,
+                        GSTCollected = cc.GSTCollected
+                    }).ToList();
+                    lstCarWashModel = result.AsEnumerable().Where(e => (e.SiteCode == siteCode || siteCode == "") &&
+                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
+                    ).Select(x => new CarWashModel()
+                    {
+                        TransactionDate = x.Date,
+                        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
+                        TotalCarWashSale = Convert.ToString(x.Total),
+                        GSTCollected = Convert.ToString(x.GSTCollected)
+                    }).OrderBy(cc => cc.TransactionDate).ToList();
+                    return lstCarWashModel;
+                }
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CarWashModel>(); }
+        }
+        #endregion
+
     }
 }
 

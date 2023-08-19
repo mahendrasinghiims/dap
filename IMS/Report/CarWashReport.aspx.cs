@@ -20,13 +20,14 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetCarWashReport(string siteCode="", DateTime? fromDate = null,DateTime ? toDate = null)
+        public static string GetCarWashReport(string isMonthly, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<CarWashModel> lstCarwash = report.GetCarWashReport(siteCode,fromDate, toDate);
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.CarWashMonthlyReport;
+            List<CarWashModel> lstCarwash = report.GetCarWashReport(reportType, siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCarwash);
             HttpContext.Current.Response.ContentType = "application/json";
-          return jsonData;
+            return jsonData;
         }
     }
 }
