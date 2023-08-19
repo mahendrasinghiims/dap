@@ -6,10 +6,10 @@
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
-  <%-------------------  Toggle Reports-----------------%>
+    <%-------------------  Toggle Reports-----------------%>
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
-    
+
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -25,16 +25,19 @@
         });
     </script>
     <style type="text/css">
-         .toggle.ios, .toggle-on.ios, .toggle-off.ios {
+        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
             border-radius: 20px;
         }
-        .toggle.ios .toggle-handle {
+
+            .toggle.ios .toggle-handle {
                 border-radius: 20px;
             }
-        table>thead:first-child>tr:first-child>th{
+
+        table > thead:first-child > tr:first-child > th {
             border-top: 2px solid #000000 !important;
-            border-top:0px !important;
+            border-top: 0px !important;
         }
+
         .div1 {
             height: 450px;
             overflow: auto
@@ -154,7 +157,7 @@
                                             </tr>
                                         </tfoot>
                                     </table>
-                               <table id="tblCarWashDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                    <table id="tblCarWashDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th style="text-align: center" class="thead1">#</th>
@@ -178,7 +181,7 @@
                                             </tr>
                                         </tfoot>
                                     </table>
-                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -192,12 +195,14 @@
 
         const tblCarWashDailyReportBody = $('#tblCarWashDailyReport tbody');
         const tblCarWashDailyReport = $("#tblCarWashDailyReport");
+        var sessionSiteCode = '<%= Session["SId"] %>';
         var GlbReport = {
             TotalCarWashSale: 0,
             GSTCollected: 0,
-            MTotalCarWashSale: 0,
-            MGSTCollected: 0
+            SumOfTotalCarWashSale: 0,
+            SumOfTotalGSTCollected: 0
         };
+
         $(document).ready(function () {
             reset();
             showHideTables();
@@ -231,7 +236,7 @@
             var toDate = $("#to_Datepicker").val();
             var dataToSend = {
                 isMonthly: isChecked,
-                siteCode: siteId,
+                siteCode: sessionSiteCode,
                 fromDate: fromDate,
                 toDate: toDate
             };
@@ -251,18 +256,19 @@
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
                                     $.each(data, function (index, item) {
-                                        GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
-                                        GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
+                                        GlbReport.SumOfTotalCarWashSale = parseFloat(GlbReport.SumOfTotalCarWashSale) + parseFloat(item.SumOfTotalCarWashSale);
+                                        GlbReport.SumOfTotalGSTCollected = parseFloat(GlbReport.SumOfTotalGSTCollected) + parseFloat(item.SumOfTotalGSTCollected);
                                         var row = '<tr>' +
                                             '<td style="text-align:center">' + (index + 1) + '</td>' +
-                                            '<td style="text-align:center">' + item.CarWashDate + '</td>' +
-                                            '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
-                                            '<td style="text-align:right">' + item.GSTCollected + '</td>' +
+                                            '<td style="text-align:center">' + item.MonthName + '</td>' +
+                                            '<td style="text-align:right">' + item.SumOfTotalCarWashSale + '</td>' +
+                                            '<td style="text-align:right">' + item.SumOfTotalGSTCollected + '</td>' +
                                             '</tr>';
                                         tblCarWashMonthlyReportBody.append(row);
                                     });
-                                    $("#lbl_TotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
-                                    $("#lbl_GSTCollected").text(GlbReport.GSTCollected.toFixed(2));
+                                    $("#lbl_MTotalCarWashSale").text(GlbReport.SumOfTotalCarWashSale.toFixed(2));
+                                    $("#lbl_MGSTCollected").text(GlbReport.SumOfTotalGSTCollected.toFixed(2));
+
                                 }
 
                                 else {
@@ -404,7 +410,9 @@
             $("#lbl_GSTCollected").text("");
             GlbReport = {
                 TotalCarWashSale: 0,
-                GSTCollected: 0
+                GSTCollected: 0,
+                SumOfTotalCarWashSale: 0,
+                SumOfTotalGSTCollected: 0
             };
         }
 
