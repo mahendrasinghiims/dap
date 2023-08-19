@@ -53,7 +53,8 @@ namespace IMSCommon
     {
         Mothly = 1,
         Daily = 2,
-        CStoreMonthlyReport = 3
+        CStoreMonthlyReport = 3,
+        FuelMonthlyReport = 4
     }
 
 

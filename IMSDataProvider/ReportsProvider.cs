@@ -11,6 +11,7 @@ using System.Data;
 using System.Data.Objects;
 using System.Data.SqlClient;
 using System.Linq;
+using static System.Data.Entity.Infrastructure.Design.Executor;
 
 #endregion
 
@@ -18,6 +19,7 @@ namespace IMSDataProvider
 {
     public class ReportsProvider : BaseDataProvider, IReport
     {
+
 
         #region [Get Cash Bank Book Report]
         /// <summary>
@@ -483,23 +485,12 @@ namespace IMSDataProvider
 
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
+                    // This code will send CStore Monthly Report
                     if (reportType == ReportTypeEnum.CStoreMonthlyReport)
-                    {
+                        return ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode, fromDate, toDate);
 
-                        var sqlparams = new SqlParameter[]{
-                              new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
-                              new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
-                              new SqlParameter {ParameterName="@EmployeeId",Value=string.Empty},
-                              new SqlParameter {ParameterName="@FromDate",Value=fromDate},
-                              new SqlParameter {ParameterName="@ToDate",Value=toDate}
-                         };
-
-                        string _proc = @"sp_Report @spTypeId,@SiteCode,@EmployeeId, @FromDate,@ToDate";
-                        return ExecuteSQLQueryToList<CStoreReportModel>(_proc, sqlparams);
-                    }
 
                     // This code will send CStore Daily Report
-
                     return db.TenderDetails.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
                                     (fromDate == null || cc.SaleDocDate >= fromDate))
@@ -731,9 +722,10 @@ namespace IMSDataProvider
         {
             try
             {
-                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+
+                if (reportType == ReportTypeEnum.Mothly)
                 {
-                    if (reportType == ReportTypeEnum.Mothly)
+                    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                     {
                         return db.sp_FuelCommissionReport((int)reportType, siteCode, fromDate, toDate)
                                                 .Select(cc => new FuelCommissionReportModel
@@ -762,6 +754,61 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<FuelCommissionReportModel>(); }
         }
         #endregion
+
+
+        #region [Execute Common Report Procedure]
+        /// <summary>
+        /// Execute Common Report Procedure
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        private List<T> ExecuteCommonReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "",
+                                                       DateTime? fromDate = null, DateTime? toDate = null) where T : class
+        {
+            var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=string.Empty},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+            var _proc = @"sp_Report @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate";
+            return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+        }
+        #endregion
+
+        public List<TenderDetailParkModel> GetFuelReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    // This code will send Fuel Mothly Report
+                    if (reportType == ReportTypeEnum.FuelMonthlyReport)
+                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, fromDate, toDate);
+
+                    // This code will send Fuel Daily Report
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
+                                                   .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                                   (fromDate == null || cc.SaleDocDate >= fromDate))
+                                                   .Select(cc => new TenderDetailParkModel()
+                                                   {
+                                                       StrSessionDate = cc.StrSessionDate,
+                                                       TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                                                       TotalVolume = cc.TotalFuelVolume ?? 0M,
+                                                       FuelCommission = cc.FuelCommission ?? 0M,
+                                                       GSTFuelCommision = cc.GstReceivedOnFuelCommission ?? 0M,
+                                                   })
+                                                   .ToList();
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
+        }
     }
 }
 
