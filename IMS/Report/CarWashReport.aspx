@@ -89,7 +89,7 @@
                                 </div>
 
                                 <div class="col-sm-1">
-                                    <input id="chkToggle" checked onchange="toggle_Report(this)" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                    <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
 
                             </div>
@@ -130,7 +130,31 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblCarWashReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                    <table id="tblCarWashMonthlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Month</th>
+                                                <th style="text-align: center" class="thead1">Sum Of Total Car Wash Sale</th>
+                                                <th style="text-align: center" class="thead1">Sum Of Total GST Collected</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MTotalCarWashSale"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MGSTCollected"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                               <table id="tblCarWashDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th style="text-align: center" class="thead1">#</th>
@@ -154,30 +178,6 @@
                                             </tr>
                                         </tfoot>
                                     </table>
-                               <table id="tblCarWash_DayWiseReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th style="text-align: center" class="thead1">#</th>
-                                                <th style="text-align: center" class="thead1">Date</th>
-                                                <th style="text-align: center" class="thead1">Car Wash Sale</th>
-                                                <th style="text-align: center" class="thead1">GST Collected</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-
-                                                <td class="tableAmount">
-                                                    <label id="lbl_DayTotalCarWashSale"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_DayGSTCollected"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
                                     </div>
                             </div>
                         </div>
@@ -186,33 +186,23 @@
             </div>
         </section>
     </div>
-    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Info</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <p class="blockquote">No record found! Please check with other dates.</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
     <script type="text/javascript">
+        const tblCarWashMonthlyReportBody = $('#tblCarWashMonthlyReport tbody');
+        const tblCarWashMonthlyReport = $("#tblCarWashMonthlyReport");
 
+        const tblCarWashDailyReportBody = $('#tblCarWashDailyReport tbody');
+        const tblCarWashDailyReport = $("#tblCarWashDailyReport");
         var GlbReport = {
             TotalCarWashSale: 0,
-            GSTCollected: 0
+            GSTCollected: 0,
+            MTotalCarWashSale: 0,
+            MGSTCollected: 0
         };
         $(document).ready(function () {
-            $("#tblCarWash_DayWiseReport").hide();
+            reset();
+            showHideTables();
             bindMonths();
+            toggle_Report();
             getCurrentMonthDateRange();
             getSiteList();
             $('#ddlMonth').change(function () {
@@ -224,6 +214,7 @@
                 var lastDateString = formatDate(lastDate);
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
+                bindTable();
             });
         });
         function formatDate(date) {
@@ -233,104 +224,105 @@
             return `${year}-${month}-${day}`;
         }
         function bindTable() {
+            let isChecked = $("#chkToggle").is(':checked');
             reset();
             var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
             var dataToSend = {
+                isMonthly: isChecked,
                 siteCode: siteId,
                 fromDate: fromDate,
                 toDate: toDate
             };
-            $.ajax({
-                type: 'POST',
-                url: 'CarWashReport.aspx/GetCarWashReport',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    var tableBody = $('#tblCarWashReport tbody');
-                    tableBody.empty();
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            $.each(data, function (index, item) {
-                                GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
-                                GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
-                                var row = '<tr>' +
-                                    '<td style="text-align:center">' + (index + 1) + '</td>' +
-                                    '<td style="text-align:center">' + item.CarWashDate + '</td>' +
-                                    '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
-                                    '<td style="text-align:right">' + item.GSTCollected + '</td>' +
-                                    '</tr>';
-                                tableBody.append(row);
-                            });
-                            $("#lbl_TotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
-                            $("#lbl_GSTCollected").text(GlbReport.GSTCollected.toFixed(2));
-                        }
+            if (fromDate !== "" && toDate !== "") {
+                if (isChecked) {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'CarWashReport.aspx/GetCarWashReport',
+                        data: JSON.stringify(dataToSend),
+                        contentType: 'application/json; charset=utf-8',
+                        dataType: 'json',
+                        async: true,
+                        success: function (response) {
+                            tblCarWashMonthlyReportBody.empty();
+                            if (response != null && response.d != null) {
+                                var data = response.d;
+                                data = $.parseJSON(data);
+                                if (data.length > 0) {
+                                    $.each(data, function (index, item) {
+                                        GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
+                                        GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
+                                        var row = '<tr>' +
+                                            '<td style="text-align:center">' + (index + 1) + '</td>' +
+                                            '<td style="text-align:center">' + item.CarWashDate + '</td>' +
+                                            '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
+                                            '<td style="text-align:right">' + item.GSTCollected + '</td>' +
+                                            '</tr>';
+                                        tblCarWashMonthlyReportBody.append(row);
+                                    });
+                                    $("#lbl_TotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
+                                    $("#lbl_GSTCollected").text(GlbReport.GSTCollected.toFixed(2));
+                                }
 
-                        else {
-                            reset();
-                            $("#exampleModalCenter").modal('show');
+                                else {
+                                    reset();
+                                    var row = '<tr>' +
+                                        '<td colspan="4" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '</tr>';
+                                    tblCarWashMonthlyReportBody.append(row);
+                                }
+                            }
+                        },
+                        error: function (error) {
+                            console.log('Error:', error);
                         }
-                    }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
+                    });
                 }
-            });
-        }
-        function bindDayWiseReport() {
-            reset();
-            var siteId = $("#ddlSite").val() || "";
-            var fromDate = $("#fm_Datepicker").val();
-            var toDate = $("#to_Datepicker").val();
-            var dataToSend = {
-                siteCode: siteId,
-                fromDate: fromDate,
-                toDate: toDate
-            };
-            $.ajax({
-                type: 'POST',
-                url: 'CarWashReport.aspx/GetCarWashReport',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    var tableDayWiseBody = $('#tblCarWash_DayWiseReport tbody');
-                    tableDayWiseBody.empty();
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            $.each(data, function (index, item) {
-                                GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
-                                GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
-                                var row = '<tr>' +
-                                    '<td style="text-align:center">' + (index + 1) + '</td>' +
-                                    '<td style="text-align:center">' + item.CarWashDate + '</td>' +
-                                    '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
-                                    '<td style="text-align:right">' + item.GSTCollected + '</td>' +
-                                    '</tr>';
-                                tableDayWiseBody.append(row);
-                            });
-                            $("#lbl_DayTotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
-                            $("#lbl_DayGSTCollected").text(GlbReport.GSTCollected.toFixed(2));
-                        }
+                else {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'CarWashReport.aspx/GetCarWashReport',
+                        data: JSON.stringify(dataToSend),
+                        contentType: 'application/json; charset=utf-8',
+                        dataType: 'json',
+                        async: true,
+                        success: function (response) {
+                            tblCarWashDailyReportBody.empty();
+                            if (response != null && response.d != null) {
+                                var data = response.d;
+                                data = $.parseJSON(data);
+                                if (data.length > 0) {
+                                    $.each(data, function (index, item) {
+                                        GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
+                                        GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
+                                        var row = '<tr>' +
+                                            '<td style="text-align:center">' + (index + 1) + '</td>' +
+                                            '<td style="text-align:center">' + item.CarWashDate + '</td>' +
+                                            '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
+                                            '<td style="text-align:right">' + item.GSTCollected + '</td>' +
+                                            '</tr>';
+                                        tblCarWashDailyReportBody.append(row);
+                                    });
+                                    $("#lbl_TotalCarWashSale").text(GlbReport.TotalCarWashSale.toFixed(2));
+                                    $("#lbl_GSTCollected").text(GlbReport.GSTCollected.toFixed(2));
+                                }
 
-                        else {
-                            reset();
-                            $("#exampleModalCenter").modal('show');
+                                else {
+                                    reset();
+                                    var row = '<tr>' +
+                                        '<td colspan="4" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '</tr>';
+                                    tblCarWashDailyReportBody.append(row);
+                                }
+                            }
+                        },
+                        error: function (error) {
+                            console.log('Error:', error);
                         }
-                    }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
+                    });
                 }
-            });
+            }
         }
         function bindMonths() {
             var monthDropdown = $('#ddlMonth');
@@ -415,20 +407,25 @@
                 GSTCollected: 0
             };
         }
-        function toggle_Report(e) {
-            var isChecked = $("#chkToggle").is(':checked');
-            console.log('isChecked: ' + isChecked);
-            if (isChecked) {
+
+        function toggle_Report() {
+            tblCarWashDailyReportBody.empty();
+            tblCarWashMonthlyReportBody.empty();
+            reset();
+            showHideTables()
+            if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
                 bindTable();
-                $("#tblCarWash_DayWiseReport").hide();
-                $("#tblCarWashReport").show();
+            }
+        }
+
+        function showHideTables() {
+            let isChecked = $("#chkToggle").is(':checked');
+            if (isChecked) {
+                tblCarWashDailyReport.hide();
+                tblCarWashMonthlyReport.show();
             } else {
-                reset();
-                var tableBody = $('#tblCarWashReport tbody');
-                tableBody.empty();
-                bindDayWiseReport();
-                $("#tblCarWashReport").hide();
-                $("#tblCarWash_DayWiseReport").show();
+                tblCarWashMonthlyReport.hide();
+                tblCarWashDailyReport.show();
             }
         }
     </script>
