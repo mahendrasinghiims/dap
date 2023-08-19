@@ -30,10 +30,11 @@
                 border-radius: 20px;
             }
 
-        table>thead:first-child>tr:first-child>th{
+        table > thead:first-child > tr:first-child > th {
             border-top: 2px solid #000000 !important;
-            border-top:0px !important;
+            border-top: 0px !important;
         }
+
         .div1 {
             height: 450px;
             overflow: auto
@@ -129,19 +130,19 @@
                                 <table id="tbl_MonthlyFuelReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
                                     <thead>
                                         <tr>
-                                            <th  style="text-align:center" class="thead1">#</th>
-                                            <th  style="text-align:center" class="thead1">Month</th>
-                                            <th  style="text-align:center" class="thead1">Total Fuel Volume(litres)</th>
-                                            <th  style="text-align:center" class="thead1">Total Fuel Sale</th>
-                                            <th  style="text-align:center" class="thead1">Total Commission</th>
-                                            <th  style="text-align:center" class="thead1">GST Recieved On Fuel Commission</th>
+                                            <th style="text-align: center" class="thead1">#</th>
+                                            <th style="text-align: center" class="thead1">Month</th>
+                                            <th style="text-align: center" class="thead1">Total Fuel Volume(litres)</th>
+                                            <th style="text-align: center" class="thead1">Total Fuel Sale</th>
+                                            <th style="text-align: center" class="thead1">Total Commission</th>
+                                            <th style="text-align: center" class="thead1">GST Recieved On Fuel Commission</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="2"  style="text-align:center"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                            <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
                                             <td class="tableAmount">
                                                 <label id="lbl_MTotalVolume"></label>
                                             </td>
@@ -160,19 +161,19 @@
                                 <table id="tbl_DailyFuelReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
                                     <thead>
                                         <tr>
-                                            <th  style="text-align:center" class="thead1">#</th>
-                                            <th  style="text-align:center" class="thead1">Date</th>
-                                            <th  style="text-align:center" class="thead1"> Fuel Volume(litres)</th>
-                                            <th  style="text-align:center" class="thead1"> Fuel Sale</th>
-                                            <th  style="text-align:center" class="thead1"> Commission</th>
-                                            <th  style="text-align:center" class="thead1">GST Recieved On Fuel Commission</th>
+                                            <th style="text-align: center" class="thead1">#</th>
+                                            <th style="text-align: center" class="thead1">Date</th>
+                                            <th style="text-align: center" class="thead1">Fuel Volume(litres)</th>
+                                            <th style="text-align: center" class="thead1">Fuel Sale</th>
+                                            <th style="text-align: center" class="thead1">Commission</th>
+                                            <th style="text-align: center" class="thead1">GST Recieved On Fuel Commission</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="2"  style="text-align:center"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                            <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
                                             <td class="tableAmount">
                                                 <label id="lbl_TotalVolume"></label>
                                             </td>
@@ -195,7 +196,7 @@
             </div>
         </section>
     </div>
-    
+
     <script type="text/javascript">
         const tbl_MonthlyFuelReportBody = $('#tbl_MonthlyFuelReport tbody');
         const tbl_MonthlyFuelReport = $("#tbl_MonthlyFuelReport");
@@ -207,14 +208,16 @@
             TotalFuelSale: 0,
             FuelCommission: 0,
             GSTFuelCommision: 0,
-           /***** Monthly*******/
-            MTotalVolume: 0,
-            MTotalFuelSale: 0,
-            MFuelCommission: 0,
-            MGSTFuelCommision: 0
+            /***** Monthly*******/
+            SumOfTotalFuelSale: 0,
+            SumOfTotalFuelVolume: 0,
+            SumOfFuelCommission: 0,
+            SumOfGSTFuelCommision: 0
         };
         var sessionSiteCode = '<%= Session["SId"] %>';
         $(document).ready(function () {
+            reset();
+            showHideTables();
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
@@ -265,24 +268,24 @@
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
                                     $.each(data, function (index, item) {
-                                        GlbReport.MTotalVolume = parseFloat(GlbReport.MTotalVolume) + parseFloat(item.MTotalVolume);
-                                        GlbReport.MTotalFuelSale = parseFloat(GlbReport.MTotalFuelSale) + parseFloat(item.MTotalFuelSale);
-                                        GlbReport.MFuelCommission = parseFloat(GlbReport.MFuelCommission) + parseFloat(item.MFuelCommission);
-                                        GlbReport.MGSTFuelCommision = parseFloat(GlbReport.MGSTFuelCommision) + parseFloat(item.MGSTFuelCommision);
+                                        GlbReport.SumOfTotalFuelVolume = parseFloat(GlbReport.SumOfTotalFuelVolume) + parseFloat(item.SumOfTotalFuelVolume);
+                                        GlbReport.SumOfTotalFuelSale = parseFloat(GlbReport.SumOfTotalFuelSale) + parseFloat(item.SumOfTotalFuelSale);
+                                        GlbReport.SumOfFuelCommission = parseFloat(GlbReport.SumOfFuelCommission) + parseFloat(item.SumOfFuelCommission);
+                                        GlbReport.SumOfGSTFuelCommision = parseFloat(GlbReport.SumOfGSTFuelCommision) + parseFloat(item.SumOfGSTFuelCommision);
                                         var row = '<tr>' +
                                             '<td  style="text-align:center">' + (index + 1) + '</td>' +
-                                            '<td  style="text-align:center">' + item.StrSessionDate + '</td>' +
-                                            '<td  style="text-align:right">' + item.TotalVolume.toFixed(2) + '</td>' +
-                                            '<td style="text-align:right">' + item.TotalFuelSale.toFixed(2) + '</td>' +
-                                            '<td style="text-align:right">' + item.FuelCommission.toFixed(2) + '</td>' +
-                                            '<td style="text-align:right">' + item.GSTFuelCommision.toFixed(2) + '</td>' +
+                                            '<td  style="text-align:center">' + item.MonthName + '</td>' +
+                                            '<td  style="text-align:right">' + item.SumOfTotalFuelVolume.toFixed(2) + '</td>' +
+                                            '<td style="text-align:right">' + item.SumOfTotalFuelSale.toFixed(2) + '</td>' +
+                                            '<td style="text-align:right">' + item.SumOfFuelCommission.toFixed(2) + '</td>' +
+                                            '<td style="text-align:right">' + item.SumOfGSTFuelCommision.toFixed(2) + '</td>' +
                                             '</tr>';
                                         tbl_MonthlyFuelReportBody.append(row);
                                     });
-                                    $("#lbl_MTotalVolume").text(GlbReport.MTotalVolume.toFixed(2));
-                                    $("#lbl_MTotalFuelSale").text(GlbReport.MTotalFuelSale.toFixed(2));
-                                    $("#lbl_MFuelCommission").text(GlbReport.MFuelCommission.toFixed(2));
-                                    $("#lbl_MGSTFuelCommision").text(GlbReport.MGSTFuelCommision.toFixed(2));
+                                    $("#lbl_MTotalVolume").text(GlbReport.SumOfTotalFuelVolume.toFixed(2));
+                                    $("#lbl_MTotalFuelSale").text(GlbReport.SumOfTotalFuelSale.toFixed(2));
+                                    $("#lbl_MFuelCommission").text(GlbReport.SumOfFuelCommission.toFixed(2));
+                                    $("#lbl_MGSTFuelCommision").text(GlbReport.SumOfGSTFuelCommision.toFixed(2));
                                 }
                                 else {
                                     reset();
@@ -440,10 +443,10 @@
                 FuelCommission: 0,
                 GSTFuelCommision: 0,
                 /***** Monthly*******/
-                MTotalVolume: 0,
-                MTotalFuelSale: 0,
-                MFuelCommission: 0,
-                MGSTFuelCommision: 0
+                SumOfTotalFuelSale: 0,
+                SumOfTotalFuelVolume: 0,
+                SumOfFuelCommission: 0,
+                SumOfGSTFuelCommision: 0
             }
         }
 
