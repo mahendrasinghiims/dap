@@ -81,5 +81,7 @@ namespace IMSCommon
         public decimal CashReceivedRentOther { get; set; }
         public decimal CarWash { get; set; }
         public string SiteName { get; set; }
+        public string MonthName { get; set; }
+        public decimal SumOfCashPaidToEmployee { get; set; }
     }
 }
