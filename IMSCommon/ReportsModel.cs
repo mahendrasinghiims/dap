@@ -61,8 +61,20 @@ namespace IMSCommon
         Daily = 2,
         CStoreMonthlyReport = 3,
         FuelMonthlyReport = 4,
-        CarWashMonthlyReport = 5
+        CarWashMonthlyReport = 5,
+        EmployeePaymentMonthlyReport=6
     }
 
+    public class RentReportModel
+    {
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal SumTotalDailyRent { get; set; }
+        public decimal SumGrandTotalGSTPaid { get; set; }
 
+        public DateTime TransactionDate { get; set; }
+        public string StrTransactionDate { get; set; }
+        public decimal TotalDailyRent { get; set; }
+        public decimal GrandTotalGSTPaid { get; set; }
+    }
 }
