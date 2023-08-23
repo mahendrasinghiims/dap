@@ -326,8 +326,10 @@ namespace IMS.Audit
         }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0)
-            {
+            Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+
+            if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0 && ddlInvoices.SelectedIndex > 0)
+            {                
                 sql = "";
                 sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Invoice' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
                 DataReader = db.ExecuteReader(CommandType.Text, sql);
@@ -356,8 +358,8 @@ namespace IMS.Audit
                 if (ViewState["_InvoiceId"] != null)
                     decimal.TryParse(ViewState["_InvoiceId"].ToString(), out InvoiceId);
                 model.InvoiceId = InvoiceId;
-                model.CompanyId = Session["VId"].ToString(); 
-                model.SiteId = siteId;
+                model.CompanyId = Session["VId"].ToString();
+                model.SiteId = Session["SId"].ToString();
                 decimal drawerAmout, safeAmount, invoiceAmount, invoiceGSTAmount, totalInvoiceAmount = 0M;
                 decimal.TryParse(txtDrawerAmount.Text.Trim(), out drawerAmout);
                 decimal.TryParse(txtSafeAmount.Text.Trim(), out safeAmount);
@@ -367,7 +369,8 @@ namespace IMS.Audit
                 DateTime docDeliveryDate = DateTime.MinValue;
                 DateTime.TryParse(txtDlvDate.Text, out docDeliveryDate);
                 model.ReceiptNo = txtReceiptNo.Text.Trim();
-                model.InvoiceFileName = ddlInvoices.SelectedItem.Text;
+                if (!string.IsNullOrEmpty(ddlInvoices.SelectedValue))
+                    model.InvoiceFileName = ddlInvoices.SelectedItem.Text;
                 model.ReceiptDate = Convert.ToDateTime(txtReceiptDate.Text.Trim());
                 if (!string.IsNullOrWhiteSpace(txtReceiptDate.Text))
                     model.StrReceiptDate = txtReceiptDate.Text.Trim();
@@ -386,9 +389,15 @@ namespace IMS.Audit
                 else
                     model.IsCashPaid = false;
                 if (_RoleId == "1")
+                {
                     model.Status = 1;
-                //else if (_RoleId == "2")
-                //    model.Status = 0;
+                    model.IsApproved = true;
+                }
+                else if (_RoleId == "2")
+                {
+                    model.Status = 0;
+                    model.IsApproved = true;
+                }
                 decimal.TryParse(txtInvAmt.Text, out invoiceAmount);
                 decimal.TryParse(txtInvGSTAmt.Text, out invoiceGSTAmount);
                 decimal.TryParse(txtTotalInvAmount.Text, out totalInvoiceAmount);
@@ -396,6 +405,8 @@ namespace IMS.Audit
                 model.InvoiceTotalAmount = totalInvoiceAmount;
                 model.InvoiceGstAmount = invoiceGSTAmount;
                 model.InitiateBy = _EmployeeId;
+                model.EODFileID = ddlInvoices.SelectedValue;
+                model.CreatedBy = Convert.ToInt32(Session["SNo"].ToString());
                 if (Request.QueryString["VId"] != null)
                 {
                     model.SessionEntryDate = sessionDateByQueryString;
@@ -404,20 +415,35 @@ namespace IMS.Audit
                 {
                     model.SessionEntryDate = sessionEntryDate;
                 }
+                if (Request.QueryString["date"] != null) { model.SessionEntryDate = Convert.ToDateTime(Request.QueryString["date"]); }
+                //if (invoiceShortageDetailList.Count <= 0)
+                //{
                 foreach (var item in invoiceDetailList)
                 {
-                    invoiceDetailModel.Pk_ItemId = item.Pk_ItemId;
-                    invoiceDetailModel.Quantity = item.Quantity;
-                    invoiceDetailModel.Rate = item.Rate;
-                    invoiceDetailModel.Amount = item.Amount;
-                    invoiceDetailModel.GST = item.GST;
-                    invoiceDetailModel.IsShortage = item.IsShortage;
-                    invoiceDetailModel.TotalAmount = item.TotalAmount;
-                    model.InvoiceModelList.Add(item);
+                    decimal ItemID = item.Pk_ItemId;
+                    var titem = invoiceShortageDetailList.Where(c => c.Pk_ItemId == ItemID);
+                    if (titem == null || titem.Count() == 0)
+                    {
+                        invoiceDetailModel.Pk_ItemId = item.Pk_ItemId;
+                        invoiceDetailModel.Quantity = item.Quantity;
+                        invoiceDetailModel.Rate = item.Rate;
+                        invoiceDetailModel.Amount = item.Amount;
+                        invoiceDetailModel.GST = item.GST;
+                        invoiceDetailModel.IsShortage = item.IsShortage;
+                        invoiceDetailModel.TotalAmount = item.TotalAmount;
+                        invoiceDetailModel.ClaimNo = ""; //txtClaimDate.Text;
+                        invoiceDetailModel.OrderedQunatity = item.OrderedQunatity;
+                        model.InvoiceModelList.Add(item);
+                    }
                 }
+                //}
                 foreach (var shortageitem in invoiceShortageDetailList)
                 {
+                    invoiceDetailModel.Pk_ItemId = shortageitem.Pk_ItemId;
                     invoiceDetailModel.IsShortage = shortageitem.IsShortage;
+                    invoiceDetailModel.OrderedQunatity = shortageitem.OrderedQunatity;
+                    invoiceDetailModel.Quantity = shortageitem.Quantity;
+                    invoiceDetailModel.Rate = shortageitem.Rate;
                     invoiceDetailModel.RecievedQty = shortageitem.RecievedQty;
                     invoiceDetailModel.ClaimedAmount = shortageitem.ClaimedAmount;
                     invoiceDetailModel.ClaimedGST = shortageitem.ClaimedGST;
@@ -432,18 +458,15 @@ namespace IMS.Audit
                     model.App1 = arr[0].ToString();
                     model.App2 = arr[1].ToString();
                     model.App3 = arr[2].ToString();
-                    var msgCode = new InvoiceProvider().SaveUpdateInvoice(model);
-                    Response.Write("<script>alert('" + ScreenMessage.GetScreenMessage(msgCode) + "')</script>");
-                    ResetItems();
-                    invoiceDetailList = new List<InvoiceDetailModel>();
-                    invoiceShortageDetailList = new List<InvoiceDetailModel>();
-                    GVClaimedItems.DataSource = invoiceShortageDetailList;
-                    GVClaimedItems.DataBind();
-                    gvInventoryItems.DataSource = invoiceDetailList;
-                    gvInventoryItems.DataBind();
+                    var msgCode = new InvoiceProvider().SaveUpdateInvoice(model);                    
+                    //invoiceDetailList = new List<InvoiceDetailModel>();
+                    //invoiceShortageDetailList = new List<InvoiceDetailModel>();
+                    //GVClaimedItems.DataSource = invoiceShortageDetailList;
+                    //GVClaimedItems.DataBind();
+                    //gvInventoryItems.DataSource = invoiceDetailList;
+                    //gvInventoryItems.DataBind();
                     btnUpdate.Style["display"] = "none";
-                    //UpdateStatus();
-
+                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Successfully saved !');", true);
                 }
                 else
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please select checked by and verified by...!');", true);
@@ -535,7 +558,8 @@ namespace IMS.Audit
         protected void txtInvGSTAmt_TextChanged(object sender, EventArgs e)
         {
             if (txtInvAmt.Text.Trim() == "") txtInvAmt.Text = "0.00"; if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
-            txtTotalInvAmount.Text = (Convert.ToDouble(txtInvAmt.Text) + Convert.ToDouble(txtInvGSTAmt.Text)).ToString("0.00");
+            if (txtTotalInvAmount.Text.Trim() == "") txtTotalInvAmount.Text = "0.00";
+            txtInvAmt.Text = (Convert.ToDouble(txtTotalInvAmount.Text) - Convert.ToDouble(txtInvGSTAmt.Text)).ToString("0.00");
         }
         private void BindGridViewOfInvoices()
         {
@@ -884,7 +908,20 @@ namespace IMS.Audit
             txtInventoryIemQuantity.Text = txtInventoryItemRate.Text = txtInventoryItemAmount.Text = txtOrderedQuantity.Text =
                 txtInventoryItemGST.Text = txtInventoryTotalAmount.Text = txtInventoryUOM.Text = string.Empty;
         }
+        protected void txtTotalInvAmount_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
 
+                if (txtTotalInvAmount.Text.Trim() == "") txtTotalInvAmount.Text = "0.00"; if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
+                txtInvAmt.Text = (Convert.ToDouble(txtTotalInvAmount.Text) - Convert.ToDouble(txtInvGSTAmt.Text)).ToString("0.00");
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+        }
         private void InsertConversation(int Status, string FlowType, string ForwardedBy)
         {
             try

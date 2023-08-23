@@ -110,13 +110,13 @@
                                     <span class="input-group-addon">Invoice Amount</span>
                                     <asp:TextBox ID="txtInvAmt" runat="server" class="form-control"
                                         Style="text-align: right;" AutoPostBack="true"
-                                        OnTextChanged="txtInvAmt_TextChanged"></asp:TextBox>
+                                        OnTextChanged="txtInvAmt_TextChanged" Enabled="false"></asp:TextBox>
                                     <asp:FilteredTextBoxExtender ID="fteInvAmt" runat="server" TargetControlID="txtInvAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group">
-                                    <span class="input-group-addon">Invioce GST Amount</span>
+                                    <span class="input-group-addon">Invoice GST Amount</span>
                                     <asp:TextBox ID="txtInvGSTAmt" runat="server" class="form-control"
                                         Style="text-align: right;" AutoPostBack="true"
                                         OnTextChanged="txtInvGSTAmt_TextChanged"></asp:TextBox>
@@ -126,7 +126,8 @@
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon">Total Invoice Amount</span>
-                                    <asp:TextBox ID="txtTotalInvAmount" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
+                                    <asp:TextBox ID="txtTotalInvAmount" runat="server" AutoPostBack="true"
+                                        OnTextChanged="txtTotalInvAmount_TextChanged" class="form-control" Style="text-align: right;"></asp:TextBox>
                                     <asp:FilteredTextBoxExtender ID="fteToTInvAmt" runat="server" TargetControlID="txtTotalInvAmount" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                 </div>
                             </div>
@@ -447,7 +448,7 @@
                         Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                                 <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
                             </div>
-                        </div>                        
+                        </div>
                     </div>
                 </div>
             </div>
