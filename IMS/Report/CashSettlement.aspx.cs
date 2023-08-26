@@ -20,9 +20,10 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetCashSettlementReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetCashSettlementReport(string isMonthly, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<CashPayoutModel> lstCashPayout = report.GetCashSettlementReport(siteCode, fromDate, toDate);
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.CashSettlementMonthlyReport;
+            List<CashPayoutModel> lstCashPayout = report.GetCashSettlementReport(reportType,siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCashPayout);
             HttpContext.Current.Response.ContentType = "application/json";

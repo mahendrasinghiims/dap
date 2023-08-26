@@ -577,12 +577,18 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CashPayoutModel> GetCashSettlementReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CashPayoutModel> GetCashSettlementReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
+
+                    // This code will send Cash Settlement Mothly Report
+                    if (reportType == ReportTypeEnum.CashSettlementMonthlyReport)
+                        return ExecuteCommonReportProcedure<CashPayoutModel>(reportType, siteCode, "", fromDate, toDate);
+
+                    // This code will send Cash Settlement Daily Report
                     return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode || siteCode == "").AsEnumerable()
                                     .Where(cc => (toDate == null || cc.TransactionDocDate <= toDate) &&
                                     (fromDate == null || cc.TransactionDocDate >= fromDate))
@@ -666,19 +672,23 @@ namespace IMSDataProvider
         }
         #endregion
 
-        #region [Get Car Wash Report]
+        #region [Get Car Wash Detailed Report]
         /// <summary>
         /// Data Provider - Get Car Wash Report
         /// </summary>
         /// <param name="toDate"></param>
         /// <param name="fromDate"></param>
         /// <returns></returns>
-        public List<CarsWashModel> GetDetailedCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<CarsWashModel> GetDetailedCarWashReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
+                    // This code will send CarWash Detailed Mothly Report
+                    if (reportType == ReportTypeEnum.CarWashDetailedMonthlyReport)
+                        return ExecuteCommonReportProcedure<CarsWashModel>(reportType, siteCode, "", fromDate, toDate);
+
                     List<CarsWashModel> lstCarWash = db.sp_DetailedCarWashReport(siteCode, fromDate, toDate)
                                 .Select(cc => new CarsWashModel
                                 {
@@ -918,6 +928,77 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<RentReportModel>(); }
+        }
+        #endregion
+        #region [Get Electronic Settlement Report]
+        /// <summary>
+        /// Data Provider - Get Electronic Settlement Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<TenderDetailParkModel> GetElectronicSettlementReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    // This code will send Electronic Settlement Mothly Report
+                    if (reportType == ReportTypeEnum.ElectronicSettlementReport)
+                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+
+                    // This code will send Electronic Settlement Daily Report
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
+                                  .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                  (fromDate == null || cc.SaleDocDate >= fromDate))
+                                  .Select(cc => new TenderDetailParkModel()
+                                  {
+                                      StrSessionDate = cc.StrSessionDate,
+                                      TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                                      TotalVolume = cc.TotalFuelVolume ?? 0M,
+                                      FuelCommission = cc.FuelCommission ?? 0M,
+                                      GSTFuelCommision = cc.GstReceivedOnFuelCommission ?? 0M,
+
+                                      TotalNonCashTransaction = cc.TotalNonCashTransaction ?? 0M,
+                                      GiftCardSale = cc.GiftCardSale ?? 0M,
+                                      RentableSaleGMRent = cc.RentableSaleGMRent ?? 0M,
+                                      CigaretteSale = cc.CigaretteSale ?? 0M,
+                                      CarWashRent = cc.CarWashRent ?? 0M,
+                                      TotalGstPaidOnRentableSales = cc.TotalGstPaidOnRentableSales ?? 0M,
+                                      SkipRent = cc.SkipRent ?? 0M,
+                                      SkipRentGST = cc.SkipRentGST ?? 0M,
+                                      UberEatsRent = cc.UberEatsRent ?? 0M,
+                                      UberEatsGst = cc.UberEatsGst ?? 0M,
+                                      DoordashRent = cc.DoordashRent ?? 0M,
+                                      DoordashRentGst = cc.DoordashRentGst ?? 0M,
+                                      SkipUberDoordashAdjustments = cc.SkipUberDoordashAdjustments ?? 0M,
+                                      SkipCstoreSaleandGstRefund = cc.SkipCstoreSaleandGstRefund ?? 0M,
+                                      DoordashCstoreSaleandGstRefund = cc.DoordashCstoreSaleandGstRefund ?? 0M,
+                                      UberCstoreSaleandGstRefund = cc.UberCstoreSaleandGstRefund ?? 0M,
+                                      OtherCharges = cc.OtherCharges ?? 0M,
+                                      OtherCredits = cc.OtherCredits ?? 0M,
+                                      TotalSettlementfromPDI = cc.TotalSettlementfromPDI ?? 0M,
+                                      EFTNotification = cc.EFTNotification ?? 0M,
+                                      FuelSale = cc.FuelSale ?? 0M,
+                                      TotalPOS = cc.TotalPOS ?? 0M,
+                                      TotalFuelVolumeLiters = cc.TotalFuelVolumeLiters ?? 0M,
+                                      JournieFuelMerchReimbursement = cc.JournieFuelMerchReimbursement ?? 0M,
+                                      DifferencePOS = cc.DifferencePOS ?? 0M,
+                                      TotalDailyRent = cc.TotalDailyRent ?? 0M,
+                                      TotalDailyCharges = cc.TotalDailyCharges ?? 0M,
+                                      TotalDailyCredits = cc.TotalDailyCredits ?? 0M,
+                                      Settlements = cc.Settlements ?? 0M,
+                                      DifferenceSettlements = cc.DifferenceSettlements ?? 0M,
+                                      DifferenceEFTNotifications = cc.DifferenceEFTNotifications ?? 0M,
+                                      GrandTotalGSTPaid = cc.GrandTotalGSTPaid ?? 0M
+                                  })
+                                  .ToList();
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
         }
         #endregion
     }

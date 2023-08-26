@@ -4,7 +4,10 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-
+    <%-------------------  Toggle Reports-----------------%>
+    <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    <%-------------------  Toggle Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -20,10 +23,19 @@
         });
     </script>
     <style type="text/css">
-        table>thead:first-child>tr:first-child>th{
-            border-top: 2px solid #000000 !important;
-            border-top:0px !important;
+        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
+            border-radius: 20px;
         }
+
+            .toggle.ios .toggle-handle {
+                border-radius: 20px;
+            }
+
+        table > thead:first-child > tr:first-child > th {
+            border-top: 2px solid #000000 !important;
+            border-top: 0px !important;
+        }
+
         .div1 {
             height: 450px;
             overflow: auto
@@ -72,7 +84,14 @@
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title">Cash Settlement Report</h3>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <h3 class="box-title" style="padding: 4%;">Cash Settlement Report</h3>
+                                </div>
+                                <div class="col-sm-1">
+                                    <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
+                            </div>
                         </div>
                         <div class="box-body">
                             <div class="col-md-12">
@@ -111,7 +130,113 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblCashSettlementReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                    <table id="tblCashSettlementMonthlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th class="thead1">#</th>
+                                                <th class="thead1">Month</th>
+                                                <th class="thead1">Payment By</th>
+                                                <th class="thead1">Sum Of Cash Recieved</th>
+                                                <th class="thead1">Sum Of Available Cash To Deposit In Bank</th>
+                                                <th class="thead1">Sum Of Actual Bank Deposit</th>
+                                                <th class="thead1">Sum Of Cash Payout From Till</th>
+                                                <th class="thead1">Sum Of Cash Payout From Drawer</th>
+                                                <th class="thead1">Sum Of Cash Lotto Payout From Till</th>
+                                                <th class="thead1">Sum Of Total Payout</th>
+                                                <th class="thead1">Sum Of Cash Paid To Store Purchase</th>
+                                                <th class="thead1">Sum Of Cash Paid To Employee</th>
+                                                <th class="thead1">Sum Of Cash Paid To Management</th>
+                                                <th class="thead1">Sum Of Cash Short Added Change</th>
+                                                <th class="thead1">Sum Of Total Cash Internal Paid</th>
+                                                <th class="thead1">Sum Of Cash Paid To Employee Name</th>
+                                                <th class="thead1">Sum Of Cash Paid To Management Name</th>
+                                                <th class="thead1">Sum Of Gift Certificate($)</th>
+                                                <th class="thead1">Sum Of Grand Total Cash Paid</th>
+                                                <th class="thead1">Sum Of Safe Drop</th>
+                                                <th class="thead1">Sum Of Cash In Hand</th>
+                                                <th class="thead1">Sum Of Difference</th>
+                                                <th class="thead1">Sum Of Cash On Hand</th>
+                                                <th class="thead1">Sum Of Other</th>
+                                                <th class="thead1">Sum Of Car Wash</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashRecieved"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MAvailableCashToDepositInBank"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MActualBankDeposit"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPayOutFromTill"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPayoutFromDrawer"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashLottoPayOutFromTill"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MTotalPayout"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPaidToStorePurchase"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPaidToEmployee"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPaidToManagement"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashShortAddedChange"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MTotalInternalCashPaid"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPaidToEmmployeeName"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashPaidToManagementName"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MGiftCertificateUSDollar"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MGrandTotalCashPaid"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MToSafeDrop"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashInHand"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MDifference"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashOnHand"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCashReceivedRentOther"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MCarWash"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+
+                                    <table id="tblCashSettlementDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th class="thead1">#</th>
@@ -226,26 +351,14 @@
             </div>
         </section>
     </div>
-    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Info</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <p class="blockquote">No record found! Please check with other dates.</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
+
     <script type="text/javascript">
 
+        const tblCashSettlementMonthlyReportBody = $('#tblCashSettlementMonthlyReport tbody');
+        const tblCashSettlementMonthlyReport = $("#tblCashSettlementMonthlyReport");
+
+        const tblCashSettlementDailyReportBody = $('#tblCashSettlementDailyReport tbody');
+        const tblCashSettlementDailyReport = $("#tblCashSettlementDailyReport");
         var sessionSiteCode = '<%= Session["SId"] %>';
         var GlbReport = {
             CashRecieved: 0,
@@ -267,12 +380,37 @@
             Difference: 0,
             CashOnHand: 0,
             CashReceivedRentOther: 0,
-            CarWash: 0
+            CarWash: 0,
+
+
+            SumOfCashRecieved: 0,
+            SumOfAvailableCashToDepositInBank: 0,
+            SumOfActualBankDeposit: 0,
+            SumOfCashPayOutFromTill: 0,
+            SumOfCashPayoutFromDrawer: 0,
+            SumOfCashLottoPayOutFromTill: 0,
+            SumOfTotalPayout: 0,
+            SumOfCashPaidToStorePurchase: 0,
+            SumOfCashPaidToEmployee: 0,
+            SumOfCashPaidToManagement: 0,
+            SumOfCashShortAddedChange: 0,
+            SumOfTotalInternalCashPaid: 0,
+            SumOfGiftCertificateUSDollar: 0,
+            SumOfGrandTotalCashPaid: 0,
+            SumOfToSafeDrop: 0,
+            SumOfCashInHand: 0,
+            SumOfDifference: 0,
+            SumOfCashOnHand: 0,
+            SumOfCashReceivedRentOther: 0,
+            SumOfCarWash: 0,
         };
         $(document).ready(function () {
+            reset();
+            showHideTables();
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
+            toggle_Report();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = (new Date()).getFullYear();
@@ -282,6 +420,7 @@
                 var lastDateString = formatDate(lastDate);
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
+                bindTable();
             });
 
         });
@@ -292,110 +431,219 @@
             return `${year}-${month}-${day}`;
         }
         function bindTable() {
+
+            let isChecked = $("#chkToggle").is(':checked');
             reset();
             var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
             var dataToSend = {
+                isMonthly: isChecked,
                 siteCode: siteId,
                 fromDate: fromDate,
                 toDate: toDate
             };
-            $.ajax({
-                type: 'POST',
-                url: 'CashSettlement.aspx/GetCashSettlementReport',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    var tableBody = $('#tblCashSettlementReport tbody');
-                    tableBody.empty();
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            $.each(data, function (index, item) {
-                                GlbReport.CashRecieved = parseFloat(GlbReport.CashRecieved) + parseFloat(item.CashRecieved);
-                                GlbReport.AvailableCashToDepositInBank = parseFloat(GlbReport.AvailableCashToDepositInBank) + parseFloat(item.AvailableCashToDepositInBank);
-                                GlbReport.ActualBankDeposit = parseFloat(GlbReport.ActualBankDeposit) + parseFloat(item.ActualBankDeposit);
-                                GlbReport.CashPayOutFromTill = parseFloat(GlbReport.CashPayOutFromTill) + parseFloat(item.CashPayOutFromTill);
-                                GlbReport.CashPayoutFromDrawer = parseFloat(GlbReport.CashPayoutFromDrawer) + parseFloat(item.CashPayoutFromDrawer);
-                                GlbReport.CashLottoPayOutFromTill = parseFloat(GlbReport.CashLottoPayOutFromTill) + parseFloat(item.CashLottoPayOutFromTill);
-                                GlbReport.TotalPayout = parseFloat(GlbReport.TotalPayout) + parseFloat(item.TotalPayout);
-                                GlbReport.CashPaidToStorePurchase = parseFloat(GlbReport.CashPaidToStorePurchase) + parseFloat(item.CashPaidToStorePurchase);
-                                GlbReport.CashPaidToEmployee = parseFloat(GlbReport.CashPaidToEmployee) + parseFloat(item.CashPaidToEmployee);
-                                GlbReport.CashPaidToManagement = parseFloat(GlbReport.CashPaidToManagement) + parseFloat(item.CashPaidToManagement);
-                                GlbReport.CashShortAddedChange = parseFloat(GlbReport.CashShortAddedChange) + parseFloat(item.CashShortAddedChange);
-                                GlbReport.TotalInternalCashPaid = parseFloat(GlbReport.TotalInternalCashPaid) + parseFloat(item.TotalInternalCashPaid);
-                                GlbReport.GiftCertificateUSDollar = parseFloat(GlbReport.GiftCertificateUSDollar) + parseFloat(item.GiftCertificateUSDollar);
-                                GlbReport.GrandTotalCashPaid = parseFloat(GlbReport.GrandTotalCashPaid) + parseFloat(item.GrandTotalCashPaid);
-                                GlbReport.ToSafeDrop = parseFloat(GlbReport.ToSafeDrop) + parseFloat(item.ToSafeDrop);
-                                GlbReport.CashInHand = parseFloat(GlbReport.CashInHand) + parseFloat(item.CashInHand);
-                                GlbReport.Difference = parseFloat(GlbReport.Difference) + parseFloat(item.Difference);
-                                GlbReport.CashOnHand = parseFloat(GlbReport.CashOnHand) + parseFloat(item.CashOnHand);
-                                GlbReport.CashReceivedRentOther = parseFloat(GlbReport.CashReceivedRentOther) + parseFloat(item.CashReceivedRentOther);
-                                GlbReport.CarWash = parseFloat(GlbReport.CarWash) + parseFloat(item.CarWash);
-                                var row = '<tr>' +
-                                    '<td>' + (index + 1) + '</td>' +
-                                    '<td>' + item.StrTransactionDocDate + '</td>' +
-                                    '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
-                                    '<td class="tableAmount CashRecieved">' + parseFloat(item.CashRecieved).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.AvailableCashToDepositInBank).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.ActualBankDeposit).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.CashPayOutFromTill).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.CashPayoutFromDrawer).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.CashLottoPayOutFromTill).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalPayout">' + parseFloat(item.TotalPayout).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPaidToStorePurchase">' + parseFloat(item.CashPaidToStorePurchase).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.CashPaidToEmployee).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPaidToManagement">' + parseFloat(item.CashPaidToManagement).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashShortAddedChange">' + parseFloat(item.CashShortAddedChange).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount TotalInternalCashPaid">' + parseFloat(item.TotalInternalCashPaid).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +
-                                    '<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
-                                    '<td class="tableAmount GiftCertificateUSDollar">' + parseFloat(item.GiftCertificateUSDollar).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.GrandTotalCashPaid).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount ToSafeDrop">' + parseFloat(item.ToSafeDrop).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashInHand">' + parseFloat(item.CashInHand).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount Difference">' + parseFloat(item.Difference).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashOnHand">' + parseFloat(item.CashOnHand).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CashReceivedRentOther">' + parseFloat(item.CashReceivedRentOther).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount CarWash">' + parseFloat(item.CarWash).toFixed(2) + '</td>' +
-                                    '</tr>';
-                                tableBody.append(row);
-                            });
-                            $("#lbl_CashRecieved").text(GlbReport.CashRecieved.toFixed(2));
-                            $("#lbl_AvailableCashToDepositInBank").text(GlbReport.AvailableCashToDepositInBank.toFixed(2));
-                            $("#lbl_ActualBankDeposit").text(GlbReport.ActualBankDeposit.toFixed(2));
-                            $("#lbl_CashPayOutFromTill").text(GlbReport.CashPayOutFromTill.toFixed(2));
-                            $("#lbl_CashPayoutFromDrawer").text(GlbReport.CashPayoutFromDrawer.toFixed(2));
-                            $("#lbl_CashLottoPayOutFromTill").text(GlbReport.CashLottoPayOutFromTill.toFixed(2));
-                            $("#lbl_TotalPayout").text(GlbReport.TotalPayout.toFixed(2));
-                            $("#lbl_CashPaidToStorePurchase").text(GlbReport.CashPaidToStorePurchase.toFixed(2));
-                            $("#lbl_CashPaidToEmployee").text(GlbReport.CashPaidToEmployee.toFixed(2));
-                            $("#lbl_CashPaidToManagement").text(GlbReport.CashPaidToManagement.toFixed(2));
-                            $("#lbl_CashShortAddedChange").text(GlbReport.CashShortAddedChange.toFixed(2));
-                            $("#lbl_TotalInternalCashPaid").text(GlbReport.TotalInternalCashPaid.toFixed(2));
-                            $("#lbl_GiftCertificateUSDollar").text(GlbReport.GiftCertificateUSDollar.toFixed(2));
-                            $("#lbl_GrandTotalCashPaid").text(GlbReport.GrandTotalCashPaid.toFixed(2));
-                            $("#lbl_ToSafeDrop").text(GlbReport.ToSafeDrop.toFixed(2));
-                            $("#lbl_CashInHand").text(GlbReport.CashInHand.toFixed(2));
-                            $("#lbl_Difference").text(GlbReport.Difference.toFixed(2));
-                            $("#lbl_CashOnHand").text(GlbReport.CashOnHand.toFixed(2));
-                            $("#lbl_CashReceivedRentOther").text(GlbReport.CashReceivedRentOther.toFixed(2));
-                            $("#lbl_CarWash").text(GlbReport.CarWash.toFixed(2));
+            if (fromDate !== "" && toDate !== "") {
+                if (isChecked) {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'CashSettlement.aspx/GetCashSettlementReport',
+                        data: JSON.stringify(dataToSend),
+                        contentType: 'application/json; charset=utf-8',
+                        dataType: 'json',
+                        async: true,
+                        success: function (response) {
+                            tblCashSettlementMonthlyReportBody.empty();
+                            if (response != null && response.d != null) {
+                                var data = response.d;
+                                data = $.parseJSON(data);
+                                if (data.length > 0) {
+                                    $.each(data, function (index, item) {
+                                        GlbReport.SumOfCashRecieved = parseFloat(GlbReport.SumOfCashRecieved) + parseFloat(item.SumOfCashRecieved);
+                                        GlbReport.SumOfAvailableCashToDepositInBank = parseFloat(GlbReport.SumOfAvailableCashToDepositInBank) + parseFloat(item.SumOfAvailableCashToDepositInBank);
+                                        GlbReport.SumOfActualBankDeposit = parseFloat(GlbReport.SumOfActualBankDeposit) + parseFloat(item.SumOfActualBankDeposit);
+                                        GlbReport.SumOfCashPayOutFromTill = parseFloat(GlbReport.SumOfCashPayOutFromTill) + parseFloat(item.SumOfCashPayOutFromTill);
+                                        GlbReport.SumOfCashPayoutFromDrawer = parseFloat(GlbReport.SumOfCashPayoutFromDrawer) + parseFloat(item.SumOfCashPayoutFromDrawer);
+                                        GlbReport.SumOfCashLottoPayOutFromTill = parseFloat(GlbReport.SumOfCashLottoPayOutFromTill) + parseFloat(item.SumOfCashLottoPayOutFromTill);
+                                        GlbReport.SumOfTotalPayout = parseFloat(GlbReport.SumOfTotalPayout) + parseFloat(item.SumOfTotalPayout);
+                                        GlbReport.SumOfCashPaidToStorePurchase = parseFloat(GlbReport.SumOfCashPaidToStorePurchase) + parseFloat(item.SumOfCashPaidToStorePurchase);
+                                        GlbReport.SumOfCashPaidToEmployee = parseFloat(GlbReport.SumOfCashPaidToEmployee) + parseFloat(item.SumOfCashPaidToEmployee);
+                                        GlbReport.SumOfCashPaidToManagement = parseFloat(GlbReport.SumOfCashPaidToManagement) + parseFloat(item.SumOfCashPaidToManagement);
+                                        GlbReport.SumOfCashShortAddedChange = parseFloat(GlbReport.SumOfCashShortAddedChange) + parseFloat(item.SumOfCashShortAddedChange);
+                                        GlbReport.SumOfTotalInternalCashPaid = parseFloat(GlbReport.SumOfTotalInternalCashPaid) + parseFloat(item.SumOfTotalInternalCashPaid);
+                                        GlbReport.SumOfGiftCertificateUSDollar = parseFloat(GlbReport.SumOfGiftCertificateUSDollar) + parseFloat(item.SumOfGiftCertificateUSDollar);
+                                        GlbReport.SumOfGrandTotalCashPaid = parseFloat(GlbReport.SumOfGrandTotalCashPaid) + parseFloat(item.SumOfGrandTotalCashPaid);
+                                        GlbReport.SumOfToSafeDrop = parseFloat(GlbReport.SumOfToSafeDrop) + parseFloat(item.SumOfToSafeDrop);
+                                        GlbReport.SumOfCashInHand = parseFloat(GlbReport.SumOfCashInHand) + parseFloat(item.SumOfCashInHand);
+                                        GlbReport.SumOfDifference = parseFloat(GlbReport.SumOfDifference) + parseFloat(item.SumOfDifference);
+                                        GlbReport.SumOfCashOnHand = parseFloat(GlbReport.SumOfCashOnHand) + parseFloat(item.SumOfCashOnHand);
+                                        GlbReport.SumOfCashReceivedRentOther = parseFloat(GlbReport.SumOfCashReceivedRentOther) + parseFloat(item.SumOfCashReceivedRentOther);
+                                        GlbReport.SumOfCarWash = parseFloat(GlbReport.SumOfCarWash) + parseFloat(item.SumOfCarWash);
+                                        debugger;
+                                        var row = '<tr>' +
+                                            '<td>' + (index + 1) + '</td>' +
+                                            '<td>' + item.MonthName + '</td>' +
+                                            '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
+                                            '<td class="tableAmount CashRecieved">' + parseFloat(item.SumOfCashRecieved).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.SumOfAvailableCashToDepositInBank).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.SumOfActualBankDeposit).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.SumOfCashPayOutFromTill).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.SumOfCashPayoutFromDrawer).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.SumOfCashLottoPayOutFromTill).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalPayout">' + parseFloat(item.SumOfTotalPayout).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToStorePurchase">' + parseFloat(item.SumOfCashPaidToStorePurchase).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfCashPaidToEmployee).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToManagement">' + parseFloat(item.SumOfCashPaidToManagement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashShortAddedChange">' + parseFloat(item.SumOfCashShortAddedChange).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalInternalCashPaid">' + parseFloat(item.SumOfTotalInternalCashPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +
+                                            '<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
+                                            '<td class="tableAmount GiftCertificateUSDollar">' + parseFloat(item.SumOfGiftCertificateUSDollar).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.GrandTotalCashPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount ToSafeDrop">' + parseFloat(item.SumOfToSafeDrop).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashInHand">' + parseFloat(item.SumOfCashInHand).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount Difference">' + parseFloat(item.SumOfDifference).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashOnHand">' + parseFloat(item.SumOfCashOnHand).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashReceivedRentOther">' + parseFloat(item.SumOfCashReceivedRentOther).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CarWash">' + parseFloat(item.SumOfCarWash).toFixed(2) + '</td>' +
+                                            '</tr>';
+                                        tblCashSettlementMonthlyReportBody.append(row);
+                                    });
+                                    $("#lbl_MCashRecieved").text(GlbReport.SumOfCashRecieved.toFixed(2));
+                                    $("#lbl_MAvailableCashToDepositInBank").text(GlbReport.SumOfAvailableCashToDepositInBank.toFixed(2));
+                                    $("#lbl_MActualBankDeposit").text(GlbReport.SumOfActualBankDeposit.toFixed(2));
+                                    $("#lbl_MCashPayOutFromTill").text(GlbReport.SumOfCashPayOutFromTill.toFixed(2));
+                                    $("#lbl_MCashPayoutFromDrawer").text(GlbReport.SumOfCashPayoutFromDrawer.toFixed(2));
+                                    $("#lbl_MCashLottoPayOutFromTill").text(GlbReport.SumOfCashLottoPayOutFromTill.toFixed(2));
+                                    $("#lbl_MTotalPayout").text(GlbReport.SumOfTotalPayout.toFixed(2));
+                                    $("#lbl_MCashPaidToStorePurchase").text(GlbReport.SumOfCashPaidToStorePurchase.toFixed(2));
+                                    $("#lbl_MCashPaidToEmployee").text(GlbReport.SumOfCashPaidToEmployee.toFixed(2));
+                                    $("#lbl_MCashPaidToManagement").text(GlbReport.SumOfCashPaidToManagement.toFixed(2));
+                                    $("#lbl_MCashShortAddedChange").text(GlbReport.SumOfCashShortAddedChange.toFixed(2));
+                                    $("#lbl_MTotalInternalCashPaid").text(GlbReport.SumOfTotalInternalCashPaid.toFixed(2));
+                                    $("#lbl_MGiftCertificateUSDollar").text(GlbReport.SumOfGiftCertificateUSDollar.toFixed(2));
+                                    $("#lbl_MGrandTotalCashPaid").text(GlbReport.SumOfGrandTotalCashPaid.toFixed(2));
+                                    $("#lbl_MToSafeDrop").text(GlbReport.SumOfToSafeDrop.toFixed(2));
+                                    $("#lbl_MCashInHand").text(GlbReport.SumOfCashInHand.toFixed(2));
+                                    $("#lbl_MDifference").text(GlbReport.SumOfDifference.toFixed(2));
+                                    $("#lbl_MCashOnHand").text(GlbReport.SumOfCashOnHand.toFixed(2));
+                                    $("#lbl_MCashReceivedRentOther").text(GlbReport.SumOfCashReceivedRentOther.toFixed(2));
+                                    $("#lbl_MCarWash").text(GlbReport.SumOfCarWash.toFixed(2));
+                                }
+                                else {
+                                    reset();
+                                    var row = '<tr>' +
+                                        '<td colspan="25" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '</tr>';
+                                    tblCashSettlementMonthlyReportBody.append(row);
+                                }
+                            }
+                        },
+                        error: function (error) {
+                            console.log('Error:', error);
                         }
-                        else {
-                            reset();
-                            $("#exampleModalCenter").modal('show');
-                        }
-                    }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
+                    });
                 }
-            });
+                else {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'CashSettlement.aspx/GetCashSettlementReport',
+                        data: JSON.stringify(dataToSend),
+                        contentType: 'application/json; charset=utf-8',
+                        dataType: 'json',
+                        async: true,
+                        success: function (response) {
+                            tblCashSettlementDailyReportBody.empty();
+                            if (response != null && response.d != null) {
+                                var data = response.d;
+                                data = $.parseJSON(data);
+                                if (data.length > 0) {
+                                    $.each(data, function (index, item) {
+                                        GlbReport.CashRecieved = parseFloat(GlbReport.CashRecieved) + parseFloat(item.CashRecieved);
+                                        GlbReport.AvailableCashToDepositInBank = parseFloat(GlbReport.AvailableCashToDepositInBank) + parseFloat(item.AvailableCashToDepositInBank);
+                                        GlbReport.ActualBankDeposit = parseFloat(GlbReport.ActualBankDeposit) + parseFloat(item.ActualBankDeposit);
+                                        GlbReport.CashPayOutFromTill = parseFloat(GlbReport.CashPayOutFromTill) + parseFloat(item.CashPayOutFromTill);
+                                        GlbReport.CashPayoutFromDrawer = parseFloat(GlbReport.CashPayoutFromDrawer) + parseFloat(item.CashPayoutFromDrawer);
+                                        GlbReport.CashLottoPayOutFromTill = parseFloat(GlbReport.CashLottoPayOutFromTill) + parseFloat(item.CashLottoPayOutFromTill);
+                                        GlbReport.TotalPayout = parseFloat(GlbReport.TotalPayout) + parseFloat(item.TotalPayout);
+                                        GlbReport.CashPaidToStorePurchase = parseFloat(GlbReport.CashPaidToStorePurchase) + parseFloat(item.CashPaidToStorePurchase);
+                                        GlbReport.CashPaidToEmployee = parseFloat(GlbReport.CashPaidToEmployee) + parseFloat(item.CashPaidToEmployee);
+                                        GlbReport.CashPaidToManagement = parseFloat(GlbReport.CashPaidToManagement) + parseFloat(item.CashPaidToManagement);
+                                        GlbReport.CashShortAddedChange = parseFloat(GlbReport.CashShortAddedChange) + parseFloat(item.CashShortAddedChange);
+                                        GlbReport.TotalInternalCashPaid = parseFloat(GlbReport.TotalInternalCashPaid) + parseFloat(item.TotalInternalCashPaid);
+                                        GlbReport.GiftCertificateUSDollar = parseFloat(GlbReport.GiftCertificateUSDollar) + parseFloat(item.GiftCertificateUSDollar);
+                                        GlbReport.GrandTotalCashPaid = parseFloat(GlbReport.GrandTotalCashPaid) + parseFloat(item.GrandTotalCashPaid);
+                                        GlbReport.ToSafeDrop = parseFloat(GlbReport.ToSafeDrop) + parseFloat(item.ToSafeDrop);
+                                        GlbReport.CashInHand = parseFloat(GlbReport.CashInHand) + parseFloat(item.CashInHand);
+                                        GlbReport.Difference = parseFloat(GlbReport.Difference) + parseFloat(item.Difference);
+                                        GlbReport.CashOnHand = parseFloat(GlbReport.CashOnHand) + parseFloat(item.CashOnHand);
+                                        GlbReport.CashReceivedRentOther = parseFloat(GlbReport.CashReceivedRentOther) + parseFloat(item.CashReceivedRentOther);
+                                        GlbReport.CarWash = parseFloat(GlbReport.CarWash) + parseFloat(item.CarWash);
+                                        var row = '<tr>' +
+                                            '<td>' + (index + 1) + '</td>' +
+                                            '<td>' + item.StrTransactionDocDate + '</td>' +
+                                            '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
+                                            '<td class="tableAmount CashRecieved">' + parseFloat(item.CashRecieved).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.AvailableCashToDepositInBank).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.ActualBankDeposit).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.CashPayOutFromTill).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.CashPayoutFromDrawer).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.CashLottoPayOutFromTill).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalPayout">' + parseFloat(item.TotalPayout).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToStorePurchase">' + parseFloat(item.CashPaidToStorePurchase).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.CashPaidToEmployee).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToManagement">' + parseFloat(item.CashPaidToManagement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashShortAddedChange">' + parseFloat(item.CashShortAddedChange).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalInternalCashPaid">' + parseFloat(item.TotalInternalCashPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +
+                                            '<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
+                                            '<td class="tableAmount GiftCertificateUSDollar">' + parseFloat(item.GiftCertificateUSDollar).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.GrandTotalCashPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount ToSafeDrop">' + parseFloat(item.ToSafeDrop).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashInHand">' + parseFloat(item.CashInHand).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount Difference">' + parseFloat(item.Difference).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashOnHand">' + parseFloat(item.CashOnHand).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashReceivedRentOther">' + parseFloat(item.CashReceivedRentOther).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CarWash">' + parseFloat(item.CarWash).toFixed(2) + '</td>' +
+                                            '</tr>';
+                                        tblCashSettlementDailyReportBody.append(row);
+                                    });
+                                    $("#lbl_CashRecieved").text(GlbReport.CashRecieved.toFixed(2));
+                                    $("#lbl_AvailableCashToDepositInBank").text(GlbReport.AvailableCashToDepositInBank.toFixed(2));
+                                    $("#lbl_ActualBankDeposit").text(GlbReport.ActualBankDeposit.toFixed(2));
+                                    $("#lbl_CashPayOutFromTill").text(GlbReport.CashPayOutFromTill.toFixed(2));
+                                    $("#lbl_CashPayoutFromDrawer").text(GlbReport.CashPayoutFromDrawer.toFixed(2));
+                                    $("#lbl_CashLottoPayOutFromTill").text(GlbReport.CashLottoPayOutFromTill.toFixed(2));
+                                    $("#lbl_TotalPayout").text(GlbReport.TotalPayout.toFixed(2));
+                                    $("#lbl_CashPaidToStorePurchase").text(GlbReport.CashPaidToStorePurchase.toFixed(2));
+                                    $("#lbl_CashPaidToEmployee").text(GlbReport.CashPaidToEmployee.toFixed(2));
+                                    $("#lbl_CashPaidToManagement").text(GlbReport.CashPaidToManagement.toFixed(2));
+                                    $("#lbl_CashShortAddedChange").text(GlbReport.CashShortAddedChange.toFixed(2));
+                                    $("#lbl_TotalInternalCashPaid").text(GlbReport.TotalInternalCashPaid.toFixed(2));
+                                    $("#lbl_GiftCertificateUSDollar").text(GlbReport.GiftCertificateUSDollar.toFixed(2));
+                                    $("#lbl_GrandTotalCashPaid").text(GlbReport.GrandTotalCashPaid.toFixed(2));
+                                    $("#lbl_ToSafeDrop").text(GlbReport.ToSafeDrop.toFixed(2));
+                                    $("#lbl_CashInHand").text(GlbReport.CashInHand.toFixed(2));
+                                    $("#lbl_Difference").text(GlbReport.Difference.toFixed(2));
+                                    $("#lbl_CashOnHand").text(GlbReport.CashOnHand.toFixed(2));
+                                    $("#lbl_CashReceivedRentOther").text(GlbReport.CashReceivedRentOther.toFixed(2));
+                                    $("#lbl_CarWash").text(GlbReport.CarWash.toFixed(2));
+                                }
+                                else {
+                                    reset();
+                                    var row = '<tr>' +
+                                        '<td colspan="25" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '</tr>';
+                                    tblCashSettlementDailyReportBody.append(row);
+                                }
+                            }
+                        },
+                        error: function (error) {
+                            console.log('Error:', error);
+                        }
+                    });
+                }
+            }
         }
         function bindMonths() {
             var monthDropdown = $('#ddlMonth');
@@ -433,6 +681,27 @@
             $("#lbl_CashOnHand").text("");
             $("#lbl_CashReceivedRentOther").text("");
             $("#lbl_CarWash").text("");
+
+            $("#lbl_MCashRecieved").text("");
+            $("#lbl_MAvailableCashToDepositInBank").text("");
+            $("#lbl_MActualBankDeposit").text("");
+            $("#lbl_MCashPayOutFromTill").text("");
+            $("#lbl_MCashPayoutFromDrawer").text("");
+            $("#lbl_MCashLottoPayOutFromTill").text("");
+            $("#lbl_MTotalPayout").text("");
+            $("#lbl_MCashPaidToStorePurchase").text("");
+            $("#lbl_MCashPaidToEmployee").text("");
+            $("#lbl_MCashPaidToManagement").text("");
+            $("#lbl_MCashShortAddedChange").text("");
+            $("#lbl_MTotalInternalCashPaid").text("");
+            $("#lbl_MGiftCertificateUSDollar").text("");
+            $("#lbl_MGrandTotalCashPaid").text("");
+            $("#lbl_MToSafeDrop").text("");
+            $("#lbl_MCashInHand").text("");
+            $("#lbl_MDifference").text("");
+            $("#lbl_MCashOnHand").text("");
+            $("#lbl_MCashReceivedRentOther").text("");
+            $("#lbl_MCarWash").text("");
             GlbReport = {
                 CashRecieved: 0,
                 AvailableCashToDepositInBank: 0,
@@ -453,7 +722,28 @@
                 Difference: 0,
                 CashOnHand: 0,
                 CashReceivedRentOther: 0,
-                CarWash: 0
+                CarWash: 0,
+
+                SumOfCashRecieved: 0,
+                SumOfAvailableCashToDepositInBank: 0,
+                SumOfActualBankDeposit: 0,
+                SumOfCashPayOutFromTill: 0,
+                SumOfCashPayoutFromDrawer: 0,
+                SumOfCashLottoPayOutFromTill: 0,
+                SumOfTotalPayout: 0,
+                SumOfCashPaidToStorePurchase: 0,
+                SumOfCashPaidToEmployee: 0,
+                SumOfCashPaidToManagement: 0,
+                SumOfCashShortAddedChange: 0,
+                SumOfTotalInternalCashPaid: 0,
+                SumOfGiftCertificateUSDollar: 0,
+                SumOfGrandTotalCashPaid: 0,
+                SumOfToSafeDrop: 0,
+                SumOfCashInHand: 0,
+                SumOfDifference: 0,
+                SumOfCashOnHand: 0,
+                SumOfCashReceivedRentOther: 0,
+                SumOfCarWash: 0
             };
         }
         function getSiteList() {
@@ -515,6 +805,27 @@
                     console.log('Error:', error);
                 }
             });
+        }
+
+        function toggle_Report() {
+            tblCashSettlementDailyReportBody.empty();
+            tblCashSettlementMonthlyReportBody.empty();
+            reset();
+            showHideTables()
+            if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
+                bindTable();
+            }
+        }
+
+        function showHideTables() {
+            let isChecked = $("#chkToggle").is(':checked');
+            if (isChecked) {
+                tblCashSettlementDailyReport.hide();
+                tblCashSettlementMonthlyReport.show();
+            } else {
+                tblCashSettlementMonthlyReport.hide();
+                tblCashSettlementDailyReport.show();
+            }
         }
     </script>
 </asp:Content>
