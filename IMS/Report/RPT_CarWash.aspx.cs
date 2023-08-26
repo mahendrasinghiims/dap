@@ -20,9 +20,10 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetDetailedCarWashReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetDetailedCarWashReport(string isMonthly, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<CarsWashModel> lstCarWashData = report.GetDetailedCarWashReport(siteCode, fromDate, toDate);
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.CarWashDetailedMonthlyReport;
+            List<CarsWashModel> lstCarWashData = report.GetDetailedCarWashReport(reportType,siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstCarWashData);
             HttpContext.Current.Response.ContentType = "application/json";

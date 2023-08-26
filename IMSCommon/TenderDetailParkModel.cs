@@ -112,16 +112,39 @@ namespace IMSCommon
         public decimal SumOfTotalFuelVolume { get; set; }
         public decimal SumOfFuelCommission { get; set; }
         public decimal SumOfGSTFuelCommision { get; set; }
-
-
-
-        public int MonthNumber { get; set; }
-        public string MonthName { get; set; }
-        public decimal SumOfTotalFuelSale { get; set; }
-        public decimal SumOfTotalFuelVolume { get; set; }
-        public decimal SumOfFuelCommission { get; set; }
-        public decimal SumOfGSTFuelCommision { get; set; }
-
+        public decimal SumOfGstReceivedOnFuelCommission { get; set; }
+        public decimal SumOfTotalNonCashTransaction { get; set; }
+        public decimal SumOfGiftCardSale { get; set; }
+        public decimal SumOfRentableSaleGMRent { get; set; }
+        public decimal SumOfCigaretteSale { get; set; }
+        public decimal SumOfCarWashRent { get; set; }
+        public decimal SumOfTotalGstPaidOnRentableSales { get; set; }
+        public decimal SumOfSkipRent { get; set; }
+        public decimal SumOfSkipRentGST { get; set; }
+        public decimal SumOfUberEatsRent { get; set; }
+        public decimal SumOfUberEatsGst { get; set; }
+        public decimal SumOfDoordashRent { get; set; }
+        public decimal SumOfDoordashRentGst { get; set; }
+        public decimal SumOfSkipUberDoordashAdjustments { get; set; }
+        public decimal SumOfSkipCstoreSaleandGstRefund { get; set; }
+        public decimal SumOfDoordashCstoreSaleandGstRefund { get; set; }
+        public decimal SumOfUberCstoreSaleandGstRefund { get; set; }
+        public decimal SumOfOtherCharges { get; set; }
+        public decimal SumOfOtherCredits { get; set; }
+        public decimal SumOfTotalSettlementfromPDI { get; set; }
+        public decimal SumOfEFTNotification { get; set; }
+        public decimal SumOfFuelSale { get; set; }
+        public decimal SumOfTotalPOS { get; set; }
+        public decimal SumOfTotalFuelVolumeLiters { get; set; }
+        public decimal SumOfJournieFuelMerchReimbursement { get; set; }
+        public decimal SumOfDifferencePOS { get; set; }
+        public decimal SumOfTotalDailyRent { get; set; }
+        public decimal SumOfTotalDailyCharges { get; set; }
+        public decimal SumOfTotalDailyCredits { get; set; }
+        public decimal SumOfSettlements { get; set; }
+        public decimal SumOfDifferenceSettlements { get; set; }
+        public decimal SumOfDifferenceEFTNotifications { get; set; }
+        public decimal SumOfGrandTotalGSTPaid { get; set; }
 
     }
 }

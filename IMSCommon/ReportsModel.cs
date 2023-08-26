@@ -62,7 +62,10 @@ namespace IMSCommon
         CStoreMonthlyReport = 3,
         FuelMonthlyReport = 4,
         CarWashMonthlyReport = 5,
-        EmployeePaymentMonthlyReport=6
+        EmployeePaymentMonthlyReport=6,
+        CashSettlementMonthlyReport=7,
+        ElectronicSettlementReport=8,
+        CarWashDetailedMonthlyReport=9
     }
 
     public class RentReportModel
