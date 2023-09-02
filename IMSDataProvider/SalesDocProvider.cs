@@ -341,6 +341,14 @@ namespace IMSDataProvider
                     Tbl_SalesDocVoucher tbl_SalesDocVoucher = new Tbl_SalesDocVoucher();
                     Tbl_SalesDocVoucherDetail tbl_SalesDocVoucherDetail = new Tbl_SalesDocVoucherDetail();
 
+                    Tbl_SalesDocVoucher tbl_SalesDocVoucherNew = new Tbl_SalesDocVoucher();
+                    int categoryId = (int)categoryTypeEnum;
+                    tbl_SalesDocVoucherNew = db.Tbl_SalesDocVoucher.Where(cc => cc.SiteId == salesDocVoucherModel.SiteId && cc.SaleDocDate == salesDocVoucherModel.SaleDocDate && cc.ItemCategoryID == categoryId).FirstOrDefault();
+                    if (tbl_SalesDocVoucherNew != null)
+                    {
+                        salesDocVoucherModel.SalesDocId = tbl_SalesDocVoucherNew.SalesDocID;
+                    }
+
                     if (salesDocVoucherModel.SalesDocId > 0)
                         tbl_SalesDocVoucher = db.Tbl_SalesDocVoucher.Where(cc => cc.SalesDocID == salesDocVoucherModel.SalesDocId).FirstOrDefault();
 

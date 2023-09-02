@@ -11709,6 +11709,58 @@ namespace IMSEntityModel
     
             return base.ExecuteFunction("usp_InsertSkipSale", siteCodeParameter, skipSalefromReconcillationParameter, skipSaleFromPortalParameter, skipSaleDiffParameter, skipSettlementParameter, diffSettlementParameter, transactionDateParameter, initiateByParameter);
         }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        /// <param name="spTypeId">No Metadata Documentation available.</param>
+        /// <param name="siteCode">No Metadata Documentation available.</param>
+        /// <param name="fromDate">No Metadata Documentation available.</param>
+        /// <param name="toDate">No Metadata Documentation available.</param>
+        public ObjectResult<sp_RentReport_Result> sp_RentReport(Nullable<global::System.Int32> spTypeId, global::System.String siteCode, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
+        {
+            ObjectParameter spTypeIdParameter;
+            if (spTypeId.HasValue)
+            {
+                spTypeIdParameter = new ObjectParameter("spTypeId", spTypeId);
+            }
+            else
+            {
+                spTypeIdParameter = new ObjectParameter("spTypeId", typeof(global::System.Int32));
+            }
+    
+            ObjectParameter siteCodeParameter;
+            if (siteCode != null)
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", siteCode);
+            }
+            else
+            {
+                siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
+            }
+    
+            ObjectParameter fromDateParameter;
+            if (fromDate.HasValue)
+            {
+                fromDateParameter = new ObjectParameter("FromDate", fromDate);
+            }
+            else
+            {
+                fromDateParameter = new ObjectParameter("FromDate", typeof(global::System.DateTime));
+            }
+    
+            ObjectParameter toDateParameter;
+            if (toDate.HasValue)
+            {
+                toDateParameter = new ObjectParameter("ToDate", toDate);
+            }
+            else
+            {
+                toDateParameter = new ObjectParameter("ToDate", typeof(global::System.DateTime));
+            }
+    
+            return base.ExecuteFunction<sp_RentReport_Result>("sp_RentReport", spTypeIdParameter, siteCodeParameter, fromDateParameter, toDateParameter);
+        }
 
         #endregion
 
@@ -89296,6 +89348,116 @@ namespace IMSEntityModel
         private Nullable<global::System.DateTime> _CreateDt;
         partial void OnCreateDtChanging(Nullable<global::System.DateTime> value);
         partial void OnCreateDtChanged();
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmComplexTypeAttribute(NamespaceName="RetailERPModel", Name="sp_RentReport_Result")]
+    [DataContractAttribute(IsReference=true)]
+    [Serializable()]
+    public partial class sp_RentReport_Result : ComplexObject
+    {
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> MonthNumber
+        {
+            get
+            {
+                return _MonthNumber;
+            }
+            set
+            {
+                OnMonthNumberChanging(value);
+                ReportPropertyChanging("MonthNumber");
+                _MonthNumber = StructuralObject.SetValidValue(value, "MonthNumber");
+                ReportPropertyChanged("MonthNumber");
+                OnMonthNumberChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _MonthNumber;
+        partial void OnMonthNumberChanging(Nullable<global::System.Int32> value);
+        partial void OnMonthNumberChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String MonthName
+        {
+            get
+            {
+                return _MonthName;
+            }
+            set
+            {
+                OnMonthNameChanging(value);
+                ReportPropertyChanging("MonthName");
+                _MonthName = StructuralObject.SetValidValue(value, true, "MonthName");
+                ReportPropertyChanged("MonthName");
+                OnMonthNameChanged();
+            }
+        }
+        private global::System.String _MonthName;
+        partial void OnMonthNameChanging(global::System.String value);
+        partial void OnMonthNameChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SumTotalDailyRent
+        {
+            get
+            {
+                return _SumTotalDailyRent;
+            }
+            set
+            {
+                OnSumTotalDailyRentChanging(value);
+                ReportPropertyChanging("SumTotalDailyRent");
+                _SumTotalDailyRent = StructuralObject.SetValidValue(value, "SumTotalDailyRent");
+                ReportPropertyChanged("SumTotalDailyRent");
+                OnSumTotalDailyRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SumTotalDailyRent;
+        partial void OnSumTotalDailyRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnSumTotalDailyRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> SumGrandTotalGSTPaid
+        {
+            get
+            {
+                return _SumGrandTotalGSTPaid;
+            }
+            set
+            {
+                OnSumGrandTotalGSTPaidChanging(value);
+                ReportPropertyChanging("SumGrandTotalGSTPaid");
+                _SumGrandTotalGSTPaid = StructuralObject.SetValidValue(value, "SumGrandTotalGSTPaid");
+                ReportPropertyChanged("SumGrandTotalGSTPaid");
+                OnSumGrandTotalGSTPaidChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _SumGrandTotalGSTPaid;
+        partial void OnSumGrandTotalGSTPaidChanging(Nullable<global::System.Decimal> value);
+        partial void OnSumGrandTotalGSTPaidChanged();
 
         #endregion
 

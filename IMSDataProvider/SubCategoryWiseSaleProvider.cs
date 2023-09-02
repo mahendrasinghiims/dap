@@ -249,6 +249,12 @@ namespace IMSDataProvider
                 {
                     DEOSaleDocVoucher tbl_physicalInventory = new DEOSaleDocVoucher();
                     SaleDocDetail tbl_PhysicalInventoryDetail = new SaleDocDetail();
+                    DEOSaleDocVoucher tbl_physicalInventoryNew = new DEOSaleDocVoucher();
+                    tbl_physicalInventoryNew = db.DEOSaleDocVouchers.Where(cc => cc.SiteId == physicalInventoryModel.SiteId && cc.SaleDocDate == physicalInventoryModel.SaleDocDate && cc.ItemCategoryID == itemCategoryId).FirstOrDefault();
+                    if (tbl_physicalInventoryNew != null)
+                    {
+                        physicalInventoryModel.SaleDocId = tbl_physicalInventoryNew.SaleDocID;
+                    }
                     tbl_physicalInventory.Status = physicalInventoryModel.Status;
                     if (physicalInventoryModel.SaleDocId > 0)
                         tbl_physicalInventory = db.DEOSaleDocVouchers.Where(cc => cc.SaleDocID == physicalInventoryModel.SaleDocId).FirstOrDefault();

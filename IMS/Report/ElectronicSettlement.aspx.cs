@@ -21,9 +21,10 @@ namespace IMS.Report
         }
 
         [WebMethod]
-        public static string GetElectronicSettlementReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetElectronicSettlementReport(string isMonthly, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<TenderDetailParkModel> lstFuel = report.GetFuelReport(siteCode, fromDate, toDate);
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.ElectronicSettlementReport;
+            List<TenderDetailParkModel> lstFuel = report.GetElectronicSettlementReport(reportType,siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstFuel);
             HttpContext.Current.Response.ContentType = "application/json";

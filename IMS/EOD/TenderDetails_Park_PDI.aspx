@@ -124,7 +124,7 @@
                                                     <span>Total POS</span>
                                                 </td>
                                                 <td style="text-align: right;">
-                                                    <asp:TextBox ID="txtTotalPos" class="form-control ttl1" Style="pointer-events: none" runat="server" ReadOnly="true" Text="0.000"></asp:TextBox>
+                                                    <asp:TextBox ID="txtTotalPos" class="form-control ttl1"  runat="server"  Text="0.000"></asp:TextBox>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -140,7 +140,7 @@
                                                     <span>Journie Fuel/Merch Reimbursement </span>
                                                 </td>
                                                 <td style="text-align: right;">
-                                                    <asp:TextBox ID="txtJournieFuel" class="form-control ttl1" runat="server" ReadOnly="true" Text="0.000"></asp:TextBox>
+                                                    <asp:TextBox ID="txtJournieFuel" class="form-control ttl1" runat="server" Text="0.000"></asp:TextBox>
                                                 </td>
                                             </tr>
                                         </table>

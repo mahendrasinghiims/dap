@@ -83,5 +83,27 @@ namespace IMSCommon
         public string SiteName { get; set; }
         public string MonthName { get; set; }
         public decimal SumOfCashPaidToEmployee { get; set; }
+
+
+        public int MonthNumber { get; set; }
+        public decimal? SumOfCashRecieved { get; set; }
+        public decimal? SumOfAvailableCashToDepositInBank { get; set; }
+        public decimal? SumOfActualBankDeposit { get; set; }
+        public decimal? SumOfCashPayOutFromTill { get; set; }
+        public decimal? SumOfCashPayoutFromDrawer { get; set; }
+        public decimal? SumOfCashLottoPayOutFromTill { get; set; }
+        public decimal? SumOfTotalPayout { get; set; }
+        public decimal? SumOfCashPaidToStorePurchase { get; set; }
+        public decimal? SumOfCashPaidToManagement { get; set; }
+        public decimal? SumOfCashShortAddedChange { get; set; }
+        public decimal? SumOfTotalInternalCashPaid { get; set; }
+        public decimal? SumOfGiftCertificateUSDollar { get; set; }
+        public decimal? SumOfGrandTotalCashPaid { get; set; }
+        public decimal? SumOfToSafeDrop { get; set; }
+        public decimal? SumOfCashInHand { get; set; }
+        public decimal? SumOfDifference { get; set; }
+        public decimal? SumOfCashOnHand { get; set; }
+        public decimal? SumOfCashReceivedRentOther { get; set; }
+        public decimal? SumOfCarWash { get; set; }
     }
 }

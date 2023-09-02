@@ -32,6 +32,14 @@ namespace IMSDataProvider
                     tbl_CStore consolidateFile = new tbl_CStore();
                     //Tbl_SalesDocVoucher salesDocVoucher = new Tbl_SalesDocVoucher();
                     tbl_ConsolidateFile tblConsolidateFile = new tbl_ConsolidateFile();
+
+                    tbl_CStore objtbl_CStore = new tbl_CStore();
+                    objtbl_CStore = db.tbl_CStore.Where(cc => cc.SiteId == objtbl_CStore.SiteId && cc.SaleDocDate == objtbl_CStore.SaleDocDate).FirstOrDefault();
+                    if (objtbl_CStore != null)
+                    {
+                        consolidateModel.CSStoreId = objtbl_CStore.CSStoreID;
+                    }
+
                     tblConsolidateFile = db.tbl_ConsolidateFile.Where(cc => cc.SaleDate == consolidateModel.SaleDate).FirstOrDefault();
                     if (tblConsolidateFile != null)
                     {

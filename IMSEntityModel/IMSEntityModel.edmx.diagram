@@ -225,6 +225,9 @@
         <AssociationConnector Association="RetailERPModel.FK_Tbl_SettlementVoucherDetail_Tbl_SettlementVoucher" />
         <AssociationConnector Association="RetailERPModel.FK_tbl_Tbl_SubSubAccountGroupType" />
         <AssociationConnector Association="RetailERPModel.FK_tbl_SubSubCategory_tbl_SubCategory" />
+        <EntityTypeShape EntityType="RetailERPModel.Tbl_ApprovalFlow" Width="1.5" PointX="5.375" PointY="32.75" />
+        <EntityTypeShape EntityType="RetailERPModel.tbl_CarWash" Width="1.5" PointX="27.375" PointY="40.75" />
+        <EntityTypeShape EntityType="RetailERPModel.tbl_CStorPark" Width="1.5" PointX="40.375" PointY="40.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
