@@ -20,8 +20,6 @@ namespace IMS.EOD
             UberEatsGst = 0M, DoordashRent = 0M, DoordashRentGst = 0M, SkipUber = 0M, FuelCommission = 0M, TotalGST = 0M, GSTFuelCommission = 0M, SkpiCstoreGSTRefund = 0M, TotalSettlement = 0M, OtherCharges = 0M,
             OtherCredits = 0M, EFTNotification = 0M, FuelSale = 0M, TotalPos = 0M, FuelVolumeLiters = 0M, JournieFuel = 0M, DiffPOS = 0M, TotalDailyRent = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M, Settlements = 0M, DiffSettlements = 0M, DiffEFTNotification = 0M, skpiCstoreGSTRefund = 0M, GstReceivedOnFuelCommission = 0M, SkipCstoreSaleandGstRefund = 0M, DoordashCstoresaleandGstRefund = 0M,
             UberCstoreSaleandGstRefund = 0M;
-
-
         SqlDatabase db; SqlConnection contran; SqlCommand cmd;
         static ArrayList arr = new ArrayList();
         String sql, field; DataSet ds; IDataReader DataReader = null;
@@ -192,10 +190,11 @@ namespace IMS.EOD
                 tenderDetailModel.SiteCode = Session["SId"].ToString();
                 tenderDetailModel.Remark = txtInit.Text;
                 tenderDetailModel.TotalSettlementfromPDI = Convert.ToDecimal(txtTotalSettlement.Text);
+                tenderDetailModel.DifferenceSettlements = DiffSettlements;
+                
                 msgCode = new TenderProvider().SaveUpdateParkTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Electronic Settlement saved successfully.');", true);
-
             }
             catch (Exception ex)
             {
@@ -210,12 +209,13 @@ namespace IMS.EOD
             TotalDailyCharges = Convert.ToDecimal(txtTotalFuelVolumePDI.Text) + Convert.ToDecimal(txtSkipUberDoordashAdjustments.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtOtherCharges.Text);
             TotalDailyCredits = Convert.ToDecimal(txtTotalPos.Text) + Convert.ToDecimal(txtJournieFuel.Text) + Convert.ToDecimal(txtGSTReceivedOnFuelcommission.Text) + Convert.ToDecimal(txtSkipCstoreSaleandGstRefund.Text) + +Convert.ToDecimal(txtDoordashCstoresaleandGstRefund.Text) + Convert.ToDecimal(txUberCstoreSaleandGstRefund.Text) + Convert.ToDecimal(txtOtherCharges.Text) + Convert.ToDecimal(txtTotalSettlement.Text);// + Convert.ToDecimal(txtGiftCardPDI.Text) + Convert.ToDecimal(txtFuelCommission.Text)   + Convert.ToDecimal(txtDoordashRent.Text) + Convert.ToDecimal(txtOtherCredits.Text);
 
-            txtDiffPOS.Text = (Convert.ToDecimal(txtTotalNonCash.Text) - TotalDailyRentExcedingGST).ToString();
+            txtDiffPOS.Text = (Convert.ToDecimal(txtTotalNonCash.Text) - (Convert.ToDecimal(txtTotalPos.Text)+ Convert.ToDecimal(txtJournieFuel.Text))).ToString();
             txtTotalDailyRent.Text = TotalDailyRentExcedingGST.ToString();
             txtTotalDailyCharges.Text = TotalDailyCharges.ToString();
             txtTotalDailyCredits.Text = TotalDailyCredits.ToString();
             txtSettlements.Text = (TotalDailyCharges - TotalDailyCredits).ToString();
             txtDiffEFTNotification.Text = (Convert.ToDecimal(txtSettlements.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
+            txtDiffSettlements.Text = (Convert.ToDecimal(txtTotalDailyRent.Text) - Convert.ToDecimal(txtTotalDailyCharges.Text)).ToString();
         }
         void GetTenderDetails()
         {
@@ -258,7 +258,8 @@ namespace IMS.EOD
             txtTotalSettlement.Text = model.TotalSettlementfromPDI.ToString();
             txtGSTReceivedOnFuelcommission.Text = model.GstReceivedOnFuelCommission.ToString();
             txtInit.Text = model.Remark;
-
+            txtTotalPos.Text = model.TotalPOS.ToString();
+            txtJournieFuel.Text = model.JournieFuelMerchReimbursement.ToString();
         }
         protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)
         {

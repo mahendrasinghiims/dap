@@ -60,6 +60,7 @@
     <Compile Include="AccountGroupTypeModel.cs" />
     <Compile Include="BankDropDetailModel.cs" />
     <Compile Include="BankDropModel.cs" />
+    <Compile Include="CarsWashModel.cs" />
     <Compile Include="CashBookReportModel.cs" />
     <Compile Include="CashPayoutDetailModel.cs" />
     <Compile Include="CashPayoutModel.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="EODMilkModel.cs" />
     <Compile Include="FrontOfficePhysicalInventoryDetailModel.cs" />
     <Compile Include="FrontOfficePhysicalInventoryModel.cs" />
+    <Compile Include="Interfaces\IReport.cs" />
     <Compile Include="InternalStockTransferDetailModel.cs" />
     <Compile Include="InternalStockTransferModel.cs" />
     <Compile Include="InvoiceDetailModel.cs" />
@@ -87,6 +89,7 @@
     <Compile Include="PhysicalInventoryModel.cs" />
     <Compile Include="PriceModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportsModel.cs" />
     <Compile Include="SalesDocVoucherDetailModel.cs" />
     <Compile Include="SalesDocVoucherModel.cs" />
     <Compile Include="SettlementAdviceModel.cs" />

@@ -183,7 +183,7 @@ namespace IMSDataProvider
                     tenderDetail.StrSessionDate = tenderDetailMdel.StrSessionDate;
                     tenderDetail.SaleDocDate = tenderDetailMdel.SaleDocDate;
                     tenderDetail.FuelSale = tenderDetailMdel.FuelSale;
-                    tenderDetail.TotalPOS = tenderDetailMdel.TotalPOS;
+                    tenderDetail.TotalPOS = tenderDetailMdel.TotalPos;
                     tenderDetail.TotalFuelVolumeLiters = tenderDetailMdel.FuelVolumeLiters;
                     tenderDetail.JournieFuelMerchReimbursement = tenderDetailMdel.JournieFuel;
                     tenderDetail.DifferencePOS = tenderDetailMdel.DifferencePOS;
@@ -192,7 +192,7 @@ namespace IMSDataProvider
                     tenderDetail.TotalDailyCredits = tenderDetailMdel.TotalDailyCredits;
                     tenderDetail.Settlements = tenderDetailMdel.Settlements;
                     tenderDetail.DifferenceSettlements = tenderDetailMdel.DifferenceSettlements;
-                    tenderDetail.DifferenceEFTNotifications = tenderDetailMdel.DifferenceEFTNotifications;
+                    tenderDetail.DifferenceEFTNotifications = tenderDetailMdel.DiffEFTNotification;
 
                     tenderDetail.TotalFuelVolume = tenderDetailMdel.TotalFuelVolumePDI;
                     tenderDetail.TotalFuelSale = tenderDetailMdel.TotalFuelSalePDI;
@@ -221,6 +221,7 @@ namespace IMSDataProvider
                     tenderDetail.GrandTotalGSTPaid = tenderDetailMdel.GrandTotalGSTPaid;
                     tenderDetail.Remark = tenderDetailMdel.Remark;
                     tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGstpaidonRentable;
+                    tenderDetail.DifferencePOS = tenderDetailMdel.DiffPOS;
                     if (tenderDetailMdel.ParkTenderID == 0)
                     {
                         db.TenderDetailsParks.AddObject(tenderDetail);

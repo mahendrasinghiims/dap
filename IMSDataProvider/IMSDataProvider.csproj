@@ -64,6 +64,7 @@
     <Compile Include="AccountGroupProvider.cs" />
     <Compile Include="AuditProvider.cs" />
     <Compile Include="BankDropProvider.cs" />
+    <Compile Include="BaseDataProvider.cs" />
     <Compile Include="CarWashProvider.cs" />
     <Compile Include="CashPayOutProvider.cs" />
     <Compile Include="CommonProvider.cs" />
