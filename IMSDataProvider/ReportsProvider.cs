@@ -11,6 +11,7 @@ using System.Data;
 using System.Data.Objects;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
 using static System.Data.Entity.Infrastructure.Design.Executor;
 
 #endregion
@@ -487,7 +488,7 @@ namespace IMSDataProvider
                 {
                     // This code will send CStore Monthly Report
                     if (reportType == ReportTypeEnum.CStoreMonthlyReport)
-                        return ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode,"", fromDate, toDate);
+                        return ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode, "", fromDate, toDate);
 
 
                     // This code will send CStore Daily Report
@@ -818,7 +819,7 @@ namespace IMSDataProvider
                 {
                     // This code will send Fuel Mothly Report
                     if (reportType == ReportTypeEnum.FuelMonthlyReport)
-                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode,"", fromDate, toDate);
+                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send Fuel Daily Report
                     return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
@@ -855,7 +856,7 @@ namespace IMSDataProvider
 
                 // This code will send Fuel Mothly Report
                 if (reportType == ReportTypeEnum.CarWashMonthlyReport)
-                    return ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode,"", fromDate, toDate);
+                    return ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode, "", fromDate, toDate);
 
                 // This code will send Fuel Daily Report
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
@@ -999,6 +1000,41 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
+        }
+        #endregion
+
+
+
+        #region [Get GST Report]
+        /// <summary>
+        /// Data Provider - Get GST Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<GSTReportModel> GetGSTReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<GSTReportModel>();
+
+                // This code will get GST Mothly Report
+                if (reportType == ReportTypeEnum.GSTMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<GSTReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    result.ForEach(cc => cc.TotalGSTBalance = cc.TotalGSTReceived - cc.TotalGSTPaid);
+                    return result;
+                }
+
+                // This code will get GST Daily Report
+                result = ExecuteCommonReportProcedure<GSTReportModel>(ReportTypeEnum.GSTDailyReport, siteCode, "", fromDate, toDate);
+                result.ForEach(cc => cc.TotalGSTBalance = cc.TotalGSTReceived - cc.TotalGSTPaid);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<GSTReportModel>(); }
         }
         #endregion
     }
