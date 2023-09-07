@@ -142,11 +142,12 @@
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Month</th>
+                                                <th class="thead1">Site Name</th>
                                                 <th class="thead1">Sum Of Sales Exculding GST</th>
                                                 <th class="thead1">Sum Of Car Wash Sale</th>
                                                 <th class="thead1">Sum Of Fuel Commission</th>
                                                 <th class="thead1">Sum Of GST Received On Sale</th>
-                                                <th class="thead1">Sum Of GST Received On F.C.</th>
+                                                <th class="thead1">Sum Of GST Received On Fuel Commission</th>
                                                 <th class="thead1">Sum Of GST Paid On Invoice</th>
                                                 <th class="thead1">Sum Of GST Paid On Rent</th>
                                                 <th class="thead1">Sum Of GST Paid</th>
@@ -159,7 +160,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount">
                                                     <label id="lbl_SumOfTotalSaleExcludeGST"></label>
@@ -202,11 +203,12 @@
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Date</th>
+                                                <th class="thead1">Site Name</th>
                                                 <th class="thead1">Total Sales Exculding GST</th>
                                                 <th class="thead1">Total Car Wash Sale</th>
                                                 <th class="thead1">Total Fuel Commission</th>
                                                 <th class="thead1">Total GST Received On Sale</th>
-                                                <th class="thead1">Total GST Received On F.C.</th>
+                                                <th class="thead1">Total GST Received On Fuel Commission</th>
                                                 <th class="thead1">Total GST Paid On Invoice</th>
                                                 <th class="thead1">Total GST Paid On Rent</th>
                                                 <th class="thead1">Total GST Paid</th>
@@ -218,7 +220,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount">
                                                     <label id="lbl_TotalSaleExcludeGST"></label>
@@ -264,24 +266,7 @@
             </div>
         </section>
     </div>
-    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Info</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <p class="blockquote">No record found! Please check with other dates.</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
     <script type="text/javascript">
 
         const tblFuelCommissionMontlyReportBody = $('#tblFuelCommissionMontlyReport tbody');
@@ -388,35 +373,37 @@
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
-                                            '<td class="tableAmount TotalVolume PaymentBy">' + parseFloat(item.SumOfTotalSaleExcludeGST).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmmployeeName">' + parseFloat(item.SumOfTotalCarWashSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalFuelCommission).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalGSTReceivedOnSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalGSTReceivedOnFuelCommission).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalGSTPaidOnInvoice).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalGSTPaidOnRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.TotalGSTBalance).toFixed(2) + '</td>' +
+                                            '<td>' + item.SiteName + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalSaleExcludeGST).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalCarWashSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalFuelCommission).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTReceivedOnSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTReceivedOnFuelCommission).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTPaidOnInvoice).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTPaidOnRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTBalance).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblFuelCommissionMontlyReportBody.append(row);
                                     });
-                                    $("#lbl_SumOfTotalSaleExcludeGST").text(GlbReport.SumOfTotalSaleExcludeGST.toFixed(2));
-                                    $("#lbl_SumOfTotalCarWashSale").text(GlbReport.SumOfTotalCarWashSale.toFixed(2));
-                                    $("#lbl_SumOfTotalFuelCommission").text(GlbReport.SumOfTotalFuelCommission.toFixed(2));
-                                    $("#lbl_SumOfTotalGSTReceivedOnSale").text(GlbReport.SumOfTotalGSTReceivedOnSale.toFixed(2));
-                                    $("#lbl_SumOfTotalGSTReceivedOnFuelCommission").text(GlbReport.SumOfTotalGSTReceivedOnFuelCommission.toFixed(2));
-                                    $("#lbl_SumOfTotalGSTPaidOnInvoice").text(GlbReport.SumOfTotalGSTPaidOnInvoice.toFixed(2));
-                                    $("#lbl_SumOfTotalGSTPaidOnRent").text(GlbReport.SumOfTotalGSTPaidOnRent.toFixed(2));
-                                    $("#lbl_TotalGSTPaid").text(GlbReport.TotalGSTPaid.toFixed(2));
-                                    $("#lbl_TotalGSTReceived").text(GlbReport.TotalGSTReceived.toFixed(2));
-                                    $("#lbl_TotalGSTBalance").text(GlbReport.TotalGSTBalance.toFixed(2));
+                                    
+                                    $("#lbl_SumOfTotalSaleExcludeGST").text(formatAmount(GlbReport.SumOfTotalSaleExcludeGST.toFixed(2)));
+                                    $("#lbl_SumOfTotalCarWashSale").text(formatAmount(GlbReport.SumOfTotalCarWashSale.toFixed(2)));
+                                    $("#lbl_SumOfTotalFuelCommission").text(formatAmount(GlbReport.SumOfTotalFuelCommission.toFixed(2)));
+                                    $("#lbl_SumOfTotalGSTReceivedOnSale").text(formatAmount(GlbReport.SumOfTotalGSTReceivedOnSale.toFixed(2)));
+                                    $("#lbl_SumOfTotalGSTReceivedOnFuelCommission").text(formatAmount(GlbReport.SumOfTotalGSTReceivedOnFuelCommission.toFixed(2)));
+                                    $("#lbl_SumOfTotalGSTPaidOnInvoice").text(formatAmount(GlbReport.SumOfTotalGSTPaidOnInvoice.toFixed(2)));
+                                    $("#lbl_SumOfTotalGSTPaidOnRent").text(formatAmount(GlbReport.SumOfTotalGSTPaidOnRent.toFixed(2)));
+                                    $("#lbl_TotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
+                                    $("#lbl_TotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
+                                    $("#lbl_TotalGSTBalance").text(formatAmount(GlbReport.TotalGSTBalance.toFixed(2)));
 
                                 }
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="12" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="13" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblFuelCommissionMontlyReportBody.append(row);
                                 }
@@ -442,30 +429,48 @@
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
                                     $.each(data, function (index, item) {
-                                        GlbReport.TotalFuelVolume = parseFloat(GlbReport.TotalFuelVolume) + parseFloat(item.TotalFuelVolume);
-                                        GlbReport.TotalFuelSale = parseFloat(GlbReport.TotalFuelSale) + parseFloat(item.TotalFuelSale);
+                                        GlbReport.TotalSaleExcludeGST = parseFloat(GlbReport.TotalSaleExcludeGST) + parseFloat(item.TotalSaleExcludeGST);
+                                        GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
                                         GlbReport.TotalFuelCommission = parseFloat(GlbReport.TotalFuelCommission) + parseFloat(item.TotalFuelCommission);
-                                        GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
+                                        GlbReport.TotalGSTReceivedOnSale = parseFloat(GlbReport.TotalGSTReceivedOnSale) + parseFloat(item.TotalGSTReceivedOnSale);
+                                        GlbReport.TotalGSTReceivedOnFuelCommission = parseFloat(GlbReport.TotalGSTReceivedOnFuelCommission) + parseFloat(item.TotalGSTReceivedOnFuelCommission);
+                                        GlbReport.TotalGSTPaidOnInvoice = parseFloat(GlbReport.TotalGSTPaidOnInvoice) + parseFloat(item.TotalGSTPaidOnInvoice);
+                                        GlbReport.TotalGSTPaidOnRent = parseFloat(GlbReport.TotalGSTPaidOnRent) + parseFloat(item.TotalGSTPaidOnRent);
+                                        GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
+                                        GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
+                                        GlbReport.TotalGSTBalance = parseFloat(GlbReport.TotalGSTBalance) + parseFloat(item.TotalGSTBalance);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td>' + item.StrTransactionDate + '</td>' +
-                                            '<td class="tableAmount">' + item.TotalFuelVolume.toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
+                                            '<td>' + item.StrDate + '</td>' +
+                                            '<td>' + item.SiteName + '</td>' +
+                                            '<td class="tableAmount">' + item.TotalSaleExcludeGST.toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalCarWashSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.GstReceivedOnFuelCommission).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceivedOnSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceivedOnFuelCommission).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaidOnInvoice).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaidOnRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTBalance).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblFuelCommissionDailyReportBody.append(row);
                                     });
-                                    $("#lbl_TotalFuelVolumeSum").text(GlbReport.TotalFuelVolume.toFixed(2));
-                                    $("#lbl_TotalFuelSaleSum").text(GlbReport.TotalFuelSale.toFixed(2));
-                                    $("#lbl_TotalFuelCommissionSum").text(GlbReport.TotalFuelCommission.toFixed(2));
-                                    $("#lbl_GSTReceivedOnFCSum").text(GlbReport.GstReceivedOnFuelCommission.toFixed(2));
-
+                                    $("#lbl_TotalSaleExcludeGST").text(formatAmount(GlbReport.TotalSaleExcludeGST.toFixed(2)));
+                                    $("#lbl_TotalCarWashSale").text(formatAmount(GlbReport.TotalCarWashSale.toFixed(2)));
+                                    $("#lbl_TotalFuelCommission").text(formatAmount(GlbReport.TotalFuelCommission.toFixed(2)));
+                                    $("#lbl_TotalGSTReceivedOnSale").text(formatAmount(GlbReport.TotalGSTReceivedOnSale.toFixed(2)));
+                                    $("#lbl_TotalGSTReceivedOnFuelCommission").text(formatAmount(GlbReport.TotalGSTReceivedOnFuelCommission.toFixed(2)));
+                                    $("#lbl_TotalGSTPaidOnInvoice").text(formatAmount(GlbReport.TotalGSTPaidOnInvoice.toFixed(2)));
+                                    $("#lbl_TotalGSTPaidOnRent").text(formatAmount(GlbReport.TotalGSTPaidOnRent.toFixed(2)));
+                                    $("#lbl_DTotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
+                                    $("#lbl_DTotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
+                                    $("#lbl_DTotalGSTBalance").text(formatAmount(GlbReport.TotalGSTBalance.toFixed(2)));
                                 }
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="12" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="13" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblFuelCommissionDailyReportBody.append(row);
                                 }
@@ -478,7 +483,11 @@
                 }
             }
         }
-
+        function formatAmount(inputValue) {
+            var cleanValue = inputValue.replace(/,/g, '');
+            var formattedValue = cleanValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return formattedValue;
+        }
         function bindMonths() {
             var monthDropdown = $('#ddlMonth');
             var months = [
@@ -496,12 +505,27 @@
         }
 
         function reset() {
-            $("#lbl_CashPaidToEmployee").text("");
 
-            $("#lbl_SumOfTotalFuelVolume").text("");
-            $("#lbl_SumOfTotalFuelSale").text("");
-            $("#lbl_SumOfTotalFuelCommission").text("");
-            $("#lbl_SumOfGSTReceivedOnFC").text("");
+            $("#lbl_SumOfTotalSaleExcludeGST").text('');
+            $("#lbl_SumOfTotalCarWashSale").text('');
+            $("#lbl_SumOfTotalFuelCommission").text('');
+            $("#lbl_SumOfTotalGSTReceivedOnSale").text('');
+            $("#lbl_SumOfTotalGSTReceivedOnFuelCommission").text('');
+            $("#lbl_SumOfTotalGSTPaidOnInvoice").text('');
+            $("#lbl_SumOfTotalGSTPaidOnRent").text('');
+            $("#lbl_TotalGSTPaid").text('');
+            $("#lbl_TotalGSTReceived").text('');
+            $("#lbl_TotalGSTBalance").text('');
+            $("#lbl_TotalSaleExcludeGST").text('');
+            $("#lbl_TotalCarWashSale").text('');
+            $("#lbl_TotalFuelCommission").text('');
+            $("#lbl_TotalGSTReceivedOnSale").text('');
+            $("#lbl_TotalGSTReceivedOnFuelCommission").text('');
+            $("#lbl_TotalGSTPaidOnInvoice").text('');
+            $("#lbl_TotalGSTPaidOnRent").text('');
+            $("#lbl_DTotalGSTPaid").text('');
+            $("#lbl_DTotalGSTReceived").text('');
+            $("#lbl_DTotalGSTBalance").text('');
 
             GlbReport = {
                 SumOfTotalSaleExcludeGST: 0,

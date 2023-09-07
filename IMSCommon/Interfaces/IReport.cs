@@ -73,7 +73,30 @@ namespace IMSCommon.Interfaces
         /// <param name="toDate"></param>
         /// <returns></returns>
         List<TenderDetailParkModel> GetElectronicSettlementReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        #endregion
 
+        #region [Get Invoice Report]
+        /// <summary>
+        /// Get Invoice Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<InvoiceRportModel> GetInvoiceReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        #endregion
+
+        #region [Get PST Report]
+        /// <summary>
+        /// Get PST Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<TenderDetailModel> GetPSTReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         #endregion
 
 
@@ -86,5 +109,39 @@ namespace IMSCommon.Interfaces
         /// <param name="toDate"></param>
         /// <returns></returns>
         List<GSTReportModel> GetGSTReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        #region [Get Skip Sale Report]
+        /// <summary>
+        /// Get Skip Sale Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<SkipSaleReportModel> GetSkipSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        #endregion
+        #region [Get Uber Sale Report]
+        /// <summary>
+        /// Get Uber Sale Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<UberSaleReportModel> GetUberSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        #endregion
+        #region [Get Doordash Sale Report]
+        /// <summary>
+        /// Get Doordash Sale Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<DoordashSaleReportModel> GetDoordashSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null); 
+        #endregion
+
     }
 }

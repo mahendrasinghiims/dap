@@ -1003,6 +1003,72 @@ namespace IMSDataProvider
         }
         #endregion
 
+        #region [Get Invoice Report]
+        /// <summary>
+        /// Data Provider - Get Invoice Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<InvoiceRportModel> GetInvoiceReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                if (reportType == ReportTypeEnum.InvoiceMonthlyReport)
+                {
+                    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                    {
+                        return ExecuteCommonReportProcedure<InvoiceRportModel>(reportType, siteCode, "", fromDate, toDate);
+                    }
+                }
+                else
+                {
+                    return ExecuteCommonReportProcedure<InvoiceRportModel>(ReportTypeEnum.InvoiceDailyReport, siteCode, "", fromDate, toDate);
+                }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<InvoiceRportModel>(); }
+        }
+
+        public List<TenderDetailModel> GetPSTReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                try
+                {
+                    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                    {
+                        // This code will send PST Mothly Report
+                        if (reportType == ReportTypeEnum.PSTMonthlyReport)
+                            return ExecuteCommonReportProcedure<TenderDetailModel>(reportType, siteCode, "", fromDate, toDate);
+
+                        // This code will send PST Daily Report
+                        var result = from tender in db.TenderDetails.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
+                                                       .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                                       (fromDate == null || cc.SaleDocDate >= fromDate))
+
+                                     join site in db.tbl_Site
+                                     on tender.SiteCode equals site.SiteCode
+                                     select new TenderDetailModel()
+                                     {
+                                         PSTCollected = tender.PSTCollected ?? 0M,
+                                         StrDate = tender.SaleDocDate.ToString("dd-MMM-yyyy"),
+                                         SiteName = site.SiteName,
+                                     };
+
+                        return result.OrderByDescending(cc => cc.SaleDocDate).ToList();
+                    }
+                }
+                catch (Exception ex)
+                { string errorMsg = ex.Message; return new List<TenderDetailModel>(); }
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<TenderDetailModel>(); }
+        }
+        #endregion
+
 
 
         #region [Get GST Report]
@@ -1037,6 +1103,89 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<GSTReportModel>(); }
         }
         #endregion
+
+        #region [Get Skip Sale Report]
+        /// <summary>
+        /// Data Provider - Get Skip Sale Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<SkipSaleReportModel> GetSkipSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<SkipSaleReportModel>();
+
+                // This code will get Skip Sale Mothly Report
+                if (reportType == ReportTypeEnum.SkipSaleMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<SkipSaleReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+
+                // This code will get Skip Sale Daily Report
+                result = ExecuteCommonReportProcedure<SkipSaleReportModel>(ReportTypeEnum.SkipSaleDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SkipSaleReportModel>(); }
+        }
+        #endregion
+
+        #region [Get Skip Sale Report]
+        /// <summary>
+        /// Data Provider - Get Skip Sale Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<UberSaleReportModel> GetUberSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<UberSaleReportModel>();
+
+                // This code will get Uber Sale Mothly Report
+                if (reportType == ReportTypeEnum.UberSaleMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<UberSaleReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+
+                // This code will get Uber Sale Daily Report
+                result = ExecuteCommonReportProcedure<UberSaleReportModel>(ReportTypeEnum.UberSaleDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<UberSaleReportModel>(); }
+        }
+        #endregion
+        public List<DoordashSaleReportModel> GetDoordashSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<DoordashSaleReportModel>();
+
+                // This code will get Doordash Sale Mothly Report
+                if (reportType == ReportTypeEnum.DoordashSaleMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<DoordashSaleReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+
+                // This code will get Doordash Sale Daily Report
+                result = ExecuteCommonReportProcedure<DoordashSaleReportModel>(ReportTypeEnum.DoordashSaleDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<DoordashSaleReportModel>(); }
+        }
+
     }
 }
 
