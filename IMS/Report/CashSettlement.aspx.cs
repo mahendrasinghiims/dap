@@ -48,8 +48,8 @@ namespace IMS.Report
 
             var dateRange = new
             {
-                FirstDate = firstDateOfMonth.ToString("yyyy-MMM-dd"),
-                LastDate = lastDateOfMonth.ToString("yyyy-MMM-dd")
+                FirstDate = firstDateOfMonth.ToString("dd-MMM-yyyy"),
+                LastDate = lastDateOfMonth.ToString("dd-MMM-yyyy")
             };
 
             JavaScriptSerializer serializer = new JavaScriptSerializer();
