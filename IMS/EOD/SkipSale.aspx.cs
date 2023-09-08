@@ -22,8 +22,15 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
-                Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                FillSkipSaleList();
+                if (Session["DEODt"] != null)
+                {
+                    Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+                    FillSkipSaleList();
+                }
+                else
+                {
+                    Response.Redirect("../Default.aspx");
+                }
             }
         }
         private void FillSkipSaleList()

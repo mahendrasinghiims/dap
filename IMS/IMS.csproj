@@ -966,6 +966,7 @@
     <Content Include="EOD\CreditCardPayment.aspx" />
     <Content Include="EOD\DeoConsolidate.aspx" />
     <Content Include="EOD\DepositAndLevies.aspx" />
+    <Content Include="EOD\DoordashSale.aspx" />
     <Content Include="EOD\eCigaretteSale.aspx" />
     <Content Include="EOD\EODPhysicalInventory.aspx" />
     <Content Include="EOD\EODPreperation.aspx" />
@@ -1014,6 +1015,7 @@
     <Content Include="EOD\TenderStatus.aspx" />
     <Content Include="EOD\Tobacco.aspx" />
     <Content Include="EOD\TobaccoStatus.aspx" />
+    <Content Include="EOD\UberSale.aspx" />
     <Content Include="EOD\UploadBankDetails.aspx" />
     <Content Include="EOD\UploadCreditCard.aspx" />
     <Content Include="EOD\VendorPayment.aspx" />
@@ -2424,6 +2426,13 @@
     <Compile Include="EOD\DepositAndLevies.aspx.designer.cs">
       <DependentUpon>DepositAndLevies.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\DoordashSale.aspx.cs">
+      <DependentUpon>DoordashSale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\DoordashSale.aspx.designer.cs">
+      <DependentUpon>DoordashSale.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EOD\eCigaretteSale.aspx.cs">
       <DependentUpon>eCigaretteSale.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2759,6 +2768,13 @@
     </Compile>
     <Compile Include="EOD\TobaccoStatus.aspx.designer.cs">
       <DependentUpon>TobaccoStatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\UberSale.aspx.cs">
+      <DependentUpon>UberSale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\UberSale.aspx.designer.cs">
+      <DependentUpon>UberSale.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\UploadBankDetails.aspx.cs">
       <DependentUpon>UploadBankDetails.aspx</DependentUpon>

@@ -214,9 +214,9 @@
 
                                 <div class="col-md-7">
                                     <div class="row">
-                                        <div class="col-md-10">
+                                        <div class="col-md-12">
 
-                                            <div class="col-md-10">
+                                            <div class="col-md-12">
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----PDI
                                             -----</i></span>
@@ -287,7 +287,7 @@
                                                 </div>
                                                  <div class="input-group">
                                                     <span class="input-group-addon"><i>Grand Total GST Paid</i></span>
-                                                    <asp:TextBox ID="txtGrandTotalGSTPaid" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtGrandTotalGSTPaid" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" ReadOnly="true"></asp:TextBox>
                                                 </div>
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i>Fuel
