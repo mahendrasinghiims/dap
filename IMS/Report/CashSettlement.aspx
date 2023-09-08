@@ -479,7 +479,6 @@
                                         GlbReport.SumOfCashOnHand = parseFloat(GlbReport.SumOfCashOnHand) + parseFloat(item.SumOfCashOnHand);
                                         GlbReport.SumOfCashReceivedRentOther = parseFloat(GlbReport.SumOfCashReceivedRentOther) + parseFloat(item.SumOfCashReceivedRentOther);
                                         GlbReport.SumOfCarWash = parseFloat(GlbReport.SumOfCarWash) + parseFloat(item.SumOfCarWash);
-                                        debugger;
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +

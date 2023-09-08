@@ -55,19 +55,6 @@ namespace IMSCommon
 
     }
 
-    public enum ReportTypeEnum
-    {
-        Mothly = 1,
-        Daily = 2,
-        CStoreMonthlyReport = 3,
-        FuelMonthlyReport = 4,
-        CarWashMonthlyReport = 5,
-        EmployeePaymentMonthlyReport=6,
-        CashSettlementMonthlyReport=7,
-        ElectronicSettlementReport=8,
-        CarWashDetailedMonthlyReport=9
-    }
-
     public class RentReportModel
     {
         public int MonthNumber { get; set; }
@@ -79,5 +66,125 @@ namespace IMSCommon
         public string StrTransactionDate { get; set; }
         public decimal TotalDailyRent { get; set; }
         public decimal GrandTotalGSTPaid { get; set; }
+    }
+    public class InvoiceRportModel
+    {
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string StrReceiptDate { get; set; }
+        public decimal SumOfAmountPaidByDrawer { get; set; }
+        public decimal SumOfInvoiceGSTAmount { get; set; }
+        public string SiteName { get; set; }
+        public decimal AmountPaidByDrawer { get; set; }
+        public decimal InvoiceGSTAmount { get; set; }
+    }
+
+    public class GSTReportModel
+    {
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public DateTime TransactionDate { get; set; }
+        public string StrTransactionDate { get; set; }
+
+        // Daily Report Properties
+        public decimal TotalSaleExcludeGST { get; set; }
+        public decimal TotalCarWashSale { get; set; }
+        public decimal TotalFuelCommission { get; set; }
+        public decimal TotalGSTReceivedOnSale { get; set; }
+        public decimal TotalGSTReceivedOnFuelCommission { get; set; }
+        public decimal TotalGSTPaidOnInvoice { get; set; }
+        public decimal TotalGSTPaidOnRent { get; set; }
+
+
+        // Monthly Report Properties
+        public decimal SumOfTotalSaleExcludeGST { get; set; }
+        public decimal SumOfTotalCarWashSale { get; set; }
+        public decimal SumOfTotalFuelCommission { get; set; }
+        public decimal SumOfTotalGSTReceivedOnSale { get; set; }
+        public decimal SumOfTotalGSTReceivedOnFuelCommission { get; set; }
+        public decimal SumOfTotalGSTPaidOnInvoice { get; set; }
+        public decimal SumOfTotalGSTPaidOnRent { get; set; }
+
+
+        public decimal TotalGSTPaid { get; set; }
+        public decimal TotalGSTReceived { get; set; }
+        public decimal TotalGSTBalance { get; set; }
+        public string SiteName { get; set; }
+        public string StrDate { get; set; }
+    }
+
+    public enum ReportTypeEnum
+    {
+        Mothly = 1,
+        Daily = 2,
+        CStoreMonthlyReport = 3,
+        FuelMonthlyReport = 4,
+        CarWashMonthlyReport = 5,
+        EmployeePaymentMonthlyReport = 6,
+        CashSettlementMonthlyReport = 7,
+        ElectronicSettlementReport = 8,
+        CarWashDetailedMonthlyReport = 9,
+        InvoiceMonthlyReport=10,
+        InvoiceDailyReport = 11,
+        PSTMonthlyReport = 12,
+        GSTMonthlyReport = 13,
+        GSTDailyReport = 14,
+        SkipSaleMonthlyReport=16,
+        SkipSaleDailyReport=15,
+        UberSaleMonthlyReport = 18,
+        UberSaleDailyReport = 17,
+        DoordashSaleMonthlyReport = 20,
+        DoordashSaleDailyReport = 19,
+    }
+    public class SkipSaleReportModel
+    {
+        public string SiteName { get; set; }
+        public string StrDate { get; set; }
+        public decimal SkipSalefromReconcillation { get; set; }
+        public decimal SkipSaleFromPortal { get; set; }
+        public decimal SkipSaleDiff { get; set; }
+        public decimal SkipSettlement { get; set; }
+        public decimal DiffSettlement { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal SumOfSkipSalefromReconcillation { get; set; }
+        public decimal SumOfSkipSaleFromPortal { get; set; }
+        public decimal SumOfSkipSaleDiff { get; set; }
+        public decimal SumOfSkipSettlement { get; set; }
+        public decimal SumOfDiffSettlement { get; set; }
+    }
+    public class UberSaleReportModel
+    {
+        public string SiteName { get; set; }
+        public string StrDate { get; set; }
+        public decimal SumOfUberSalefromReconcillation { get; set; }
+        public decimal SumOfUberSaleFromPortal { get; set; }
+        public decimal SumOfUberSaleDiff { get; set; }
+        public decimal SumOfUberSettlement { get; set; }
+        public decimal SumOfDiffSettlement { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal UberSalefromReconcillation { get; set; }
+        public decimal UberSaleFromPortal { get; set; }
+        public decimal UberSaleDiff { get; set; }
+        public decimal UberSettlement { get; set; }
+        public decimal DiffSettlement { get; set; }
+    }
+    public class DoordashSaleReportModel
+    {
+        public string SiteName { get; set; }
+        public string StrDate { get; set; }
+        public decimal SumOfDoordashSalefromReconcillation { get; set; }
+        public decimal SumOfDoordashSaleFromPortal { get; set; }
+        public decimal SumOfDoordashSaleDiff { get; set; }
+        public decimal SumOfDoordashSettlement { get; set; }
+        public decimal SumOfDiffSettlement { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal DoordashSalefromReconcillation { get; set; }
+        public decimal DoordashSaleFromPortal { get; set; }
+        public decimal DoordashSaleDiff { get; set; }
+        public decimal DoordashSettlement { get; set; }
+        public decimal DiffSettlement { get; set; }
     }
 }

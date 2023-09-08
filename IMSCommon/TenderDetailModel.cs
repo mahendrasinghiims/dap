@@ -69,5 +69,10 @@ namespace IMSCommon
         public decimal MiscChargesDep { get; set; }
         public decimal TotalCStoreSale { get; set; }
         public bool IsApproved { get; set; }
+        public string SiteName { get; set; }
+        public decimal SumOfPSTCollected { get; set; }
+        public string StrDate { get; set; }
+        public string MonthName { get; set; }
+        public int MonthNumber { get; set; }
     }
 }

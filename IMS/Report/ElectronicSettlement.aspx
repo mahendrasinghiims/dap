@@ -590,7 +590,6 @@
                         dataType: 'json',
                         async: true,
                         success: function (response) {
-                            debugger;
                             tblElectronicSettlementMonthlyReportBody.empty();
                             if (response != null && response.d != null) {
                                 var data = response.d;
