@@ -1165,6 +1165,15 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<UberSaleReportModel>(); }
         }
         #endregion
+        #region [Get Doordash Sale Report]
+        /// <summary>
+        /// Get Doordash Sale Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
         public List<DoordashSaleReportModel> GetDoordashSaleReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
@@ -1185,7 +1194,18 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<DoordashSaleReportModel>(); }
         }
-
+        #endregion
+        public List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<SalesComparisonReportModel>();
+                result = ExecuteCommonReportProcedure<SalesComparisonReportModel>(ReportTypeEnum.SalesComparisonReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SalesComparisonReportModel>(); }
+        }
     }
 }
 
