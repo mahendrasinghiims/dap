@@ -1206,6 +1206,34 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<SalesComparisonReportModel>(); }
         }
+
+
+
+
+        #region [Get Company Report]
+        /// <summary>
+        /// Get Company Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="companyName"></param>
+        /// <returns></returns>
+        public List<CompanyReportModel> GetCompanyReport(string siteCode, string companyName)
+        {
+            try
+            {
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@CompanyName",Value=companyName}
+                    };
+
+                var _proc = @"sp_GetCompanyReport @SiteCode,@CompanyName";
+                return ExecuteSQLQueryToList<CompanyReportModel>(_proc, sqlparams);
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CompanyReportModel>(); }
+        }
+        #endregion
     }
 }
 
