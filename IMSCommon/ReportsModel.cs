@@ -124,17 +124,18 @@ namespace IMSCommon
         CashSettlementMonthlyReport = 7,
         ElectronicSettlementReport = 8,
         CarWashDetailedMonthlyReport = 9,
-        InvoiceMonthlyReport=10,
+        InvoiceMonthlyReport = 10,
         InvoiceDailyReport = 11,
         PSTMonthlyReport = 12,
         GSTMonthlyReport = 13,
         GSTDailyReport = 14,
-        SkipSaleMonthlyReport=16,
-        SkipSaleDailyReport=15,
+        SkipSaleMonthlyReport = 16,
+        SkipSaleDailyReport = 15,
         UberSaleMonthlyReport = 18,
         UberSaleDailyReport = 17,
         DoordashSaleMonthlyReport = 20,
         DoordashSaleDailyReport = 19,
+        SalesComparisonReport = 21
     }
     public class SkipSaleReportModel
     {
@@ -186,5 +187,43 @@ namespace IMSCommon
         public decimal DoordashSaleDiff { get; set; }
         public decimal DoordashSettlement { get; set; }
         public decimal DiffSettlement { get; set; }
+    }
+    public class SalesComparisonReportModel
+    {
+        public int CurrentYear { get; set; }
+        public string SiteName { get; set; }
+
+        public decimal CurrentYearTotal_CStoreSale { get; set; }
+        public decimal PreviousYearTotal_CStoreSale { get; set; }
+        public decimal YearlyDifference_CStoreSale { get; set; }
+
+        public decimal CurrentYearTotal_FuelSale { get; set; }
+        public decimal PreviousYearTotal_FuelSale { get; set; }
+        public decimal YearlyDifference_FuelSale { get; set; }
+
+        public decimal CurrentYearTotal_FuelCommission { get; set; }
+        public decimal PreviousYearTotal_FuelCommission { get; set; }
+        public decimal YearlyDifference_FuelCommission { get; set; }
+
+        public decimal CurrentYearTotal_TotalFuelVolumeLiters { get; set; }
+        public decimal PreviousYearTotal_TotalFuelVolumeLiters { get; set; }
+        public decimal YearlyDifference_TotalFuelVolumeLiters { get; set; }
+    }
+
+
+
+    public class CompanyReportModel
+    {
+        public string CompanyName { get; set; }
+        public string SiteCode { get; set; }
+        public string SiteName { get; set; }
+        public string SiteAddress { get; set; }
+        public string ContactNo { get; set; }
+        public string EmailId { get; set; }
+        public string EmailPassword { get; set; }
+
+        public string Reserve1 { get; set; } = string.Empty;
+        public string Reserve2 { get; set; } = string.Empty;
+
     }
 }

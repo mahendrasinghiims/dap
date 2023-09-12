@@ -29,6 +29,5 @@ namespace IMS.Report
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
-
     }
 }

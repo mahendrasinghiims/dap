@@ -49,5 +49,10 @@ namespace IMSCommon
         // Approvers
         public string App1 { get; set; }
         public string App2 { get; set; }
+
+
+        public string PayrollCompanyId { get; set; }
+        public string PayrollCompanyName { get; set; }
+            
     }
 }
