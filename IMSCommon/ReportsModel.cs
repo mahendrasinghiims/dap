@@ -207,6 +207,23 @@ namespace IMSCommon
 
         public decimal CurrentYearTotal_TotalFuelVolumeLiters { get; set; }
         public decimal PreviousYearTotal_TotalFuelVolumeLiters { get; set; }
-        public decimal YearlyDifference_TotalFuelVolumeLiters { get; set; } 
+        public decimal YearlyDifference_TotalFuelVolumeLiters { get; set; }
+    }
+
+
+
+    public class CompanyReportModel
+    {
+        public string CompanyName { get; set; }
+        public string SiteCode { get; set; }
+        public string SiteName { get; set; }
+        public string SiteAddress { get; set; }
+        public string ContactNo { get; set; }
+        public string EmailId { get; set; }
+        public string EmailPassword { get; set; }
+
+        public string Reserve1 { get; set; } = string.Empty;
+        public string Reserve2 { get; set; } = string.Empty;
+
     }
 }

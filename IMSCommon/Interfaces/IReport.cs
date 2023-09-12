@@ -153,5 +153,9 @@ namespace IMSCommon.Interfaces
         /// <returns></returns>
         List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         #endregion
+
+
+        List<CompanyReportModel> GetCompanyReport(string siteCode, string companyName);
+
     }
 }
