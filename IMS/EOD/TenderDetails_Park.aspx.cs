@@ -16,7 +16,13 @@ namespace IMS.EOD
         decimal cStoreSale = 0M, cigarettes = 0M, btlDepositSkipDish = 0M, skipDishes = 0M, phoneCardSaleAndActFees = 0M, tobaccoSale = 0M, onlineLottoSale = 0M, scratchandwin = 0M, milkSale = 0M, wwfSale = 0M,
                     giftCardSale = 0M, otherSale = 0M, giftCardGiftCertificates = 0M, totalPOS = 0M, coupons = 0M, totalFuelSale = 0M, totalFuelVolume = 0M, totalFuelVolumePDI = 0M, totalNonCash = 0M,
                     giftCardPDI = 0M, rentableSalesGMRent = 0M, cigaretteGMRent = 0M, totalGST = 0M, fuelCommission = 0M, settlement = 0M, eFTNotification = 0M, otherCharges = 0M, otherCredits = 0M,
-                    skpiCstoreGSTRefund = 0M, gSTFuelCommission = 0M, totalFuelSalePDI = 0M, diffPOS = 0M, totalDailyRent = 0M, totalDailyCharges = 0M, totalDailyCredits = 0M, totalSettlements = 0M, diffEFTNotification = 0M, diffSettlements = 0M, TotalCStoreSale=0M;
+                    skpiCstoreGSTRefund = 0M, gSTFuelCommission = 0M, totalFuelSalePDI = 0M, diffPOS = 0M, totalDailyRent = 0M, totalDailyCharges = 0M, totalDailyCredits = 0M, totalSettlements = 0M, diffEFTNotification = 0M, diffSettlements = 0M, TotalCStoreSale = 0M;
+
+        protected void txtMiscChargesandDep_TextChanged(object sender, EventArgs e)
+        {
+            txtActivationFee.Text = (Convert.ToDecimal(txtCStoreSale.Text) - (Convert.ToDecimal(txtGiftCard.Text) - Convert.ToDecimal(txtMiscChargesandDep.Text))).ToString();
+        }
+
         SqlDatabase db; SqlConnection contran; SqlCommand cmd;
         static ArrayList arr = new ArrayList();
         String sql, field; DataSet ds; IDataReader DataReader = null;
@@ -40,29 +46,31 @@ namespace IMS.EOD
                             txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                         if (!string.IsNullOrEmpty(txtDate.Text))
                         {
-                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);                            
+                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
                             ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
                             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                             if (tenderId > 0M)
                             {
                                 BindMerchandisandFuelSaleAmount();
-                                GetSalesData();
+                                //GetSalesData();
                                 GetTenderDetails();
+                                filltenderFor();
                                 //btnCalculate.Text = "Update";
                             }
                             else
                             {
                                 BindMerchandisandFuelSaleAmount();
-                                GetSalesData();
+                                //GetSalesData();
+                                filltenderFor();
                             }
                         }
 
                     }
-                    
+
                 }
                 else { Response.Redirect("../default.aspx"); }
                 DisableEnable();
-              
+
             }
         }
         void GetSalesData()
@@ -102,7 +110,7 @@ namespace IMS.EOD
                     form.Style["pointer-events"] = "none";
                 }
             }
-        }        
+        }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
@@ -143,12 +151,12 @@ namespace IMS.EOD
                 decimal.TryParse(txtGSTCollected.Text, out giftCardSale);
                 decimal.TryParse(txtActivationFee.Text, out TotalCStoreSale);
                 decimal.TryParse(txtPSTCollected.Text, out otherSale);
-                
+
                 TenderDetailModel tenderDetailModel = new TenderDetailModel();
                 tenderDetailModel.TenderId = tenderId;
                 tenderDetailModel.CStoreSale = cStoreSale;
                 tenderDetailModel.CigaretteSales = cigarettes;
-                tenderDetailModel.TobaccoSale = tobaccoSale;                
+                tenderDetailModel.TobaccoSale = tobaccoSale;
                 tenderDetailModel.OnlineLottoSale = onlineLottoSale;
                 tenderDetailModel.ScratchandWin = scratchandwin;
                 tenderDetailModel.BottleDepositSkipSale = btlDepositSkipDish;
@@ -156,13 +164,13 @@ namespace IMS.EOD
                 tenderDetailModel.TotalOnlineSale = Convert.ToDecimal(txtTotalonlineSale.Text);
                 tenderDetailModel.PhoneCardActivationFeesSale = phoneCardSaleAndActFees;
                 tenderDetailModel.MiscChargesDep = Convert.ToDecimal(txtMiscChargesandDep.Text);
-                tenderDetailModel.TotalCStoreSale = TotalCStoreSale;                
+                tenderDetailModel.TotalCStoreSale = TotalCStoreSale;
                 tenderDetailModel.DEOComment = txtInit.Text.Trim();
                 tenderDetailModel.TenderDocNo = txtDocNo.Text.Trim();
                 tenderDetailModel.SaleDocDate = Convert.ToDateTime(txtDate.Text);
                 tenderDetailModel.StrSessionDate = txtDate.Text.Trim();
                 tenderDetailModel.InitiateBy = Session["EId"].ToString();
-                tenderDetailModel.SiteCode = Session["SId"].ToString();                
+                tenderDetailModel.SiteCode = Session["SId"].ToString();
                 tenderDetailModel.DEOComment = txtInit.Text;
                 tenderDetailModel.InitiateBy = "";
                 tenderDetailModel.InitiateDate = DateTime.Now;
@@ -173,10 +181,10 @@ namespace IMS.EOD
                 tenderDetailModel.TotalNonCash = Convert.ToDecimal(txtTotalNonCash.Text);
 
                 msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
-                string msg = ScreenMessage.GetScreenMessage(msgCode);                
+                string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
                 Response.Redirect("~/EOD/TenderDetails_Park.aspx");
-                
+
             }
             catch (Exception ex)
             {
@@ -184,7 +192,7 @@ namespace IMS.EOD
                 lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
             }
         }
-        
+
         void GetTenderDetails()
         {
             ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
@@ -208,11 +216,75 @@ namespace IMS.EOD
                 txtTotalonlineSale.Text = model.TotalOnlineSale.ToString();
                 txtActivationFee.Text = model.TotalCStoreSale.ToString();
                 txtTotalNonCash.Text = model.TotalNonCash.ToString();
-                txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();                
+                txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
                 txtInit.Text = model.DEOComment;
             }
         }
-        
+        private void filltenderFor()
+        {
+            DataSet ds = new DataSet();
+            var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.Lotto, Session["SId"].ToString());
+            decimal Pk_SalesDocId = voucherRecord.SalesDocId;
+            SalesDocVoucherModel model = new LottoryProvider().GetOnlineLottoDetails(Pk_SalesDocId);
+            if (model != null)
+            {
+                decimal total = model.BackOfficeSold + model.BackOfficePayout + model.CancelledSold + model.CancelledPayout + model.OnlineLottoSold + model.OnlineLottoPayout + model.ShiftDiffSold + model.ShiftDiffPayout + model.TotalSold + model.TotalPayout + model.TotalLottoSold + model.ScratchWinQty + model.OnlineLottoSaleId;
+               //decimal total1 = model.BackOfficeSold + model.BackOfficePayout + model.CancelledSold + model.CancelledPayout + model.OnlineLottoSold + model.OnlineLottoPayout + model.ShiftDiffSold + model.ShiftDiffPayout + model.TotalSold + model.TotalPayout + model.TotalLottoSold + model.ScratchWinQty + model.OnlineLottoSaleId;
+                txtTotalonlineSale.Text = total.ToString();
+                txtScratchandWin.Text = model.ScratchWinQty.ToString();
+                txtOnlineLottoSale.Text = model.TotalSold.ToString();
+            }
+
+            //    =-----------CstoreSale---------------
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetCstoreSale] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtCStoreSale.Text = ds.Tables[0].Rows[0]["Cstore"].ToString();               
+            }
+            ds.Clear();
+            //    =-----------CigrateSalefromTobacco---------------
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetCigrateSalefromTobacco] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtCigarettes.Text = ds.Tables[0].Rows[0]["SoldAmount"].ToString();
+            }
+            ds.Clear();
+            //    =-----------usp_GetTobaccoSalefromTobacco---------------
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetTobaccoSalefromTobacco] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtTobaccoSale.Text = ds.Tables[0].Rows[0]["SoldAmount"].ToString();
+            }
+            ds.Clear();
+            //    =-----------SkipUbarDoordashSale---------------
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetTobaccoSalefromTobacco] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtSkipDishes.Text = ds.Tables[0].Rows[0]["SoldAmount"].ToString();
+            }
+            ds.Clear();
+            //    =-----------usp_GetPhoneCardGiftcardSale---------------
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetPhoneCardGiftcardSale] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtPhoneCardSaleAndActFees.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
+                txtGiftCard.Text = ds.Tables[0].Rows[0]["GiftCard"].ToString();
+            }
+            //txtActivationFee.Text = (Convert.ToDecimal(txtCStoreSale.Text) - (Convert.ToDecimal(txtGiftCard.Text) - Convert.ToDecimal(txtMiscChargesandDep.Text))).ToString();
+            ds.Clear();
+            txtDiffPDIvsCStoreSale.Text = (Convert.ToDecimal(txtActivationFee.Text) - Convert.ToDecimal(txtCStoreSale.Text)).ToString();
+        }
+
     }
 
 }

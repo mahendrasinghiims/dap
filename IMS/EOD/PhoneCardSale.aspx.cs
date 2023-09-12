@@ -264,8 +264,9 @@ namespace IMS.EOD
                             if (dtItemSearch.Rows.Count > 0)
                             {
                                 Query.ShowResult.DMLanguage("INSERT INTO [Tbl_PhoneCardSaleVoucherDetail]([PhoneCardSaleVoucherID],[PK_PhoneCardID],[Quantity],[Total],[ItemId],[Item],[Price],[ActivationFee],[GST],[VoucherNo],[voucherDate],[InitDate]) VALUES('" + dtItemSearch.Rows[0]["PhoneCardSaleVoucherID"].ToString() + "','" + dtItem.Rows[0]["PK_PhoneCardID"].ToString() + "','" + "1" + "','" + dtItem.Rows[0]["Total"].ToString() + "','" + dtItem.Rows[0]["ItemId"].ToString() + "','" + dtItem.Rows[0]["Item"].ToString().Replace("'", " ") + "','" + dtItem.Rows[0]["Price"].ToString() + "','" + dtItem.Rows[0]["ActivationFee"].ToString() + "','" + dtItem.Rows[0]["GST"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "')");
-                                bindgv();
+                                
                                 Query.ShowResult.DMLanguage("UPDATE [Tbl_PhoneCardSaleVoucher] SET [TotalAmount]='" + _gvTotAmt.ToString() + "',[TotalQuantity]='" + _gvTotQty.ToString() + "' WHERE [PhoneCardSaleVoucherNo]='" + txtDocNo.Text + "' AND [StrSessionDate]='" + txtDate.Text + "'");
+                                bindgv();
                             }
                             else
                             {

@@ -23,7 +23,7 @@ namespace IMS.Master
                 {
                     Query.FillDDNon(ddlDepartment, "SELECT [DepartmentId],[DepartmentName] FROM [tbl_Department] ORDER BY DepartmentName", "DepartmentName", "DepartmentId");
                     Query.FillDDNon(ddlRole, "SELECT [RoleId],[RoleName] FROM [tbl_Role] ORDER BY RoleName", "RoleName", "RoleId");
-                    Query.FillDDNon(ddlVendorId, "SELECT [BrandId],[BrandName] FROM [tbl_Brand] ORDER BY BrandName", "BrandName", "BrandId");
+                    Query.FillDDNon(ddlVendorId, "SELECT [CompId],[BrandName] FROM [tbl_Brand] ORDER BY BrandName", "BrandName", "CompId");
                     Query.FillDDNon(ddlSiteId, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY SiteName", "SiteName", "SiteCode");
                     Query.FillDDNon(ddlCountry, "SELECT [CountryId],[CountryName] FROM [tbl_Country] ORDER BY [CountryName]", "CountryName", "CountryId");
                     ddlCountry.Items.Insert(0, new ListItem("---Select---", "0"));

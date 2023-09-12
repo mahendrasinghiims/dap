@@ -1103,6 +1103,7 @@
     <Content Include="Report\ClaimSettlementList.aspx" />
     <Content Include="Report\CompositeSale.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
+    <Content Include="Report\DoordashReport.aspx" />
     <Content Include="Report\ElectronicSettlement.aspx" />
     <Content Include="Report\EmployeePayment.aspx" />
     <Content Include="Report\EODReport.aspx" />
@@ -1920,15 +1921,20 @@
     <Content Include="plugins\timepicker\bootstrap-timepicker.js" />
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.css" />
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.js" />
+    <Content Include="Report\GSTReport.aspx" />
     <Content Include="Report\InventoryRpt.aspx" />
     <Content Include="Report\Invoice.aspx" />
+    <Content Include="Report\InvoiceReport.aspx" />
     <Content Include="Report\ItemInventoryReport.aspx" />
     <Content Include="Report\LedgerTransactionReport.aspx" />
+    <Content Include="Report\PSTReport.aspx" />
     <Content Include="Report\RentReport.aspx" />
     <Content Include="Report\RPT_CarWash.aspx" />
     <Content Include="Report\SalesReport.aspx" />
     <Content Include="Report\Sales_Report.aspx" />
+    <Content Include="Report\SkipSaleReport.aspx" />
     <Content Include="Report\TenderReport.aspx" />
+    <Content Include="Report\UberReport.aspx" />
     <Content Include="SalaryDetails.aspx" />
     <Content Include="Scripts\AuditCarWash.js" />
     <Content Include="Scripts\CarWas.js" />
@@ -3199,6 +3205,13 @@
     <Compile Include="Report\CStoreSale.aspx.designer.cs">
       <DependentUpon>CStoreSale.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\DoordashReport.aspx.cs">
+      <DependentUpon>DoordashReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\DoordashReport.aspx.designer.cs">
+      <DependentUpon>DoordashReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\ElectronicSettlement.aspx.cs">
       <DependentUpon>ElectronicSettlement.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3315,6 +3328,13 @@
       <DependentUpon>Vendor.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\GSTReport.aspx.cs">
+      <DependentUpon>GSTReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\GSTReport.aspx.designer.cs">
+      <DependentUpon>GSTReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\InventoryRpt.aspx.cs">
       <DependentUpon>InventoryRpt.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3329,6 +3349,13 @@
     <Compile Include="Report\Invoice.aspx.designer.cs">
       <DependentUpon>Invoice.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\InvoiceReport.aspx.cs">
+      <DependentUpon>InvoiceReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\InvoiceReport.aspx.designer.cs">
+      <DependentUpon>InvoiceReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\ItemInventoryReport.aspx.cs">
       <DependentUpon>ItemInventoryReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3342,6 +3369,13 @@
     </Compile>
     <Compile Include="Report\LedgerTransactionReport.aspx.designer.cs">
       <DependentUpon>LedgerTransactionReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\PSTReport.aspx.cs">
+      <DependentUpon>PSTReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\PSTReport.aspx.designer.cs">
+      <DependentUpon>PSTReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\RentReport.aspx.cs">
       <DependentUpon>RentReport.aspx</DependentUpon>
@@ -3371,12 +3405,26 @@
     <Compile Include="Report\Sales_Report.aspx.designer.cs">
       <DependentUpon>Sales_Report.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\SkipSaleReport.aspx.cs">
+      <DependentUpon>SkipSaleReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\SkipSaleReport.aspx.designer.cs">
+      <DependentUpon>SkipSaleReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\TenderReport.aspx.cs">
       <DependentUpon>TenderReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Report\TenderReport.aspx.designer.cs">
       <DependentUpon>TenderReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\UberReport.aspx.cs">
+      <DependentUpon>UberReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\UberReport.aspx.designer.cs">
+      <DependentUpon>UberReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="SalaryDetails.aspx.cs">
       <DependentUpon>SalaryDetails.aspx</DependentUpon>

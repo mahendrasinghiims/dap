@@ -33,8 +33,13 @@ namespace IMS.EOD
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                grdUberSalelist.DataSource = dt;
-                grdUberSalelist.DataBind();
+                //grdUberSalelist.DataSource = dt;
+                //grdUberSalelist.DataBind();
+                txtUberSaleportal.Text = dt.Rows[0]["UberSaleFromPortal"].ToString();
+                txtUberSaleReco.Text = dt.Rows[0]["UberSalefromReconcillation"].ToString();
+                txtDifference.Text = dt.Rows[0]["UberSaleDiff"].ToString();
+                txtUberSettlement.Text = dt.Rows[0]["UberSettlement"].ToString();
+                txtDiffInsettlement.Text = dt.Rows[0]["DiffSettlement"].ToString();
             }
         }
 
@@ -54,7 +59,7 @@ namespace IMS.EOD
                     sql = "EXEC [dbo].[usp_InsertUberSale] '" + Session["SId"].ToString() + "'," + txtUberSaleReco.Text + "," + txtUberSaleportal.Text + "," + txtDifference.Text + "," + txtUberSettlement.Text + ",'" + txtDiffInsettlement.Text + "','" + Session["DEODt"].ToString() + "'";
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     FillUberSaleList();
-                    clear();
+                    //clear();
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
 
                 }

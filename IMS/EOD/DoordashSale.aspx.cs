@@ -33,8 +33,13 @@ namespace IMS.EOD
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                grdDoordashSalelist.DataSource = dt;
-                grdDoordashSalelist.DataBind();
+                //grdDoordashSalelist.DataSource = dt;
+                //grdDoordashSalelist.DataBind();
+                txtDoordashSaleportal.Text = dt.Rows[0]["DoordashSaleFromPortal"].ToString();
+                txtDoordashSaleReco.Text = dt.Rows[0]["DoordashSalefromReconcillation"].ToString();
+                txtDifference.Text = dt.Rows[0]["DoordashSaleDiff"].ToString();
+                txtDoordashSettlement.Text = dt.Rows[0]["DoordashSettlement"].ToString();
+                txtDiffInsettlement.Text = dt.Rows[0]["DiffSettlement"].ToString();
             }
         }
 
@@ -54,7 +59,7 @@ namespace IMS.EOD
                     sql = "EXEC [dbo].[usp_InsertDoordashSale] '" + Session["SId"].ToString() + "'," + txtDoordashSaleReco.Text + "," + txtDoordashSaleportal.Text + "," + txtDifference.Text + "," + txtDoordashSettlement.Text + ",'" + txtDiffInsettlement.Text + "','" + Session["DEODt"].ToString() + "'";
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     FillDoordashSaleList();
-                    clear();
+                    //clear();
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
 
                 }

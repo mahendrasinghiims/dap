@@ -40,8 +40,13 @@ namespace IMS.EOD
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                grdSkipSalelist.DataSource = dt;
-                grdSkipSalelist.DataBind();
+                //grdSkipSalelist.DataSource = dt;
+                //grdSkipSalelist.DataBind();
+                txtSkipSaleportal.Text = dt.Rows[0]["SkipSaleFromPortal"].ToString();
+                txtSkipSaleReco.Text = dt.Rows[0]["SkipSalefromReconcillation"].ToString();
+                txtDifference.Text = dt.Rows[0]["SkipSaleDiff"].ToString();
+                txtSkipSettlement.Text = dt.Rows[0]["SkipSettlement"].ToString();
+                txtDiffInsettlement.Text = dt.Rows[0]["DiffSettlement"].ToString();
             }
         }
 
@@ -61,7 +66,7 @@ namespace IMS.EOD
                     sql = "EXEC [dbo].[usp_InsertSkipSale] '" + Session["SId"].ToString() + "'," + txtSkipSaleReco.Text + "," + txtSkipSaleportal.Text + "," + txtDifference.Text + "," + txtSkipSettlement.Text + ",'" + txtDiffInsettlement.Text + "','" + Session["DEODt"].ToString() + "','"+ Session["EId"].ToString() + "'";
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     FillSkipSaleList();
-                    clear();
+                    //clear();
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
 
                 }
