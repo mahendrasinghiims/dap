@@ -1,7 +1,8 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="UberSale.aspx.cs" Inherits="IMS.EOD.UberSale" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">   
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="content-wrapper" style="min-height: 560px;">
         <section class="content-header">
             <h1>
@@ -19,6 +20,21 @@
                         <div class="box-header with-border">
                             <h3 class="box-title">Uber Sale List</h3>
                         </div>
+                        <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
+                            <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                                <ItemTemplate>
+                                    <table class="table">
+                                        <tr>
+                                            <td colspan="2">
+                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                    <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </ItemTemplate>
+                            </asp:DataList>
+                        </asp:Panel>
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-6">
@@ -59,21 +75,26 @@
                                         <asp:TextBox ID="txtDiffInsettlement" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                                     </div>
                                 </div>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><b id="b1" runat="server" style="color: red; font-size: 14px">*</b> Entry Date</span>
+                                        <asp:TextBox ID="txtEntryDate" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                                    </div>
+                                </div>
 
-                                
                             </div>
-                            <div class="clearfix">&nbsp;</div>                           
+                            <div class="clearfix">&nbsp;</div>
 
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
                                 <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
-                                    Text="Save" OnClick="btnSubmit_Click" ValidationGroup="save"></asp:Button>                                
+                                    Text="Save" OnClick="btnSubmit_Click" ValidationGroup="save"></asp:Button>
                             </div>
 
                             <div class="col-md-12">
                                 <asp:GridView ID="grdUberSalelist" runat="server" AutoGenerateColumns="false" class="table table-bordered table-striped"
                                     AllowPaging="True" OnPageIndexChanging="grdUberSalelist_PageIndexChanging">
-                                    <Columns>                                        
+                                    <Columns>
                                         <asp:TemplateField HeaderText="SNo">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
@@ -94,7 +115,7 @@
                                                 <asp:Label ID="lblDifference" runat="server" Text='<%# Eval("UberSaleDiff") %>'></asp:Label>
                                             </ItemTemplate>
                                         </asp:TemplateField>
-                                        <asp:BoundField HeaderText="Uber Settlement" DataField="UberSettlement" />                                        
+                                        <asp:BoundField HeaderText="Uber Settlement" DataField="UberSettlement" />
                                         <asp:BoundField HeaderText=" Difference In Settlement" DataField="DiffSettlement" />
                                         <%--<asp:BoundField HeaderText="Vendor Name" DataField="VendorName" />
                                         <asp:BoundField HeaderText="Ordered Qty" DataField="OrderedQty" />

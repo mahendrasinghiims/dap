@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Web.UI;
 using Data_Access;
 using IMS.Helper;
@@ -17,11 +19,6 @@ namespace IMS.EOD
                     giftCardSale = 0M, otherSale = 0M, giftCardGiftCertificates = 0M, totalPOS = 0M, coupons = 0M, totalFuelSale = 0M, totalFuelVolume = 0M, totalFuelVolumePDI = 0M, totalNonCash = 0M,
                     giftCardPDI = 0M, rentableSalesGMRent = 0M, cigaretteGMRent = 0M, totalGST = 0M, fuelCommission = 0M, settlement = 0M, eFTNotification = 0M, otherCharges = 0M, otherCredits = 0M,
                     skpiCstoreGSTRefund = 0M, gSTFuelCommission = 0M, totalFuelSalePDI = 0M, diffPOS = 0M, totalDailyRent = 0M, totalDailyCharges = 0M, totalDailyCredits = 0M, totalSettlements = 0M, diffEFTNotification = 0M, diffSettlements = 0M, TotalCStoreSale = 0M;
-
-        protected void txtMiscChargesandDep_TextChanged(object sender, EventArgs e)
-        {
-            txtActivationFee.Text = (Convert.ToDecimal(txtCStoreSale.Text) - (Convert.ToDecimal(txtGiftCard.Text) - Convert.ToDecimal(txtMiscChargesandDep.Text))).ToString();
-        }
 
         SqlDatabase db; SqlConnection contran; SqlCommand cmd;
         static ArrayList arr = new ArrayList();
@@ -64,12 +61,13 @@ namespace IMS.EOD
                                 filltenderFor();
                             }
                         }
+                        BindEODfile();
 
                     }
 
                 }
                 else { Response.Redirect("../default.aspx"); }
-                DisableEnable();
+                //DisableEnable();
 
             }
         }
@@ -230,11 +228,11 @@ namespace IMS.EOD
             {
                 decimal total = model.BackOfficeSold + model.BackOfficePayout + model.CancelledSold + model.CancelledPayout + model.OnlineLottoSold + model.OnlineLottoPayout + model.ShiftDiffSold + model.ShiftDiffPayout + model.TotalSold + model.TotalPayout + model.TotalLottoSold + model.ScratchWinQty + model.OnlineLottoSaleId;
                //decimal total1 = model.BackOfficeSold + model.BackOfficePayout + model.CancelledSold + model.CancelledPayout + model.OnlineLottoSold + model.OnlineLottoPayout + model.ShiftDiffSold + model.ShiftDiffPayout + model.TotalSold + model.TotalPayout + model.TotalLottoSold + model.ScratchWinQty + model.OnlineLottoSaleId;
-                txtTotalonlineSale.Text = total.ToString();
+                //txtTotalonlineSale.Text = total.ToString();
                 txtScratchandWin.Text = model.ScratchWinQty.ToString();
                 txtOnlineLottoSale.Text = model.TotalSold.ToString();
             }
-
+            
             //    =-----------CstoreSale---------------
             sql = "";
             sql = "EXEC [dbo].[usp_GetCstoreSale] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
@@ -264,11 +262,11 @@ namespace IMS.EOD
             ds.Clear();
             //    =-----------SkipUbarDoordashSale---------------
             sql = "";
-            sql = "EXEC [dbo].[usp_GetTobaccoSalefromTobacco] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            sql = "EXEC [dbo].[usp_GetSkipUbarDoordashSale] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
             ds = db.ExecuteDataSet(CommandType.Text, sql);
             if (ds.Tables[0].Rows.Count > 0)
             {
-                txtSkipDishes.Text = ds.Tables[0].Rows[0]["SoldAmount"].ToString();
+                txtSkipDishes.Text = ds.Tables[0].Rows[0]["total"].ToString();
             }
             ds.Clear();
             //    =-----------usp_GetPhoneCardGiftcardSale---------------
@@ -282,9 +280,36 @@ namespace IMS.EOD
             }
             //txtActivationFee.Text = (Convert.ToDecimal(txtCStoreSale.Text) - (Convert.ToDecimal(txtGiftCard.Text) - Convert.ToDecimal(txtMiscChargesandDep.Text))).ToString();
             ds.Clear();
-            txtDiffPDIvsCStoreSale.Text = (Convert.ToDecimal(txtActivationFee.Text) - Convert.ToDecimal(txtCStoreSale.Text)).ToString();
+            
         }
 
+        public void BindEODfile()
+        {
+            string SurveyShift = "EOD Reconciliation";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+           
+
+            string saleType = "Bulloach";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+
+            dlImg.DataSource = combinedResult;
+            dlImg.DataBind();
+        }
+        protected void txtTotalNonCash_TextChanged(object sender, EventArgs e)
+        {
+            txtDiffPDIvsCStoreSale.Text = (Convert.ToDecimal(txtActivationFee.Text) - Convert.ToDecimal(txtTotalNonCash.Text)).ToString();
+        }
+
+        protected void txtBtlDepositSkipDish_TextChanged(object sender, EventArgs e)
+        {
+            txtTotalonlineSale.Text = (Convert.ToDecimal(txtBtlDepositSkipDish.Text) + Convert.ToDecimal(txtSkipDishes.Text)).ToString();
+        }
+
+        protected void txtMiscChargesandDep_TextChanged(object sender, EventArgs e)
+        {
+            txtActivationFee.Text = (Convert.ToDecimal(txtCStoreSale.Text) - (Convert.ToDecimal(txtGiftCard.Text) + Convert.ToDecimal(txtMiscChargesandDep.Text))).ToString();
+        }
     }
 
 }

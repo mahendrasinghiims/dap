@@ -119,62 +119,10 @@
                                
                                 <div class="col-sm-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Company Name</span>
-                                        <%--<asp:TextBox ID="txtCompanyName" runat="server" class="form-control"></asp:TextBox>--%>
+                                        <span class="input-group-addon">Company Name</span>                                        
                                         <asp:DropDownList ID="ddlCompany" runat="server" class="select2 form-control custom-select"></asp:DropDownList>
                                     </div>
                                 </div>
- <%--                               <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">GST Number</span>
-                                        <asp:TextBox ID="txtGstNumber" runat="server" class="form-control"></asp:TextBox>
-
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Payroll Number</span>
-                                        <asp:TextBox ID="txtPayrollNo" runat="server" class="form-control"></asp:TextBox>
-                                    </div>
-                                </div>
-                                <br />
-                                <br />
-                                <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Corporate Business Number</span>
-                                        <asp:TextBox ID="txtCorporateBusNo" runat="server" class="form-control"></asp:TextBox>
-
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Type Of Company</span>
-                                        <asp:TextBox ID="txtTypeCompany" runat="server" class="form-control"></asp:TextBox>
-
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Extra Provincial Registered</span>
-                                        <asp:TextBox ID="txtExtraproReg" runat="server" class="form-control"></asp:TextBox>
-                                    </div>
-                                </div>
-                                <br />
-                                <br />
-                                <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Province Name</span>
-                                        <asp:TextBox ID="txtProvinceName" runat="server" class="form-control"></asp:TextBox>
-
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">PST Number</span>
-                                        <asp:TextBox ID="txtpstNumber" runat="server" class="form-control"></asp:TextBox>
-
-                                    </div>
-                                </div>--%>
                                 <div class="col-sm-4">
                                     <div class="input-group">
                                          <span class="input-group-addon">Site Opening Time</span>
@@ -285,6 +233,34 @@
                                             <asp:ListItem Value="11:00:00 PM" Text="11:00:00 PM"></asp:ListItem>
                                             <asp:ListItem Value="11:30:00 PM" Text="11:30:00 PM"></asp:ListItem>
                                         </asp:DropDownList>
+                                    </div>
+                                </div>
+                                 <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Site Supervisor 1</span>
+                                        <asp:TextBox ID="txtSiteSup1" runat="server" class="form-control"></asp:TextBox>
+                                        <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Contact number </span>
+                                        <asp:TextBox ID="txtSiteCont1" runat="server" class="form-control" MaxLength="12"></asp:TextBox>
+                                        <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Site Supervisor 2</span>
+                                        <asp:TextBox ID="txtSiteSup2" runat="server" class="form-control"></asp:TextBox>
+                                        <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Contact number </span>
+                                        <asp:TextBox ID="txtSiteCont2" runat="server" class="form-control" MaxLength="12"></asp:TextBox>
+                                        <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
                                     </div>
                                 </div>
                             </div>

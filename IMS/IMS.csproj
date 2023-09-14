@@ -1101,6 +1101,7 @@
     <Content Include="Report\CashBook.aspx" />
     <Content Include="Report\CashSettlement.aspx" />
     <Content Include="Report\ClaimSettlementList.aspx" />
+    <Content Include="Report\CompanyReport.aspx" />
     <Content Include="Report\CompositeSale.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
     <Content Include="Report\DoordashReport.aspx" />
@@ -1930,6 +1931,7 @@
     <Content Include="Report\PSTReport.aspx" />
     <Content Include="Report\RentReport.aspx" />
     <Content Include="Report\RPT_CarWash.aspx" />
+    <Content Include="Report\SalesComparisonReport.aspx" />
     <Content Include="Report\SalesReport.aspx" />
     <Content Include="Report\Sales_Report.aspx" />
     <Content Include="Report\SkipSaleReport.aspx" />
@@ -3191,6 +3193,13 @@
     <Compile Include="Report\ClaimSettlementList.aspx.designer.cs">
       <DependentUpon>ClaimSettlementList.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\CompanyReport.aspx.cs">
+      <DependentUpon>CompanyReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CompanyReport.aspx.designer.cs">
+      <DependentUpon>CompanyReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\CompositeSale.aspx.cs">
       <DependentUpon>CompositeSale.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3390,6 +3399,13 @@
     </Compile>
     <Compile Include="Report\RPT_CarWash.aspx.designer.cs">
       <DependentUpon>RPT_CarWash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SalesComparisonReport.aspx.cs">
+      <DependentUpon>SalesComparisonReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\SalesComparisonReport.aspx.designer.cs">
+      <DependentUpon>SalesComparisonReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\SalesReport.aspx.cs">
       <DependentUpon>SalesReport.aspx</DependentUpon>

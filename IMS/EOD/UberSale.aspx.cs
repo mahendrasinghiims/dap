@@ -25,11 +25,29 @@ namespace IMS.EOD
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 FillUberSaleList();
             }
+            if (Session["DEODt"] != null)
+                txtEntryDate.Text = Session["DEODt"].ToString();
+            else
+                txtEntryDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+            BindEODfile();
+        }
+        public void BindEODfile()
+        {
+            string SurveyShift = "EOD Reconciliation";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+
+
+            string saleType = "Bulloach";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+
+            dlImg.DataSource = combinedResult;
+            dlImg.DataBind();
         }
         private void FillUberSaleList()
         {
             sql = "";
-            sql = "EXEC [dbo].[usp_getUberSaleList] '" + Session["SId"].ToString() + "'";
+            sql = "EXEC [dbo].[usp_getUberSaleList] '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(Session["DEODt"].ToString()).ToString("yyyy-MM-dd") + "'";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {

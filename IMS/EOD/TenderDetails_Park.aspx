@@ -77,7 +77,7 @@
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Btle Deposit Skip/Uber/Doordash  </i></span>
-                                            <asp:TextBox ID="txtBtlDepositSkipDish" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                            <asp:TextBox ID="txtBtlDepositSkipDish" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" AutoPostBack="True" OnTextChanged="txtBtlDepositSkipDish_TextChanged"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Skip/Uber/Doordesh Sale</i></span>
@@ -123,7 +123,7 @@
                                             </div>                                            
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Total Non Cash-Fuel Sales from PDI</i></span>
-                                                <asp:TextBox ID="txtTotalNonCash" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalNonCash" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" AutoPostBack="True" OnTextChanged="txtTotalNonCash_TextChanged"></asp:TextBox>
                                             </div>
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Diff PDI vs C Store Sale</i></span>

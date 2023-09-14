@@ -441,8 +441,8 @@ namespace IMS.EOD
                     int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Fuel);
                     lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
                     tran.Commit(); contran.Close();
-                    //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/EOD/Fuel.aspx';", true);
+                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
+                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/EOD/Fuel.aspx';", true);
                     return;
                     //}
                     //else

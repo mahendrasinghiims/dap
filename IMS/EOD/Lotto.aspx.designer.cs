@@ -465,15 +465,6 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.TextBox txtScratchWin;
 
         /// <summary>
-        /// fteScratchWin control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::AjaxControlToolkit.FilteredTextBoxExtender fteScratchWin;
-
-        /// <summary>
         /// gvUpload control.
         /// </summary>
         /// <remarks>

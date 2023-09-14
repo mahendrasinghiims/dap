@@ -119,7 +119,7 @@
                                 <div class="col-sm-4">
                                     <div class="input-group">
                                         <span class="input-group-addon">Password</span>
-                                        <asp:TextBox ID="txtPwd" runat="server" class="form-control" Text="12345" ReadOnly="true"></asp:TextBox>
+                                        <asp:TextBox ID="txtPwd" runat="server" class="form-control" Text="12345" ></asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">

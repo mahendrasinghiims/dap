@@ -848,7 +848,7 @@
                             <div class="box box-warning">
                                 <div class="box-header with-border" style="color: #F39C12">
                                     <h3 class="box-title">
-                                        <b>Skip Sales Report</b></h3>
+                                        <b>Skip/Uber and Doordash Sale Report </b></h3>
                                     &nbsp;&nbsp;<asp:CheckBox ID="cbSkipSale" runat="server" Text=" No Sale"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvSkipSale" runat="server" AutoGenerateColumns="false" ShowFooter="true"

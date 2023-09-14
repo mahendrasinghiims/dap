@@ -43,7 +43,7 @@ namespace IMS.Master
                     }
                     else
                     {
-                        Query.ShowResult.DMLanguage("EXEC usp_insertSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "'");
+                        Query.ShowResult.DMLanguage("EXEC usp_insertSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "','" + txtSiteSup1.Text + "','" + txtSiteCont1.Text + "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "'");
                         Fillgrid();
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Site Details is Saveed Successfully.');", true);
                     }
@@ -66,7 +66,7 @@ namespace IMS.Master
             {
                 try
                 {
-                    Query.ShowResult.DMLanguage("EXEC usp_UpdateSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','"+txtPassword.Text+"'");
+                    Query.ShowResult.DMLanguage("EXEC usp_UpdateSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','"+txtPassword.Text+"','"+txtSiteSup1.Text+"','"+txtSiteCont1.Text+ "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "'");
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Site Details is Updated Successfully.');", true);
                     Fillgrid();
                 }
@@ -108,6 +108,10 @@ namespace IMS.Master
                         //txtExtraproReg.Text = dt.Rows[0]["ExtraProvincialRegistered"].ToString();
                         //txtProvinceName.Text = dt.Rows[0]["ProvinceName"].ToString();
                         //txtpstNumber.Text = dt.Rows[0]["PSTNumber"].ToString();
+                        txtSiteSup1.Text = dt.Rows[0]["Supervisor1"].ToString();
+                        txtSiteSup2.Text = dt.Rows[0]["Supervisor2"].ToString();
+                        txtSiteCont1.Text = dt.Rows[0]["ContacntNo1"].ToString();
+                        txtSiteCont2.Text = dt.Rows[0]["ContacntNo2"].ToString();
                         ddlCountry.SelectedValue = dt.Rows[0]["SiteCountry"].ToString();
                         ddlCountry_SelectedIndexChanged(null, null);
                         ddlState.SelectedValue = dt.Rows[0]["SiteState"].ToString();
