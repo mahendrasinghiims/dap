@@ -1234,6 +1234,78 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<CompanyReportModel>(); }
         }
         #endregion
+
+
+        #region [Get Timesheet Report]
+        /// <summary>
+        /// Get Timesheet Report
+        /// </summary>
+        /// <param name="companyId"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <param name="empId"></param>
+        /// <returns></returns>
+        public List<TimesheetReportModel> GetTimesheetReport(string companyId, string siteCode,
+                              int year, int month, string empId = "")
+        {
+            try
+            {
+
+                DateTime fromDate = new DateTime(year, month, 1);
+                int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
+                DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
+
+
+                var timesheetReportList = new List<TimesheetReportModel>();
+                var timesheet = new TimesheetReportModel();
+                var timesheetDetail = new TimesheetDetailReportModel();
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@CompanyId",Value=companyId},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=empId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+
+                var _proc = @"sp_GetTimesheetReport @SiteCode,@CompanyId, @EmployeeId, @FromDate, @ToDate";
+                var result = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
+                result.ForEach(cc => cc.StrDate = cc.Date.ToString());
+
+
+                if (result.Count > 0)
+                {
+                    Int64 maxRowRank = result.Max(cc => cc.RowRank);
+
+                    for (int i = 1; i <= maxRowRank; i++)
+                    {
+                        timesheet = new TimesheetReportModel();
+                        timesheet.EmployeeName = result.Where(cc => cc.RowRank == i).Select(cc => cc.EmployeeName).FirstOrDefault();
+                        timesheet.NumOfDaysInMonth = DateTime.DaysInMonth(result[0].Date.Year, result[0].Date.Month);
+                        timesheet.RowRank = result.Where(cc => cc.RowRank == i).Select(cc => cc.RowRank).FirstOrDefault();
+
+                        foreach (var item in result.Where(cc => cc.RowRank == i))
+                        {
+                            timesheetDetail = new TimesheetDetailReportModel();
+                            timesheetDetail.Date = item.Date;
+
+                            timesheetDetail.Day = item.Day;
+                            timesheetDetail.Timings = item.Timings;
+                            timesheetDetail.Day = item.Day;
+                            timesheetDetail.Hours = item.Hours;
+                            timesheet.TimesheetDetail.Add(timesheetDetail);
+                        }
+                        timesheetReportList.Add(timesheet);
+                    }
+                }
+
+                return timesheetReportList;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<TimesheetReportModel>(); }
+        }
+        #endregion
     }
 }
 

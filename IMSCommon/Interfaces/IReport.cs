@@ -157,5 +157,17 @@ namespace IMSCommon.Interfaces
 
         List<CompanyReportModel> GetCompanyReport(string siteCode, string companyName);
 
+        /// <summary>
+        /// Get Timesheet Report
+        /// </summary>
+        /// <param name="companyId"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <param name="empId"></param>
+        /// <returns></returns>
+        List<TimesheetReportModel> GetTimesheetReport(string companyId, string siteCode,
+                             int year, int month, string empId = "");
+
     }
 }
