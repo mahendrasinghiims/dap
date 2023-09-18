@@ -226,4 +226,34 @@ namespace IMSCommon
         public string Reserve2 { get; set; } = string.Empty;
 
     }
+
+    public class TimesheetReportModel
+    {
+        public string CompanyName { get; set; }
+        public string SiteCode { get; set; }
+        public string SiteName { get; set; }
+        public string EmployeeId { get; set; }
+        public string EmployeeName { get; set; }
+        public DateTime Date { get; set; }
+        public string StrDate { get; set; }
+        public string Day { get; set; }
+        public string Timings { get; set; }
+        public int Hours { get; set; }
+        public int NumOfDaysInMonth { get; set; }
+        public Int64 RowRank { get; set; }
+
+        public List<TimesheetDetailReportModel> TimesheetDetail { get; set; } = new List<TimesheetDetailReportModel>();
+    }
+
+    public class TimesheetDetailReportModel
+    {
+        public string EmployeeId { get; set; }
+        public string EmployeeName { get; set; }
+        public DateTime Date { get; set; }
+        public string Day { get; set; }
+        public string StrDate { get; set; }
+        public string Timings { get; set; }
+        public int Hours { get; set; }
+        public int RowRank { get; set; }
+    }
 }
