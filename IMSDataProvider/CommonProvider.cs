@@ -627,5 +627,24 @@ namespace IMSDataProvider
         }
         #endregion
 
+        public List<CommonModel> GetSiteByCompanyName(string name="")
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    List<CommonModel> result = db.tbl_Site.Where(cc=>cc.CompanyName==name || name=="").Select(cc => new CommonModel
+                    {
+                        SiteId = cc.SiteCode,
+                        SiteName = cc.SiteName
+                    }).ToList();
+                    return result;
+                }
+            }
+            catch (Exception)
+            {
+                return new List<CommonModel>();
+            }
+        }
     }
 }

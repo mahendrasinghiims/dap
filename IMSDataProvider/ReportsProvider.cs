@@ -1195,6 +1195,14 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<DoordashSaleReportModel>(); }
         }
         #endregion
+        #region [Get Sales Comparison Report]
+        /// <summary>
+        /// Get Sales Comparison Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
         public List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
@@ -1205,10 +1213,8 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<SalesComparisonReportModel>(); }
-        }
-
-
-
+        } 
+        #endregion
 
         #region [Get Company Report]
         /// <summary>
@@ -1234,6 +1240,51 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<CompanyReportModel>(); }
         }
         #endregion
+
+        #region [Get Departmentwise Sales Comparison Report]
+        /// <summary>
+        /// Get Departmentwise Sales Comparison Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<DepartmentWiseSalesComparisonReportModel> GetDepartmentwiseSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<DepartmentWiseSalesComparisonReportModel>();
+                result = ExecuteCommonReportProcedure<DepartmentWiseSalesComparisonReportModel>(ReportTypeEnum.DepartmentWiseSalesComparisonReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<DepartmentWiseSalesComparisonReportModel>(); }
+        }
+        #endregion
+
+        public List<GSTPayableReportModel> GetGSTPayableReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<GSTPayableReportModel>();
+
+                // This code will get GST Mothly Report
+                if (reportType == ReportTypeEnum.GSTPayableMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<GSTPayableReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    //result.ForEach(cc => cc.TotalGSTBalance = cc.TotalGSTReceived - cc.TotalGSTPaid);
+                    return result;
+                }
+
+                // This code will get GST Quaterly Report
+                result = ExecuteCommonReportProcedure<GSTPayableReportModel>(ReportTypeEnum.GSTPayableQuaterlyReport, siteCode, "", fromDate, toDate);
+                //result.ForEach(cc => cc.TotalGSTBalance = cc.TotalGSTReceived - cc.TotalGSTPaid);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<GSTPayableReportModel>(); }
+        }
+
 
 
         #region [Get Timesheet Report]

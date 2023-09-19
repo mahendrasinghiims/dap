@@ -23,6 +23,7 @@
            background-color:#f95738;
         }
         .tb_Col {
+            text-align: center;
             background-color: #F4D35E;
         }
 
@@ -140,66 +141,27 @@
                                                 <th class="thead1" style="text-align: center;">Sum Of Current Year C-Store Sale</th>
                                                 <th class="thead1" style="text-align: center;">Sum Of Previous Year C-Store Sale</th>
                                                 <th class="thead1" style="text-align: center;">C-Store Sale Difference</th>
+                                                <th class="thead1" style="text-align: center;">C-Store Sale Difference(In %)</th>
 
                                                 <th class="thead1" style="text-align: center;">Sum Of Current Year Fuel Sale</th>
                                                 <th class="thead1" style="text-align: center;">Sum Of Previous Year Fuel Sale</th>
                                                 <th class="thead1" style="text-align: center;">Fuel Sale Difference</th>
+                                                <th class="thead1" style="text-align: center;">Fuel Sale Difference(In %)</th>
 
                                                 <th class="thead1" style="text-align: center;">Sum Of Current Year Fuel Volume(litre)</th>
                                                 <th class="thead1" style="text-align: center;">Sum Of Previous Year Fuel Volume(litre)</th>
                                                 <th class="thead1" style="text-align: center;">Fuel Volume Difference</th>
+                                                  <th class="thead1" style="text-align: center;">Fuel Volume Difference(In %)</th>
 
                                                 <th class="thead1" style="text-align: center;">Sum Of Current Year Fuel Commission</th>
                                                 <th class="thead1" style="text-align: center;">Sum Of Previous Year Fuel Commission</th>
                                                 <th class="thead1" style="text-align: center;">Fuel Commission Difference</th>
+                                                <th class="thead1" style="text-align: center;">Fuel Volume Difference(In %)</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                         </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="3" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_CurrentYearTotal_CStoreSale"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_PreviousYearTotal_CStoreSale"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_YearlyDifference_CStoreSale"></label>
-                                                </td>
-
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_CurrentYearTotal_FuelSale"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_PreviousYearTotal_FuelSale"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_YearlyDifference_FuelSale"></label>
-                                                </td>
-
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_CurrentYearTotal_FuelCommission"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_PreviousYearTotal_FuelCommission"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_YearlyDifference_FuelCommission"></label>
-                                                </td>
-
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_CurrentYearTotal_TotalFuelVolumeLiters"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_PreviousYearTotal_TotalFuelVolumeLiters"></label>
-                                                </td>
-                                                <td class="tableAmount tb_ColFoot">
-                                                    <label id="lbl_YearlyDifference_TotalFuelVolumeLiters"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
+                                        
                                     </table>
                                 </div>
                             </div>
@@ -214,25 +176,7 @@
         const tbltblSalesComparisonReportBody = $('#tblSalesComparisonReport tbody');
         const tblSalesComparisonReport = $("#tblSalesComparisonReport");
         var sessionSiteCode = '<%= Session["SId"] %>';
-        var GlbReport = {
-            CurrentYearTotal_CStoreSale: 0,
-            PreviousYearTotal_CStoreSale: 0,
-            YearlyDifference_CStoreSale: 0,
-
-            CurrentYearTotal_FuelSale: 0,
-            PreviousYearTotal_FuelSale: 0,
-            YearlyDifference_FuelSale: 0,
-
-            CurrentYearTotal_FuelCommission: 0,
-            PreviousYearTotal_FuelCommission: 0,
-            YearlyDifference_FuelCommission: 0,
-
-            CurrentYearTotal_TotalFuelVolumeLiters: 0,
-            PreviousYearTotal_TotalFuelVolumeLiters: 0,
-            YearlyDifference_TotalFuelVolumeLiters: 0
-        };
         $(document).ready(function () {
-            reset();
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
@@ -257,8 +201,6 @@
             return `${day}-${monthAbbreviation}-${year}`;
         }
         function bindTable() {
-            let isChecked = $("#chkToggle").is(':checked');
-            reset();
             var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
@@ -282,21 +224,6 @@
                             data = $.parseJSON(data);
                             if (data.length > 0) {
                                 $.each(data, function (index, item) {
-                                    GlbReport.CurrentYearTotal_CStoreSale = parseFloat(GlbReport.CurrentYearTotal_CStoreSale || 0) + parseFloat(item.CurrentYearTotal_CStoreSale);
-                                    GlbReport.PreviousYearTotal_CStoreSale = parseFloat(GlbReport.PreviousYearTotal_CStoreSale || 0) + parseFloat(item.PreviousYearTotal_CStoreSale);
-                                    GlbReport.YearlyDifference_CStoreSale = parseFloat(GlbReport.YearlyDifference_CStoreSale || 0) + parseFloat(item.YearlyDifference_CStoreSale);
-
-                                    GlbReport.CurrentYearTotal_FuelSale = parseFloat(GlbReport.CurrentYearTotal_FuelSale || 0) + parseFloat(item.CurrentYearTotal_FuelSale);
-                                    GlbReport.PreviousYearTotal_FuelSale = parseFloat(GlbReport.PreviousYearTotal_FuelSale || 0) + parseFloat(item.PreviousYearTotal_FuelSale);
-                                    GlbReport.YearlyDifference_FuelSale = parseFloat(GlbReport.YearlyDifference_FuelSale || 0) + parseFloat(item.YearlyDifference_FuelSale);
-
-                                    GlbReport.CurrentYearTotal_FuelCommission = parseFloat(GlbReport.CurrentYearTotal_FuelCommission || 0) + parseFloat(item.CurrentYearTotal_FuelCommission);
-                                    GlbReport.PreviousYearTotal_FuelCommission = parseFloat(GlbReport.PreviousYearTotal_FuelCommission || 0) + parseFloat(item.PreviousYearTotal_FuelCommission);
-                                    GlbReport.YearlyDifference_FuelCommission = parseFloat(GlbReport.YearlyDifference_FuelCommission || 0) + parseFloat(item.YearlyDifference_FuelCommission);
-
-                                    GlbReport.CurrentYearTotal_TotalFuelVolumeLiters = parseFloat(GlbReport.CurrentYearTotal_TotalFuelVolumeLiters || 0) + parseFloat(item.CurrentYearTotal_TotalFuelVolumeLiters);
-                                    GlbReport.PreviousYearTotal_TotalFuelVolumeLiters = parseFloat(GlbReport.PreviousYearTotal_TotalFuelVolumeLiters || 0) + parseFloat(item.PreviousYearTotal_TotalFuelVolumeLiters);
-                                    GlbReport.YearlyDifference_TotalFuelVolumeLiters = parseFloat(GlbReport.YearlyDifference_TotalFuelVolumeLiters || 0) + parseFloat(item.YearlyDifference_TotalFuelVolumeLiters);
                                     var row = '<tr>' +
                                         '<td style="text-align: center;">' + (index + 1) + '</td>' +
                                         '<td style="text-align: center;">' + item.CurrentYear + '</td>' +
@@ -305,41 +232,29 @@
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_CStoreSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_CStoreSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_CStoreSale).toFixed(2) + '</td>' +
-
+                                        '<td class="tb_Col">' + item.YearlyCStoreSaleDifferenceInPercent + '</td>' +
+                                        
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_FuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_FuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_FuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col">' + item.YearlyFuelSaleDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_FuelCommission).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_FuelCommission).toFixed(2) + '</td>' +
                                         '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_FuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col">' + item.YearlyFuelCommissionDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
                                         '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col">' + item.YearlyTotalFuelVolumeLitersDifferenceInPercent + '</td>' +
 
                                         '</tr>';
                                     tbltblSalesComparisonReportBody.append(row);
                                 });
-                                $("#lbl_CurrentYearTotal_CStoreSale").text(GlbReport.CurrentYearTotal_CStoreSale.toFixed(2));
-                                $("#lbl_PreviousYearTotal_CStoreSale").text(GlbReport.PreviousYearTotal_CStoreSale.toFixed(2));
-                                $("#lbl_YearlyDifference_CStoreSale").text(GlbReport.YearlyDifference_CStoreSale.toFixed(2));
-
-                                $("#lbl_CurrentYearTotal_FuelSale").text(GlbReport.CurrentYearTotal_FuelSale.toFixed(2));
-                                $("#lbl_PreviousYearTotal_FuelSale").text(GlbReport.PreviousYearTotal_FuelSale.toFixed(2));
-                                $("#lbl_YearlyDifference_FuelSale").text(GlbReport.YearlyDifference_FuelSale.toFixed(2));
-
-                                $("#lbl_CurrentYearTotal_FuelCommission").text(GlbReport.CurrentYearTotal_FuelCommission.toFixed(2));
-                                $("#lbl_PreviousYearTotal_FuelCommission").text(GlbReport.PreviousYearTotal_FuelCommission.toFixed(2));
-                                $("#lbl_YearlyDifference_FuelCommission").text(GlbReport.YearlyDifference_FuelCommission.toFixed(2));
-
-                                $("#lbl_CurrentYearTotal_TotalFuelVolumeLiters").text(GlbReport.CurrentYearTotal_TotalFuelVolumeLiters.toFixed(2));
-                                $("#lbl_PreviousYearTotal_TotalFuelVolumeLiters").text(GlbReport.PreviousYearTotal_TotalFuelVolumeLiters.toFixed(2));
-                                $("#lbl_YearlyDifference_TotalFuelVolumeLiters").text(GlbReport.YearlyDifference_TotalFuelVolumeLiters.toFixed(2));
-
+                               
                             }
                             else {
-                                reset();
                                 var row = '<tr>' +
                                     '<td colspan="15" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
@@ -367,41 +282,6 @@
                 });
                 monthDropdown.append(option);
             }
-        }
-        function reset() {
-            $("#lbl_CurrentYearTotal_CStoreSale").text('');
-            $("#lbl_PreviousYearTotal_CStoreSale").text('');
-            $("#lbl_YearlyDifference_CStoreSale").text('');
-
-            $("#lbl_CurrentYearTotal_FuelSale").text('');
-            $("#lbl_PreviousYearTotal_FuelSale").text('');
-            $("#lbl_YearlyDifference_FuelSale").text('');
-
-            $("#lbl_CurrentYearTotal_FuelCommission").text('');
-            $("#lbl_PreviousYearTotal_FuelCommission").text('');
-            $("#lbl_YearlyDifference_FuelCommission").text('');
-
-            $("#lbl_CurrentYearTotal_TotalFuelVolumeLiters").text('');
-            $("#lbl_PreviousYearTotal_TotalFuelVolumeLiters").text('');
-            $("#lbl_YearlyDifference_TotalFuelVolumeLiters").text('');
-
-            GlbReport = {
-                CurrentYearTotal_CStoreSale: 0,
-                PreviousYearTotal_CStoreSale: 0,
-                YearlyDifference_CStoreSale: 0,
-
-                CurrentYearTotal_FuelSale: 0,
-                PreviousYearTotal_FuelSale: 0,
-                YearlyDifference_FuelSale: 0,
-
-                CurrentYearTotal_FuelCommission: 0,
-                PreviousYearTotal_FuelCommission: 0,
-                YearlyDifference_FuelCommission: 0,
-
-                CurrentYearTotal_TotalFuelVolumeLiters: 0,
-                PreviousYearTotal_TotalFuelVolumeLiters: 0,
-                YearlyDifference_TotalFuelVolumeLiters: 0
-            };
         }
         function getSiteList() {
             $.ajax({
