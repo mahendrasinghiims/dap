@@ -195,7 +195,7 @@ namespace IMSCommon.Interfaces
         /// <param name="toDate"></param>
         /// <param name="empId"></param>
         /// <returns></returns>
-        List<TimesheetReportModel> GetTimesheetReport(string companyId, string siteCode,
+        TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
                              int year, int month, string empId = "");
 
     }

@@ -1297,7 +1297,7 @@ namespace IMSDataProvider
         /// <param name="toDate"></param>
         /// <param name="empId"></param>
         /// <returns></returns>
-        public List<TimesheetReportModel> GetTimesheetReport(string companyId, string siteCode,
+        public TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
                               int year, int month, string empId = "")
         {
             try
@@ -1307,9 +1307,8 @@ namespace IMSDataProvider
                 int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
                 DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
 
-
-                var timesheetReportList = new List<TimesheetReportModel>();
-                var timesheet = new TimesheetReportModel();
+                var result = new TimesheetReportModel();
+                var timesheetEmployee = new TimesheetEmployeeModel();
                 var timesheetDetail = new TimesheetDetailReportModel();
 
                 var sqlparams = new SqlParameter[]{
@@ -1321,40 +1320,76 @@ namespace IMSDataProvider
                     };
 
                 var _proc = @"sp_GetTimesheetReport @SiteCode,@CompanyId, @EmployeeId, @FromDate, @ToDate";
-                var result = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
-                result.ForEach(cc => cc.StrDate = cc.Date.ToString());
+                var queryResult = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
+                queryResult.ForEach(cc => cc.StrDate = cc.Date.ToString());
 
 
-                if (result.Count > 0)
+                if (queryResult.Count > 0)
                 {
-                    Int64 maxRowRank = result.Max(cc => cc.RowRank);
-
+                    Int64 maxRowRank = queryResult.Max(cc => cc.RowRank);
+                    int numberOfDaysInMonth = DateTime.DaysInMonth(queryResult[0].Date.Year, queryResult[0].Date.Month);
+                    // Get All Employees
                     for (int i = 1; i <= maxRowRank; i++)
                     {
-                        timesheet = new TimesheetReportModel();
-                        timesheet.EmployeeName = result.Where(cc => cc.RowRank == i).Select(cc => cc.EmployeeName).FirstOrDefault();
-                        timesheet.NumOfDaysInMonth = DateTime.DaysInMonth(result[0].Date.Year, result[0].Date.Month);
-                        timesheet.RowRank = result.Where(cc => cc.RowRank == i).Select(cc => cc.RowRank).FirstOrDefault();
+                        timesheetEmployee = new TimesheetEmployeeModel();
 
-                        foreach (var item in result.Where(cc => cc.RowRank == i))
+                        timesheetEmployee.EmployeeName = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.EmployeeName).FirstOrDefault();
+                        timesheetEmployee.RowRank = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.RowRank).FirstOrDefault();
+                        result.NumOfDaysInMonth = numberOfDaysInMonth;
+                        result.EmployeeList.Add(timesheetEmployee);
+                    }
+
+                    for (int j = 1; j <= numberOfDaysInMonth; j++)
+                    {
+
+                        //timesheetDetail = new TimesheetDetailReportModel();
+                        //timesheetDetail.Date = new DateTime(year, month, j);
+                        //timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
+                        //timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
+
+                        for (int e = 1; e <= maxRowRank; e++)
                         {
                             timesheetDetail = new TimesheetDetailReportModel();
-                            timesheetDetail.Date = item.Date;
+                            timesheetDetail.Date = new DateTime(year, month, j);
+                            timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
+                            timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
 
-                            timesheetDetail.Day = item.Day;
-                            timesheetDetail.Timings = item.Timings;
-                            timesheetDetail.Day = item.Day;
-                            timesheetDetail.Hours = item.Hours;
-                            timesheet.TimesheetDetail.Add(timesheetDetail);
+                            bool doBlankEntry = false;
+                            timesheetEmployee = new TimesheetEmployeeModel();
+                            var specificDateList = queryResult.Where(cc => cc.Date == timesheetDetail.Date).ToList();
+                            if (specificDateList.Count > 0)
+                            {
+                                var employeeTimeSheet = specificDateList.Where(cc => cc.RowRank == e).FirstOrDefault();
+                                if (employeeTimeSheet != null)
+                                {
+                                    timesheetDetail.Timings = employeeTimeSheet.Timings;
+                                    timesheetDetail.Hours = employeeTimeSheet.Hours;
+                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    timesheetDetail.RowRank = e;
+                                    timesheetDetail.RowDateRank = j;
+                                }
+                                else doBlankEntry = true;
+                            }
+                            else doBlankEntry = true;
+
+                            if (doBlankEntry)
+                            {
+                                timesheetDetail.Timings = "Off";
+                                timesheetDetail.Hours = 0;
+                                timesheetDetail.StrHours = String.Empty;
+                                timesheetDetail.RowDateRank = j;
+                                timesheetDetail.RowRank = e;
+                                doBlankEntry = false;
+                            }
+                            result.TimesheetDetail.Add(timesheetDetail);
                         }
-                        timesheetReportList.Add(timesheet);
                     }
                 }
-
-                return timesheetReportList;
+                var rr = result.TimesheetDetail.Where(cc => cc.RowDateRank == 1).ToList();
+                return result;
             }
             catch (Exception ex)
-            { string errorMsg = ex.Message; return new List<TimesheetReportModel>(); }
+            { string errorMsg = ex.Message; return new TimesheetReportModel(); }
         }
         #endregion
     }

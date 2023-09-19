@@ -291,8 +291,15 @@ namespace IMSCommon
         public int Hours { get; set; }
         public int NumOfDaysInMonth { get; set; }
         public Int64 RowRank { get; set; }
-
+        public List<TimesheetEmployeeModel> EmployeeList { get; set; } = new List<TimesheetEmployeeModel>();
         public List<TimesheetDetailReportModel> TimesheetDetail { get; set; } = new List<TimesheetDetailReportModel>();
+    }
+
+    public class TimesheetEmployeeModel
+    {
+        public string EmployeeId { get; set; }
+        public string EmployeeName { get; set; }
+        public Int64 RowRank { get; set; }
     }
 
     public class TimesheetDetailReportModel
@@ -304,6 +311,9 @@ namespace IMSCommon
         public string StrDate { get; set; }
         public string Timings { get; set; }
         public int Hours { get; set; }
-        public int RowRank { get; set; }
+        public string StrHours { get; set; }
+        public long RowRank { get; set; }
+        public int RowDateRank { get; set; }
+
     }
 }
