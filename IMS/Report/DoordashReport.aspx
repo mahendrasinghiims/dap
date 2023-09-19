@@ -302,7 +302,6 @@
                             tblDoordashMonthlyReportBody.empty();
                             if (response != null && response.d != null) {
                                 var data = response.d;
-                                debugger;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
                                     $.each(data, function (index, item) {

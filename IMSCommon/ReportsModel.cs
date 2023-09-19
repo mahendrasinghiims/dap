@@ -135,7 +135,10 @@ namespace IMSCommon
         UberSaleDailyReport = 17,
         DoordashSaleMonthlyReport = 20,
         DoordashSaleDailyReport = 19,
-        SalesComparisonReport = 21
+        SalesComparisonReport = 21,
+        DepartmentWiseSalesComparisonReport = 22,
+        GSTPayableMonthlyReport=23,
+        GSTPayableQuaterlyReport = 24,
     }
     public class SkipSaleReportModel
     {
@@ -196,21 +199,23 @@ namespace IMSCommon
         public decimal CurrentYearTotal_CStoreSale { get; set; }
         public decimal PreviousYearTotal_CStoreSale { get; set; }
         public decimal YearlyDifference_CStoreSale { get; set; }
+        public string YearlyCStoreSaleDifferenceInPercent { get; set; }
 
         public decimal CurrentYearTotal_FuelSale { get; set; }
         public decimal PreviousYearTotal_FuelSale { get; set; }
         public decimal YearlyDifference_FuelSale { get; set; }
+        public string YearlyFuelSaleDifferenceInPercent { get; set; }
 
         public decimal CurrentYearTotal_FuelCommission { get; set; }
         public decimal PreviousYearTotal_FuelCommission { get; set; }
         public decimal YearlyDifference_FuelCommission { get; set; }
+        public string YearlyFuelCommissionDifferenceInPercent { get; set; }
 
         public decimal CurrentYearTotal_TotalFuelVolumeLiters { get; set; }
         public decimal PreviousYearTotal_TotalFuelVolumeLiters { get; set; }
         public decimal YearlyDifference_TotalFuelVolumeLiters { get; set; }
+        public string YearlyTotalFuelVolumeLitersDifferenceInPercent { get; set; }
     }
-
-
 
     public class CompanyReportModel
     {
@@ -222,9 +227,54 @@ namespace IMSCommon
         public string EmailId { get; set; }
         public string EmailPassword { get; set; }
 
-        public string Reserve1 { get; set; } = string.Empty;
-        public string Reserve2 { get; set; } = string.Empty;
+        public string Supervisor1 { get; set; } = string.Empty;
+        public string ContacntNo1 { get; set; } = string.Empty;
+        public string Supervisor2 { get; set; } = string.Empty;
+        public string ContacntNo2 { get; set; } = string.Empty;
 
+    }
+
+    public class DepartmentWiseSalesComparisonReportModel
+    {
+        public int CurrentYear { get; set; }
+        public string SiteName { get; set; }
+
+        public decimal CurrentYearTotal_TobaccoSale { get; set; }
+        public decimal PreviousYearTotal_TobaccoSale { get; set; }
+        public decimal YearlyDifference_TobaccoSale { get; set; }
+        public string YearlyTobaccoSaleDifferenceInPercent { get; set; }
+
+        public decimal CurrentYearTotal_OnlineLottoSale { get; set; }
+        public decimal PreviousYearTotal_OnlineLottoSale { get; set; }
+        public decimal YearlyDifference_OnlineLottoSale { get; set; }
+        public string YearlyOnlineLottoSaleDifferenceInPercent { get; set; }
+
+        public decimal CurrentYearTotal_ScratchandWin { get; set; }
+        public decimal PreviousYearTotal_ScratchandWin { get; set; }
+        public decimal YearlyDifference_ScratchandWin { get; set; }
+        public string YearlyScratchandWinDifferenceInPercent { get; set; }
+
+        public decimal CurrentYearTotal_CigaretteSales { get; set; }
+        public decimal PreviousYearTotal_CigaretteSales { get; set; }
+        public decimal YearlyDifference_CigaretteSales { get; set; }
+        public string YearlyCigaretteSalesDifferenceInPercent { get; set; }
+
+        public decimal CurrentYearTotal_OtherSale { get; set; }
+        public decimal PreviousYearTotal_OtherSale { get; set; }
+        public decimal YearlyDifference_OtherSale { get; set; }
+        public string YearlyOtherSaleDifferenceInPercent { get; set; }
+    }
+    public class GSTPayableReportModel
+    {
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal TotalGSTPaid { get; set; }
+        public decimal TotalGSTReceived { get; set; }
+        public decimal TotalGSTPayable { get; set; }
+        public decimal TotalAmountPaid { get; set; }
+        public decimal TotalBalance { get; set; }
+        public string SiteName { get; set; }
+        public string Quarter { get; set; }
     }
 
     public class TimesheetReportModel

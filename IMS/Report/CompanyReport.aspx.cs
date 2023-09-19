@@ -49,5 +49,14 @@ namespace IMS.Report
         }
         #endregion
 
+        [WebMethod]
+        public static string GetSite(string name)
+        {
+            List<CommonModel> lstSite = new CommonProvider().GetSiteByCompanyName(name);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(lstSite);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
     }
 }
