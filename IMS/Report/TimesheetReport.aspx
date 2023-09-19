@@ -265,22 +265,16 @@
                         dataType: 'json',
                         async: true,
                         success: function (response) {
-
-
                             tblTimesheetSiteReportBody.empty();
                             tblTimesheetSiteReportThead.empty();
-
-
                             if (response != null && response.d != null) {
                                 var data = response.d;
                                 data = $.parseJSON(data);
-                                if (data.length > 0) {
+                                if (data.EmployeeList.length > 0) {
                                     let rowHead = '<tr><th colspan="2" class="thead1">NAMES:</th>';
-                                    $.each(data, function (index, item) {
+                                    $.each(data.EmployeeList, function (index, item) {
                                         let rowrow = '<th class="thead1">' + item.EmployeeName + '</th>';
-
                                         rowHead = rowHead + rowrow;
-
                                     });
                                     rowHead = rowHead + "</tr>";
                                     tblTimesheetSiteReportThead.append(rowHead);
@@ -293,21 +287,17 @@
                                     tblTimesheetSiteReportBody.append(row);
                                 }
 
-                                let someRow = '<tr><td id="nTable" colspan = "' + (data.length + 2) + '"></td></tr>';
+                                let someRow = '<tr><td id="nTable" colspan = "' + (data.EmployeeList.length + 2) + '"></td></tr>';
                                 tblTimesheetSiteReportBody.append(someRow);
-
                                 let newTable = $("#nTable");
-
                                 someRow = '';
-                                // someRow = '<table><tr><td>Hello</td><td>Hello</td></tr></table> ';
                                 someRow = '<table style="width: 100%;"><thead><tr>';
-                                const noColumn = 2 + (data.length * 2);
+                                const noColumn = 2 + (data.EmployeeList.length * 2);
                                 for (let i = 1; i <= noColumn; i++) {
                                     if (i === 1)
                                         someRow = someRow + '<th class="thead1" style="width: 8%;">Date</th>';
                                     if (i === 2)
                                         someRow = someRow + '<th class="thead1" style="width: 9%;">Day</th>';
-
                                     if (i > 2) {
                                         if (i % 2 == 0)
                                             someRow = someRow + '<th class="thead1">Hours</th>';
@@ -317,51 +307,25 @@
                                 }
                                 someRow = someRow + '</tr></thead>';
                                 someRow = someRow + '<tbody>';
+                                let noOfEmp = data.EmployeeList.length;
 
-                                for (let i = 1; i <= data[0].NumOfDaysInMonth; i++) {
+                                for (let d = 1; d <= data.NumOfDaysInMonth; d++) {
                                     someRow = someRow + '<tr>';
                                     let innerTableRow = '';
-                                    for (let j = 1; j <= noColumn; j++) {
-                                        let specificDate = new Date(yearVal - 1, monthVal - 1, i);
-                                        let employeeList = data.filter(item => item.RowRank === i);
-                                        debugger;
-                                        // var eemployeeList = employeeList[0].TimesheetDetail;
-
-                                        const dateString = "/Date(1672165800000)/";
-                                        const milliseconds = parseInt(dateString.match(/\d+/)[0]);
-
-                                        // Create a JavaScript Date object
-                                        const date = new Date(milliseconds);
-                                        specificDate = new Date(yearVal , monthVal - 1, i);
-                                        innerTableRow = '<td>' + i + ' ' + getMonthName(yearVal, monthVal) + '</td>' +
-                                            '<td> ' + specificDate.toLocaleDateString('en-US', { weekday: 'short' }); +' </td>' +
-                                                '<td></td>';
+                                    let rowDate = data.TimesheetDetail.filter((item) => item.RowDateRank === d)
+                                    innerTableRow = '<td>' + rowDate[0].StrDate + '</td>' +
+                                        '<td> ' + rowDate[0].Day + ' </td>';
+                                   
+                                    for (let k = 1; k <= noOfEmp; k++) {
+                                        let empData = rowDate.filter(c => c.RowRank === k);
+                                        innerTableRow = innerTableRow + '<td>' + empData[0].Timings + '</td>' +
+                                            '<td> ' + empData[0].StrHours + ' </td>';
                                     }
                                     someRow = someRow + innerTableRow;
                                     someRow = someRow + '</tr>';
                                 }
-
-                                someRow = someRow + '</tbody>';
-
                                 someRow = someRow + '</table>';
                                 newTable.append(someRow);
-
-                                //var row = '<tr>' +
-                                //    '<td>' + (index + 1) + '</td>' +
-                                //    '<td>' + item.MonthName + '</td>' +
-                                //    '<td>' + item.SiteName + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalSaleExcludeGST).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalCarWashSale).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalFuelCommission).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTReceivedOnSale).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTReceivedOnFuelCommission).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTPaidOnInvoice).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.SumOfTotalGSTPaidOnRent).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
-                                //    '<td class="tableAmount">' + parseFloat(item.TotalGSTBalance).toFixed(2) + '</td>' +
-                                //    '</tr>';
-                                //tblFuelCommissionMontlyReportBody.append(row);
                             }
                         },
                         error: function (error) {

@@ -31,9 +31,9 @@ namespace IMS.Report
         public static string GetTimesheetReport(string isMonthly, string siteCode, int year, int month)
         {
             ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.GSTMonthlyReport;
-            List<TimesheetReportModel> lstGSTReport = report.GetTimesheetReport("",siteCode, year, month, "");
+            TimesheetReportModel timesheetReport= report.GetTimesheetReport("",siteCode, year, month, "");
             JavaScriptSerializer serializer = new JavaScriptSerializer();
-            string jsonData = serializer.Serialize(lstGSTReport);
+            string jsonData = serializer.Serialize(timesheetReport);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
