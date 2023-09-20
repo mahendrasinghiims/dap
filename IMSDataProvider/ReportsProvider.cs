@@ -1195,6 +1195,14 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<DoordashSaleReportModel>(); }
         }
         #endregion
+        #region [Get Sales Comparison Report]
+        /// <summary>
+        /// Get Sales Comparison Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
         public List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
@@ -1205,10 +1213,8 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<SalesComparisonReportModel>(); }
-        }
-
-
-
+        } 
+        #endregion
 
         #region [Get Company Report]
         /// <summary>
@@ -1232,6 +1238,158 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CompanyReportModel>(); }
+        }
+        #endregion
+
+        #region [Get Departmentwise Sales Comparison Report]
+        /// <summary>
+        /// Get Departmentwise Sales Comparison Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<DepartmentWiseSalesComparisonReportModel> GetDepartmentwiseSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<DepartmentWiseSalesComparisonReportModel>();
+                result = ExecuteCommonReportProcedure<DepartmentWiseSalesComparisonReportModel>(ReportTypeEnum.DepartmentWiseSalesComparisonReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<DepartmentWiseSalesComparisonReportModel>(); }
+        }
+        #endregion
+
+        public List<GSTPayableReportModel> GetGSTPayableReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<GSTPayableReportModel>();
+
+                // This code will get GST Mothly Report
+                if (reportType == ReportTypeEnum.GSTPayableMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<GSTPayableReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    //result.ForEach(cc => cc.TotalGSTBalance = cc.TotalGSTReceived - cc.TotalGSTPaid);
+                    return result;
+                }
+
+                // This code will get GST Quaterly Report
+                result = ExecuteCommonReportProcedure<GSTPayableReportModel>(ReportTypeEnum.GSTPayableQuaterlyReport, siteCode, "", fromDate, toDate);
+                //result.ForEach(cc => cc.TotalGSTBalance = cc.TotalGSTReceived - cc.TotalGSTPaid);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<GSTPayableReportModel>(); }
+        }
+
+
+
+        #region [Get Timesheet Report]
+        /// <summary>
+        /// Get Timesheet Report
+        /// </summary>
+        /// <param name="companyId"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <param name="empId"></param>
+        /// <returns></returns>
+        public TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
+                              int year, int month, string empId = "")
+        {
+            try
+            {
+
+                DateTime fromDate = new DateTime(year, month, 1);
+                int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
+                DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
+
+                var result = new TimesheetReportModel();
+                var timesheetEmployee = new TimesheetEmployeeModel();
+                var timesheetDetail = new TimesheetDetailReportModel();
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@CompanyId",Value=companyId},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=empId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+
+                var _proc = @"sp_GetTimesheetReport @SiteCode,@CompanyId, @EmployeeId, @FromDate, @ToDate";
+                var queryResult = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
+                queryResult.ForEach(cc => cc.StrDate = cc.Date.ToString());
+
+
+                if (queryResult.Count > 0)
+                {
+                    Int64 maxRowRank = queryResult.Max(cc => cc.RowRank);
+                    int numberOfDaysInMonth = DateTime.DaysInMonth(queryResult[0].Date.Year, queryResult[0].Date.Month);
+                    // Get All Employees
+                    for (int i = 1; i <= maxRowRank; i++)
+                    {
+                        timesheetEmployee = new TimesheetEmployeeModel();
+
+                        timesheetEmployee.EmployeeName = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.EmployeeName).FirstOrDefault();
+                        timesheetEmployee.RowRank = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.RowRank).FirstOrDefault();
+                        result.NumOfDaysInMonth = numberOfDaysInMonth;
+                        result.EmployeeList.Add(timesheetEmployee);
+                    }
+
+                    for (int j = 1; j <= numberOfDaysInMonth; j++)
+                    {
+
+                        //timesheetDetail = new TimesheetDetailReportModel();
+                        //timesheetDetail.Date = new DateTime(year, month, j);
+                        //timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
+                        //timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
+
+                        for (int e = 1; e <= maxRowRank; e++)
+                        {
+                            timesheetDetail = new TimesheetDetailReportModel();
+                            timesheetDetail.Date = new DateTime(year, month, j);
+                            timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
+                            timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
+
+                            bool doBlankEntry = false;
+                            timesheetEmployee = new TimesheetEmployeeModel();
+                            var specificDateList = queryResult.Where(cc => cc.Date == timesheetDetail.Date).ToList();
+                            if (specificDateList.Count > 0)
+                            {
+                                var employeeTimeSheet = specificDateList.Where(cc => cc.RowRank == e).FirstOrDefault();
+                                if (employeeTimeSheet != null)
+                                {
+                                    timesheetDetail.Timings = employeeTimeSheet.Timings;
+                                    timesheetDetail.Hours = employeeTimeSheet.Hours;
+                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    timesheetDetail.RowRank = e;
+                                    timesheetDetail.RowDateRank = j;
+                                }
+                                else doBlankEntry = true;
+                            }
+                            else doBlankEntry = true;
+
+                            if (doBlankEntry)
+                            {
+                                timesheetDetail.Timings = "Off";
+                                timesheetDetail.Hours = 0;
+                                timesheetDetail.StrHours = String.Empty;
+                                timesheetDetail.RowDateRank = j;
+                                timesheetDetail.RowRank = e;
+                                doBlankEntry = false;
+                            }
+                            result.TimesheetDetail.Add(timesheetDetail);
+                        }
+                    }
+                }
+                var rr = result.TimesheetDetail.Where(cc => cc.RowDateRank == 1).ToList();
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new TimesheetReportModel(); }
         }
         #endregion
     }

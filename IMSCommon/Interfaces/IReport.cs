@@ -153,9 +153,50 @@ namespace IMSCommon.Interfaces
         /// <returns></returns>
         List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         #endregion
-
-
+        #region [Get Company Report]
+        /// <summary>
+        /// Get Company Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="companyName"></param>
+        /// <returns></returns>
         List<CompanyReportModel> GetCompanyReport(string siteCode, string companyName);
+
+        #endregion
+        #region [Get Departmentwise Sales Comparison Report]
+        /// <summary>
+        /// Get Departmentwise Sales Comparison Report
+        /// </summary>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<DepartmentWiseSalesComparisonReportModel> GetDepartmentwiseSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+
+        #endregion
+
+        #region [Get GST Payable Report]
+        /// <summary>
+        /// Get GST Payable Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        List<GSTPayableReportModel> GetGSTPayableReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        #endregion
+        /// <summary>
+        /// Get Timesheet Report
+        /// </summary>
+        /// <param name="companyId"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <param name="empId"></param>
+        /// <returns></returns>
+        TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
+                             int year, int month, string empId = "");
 
     }
 }

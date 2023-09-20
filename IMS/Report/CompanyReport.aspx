@@ -4,34 +4,7 @@
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
-    <%-------------------  Toggle Reports-----------------%>
-    <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
-    <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
-    <%-------------------  Toggle Reports-----------------%>
-
-    <script type="text/javascript">
-        $(function () {
-            //Initialize Select2 Elements
-            $(".select2").select2();
-            $('#fm_Datepicker').datepicker({
-                autoclose: true,
-                format: 'dd-M-yyyy'
-            });
-            $('#to_Datepicker').datepicker({
-                autoclose: true,
-                format: 'dd-M-yyyy'
-            });
-        });
-    </script>
     <style type="text/css">
-        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
-            border-radius: 20px;
-        }
-
-            .toggle.ios .toggle-handle {
-                border-radius: 20px;
-            }
-
         table > thead:first-child > tr:first-child > th {
             border-top: 2px solid #000000 !important;
             border-top: 0px !important;
@@ -98,8 +71,8 @@
                                 <div class="row mb-3">
                                     <br />
 
-                                    <div class="row mb-3 col-sm-3">
-                                        <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Company</label>
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Company" title="Company" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Company</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlCompany"></select>
                                         </div>
@@ -131,8 +104,10 @@
                                                 <th class="thead1">Contact No.</th>
                                                 <th class="thead1">Email Address</th>
                                                 <th class="thead1">Email Password</th>
-                                                <th class="thead1">Reverse Column 1</th>
-                                                <th class="thead1">Reverse Column 2</th>
+                                                <th class="thead1">Supervisor-1</th>
+                                                <th class="thead1">Supervisor-1 Contact No</th>
+                                                <th class="thead1">Supervisor-2</th>
+                                                <th class="thead1">Supervisor-2 Contact No</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -155,9 +130,18 @@
 
         var sessionSiteCode = '<%= Session["SId"] %>';
         $(document).ready(function () {
-            getSiteList();
             getCompanyList();
+            getSiteList();
             bindTable();
+            $("#ddlCompany").on("change", function () {
+                let companyName = $("#ddlCompany option:selected").text() || "";
+                if (companyName != "") {
+                    $('#ddlSite').val("");
+                    getSiteList();
+                    bindTable();
+                }
+            });
+
         });
 
         function formatDate(date) {
@@ -197,15 +181,17 @@
                                     '<td>' + item.ContactNo + '</td>' +
                                     '<td>' + item.EmailId + '</td>' +
                                     '<td>' + item.EmailPassword + '</td>' +
-                                    '<td>' + item.Reserve1 + '</td>' +
-                                    '<td>' + item.Reserve2 + '</td>' +
+                                    '<td>' + item.Supervisor1 + '</td>' +
+                                    '<td>' + item.ContacntNo1 + '</td>' +
+                                    '<td>' + item.Supervisor2 + '</td>' +
+                                    '<td>' + item.ContacntNo2 + '</td>' +
                                     '</tr>';
                                 tblCompanyReportBody.append(row);
                             });
                         }
                         else {
                             var row = '<tr>' +
-                                '<td colspan="9" class="text-center"> NO RECORDS FOUND </td>' +
+                                '<td colspan="11" class="text-center"> NO RECORDS FOUND </td>' +
                                 '</tr>';
                             tblCompanyReportBody.append(row);
                         }
@@ -220,10 +206,14 @@
         }
 
         function getSiteList() {
+            let companyName = $("#ddlCompany option:selected").text() || "";
+            const dataToSend = {
+                name: companyName
+            };
             $.ajax({
                 type: 'POST',
-                url: 'CashSettlement.aspx/GetSite',
-                data: {},
+                url: 'CompanyReport.aspx/GetSite',
+                data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 async: true,
