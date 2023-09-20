@@ -5712,7 +5712,11 @@ namespace IMSEntityModel
         /// <param name="closingTime">No Metadata Documentation available.</param>
         /// <param name="vendorId">No Metadata Documentation available.</param>
         /// <param name="emailPassword">No Metadata Documentation available.</param>
-        public int usp_insertSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword)
+        /// <param name="supervisor1">No Metadata Documentation available.</param>
+        /// <param name="contacntNo1">No Metadata Documentation available.</param>
+        /// <param name="supervisor2">No Metadata Documentation available.</param>
+        /// <param name="contacntNo2">No Metadata Documentation available.</param>
+        public int usp_insertSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword, global::System.String supervisor1, global::System.String contacntNo1, global::System.String supervisor2, global::System.String contacntNo2)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -5924,7 +5928,47 @@ namespace IMSEntityModel
                 emailPasswordParameter = new ObjectParameter("EmailPassword", typeof(global::System.String));
             }
     
-            return base.ExecuteFunction("usp_insertSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter);
+            ObjectParameter supervisor1Parameter;
+            if (supervisor1 != null)
+            {
+                supervisor1Parameter = new ObjectParameter("Supervisor1", supervisor1);
+            }
+            else
+            {
+                supervisor1Parameter = new ObjectParameter("Supervisor1", typeof(global::System.String));
+            }
+    
+            ObjectParameter contacntNo1Parameter;
+            if (contacntNo1 != null)
+            {
+                contacntNo1Parameter = new ObjectParameter("ContacntNo1", contacntNo1);
+            }
+            else
+            {
+                contacntNo1Parameter = new ObjectParameter("ContacntNo1", typeof(global::System.String));
+            }
+    
+            ObjectParameter supervisor2Parameter;
+            if (supervisor2 != null)
+            {
+                supervisor2Parameter = new ObjectParameter("Supervisor2", supervisor2);
+            }
+            else
+            {
+                supervisor2Parameter = new ObjectParameter("Supervisor2", typeof(global::System.String));
+            }
+    
+            ObjectParameter contacntNo2Parameter;
+            if (contacntNo2 != null)
+            {
+                contacntNo2Parameter = new ObjectParameter("ContacntNo2", contacntNo2);
+            }
+            else
+            {
+                contacntNo2Parameter = new ObjectParameter("ContacntNo2", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction("usp_insertSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter, supervisor1Parameter, contacntNo1Parameter, supervisor2Parameter, contacntNo2Parameter);
         }
     
         /// <summary>
@@ -5951,7 +5995,11 @@ namespace IMSEntityModel
         /// <param name="closingTime">No Metadata Documentation available.</param>
         /// <param name="vendorId">No Metadata Documentation available.</param>
         /// <param name="emailPassword">No Metadata Documentation available.</param>
-        public int usp_UpdateSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword)
+        /// <param name="supervisor1">No Metadata Documentation available.</param>
+        /// <param name="contacntNo1">No Metadata Documentation available.</param>
+        /// <param name="supervisor2">No Metadata Documentation available.</param>
+        /// <param name="contacntNo2">No Metadata Documentation available.</param>
+        public int usp_UpdateSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword, global::System.String supervisor1, global::System.String contacntNo1, global::System.String supervisor2, global::System.String contacntNo2)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -6163,7 +6211,47 @@ namespace IMSEntityModel
                 emailPasswordParameter = new ObjectParameter("EmailPassword", typeof(global::System.String));
             }
     
-            return base.ExecuteFunction("usp_UpdateSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter);
+            ObjectParameter supervisor1Parameter;
+            if (supervisor1 != null)
+            {
+                supervisor1Parameter = new ObjectParameter("Supervisor1", supervisor1);
+            }
+            else
+            {
+                supervisor1Parameter = new ObjectParameter("Supervisor1", typeof(global::System.String));
+            }
+    
+            ObjectParameter contacntNo1Parameter;
+            if (contacntNo1 != null)
+            {
+                contacntNo1Parameter = new ObjectParameter("ContacntNo1", contacntNo1);
+            }
+            else
+            {
+                contacntNo1Parameter = new ObjectParameter("ContacntNo1", typeof(global::System.String));
+            }
+    
+            ObjectParameter supervisor2Parameter;
+            if (supervisor2 != null)
+            {
+                supervisor2Parameter = new ObjectParameter("Supervisor2", supervisor2);
+            }
+            else
+            {
+                supervisor2Parameter = new ObjectParameter("Supervisor2", typeof(global::System.String));
+            }
+    
+            ObjectParameter contacntNo2Parameter;
+            if (contacntNo2 != null)
+            {
+                contacntNo2Parameter = new ObjectParameter("ContacntNo2", contacntNo2);
+            }
+            else
+            {
+                contacntNo2Parameter = new ObjectParameter("ContacntNo2", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction("usp_UpdateSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter, supervisor1Parameter, contacntNo1Parameter, supervisor2Parameter, contacntNo2Parameter);
         }
     
         /// <summary>
@@ -7181,20 +7269,9 @@ namespace IMSEntityModel
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        /// <param name="initDate">No Metadata Documentation available.</param>
         /// <param name="siteCode">No Metadata Documentation available.</param>
-        public ObjectResult<Usp_GetReturnInvoiceFileReturnInvoice_Result> Usp_GetReturnInvoiceFileReturnInvoice(Nullable<global::System.DateTime> initDate, global::System.String siteCode)
+        public ObjectResult<Usp_GetReturnInvoiceFileReturnInvoice_Result> Usp_GetReturnInvoiceFileReturnInvoice(global::System.String siteCode)
         {
-            ObjectParameter initDateParameter;
-            if (initDate.HasValue)
-            {
-                initDateParameter = new ObjectParameter("initDate", initDate);
-            }
-            else
-            {
-                initDateParameter = new ObjectParameter("initDate", typeof(global::System.DateTime));
-            }
-    
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
             {
@@ -7205,7 +7282,7 @@ namespace IMSEntityModel
                 siteCodeParameter = new ObjectParameter("SiteCode", typeof(global::System.String));
             }
     
-            return base.ExecuteFunction<Usp_GetReturnInvoiceFileReturnInvoice_Result>("Usp_GetReturnInvoiceFileReturnInvoice", initDateParameter, siteCodeParameter);
+            return base.ExecuteFunction<Usp_GetReturnInvoiceFileReturnInvoice_Result>("Usp_GetReturnInvoiceFileReturnInvoice", siteCodeParameter);
         }
     
         /// <summary>
@@ -69146,6 +69223,54 @@ namespace IMSEntityModel
         private Nullable<global::System.Boolean> _IsReturn;
         partial void OnIsReturnChanging(Nullable<global::System.Boolean> value);
         partial void OnIsReturnChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> PhoneCardSale
+        {
+            get
+            {
+                return _PhoneCardSale;
+            }
+            set
+            {
+                OnPhoneCardSaleChanging(value);
+                ReportPropertyChanging("PhoneCardSale");
+                _PhoneCardSale = StructuralObject.SetValidValue(value, "PhoneCardSale");
+                ReportPropertyChanged("PhoneCardSale");
+                OnPhoneCardSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _PhoneCardSale;
+        partial void OnPhoneCardSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnPhoneCardSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> GiftCardSale
+        {
+            get
+            {
+                return _GiftCardSale;
+            }
+            set
+            {
+                OnGiftCardSaleChanging(value);
+                ReportPropertyChanging("GiftCardSale");
+                _GiftCardSale = StructuralObject.SetValidValue(value, "GiftCardSale");
+                ReportPropertyChanged("GiftCardSale");
+                OnGiftCardSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _GiftCardSale;
+        partial void OnGiftCardSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnGiftCardSaleChanged();
 
         #endregion
 
@@ -77125,6 +77250,102 @@ namespace IMSEntityModel
         private global::System.String _EmailPassword;
         partial void OnEmailPasswordChanging(global::System.String value);
         partial void OnEmailPasswordChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String Supervisor1
+        {
+            get
+            {
+                return _Supervisor1;
+            }
+            set
+            {
+                OnSupervisor1Changing(value);
+                ReportPropertyChanging("Supervisor1");
+                _Supervisor1 = StructuralObject.SetValidValue(value, true, "Supervisor1");
+                ReportPropertyChanged("Supervisor1");
+                OnSupervisor1Changed();
+            }
+        }
+        private global::System.String _Supervisor1;
+        partial void OnSupervisor1Changing(global::System.String value);
+        partial void OnSupervisor1Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String ContacntNo1
+        {
+            get
+            {
+                return _ContacntNo1;
+            }
+            set
+            {
+                OnContacntNo1Changing(value);
+                ReportPropertyChanging("ContacntNo1");
+                _ContacntNo1 = StructuralObject.SetValidValue(value, true, "ContacntNo1");
+                ReportPropertyChanged("ContacntNo1");
+                OnContacntNo1Changed();
+            }
+        }
+        private global::System.String _ContacntNo1;
+        partial void OnContacntNo1Changing(global::System.String value);
+        partial void OnContacntNo1Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String Supervisor2
+        {
+            get
+            {
+                return _Supervisor2;
+            }
+            set
+            {
+                OnSupervisor2Changing(value);
+                ReportPropertyChanging("Supervisor2");
+                _Supervisor2 = StructuralObject.SetValidValue(value, true, "Supervisor2");
+                ReportPropertyChanged("Supervisor2");
+                OnSupervisor2Changed();
+            }
+        }
+        private global::System.String _Supervisor2;
+        partial void OnSupervisor2Changing(global::System.String value);
+        partial void OnSupervisor2Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String ContacntNo2
+        {
+            get
+            {
+                return _ContacntNo2;
+            }
+            set
+            {
+                OnContacntNo2Changing(value);
+                ReportPropertyChanging("ContacntNo2");
+                _ContacntNo2 = StructuralObject.SetValidValue(value, true, "ContacntNo2");
+                ReportPropertyChanged("ContacntNo2");
+                OnContacntNo2Changed();
+            }
+        }
+        private global::System.String _ContacntNo2;
+        partial void OnContacntNo2Changing(global::System.String value);
+        partial void OnContacntNo2Changed();
 
         #endregion
 
@@ -83331,6 +83552,78 @@ namespace IMSEntityModel
         private Nullable<global::System.Decimal> _PDIvsCStoreSale;
         partial void OnPDIvsCStoreSaleChanging(Nullable<global::System.Decimal> value);
         partial void OnPDIvsCStoreSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> MilkSale
+        {
+            get
+            {
+                return _MilkSale;
+            }
+            set
+            {
+                OnMilkSaleChanging(value);
+                ReportPropertyChanging("MilkSale");
+                _MilkSale = StructuralObject.SetValidValue(value, "MilkSale");
+                ReportPropertyChanged("MilkSale");
+                OnMilkSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _MilkSale;
+        partial void OnMilkSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnMilkSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> WWFSale
+        {
+            get
+            {
+                return _WWFSale;
+            }
+            set
+            {
+                OnWWFSaleChanging(value);
+                ReportPropertyChanging("WWFSale");
+                _WWFSale = StructuralObject.SetValidValue(value, "WWFSale");
+                ReportPropertyChanged("WWFSale");
+                OnWWFSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _WWFSale;
+        partial void OnWWFSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnWWFSaleChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> OtherSale
+        {
+            get
+            {
+                return _OtherSale;
+            }
+            set
+            {
+                OnOtherSaleChanging(value);
+                ReportPropertyChanging("OtherSale");
+                _OtherSale = StructuralObject.SetValidValue(value, "OtherSale");
+                ReportPropertyChanged("OtherSale");
+                OnOtherSaleChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _OtherSale;
+        partial void OnOtherSaleChanging(Nullable<global::System.Decimal> value);
+        partial void OnOtherSaleChanged();
 
         #endregion
 

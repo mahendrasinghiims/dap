@@ -1658,6 +1658,23 @@ namespace IMS.EOD.Park
                 }
                 srch.Dispose(); srch.Clear(); srch = null;
             }
+            srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Physical'");
+            if (srch != null)
+            {
+                if (srch.Rows.Count > 0)
+                {
+                    ViewState["_gvPhysical"] = "1";
+                    gvPhysical.DataSource = srch;
+                    gvPhysical.DataBind();
+                }
+                else
+                {
+                    ViewState["_gvPhysical"] = "0";
+                    gvPhysical.DataSource = table;
+                    gvPhysical.DataBind();
+                }
+                srch.Dispose(); srch.Clear(); srch = null;
+            }
         }
 
         protected void txtDatePark_TextChanged(object sender, EventArgs e)
@@ -2103,12 +2120,113 @@ namespace IMS.EOD.Park
             else
             { invoice.Style["pointer-events"] = "pointer"; }
         }
+        protected void gvPhysical_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "PhyDelete")
+            {
+                db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+                Label lblEodfile = (Label)gvPhysical.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblPhyEodfile");
+                string sql = "";
+                sql = "DELETE FROM [tbl_EODFile] WHERE [EODFileID]=" + lblEodfile.Text;
+                if (db.ExecuteNonQuery(CommandType.Text, sql) == 1)
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Delete Successfully');", true);
+                    gvbind();
+                }
+                else
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Deletion');", true);
+                    return;
+                }
+            }
+            else
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
+            }
+        }
 
+        protected void btnPhysiaclCounting_Click(object sender, EventArgs e)
+        {
+            FileUpload fu = (FileUpload)gvPhysical.FooterRow.FindControl("fuPhysical");
+            TextBox txtDesc = (TextBox)gvPhysical.FooterRow.FindControl("txtPhysiaclDesc");
+            DropDownList ddlShift = (DropDownList)gvPhysical.FooterRow.FindControl("ddlShift");
 
-        //protected void btnMiscDel_Click(object sender, EventArgs e)
-        //{
-        //    Label lblSubSubCatId = (Label)gvMisc.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblSubSubCatId");
-        //}
+            if (fu != null)
+            {
+                string filePath = null;
+                string file = "";
+                string fileName = null;
+                if (fu.PostedFile != null)
+                {
+                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    {
+                        string imgType = fu.PostedFile.ContentType;
+                        string imgName = fu.PostedFile.FileName.ToString();
+                        if (imgName != "" && fu.PostedFile.FileName != null)
+                        {
+                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
+                            {
+                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
+                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT TOP(1) [EODFileID] FROM [tbl_EODFile] ORDER BY EODFileID DESC");
+                                if (srchdt != null)
+                                {
+                                    if (srchdt.Rows.Count == 0)
+                                    {
+                                        if (ddlShift.SelectedValue == "Purchase/Invoice")
+                                        {
+                                            file = txtDatePark.Text.Trim() + "_Purchases_Invoices" + Path.GetExtension(fileName);
+                                        }
+                                        else if (ddlShift.SelectedValue == "Shift1")
+                                        { file = txtDatePark.Text.Trim() + "_Shift_1_" + Path.GetExtension(fileName); }
+                                        else if (ddlShift.SelectedValue == "Shift2")
+                                        { file = txtDatePark.Text.Trim() + "_Shift_2_" + Path.GetExtension(fileName); }
+                                        else if (ddlShift.SelectedValue == "Shift3")
+                                        { file = txtDatePark.Text.Trim() + "_Shift_3_" + Path.GetExtension(fileName); }
+                                    }
+                                    else
+                                    {
+                                        if (ddlShift.SelectedValue == "Shift1")
+                                        {
+                                            file = txtDatePark.Text.Trim() + "_Shift_1_" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
+                                        }
+                                        else if (ddlShift.SelectedValue == "Shift2")
+                                        {
+                                            file = txtDatePark.Text.Trim() + "_Shift_2_" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
+                                        }
+                                        else if (ddlShift.SelectedValue == "Shift3")
+                                        {
+                                            file = txtDatePark.Text.Trim() + "_Shift_3_" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
+                                        }
+                                    }
+                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
+                                }
+                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
+                                if (File.Exists(filePath))
+                                    File.Delete(filePath);
+                                fu.PostedFile.SaveAs(filePath);
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('Physical','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlShift.SelectedItem + "')");
+                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Physical')");
+                                if (srch != null)
+                                {
+                                    gvPhysical.DataSource = srch;
+                                    gvPhysical.DataBind();
+                                    if (srch.Rows.Count > 0)
+                                    {
+                                        ViewState["_gvInv"] = "1";
+                                    }
+                                    srch.Dispose(); srch.Clear(); srch = null;
+                                }
+                                Session["imagename"] = file;
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                //lblMsg.Text = "Please Browse the File...!";
+            }
+        }
 
     }
 }

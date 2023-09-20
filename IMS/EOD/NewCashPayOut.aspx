@@ -296,7 +296,7 @@
                                             <asp:FilteredTextBoxExtender ID="fteTotAvailDBank" runat="server" TargetControlID="txtTotAvailDepositeBank" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
 
                                         </div>
-                                        <div class="col-md-12">G = ((Cash sale + Cash received+Car Wash) –(total internal Payout))</div>
+                                        <div class="col-md-12">G = ((Cash sale + Cash received) –(total internal Payout))</div>
                                     </div>
                                 </div>
                                 <!-- /.box-header -->

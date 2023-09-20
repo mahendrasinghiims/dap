@@ -33,13 +33,17 @@ namespace IMS.EOD
         }
         public void BindEODfile()
         {
-            string SurveyShift = "SkipSale";
-            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDate(SurveyShift, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+            string SurveyShift = "EOD Reconciliation";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
 
 
             string saleType = "Bulloach";
             List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
-            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+
+            string SkipSale = "SkipSale";
+            List<EODFileModel> result3 = new SalesDocProvider().GetEodFileLinksByDate(SkipSale, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+
+            List<EODFileModel> combinedResult = result1.Concat(result2).Concat(result3).ToList();
 
             dlImg.DataSource = combinedResult;
             dlImg.DataBind();
@@ -47,38 +51,37 @@ namespace IMS.EOD
         private void FillDoordashSaleList()
         {
             sql = "";
-            sql = "EXEC [dbo].[usp_getDoordashSaleList] '" + Session["SId"].ToString() + "','"+ Convert.ToDateTime(Session["DEODt"].ToString()).ToString("yyyy-MM-dd") + "'";
+            sql = "EXEC [dbo].[usp_getDoordashSaleList] '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(Session["DEODt"].ToString()).ToString("yyyy-MM-dd") + "'";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                //grdDoordashSalelist.DataSource = dt;
-                //grdDoordashSalelist.DataBind();
-                txtDoordashSaleportal.Text = dt.Rows[0]["DoordashSaleFromPortal"].ToString();
-                txtDoordashSaleReco.Text = dt.Rows[0]["DoordashSalefromReconcillation"].ToString();
-                txtDifference.Text = dt.Rows[0]["DoordashSaleDiff"].ToString();
-                txtDoordashSettlement.Text = dt.Rows[0]["DoordashSettlement"].ToString();
-                txtDiffInsettlement.Text = dt.Rows[0]["DiffSettlement"].ToString();
+
+                txtDoordashSale.Text = dt.Rows[0]["DoordashSale"].ToString();
+                txtBottleDeposit.Text = dt.Rows[0]["BottleDeposit"].ToString();
+                txtDifference.Text = dt.Rows[0]["Difference"].ToString();
+                txtTotal.Text = dt.Rows[0]["Total"].ToString();
+                txtTotalRefund.Text = dt.Rows[0]["TotalRefund"].ToString();
             }
         }
 
-        protected void grdDoordashSalelist_PageIndexChanging(object sender, GridViewPageEventArgs e)
-        {
-            grdDoordashSalelist.PageIndex = e.NewPageIndex;
-            FillDoordashSaleList();
-        }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
             {
-                if (txtDoordashSaleReco.Text != "" || txtDoordashSaleportal.Text != "" || txtDoordashSettlement.Text != "")
+                if (txtBottleDeposit.Text != "" || txtDoordashSale.Text != "" || txtTotalRefund.Text != "")
                 {
-
-                    sql = "";
-                    sql = "EXEC [dbo].[usp_InsertDoordashSale] '" + Session["SId"].ToString() + "'," + txtDoordashSaleReco.Text + "," + txtDoordashSaleportal.Text + "," + txtDifference.Text + "," + txtDoordashSettlement.Text + ",'" + txtDiffInsettlement.Text + "','" + Session["DEODt"].ToString() + "'";
-                    DataTable dt = Query.ShowResult.FetchDataTable(sql);
-                    FillDoordashSaleList();
-                    //clear();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
+                    if (Session["EId"] != null)
+                    {
+                        sql = "";
+                        sql = "EXEC [dbo].[usp_InsertDoordashSale] '" + Session["SId"].ToString() + "'," + txtDoordashSale.Text + "," + txtBottleDeposit.Text + "," + txtTotal.Text + "," + txtTotalRefund.Text + ",'" + txtDifference.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
+                        DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                        FillDoordashSaleList();
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Your session expired please login again!');", true);
+                    }
 
                 }
                 else
@@ -90,26 +93,35 @@ namespace IMS.EOD
             }
         }
 
-        protected void txtDoordashSaleReco_TextChanged(object sender, EventArgs e)
+        protected void txtSkipSale_TextChanged(object sender, EventArgs e)
         {
-            txtDifference.Text = (Convert.ToDecimal(txtDoordashSaleportal.Text) - Convert.ToDecimal(txtDoordashSaleReco.Text)).ToString();
+            if (txtBottleDeposit.Text != "" || txtDoordashSale.Text != "")
+            {
+                txtTotal.Text = (Convert.ToDecimal(txtDoordashSale.Text) + Convert.ToDecimal(txtBottleDeposit.Text)).ToString();
+            }
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
+        }
+        protected void txtTotalRefund_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
         }
 
-        protected void txtDoordashSaleportal_TextChanged(object sender, EventArgs e)
+        protected void txtBottleDeposit_TextChanged(object sender, EventArgs e)
         {
-            txtDifference.Text = (Convert.ToDecimal(txtDoordashSaleportal.Text) - Convert.ToDecimal(txtDoordashSaleReco.Text)).ToString();
-        }
-        protected void txtDoordashSettlement_TextChanged(object sender, EventArgs e)
-        {
-            txtDiffInsettlement.Text = ((Convert.ToDouble(txtDoordashSaleportal.Text)) * .25 - Convert.ToDouble(txtDoordashSettlement.Text)).ToString();
-        }
-        private void clear()
-        {
-            txtDoordashSaleportal.Text = "0";
-            txtDoordashSaleReco.Text = "0";
-            txtDifference.Text = "0";
-            txtDoordashSettlement.Text = "0";
-            txtDiffInsettlement.Text = "0";
+            if (txtBottleDeposit.Text != "" || txtDoordashSale.Text != "")
+            {
+                txtTotal.Text = (Convert.ToDecimal(txtDoordashSale.Text) + Convert.ToDecimal(txtBottleDeposit.Text)).ToString();
+            }
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
         }
     }
 }

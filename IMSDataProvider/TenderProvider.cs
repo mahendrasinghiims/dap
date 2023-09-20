@@ -72,8 +72,9 @@ namespace IMSDataProvider
                     tenderDetail.MiscChargesDep = tenderDetailMdel.MiscChargesDep;
 
                     tenderDetail.TotalCStoreSale = tenderDetailMdel.TotalCStoreSale;
-
-                    //tenderDetail.Shortage = tenderDetailMdel.Shortage;
+                    tenderDetail.MilkSale = tenderDetailMdel.MilkSale;
+                    tenderDetail.WWFSale = tenderDetailMdel.WWFSale;
+                    tenderDetail.OtherSale = tenderDetailMdel.OtherSale;
                     tenderDetail.DEOComment = tenderDetailMdel.DEOComment;
                     tenderDetail.GSTCollected = tenderDetailMdel.GSTCollected;
                     tenderDetail.PSTCollected = tenderDetailMdel.PSTCollected;
@@ -162,7 +163,10 @@ namespace IMSDataProvider
                    //Shortage = cc.Shortage ?? 0M,
                    CigaretteSales = cc.CigaretteSales ?? 0M,
                    GSTCollected = cc.GSTCollected ?? 0M,
-                   PSTCollected = cc.PSTCollected ?? 0M
+                   PSTCollected = cc.PSTCollected ?? 0M,
+                   MilkSale=cc.MilkSale??0M,
+                   WWFSale=cc.WWFSale??0M,
+                   OtherSale=cc.OtherSale??0M
                    // CarWash = cc.CarWash ?? 0M,
                }).FirstOrDefault();
                 return tenderDetail;

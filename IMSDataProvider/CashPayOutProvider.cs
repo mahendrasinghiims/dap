@@ -146,8 +146,14 @@ namespace IMSDataProvider
                     tbl_EODFile tblEODFile = new tbl_EODFile();
                     Tbl_EODCashPayoutEmployee tblEODCashPayoutEmployee = new Tbl_EODCashPayoutEmployee();
                     Tbl_EODCashPayoutManagement tblEODCashPayoutManagement = new Tbl_EODCashPayoutManagement();
-
-                    if (cashPayoutModel.EODCashpayoutId > 0) tblEODCashOut = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == cashPayoutModel.EODCashpayoutId).FirstOrDefault();
+                    tbl_EODCashOut tblEODCashOutNew = new tbl_EODCashOut();
+                    tblEODCashOutNew = db.tbl_EODCashOut.Where(cc => cc.SiteId == cashPayoutModel.SiteId && cc.TransactionDocDate==cashPayoutModel.TransactionDocDate).FirstOrDefault();
+                    if(tblEODCashOutNew!=null)
+                    {
+                        cashPayoutModel.EODCashpayoutId = tblEODCashOutNew.EODCashpayoutID;
+                    }
+                    if (cashPayoutModel.EODCashpayoutId > 0) 
+                        tblEODCashOut = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == cashPayoutModel.EODCashpayoutId).FirstOrDefault();
                     if (tblEODCashOut != null)
                     {
                         tblEODCashOut.SNo = cashPayoutModel.SNo;

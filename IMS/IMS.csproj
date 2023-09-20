@@ -1016,6 +1016,7 @@
     <Content Include="EOD\Tobacco.aspx" />
     <Content Include="EOD\TobaccoStatus.aspx" />
     <Content Include="EOD\UberSale.aspx" />
+    <Content Include="EOD\UnwantedFunctions.aspx" />
     <Content Include="EOD\UploadBankDetails.aspx" />
     <Content Include="EOD\UploadCreditCard.aspx" />
     <Content Include="EOD\VendorPayment.aspx" />
@@ -2783,6 +2784,13 @@
     </Compile>
     <Compile Include="EOD\UberSale.aspx.designer.cs">
       <DependentUpon>UberSale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\UnwantedFunctions.aspx.cs">
+      <DependentUpon>UnwantedFunctions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\UnwantedFunctions.aspx.designer.cs">
+      <DependentUpon>UnwantedFunctions.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\UploadBankDetails.aspx.cs">
       <DependentUpon>UploadBankDetails.aspx</DependentUpon>

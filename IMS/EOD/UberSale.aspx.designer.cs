@@ -42,13 +42,13 @@ namespace IMS.EOD
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl b8;
 
         /// <summary>
-        /// txtUberSaleReco control.
+        /// txtUberSale control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtUberSaleReco;
+        protected global::System.Web.UI.WebControls.TextBox txtUberSale;
 
         /// <summary>
         /// b9 control.
@@ -60,22 +60,40 @@ namespace IMS.EOD
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl b9;
 
         /// <summary>
-        /// txtUberSaleportal control.
+        /// txtBottleDeposit control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtUberSaleportal;
+        protected global::System.Web.UI.WebControls.TextBox txtBottleDeposit;
 
         /// <summary>
-        /// txtDifference control.
+        /// b2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDifference;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl b2;
+
+        /// <summary>
+        /// txtTotal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotal;
+
+        /// <summary>
+        /// txtTotalRefund control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotalRefund;
 
         /// <summary>
         /// b5 control.
@@ -87,31 +105,13 @@ namespace IMS.EOD
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl b5;
 
         /// <summary>
-        /// txtUberSettlement control.
+        /// txtDifference control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtUberSettlement;
-
-        /// <summary>
-        /// b6 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl b6;
-
-        /// <summary>
-        /// txtDiffInsettlement control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDiffInsettlement;
+        protected global::System.Web.UI.WebControls.TextBox txtDifference;
 
         /// <summary>
         /// b1 control.
@@ -139,14 +139,5 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSubmit;
-
-        /// <summary>
-        /// grdUberSalelist control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView grdUberSalelist;
     }
 }

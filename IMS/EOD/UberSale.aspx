@@ -20,7 +20,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title">Uber Sale List</h3>
                         </div>
-                        <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
+                        <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;overflow:auto;">
                             <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                 <ItemTemplate>
                                     <table class="table">
@@ -37,52 +37,49 @@
                         </asp:Panel>
                         <div class="box-body">
                             <div class="col-md-12">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon"><b id="b8" runat="server" style="color: red; font-size: 14px">*</b> Uber Sale Form EOD Reconcillation</span>
-                                        <asp:TextBox ID="txtUberSaleReco" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txtUberSaleReco_TextChanged"></asp:TextBox>
+                                        <span class="input-group-addon"><b id="b8" runat="server" style="color: red; font-size: 14px">*</b> Uber Sale</span>
+                                        <asp:TextBox ID="txtUberSale" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txtSkipSale_TextChanged"></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon"><b id="b9" runat="server" style="color: red; font-size: 14px">*</b>Uber Sale From Portal</span>
-                                        <asp:TextBox ID="txtUberSaleportal" Text="0" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txtUberSaleportal_TextChanged"></asp:TextBox>
+                                        <span class="input-group-addon"><b id="b9" runat="server" style="color: red; font-size: 14px">*</b>Bottle Deposit</span>
+                                        <asp:TextBox ID="txtBottleDeposit" Text="0" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txtBottleDeposit_TextChanged"></asp:TextBox>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><b id="b2" runat="server" style="color: red; font-size: 14px">*</b>Total</span>
+                                        <asp:TextBox ID="txtTotal" Text="0" runat="server" class="form-control" ReadOnly="true"></asp:TextBox>
                                     </div>
                                 </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Difference
+                                        <span class="input-group-addon">Total Refund
                                         </span>
-                                        <asp:TextBox ID="txtDifference" runat="server" class="form-control" ReadOnly="true"></asp:TextBox>
+                                        <asp:TextBox ID="txtTotalRefund" Text="0" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txtTotalRefund_TextChanged"></asp:TextBox>
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon"><b id="b5" runat="server" style="color: red; font-size: 14px">*</b>Uber Settlement</span>
-                                        <asp:TextBox ID="txtUberSettlement" runat="server" Text="0" class="form-control pull-right" AutoPostBack="True" OnTextChanged="txtUberSettlement_TextChanged"></asp:TextBox>
+                                        <span class="input-group-addon"><b id="b5" runat="server" style="color: red; font-size: 14px">*</b>Difference</span>
+                                        <asp:TextBox ID="txtDifference" runat="server" Text="0" class="form-control pull-right" ReadOnly="true"></asp:TextBox>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="clearfix">&nbsp;</div>
-                            <div class="col-md-12">
-                                <div class="col-md-6">
-                                    <div class="input-group">
-                                        <span class="input-group-addon"><b id="b6" runat="server" style="color: red; font-size: 14px">*</b> Difference In Settlement</span>
-                                        <asp:TextBox ID="txtDiffInsettlement" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b1" runat="server" style="color: red; font-size: 14px">*</b> Entry Date</span>
                                         <asp:TextBox ID="txtEntryDate" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                                     </div>
                                 </div>
-
                             </div>
+                            <div class="clearfix">&nbsp;</div>
                             <div class="clearfix">&nbsp;</div>
 
                             <div class="clearfix">&nbsp;</div>
@@ -91,38 +88,6 @@
                                     Text="Save" OnClick="btnSubmit_Click" ValidationGroup="save"></asp:Button>
                             </div>
 
-                            <div class="col-md-12">
-                                <asp:GridView ID="grdUberSalelist" runat="server" AutoGenerateColumns="false" class="table table-bordered table-striped"
-                                    AllowPaging="True" OnPageIndexChanging="grdUberSalelist_PageIndexChanging">
-                                    <Columns>
-                                        <asp:TemplateField HeaderText="SNo">
-                                            <ItemTemplate>
-                                                <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Uber Sale Form EOD Reconcillation">
-                                            <ItemTemplate>
-                                                <asp:Label ID="lblUberSaleFormEODReconcillation" runat="server" Text='<%# Eval("UberSalefromReconcillation") %>'></asp:Label>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Uber Sale From Portal">
-                                            <ItemTemplate>
-                                                <asp:Label ID="lblUberSaleFromPortal" runat="server" Text='<%# Eval("UberSaleFromPortal") %>'></asp:Label>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Difference">
-                                            <ItemTemplate>
-                                                <asp:Label ID="lblDifference" runat="server" Text='<%# Eval("UberSaleDiff") %>'></asp:Label>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <asp:BoundField HeaderText="Uber Settlement" DataField="UberSettlement" />
-                                        <asp:BoundField HeaderText=" Difference In Settlement" DataField="DiffSettlement" />
-                                        <%--<asp:BoundField HeaderText="Vendor Name" DataField="VendorName" />
-                                        <asp:BoundField HeaderText="Ordered Qty" DataField="OrderedQty" />
-                                        <asp:BoundField HeaderText="Recieved Qty" DataField="RecievedQty" />--%>
-                                    </Columns>
-                                </asp:GridView>
-                            </div>
                         </div>
                     </div>
                 </div>

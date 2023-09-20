@@ -103,6 +103,14 @@
                                             <span class="input-group-addon"><i>Tot C-Store Sale Gift Card&Gift Cert&Deposit </i></span>
                                             <asp:TextBox ID="txtActivationFee" runat="server" ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
+                                         <div class="input-group">
+                                            <span class="input-group-addon"><i>Milk Sale </i></span>
+                                            <asp:TextBox ID="txtMilkSale" runat="server"  ReadOnly="true"  class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                        </div> 
+                                         <div class="input-group">
+                                            <span class="input-group-addon"><i>WWF Sale </i></span>
+                                            <asp:TextBox ID="txtWWFSale" runat="server"  ReadOnly="true"  class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                        </div> 
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>GST Collected </i></span>
                                             <asp:TextBox ID="txtGSTCollected" runat="server" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
@@ -110,7 +118,11 @@
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>PST Collected </i></span>
                                             <asp:TextBox ID="txtPSTCollected" runat="server" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                        </div>                                       
+                                        </div>    
+                                         <div class="input-group">
+                                            <span class="input-group-addon"><i>Other Sales </i></span>
+                                            <asp:TextBox ID="txtOthersale" runat="server" ReadOnly="true"  class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                        </div>    
                                     </div>
 
                                 </div>

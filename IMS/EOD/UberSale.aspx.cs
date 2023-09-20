@@ -39,7 +39,11 @@ namespace IMS.EOD
 
             string saleType = "Bulloach";
             List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
-            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+
+            string SkipSale = "SkipSale";
+            List<EODFileModel> result3 = new SalesDocProvider().GetEodFileLinksByDate(SkipSale, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+
+            List<EODFileModel> combinedResult = result1.Concat(result2).Concat(result3).ToList();
 
             dlImg.DataSource = combinedResult;
             dlImg.DataBind();
@@ -51,34 +55,33 @@ namespace IMS.EOD
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                //grdUberSalelist.DataSource = dt;
-                //grdUberSalelist.DataBind();
-                txtUberSaleportal.Text = dt.Rows[0]["UberSaleFromPortal"].ToString();
-                txtUberSaleReco.Text = dt.Rows[0]["UberSalefromReconcillation"].ToString();
-                txtDifference.Text = dt.Rows[0]["UberSaleDiff"].ToString();
-                txtUberSettlement.Text = dt.Rows[0]["UberSettlement"].ToString();
-                txtDiffInsettlement.Text = dt.Rows[0]["DiffSettlement"].ToString();
+
+                txtUberSale.Text = dt.Rows[0]["UberSale"].ToString();
+                txtBottleDeposit.Text = dt.Rows[0]["BottleDeposit"].ToString();
+                txtDifference.Text = dt.Rows[0]["Difference"].ToString();
+                txtTotal.Text = dt.Rows[0]["Total"].ToString();
+                txtTotalRefund.Text = dt.Rows[0]["TotalRefund"].ToString();
             }
         }
 
-        protected void grdUberSalelist_PageIndexChanging(object sender, GridViewPageEventArgs e)
-        {
-            grdUberSalelist.PageIndex = e.NewPageIndex;
-            FillUberSaleList();
-        }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
             {
-                if (txtUberSaleReco.Text != "" || txtUberSaleportal.Text != "" || txtUberSettlement.Text != "")
+                if (txtBottleDeposit.Text != "" || txtUberSale.Text != "" || txtTotalRefund.Text != "")
                 {
-
-                    sql = "";
-                    sql = "EXEC [dbo].[usp_InsertUberSale] '" + Session["SId"].ToString() + "'," + txtUberSaleReco.Text + "," + txtUberSaleportal.Text + "," + txtDifference.Text + "," + txtUberSettlement.Text + ",'" + txtDiffInsettlement.Text + "','" + Session["DEODt"].ToString() + "'";
-                    DataTable dt = Query.ShowResult.FetchDataTable(sql);
-                    FillUberSaleList();
-                    //clear();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
+                    if (Session["EId"] != null)
+                    {
+                        sql = "";
+                        sql = "EXEC [dbo].[usp_InsertUberSale] '" + Session["SId"].ToString() + "'," + txtUberSale.Text + "," + txtBottleDeposit.Text + "," + txtTotal.Text + "," + txtTotalRefund.Text + ",'" + txtDifference.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
+                        DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                        FillUberSaleList();
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Your session expired please login again!');", true);
+                    }
 
                 }
                 else
@@ -90,26 +93,35 @@ namespace IMS.EOD
             }
         }
 
-        protected void txtUberSaleReco_TextChanged(object sender, EventArgs e)
+        protected void txtSkipSale_TextChanged(object sender, EventArgs e)
         {
-            txtDifference.Text = (Convert.ToDecimal(txtUberSaleportal.Text) - Convert.ToDecimal(txtUberSaleReco.Text)).ToString();
+            if (txtBottleDeposit.Text != "" || txtUberSale.Text != "")
+            {
+                txtTotal.Text = (Convert.ToDecimal(txtUberSale.Text) + Convert.ToDecimal(txtBottleDeposit.Text)).ToString();
+            }
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
+        }
+        protected void txtTotalRefund_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
         }
 
-        protected void txtUberSaleportal_TextChanged(object sender, EventArgs e)
+        protected void txtBottleDeposit_TextChanged(object sender, EventArgs e)
         {
-            txtDifference.Text = (Convert.ToDecimal(txtUberSaleportal.Text) - Convert.ToDecimal(txtUberSaleReco.Text)).ToString();
-        }
-        protected void txtUberSettlement_TextChanged(object sender, EventArgs e)
-        {
-            txtDiffInsettlement.Text = ((Convert.ToDouble(txtUberSaleportal.Text)) * .25 - Convert.ToDouble(txtUberSettlement.Text)).ToString();
-        }
-        private void clear()
-        {
-            txtUberSaleportal.Text = "0";
-            txtUberSaleReco.Text = "0";
-            txtDifference.Text = "0";
-            txtUberSettlement.Text = "0";
-            txtDiffInsettlement.Text = "0";
+            if (txtBottleDeposit.Text != "" || txtUberSale.Text != "")
+            {
+                txtTotal.Text = (Convert.ToDecimal(txtUberSale.Text) + Convert.ToDecimal(txtBottleDeposit.Text)).ToString();
+            }
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
         }
     }
 }

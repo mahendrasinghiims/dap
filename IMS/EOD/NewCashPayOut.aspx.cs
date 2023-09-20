@@ -86,10 +86,10 @@ namespace IMS.EOD
                 {
                     btnSubmit.Visible = true;
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] WHERE [DesignationId]!='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString()+"'  ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
                     string str = "CP" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
@@ -1147,7 +1147,9 @@ namespace IMS.EOD
         private void FillDiff()
         {
             if (txtCashInHand.Text != "" && txtTotAvailDepositeBank.Text != "")
-                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                //txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+
         }
 
         protected void txtCashOnHand_TextChanged(object sender, EventArgs e)
@@ -1166,7 +1168,7 @@ namespace IMS.EOD
         {
             try
             {
-                txtCashInHand.Text = (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtCashOnHand.Text) + Convert.ToDecimal(txtCashReceivedRent.Text) - Convert.ToDecimal(txtInternalPayOut.Text)).ToString();
+                //txtCashInHand.Text = (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtCashOnHand.Text) + Convert.ToDecimal(txtCashReceivedRent.Text) - Convert.ToDecimal(txtInternalPayOut.Text)).ToString();
             }
             catch (Exception ex)
             {

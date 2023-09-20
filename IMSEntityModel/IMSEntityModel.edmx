@@ -2957,6 +2957,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_PaperStatus' does not hav
           <Property Name="IsApproved" Type="bit" />
           <Property Name="ReturnedDate" Type="datetime" />
           <Property Name="IsReturn" Type="bit" />
+          <Property Name="PhoneCardSale" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GiftCardSale" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Tbl_PhoneCardSaleVoucherDetail">
           <Key>
@@ -3331,6 +3333,10 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_ShiftMaster' does not hav
           <Property Name="OpeningTime" Type="time" Precision="7" />
           <Property Name="ClosingTime" Type="time" Precision="7" />
           <Property Name="EmailPassword" Type="nvarchar" MaxLength="200" />
+          <Property Name="Supervisor1" Type="varchar" MaxLength="100" />
+          <Property Name="ContacntNo1" Type="varchar" MaxLength="100" />
+          <Property Name="Supervisor2" Type="varchar" MaxLength="100" />
+          <Property Name="ContacntNo2" Type="varchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="tbl_SiteDoc">
           <Key>
@@ -3667,6 +3673,9 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tblFuelEOD' does not have a p
           <Property Name="PSTCollected" Type="decimal" Precision="18" Scale="2" />
           <Property Name="TotalNonCash" Type="decimal" Precision="18" Scale="2" />
           <Property Name="PDIvsCStoreSale" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="MilkSale" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="WWFSale" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="OtherSale" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="TenderDetailsHusky">
           <Key>
@@ -4981,7 +4990,6 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
         </Function>
         <Function Name="Usp_GetReturnInvoiceFileReturnInvoice" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="initDate" Type="datetime" Mode="In" />
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
         </Function>
         <Function Name="usp_GetSalesData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -5349,6 +5357,10 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="ClosingTime" Type="time" Mode="In" />
           <Parameter Name="VendorId" Type="varchar" Mode="In" />
           <Parameter Name="EmailPassword" Type="nvarchar" Mode="In" />
+          <Parameter Name="Supervisor1" Type="varchar" Mode="In" />
+          <Parameter Name="ContacntNo1" Type="varchar" Mode="In" />
+          <Parameter Name="Supervisor2" Type="varchar" Mode="In" />
+          <Parameter Name="ContacntNo2" Type="varchar" Mode="In" />
         </Function>
         <Function Name="usp_InsertSkipSale" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
@@ -5473,6 +5485,10 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="ClosingTime" Type="time" Mode="In" />
           <Parameter Name="VendorId" Type="varchar" Mode="In" />
           <Parameter Name="EmailPassword" Type="nvarchar" Mode="In" />
+          <Parameter Name="Supervisor1" Type="varchar" Mode="In" />
+          <Parameter Name="ContacntNo1" Type="varchar" Mode="In" />
+          <Parameter Name="Supervisor2" Type="varchar" Mode="In" />
+          <Parameter Name="ContacntNo2" Type="varchar" Mode="In" />
         </Function>
         <EntityContainer Name="RetailERPModelStoreContainer">
           <EntitySet Name="DEOSaleDocVoucher" EntityType="Self.DEOSaleDocVoucher" Schema="dbo" store:Type="Tables" />
@@ -7229,6 +7245,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="ClosingTime" Mode="In" Type="Time" />
             <Parameter Name="VendorId" Mode="In" Type="String" />
             <Parameter Name="EmailPassword" Mode="In" Type="String" />
+            <Parameter Name="Supervisor1" Mode="In" Type="String" />
+            <Parameter Name="ContacntNo1" Mode="In" Type="String" />
+            <Parameter Name="Supervisor2" Mode="In" Type="String" />
+            <Parameter Name="ContacntNo2" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_UpdateSiteMaster">
             <Parameter Name="SiteCode" Mode="In" Type="String" />
@@ -7252,6 +7272,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="ClosingTime" Mode="In" Type="Time" />
             <Parameter Name="VendorId" Mode="In" Type="String" />
             <Parameter Name="EmailPassword" Mode="In" Type="String" />
+            <Parameter Name="Supervisor1" Mode="In" Type="String" />
+            <Parameter Name="ContacntNo1" Mode="In" Type="String" />
+            <Parameter Name="Supervisor2" Mode="In" Type="String" />
+            <Parameter Name="ContacntNo2" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_DeleteInvoice">
           <Parameter Name="InvoiceID" Mode="In" Type="Int32" />
@@ -7384,8 +7408,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="SiteCode" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Usp_GetReturnInvoiceFileReturnInvoice" ReturnType="Collection(RetailERPModel.Usp_GetReturnInvoiceFileReturnInvoice_Result)" >
-            <Parameter Name="initDate" Mode="In" Type="DateTime" />
-            <Parameter Name="SiteCode" Mode="In" Type="String" />
+          <Parameter Name="SiteCode" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_GetSalesData">
             <Parameter Name="SaleDocDate" Mode="In" Type="DateTime" />
@@ -10697,6 +10720,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="ReturnedDate" Type="DateTime" Precision="3" />
           <Property Name="IsReturn" Type="Boolean" />
           <NavigationProperty Name="Tbl_PhoneCardSaleVoucherDetail" Relationship="RetailERPModel.FK_Tbl_PhoneCardSaleVoucherDetail_Tbl_PhoneCardSaleVoucher" FromRole="Tbl_PhoneCardSaleVoucher" ToRole="Tbl_PhoneCardSaleVoucherDetail" />
+          <Property Name="PhoneCardSale" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GiftCardSale" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Tbl_PhoneCardSaleVoucherDetail">
           <Key>
@@ -11037,6 +11062,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="OpeningTime" Type="Time" Precision="7" />
           <Property Name="ClosingTime" Type="Time" Precision="7" />
           <Property Name="EmailPassword" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Supervisor1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ContacntNo1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Supervisor2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ContacntNo2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="tbl_SiteDoc">
           <Key>
@@ -11268,6 +11297,9 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="PSTCollected" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="TotalNonCash" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="PDIvsCStoreSale" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MilkSale" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="WWFSale" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OtherSale" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="TenderDetailsHusky">
           <Key>
@@ -16540,6 +16572,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="Tbl_PhoneCardSaleVoucher">
             <EntityTypeMapping TypeName="RetailERPModel.Tbl_PhoneCardSaleVoucher">
               <MappingFragment StoreEntitySet="Tbl_PhoneCardSaleVoucher">
+                <ScalarProperty Name="GiftCardSale" ColumnName="GiftCardSale" />
+                <ScalarProperty Name="PhoneCardSale" ColumnName="PhoneCardSale" />
                 <ScalarProperty Name="IsReturn" ColumnName="IsReturn" />
                 <ScalarProperty Name="ReturnedDate" ColumnName="ReturnedDate" />
                 <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
@@ -16877,6 +16911,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_Site">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_Site">
               <MappingFragment StoreEntitySet="tbl_Site">
+                <ScalarProperty Name="ContacntNo2" ColumnName="ContacntNo2" />
+                <ScalarProperty Name="Supervisor2" ColumnName="Supervisor2" />
+                <ScalarProperty Name="ContacntNo1" ColumnName="ContacntNo1" />
+                <ScalarProperty Name="Supervisor1" ColumnName="Supervisor1" />
                 <ScalarProperty Name="EmailPassword" ColumnName="EmailPassword" />
                 <ScalarProperty Name="ClosingTime" ColumnName="ClosingTime" />
                 <ScalarProperty Name="OpeningTime" ColumnName="OpeningTime" />
@@ -17093,6 +17131,9 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="TenderDetails">
             <EntityTypeMapping TypeName="RetailERPModel.TenderDetail">
               <MappingFragment StoreEntitySet="TenderDetail">
+                <ScalarProperty Name="OtherSale" ColumnName="OtherSale" />
+                <ScalarProperty Name="WWFSale" ColumnName="WWFSale" />
+                <ScalarProperty Name="MilkSale" ColumnName="MilkSale" />
                 <ScalarProperty Name="PDIvsCStoreSale" ColumnName="PDIvsCStoreSale" />
                 <ScalarProperty Name="TotalNonCash" ColumnName="TotalNonCash" />
                 <ScalarProperty Name="PSTCollected" ColumnName="PSTCollected" />

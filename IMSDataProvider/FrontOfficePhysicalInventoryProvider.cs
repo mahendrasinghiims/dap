@@ -60,7 +60,12 @@ namespace IMSDataProvider
                 {
                     Tbl_FrontOfficePhysicalInventory tbl_physicalInventory = new Tbl_FrontOfficePhysicalInventory();
                     Tbl_FrontOfficePhysicalInventoryDetail tbl_PhysicalInventoryDetail = new Tbl_FrontOfficePhysicalInventoryDetail();
-
+                    Tbl_FrontOfficePhysicalInventory Tbl_FrontOfficePhysicalInventorynew = new Tbl_FrontOfficePhysicalInventory();
+                    Tbl_FrontOfficePhysicalInventorynew = db.Tbl_FrontOfficePhysicalInventory.Where(cc => cc.SiteId == physicalInventoryModel.SiteId && cc.PhysicalInventoryDocDate == physicalInventoryModel.PhysicalInventoryDocDate && cc.ItemCategoryID == itemCategoryId && cc.StockPointID == physicalInventoryModel.StockPointId).FirstOrDefault();
+                    if (Tbl_FrontOfficePhysicalInventorynew != null)
+                    {
+                        physicalInventoryModel.FrontOfficePhysicalInventoryId = Tbl_FrontOfficePhysicalInventorynew.FrontOfficePhysicalInventoryID;
+                    }
                     if (physicalInventoryModel.FrontOfficePhysicalInventoryId > 0)
                         tbl_physicalInventory = db.Tbl_FrontOfficePhysicalInventory.Where(cc => cc.FrontOfficePhysicalInventoryID == physicalInventoryModel.FrontOfficePhysicalInventoryId).FirstOrDefault();
 

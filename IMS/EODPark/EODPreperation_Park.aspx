@@ -959,6 +959,64 @@
                             </div>
                         </div>
                         <div class="col-md-12">
+                            <div class="box box-default">
+                                <div class="box-header with-border">
+                                    <h3 class="box-title">
+                                        <b>Physical Counting Slips</b></h3>
+                                    &nbsp;&nbsp;<asp:CheckBox ID="CheckBox2" runat="server" Text=" No Sale"></asp:CheckBox>
+                                </div>
+                                <asp:GridView ID="gvPhysical" runat="server" AutoGenerateColumns="false" ShowFooter="true"
+                                    class="table table-bordered" ShowHeader="true"
+                                    OnRowCommand="gvPhysical_RowCommand">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="SNo">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblPhySNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                <asp:Label ID="lblPhyEodfile" runat="server" Text='<%# Eval("EODFileID") %>' Visible="false"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="EOD File Name">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblPhyFName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:DropDownList ID="ddlShift" runat="server" CssClass="form-control">
+                                                    <asp:ListItem Text="Shift 1" Value="Shift1"></asp:ListItem>
+                                                    <asp:ListItem Text="Shift 2" Value="Shift2"></asp:ListItem>
+                                                    <asp:ListItem Text="Shift 3" Value="Shift3"></asp:ListItem>
+                                                </asp:DropDownList>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Physical File Name">
+                                            <ItemTemplate>
+                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                    <asp:Label ID="lblInvPhyName" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label></a>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:FileUpload ID="fuPhysical" runat="server" class="form-control" Style="padding: 0px 0px 0px 0px;" />
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Remarks">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblPhysiaclDesc" runat="server" Text='<%# Eval("Description") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="txtPhysiaclDesc" runat="server" class="form-control"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Action">
+                                            <ItemTemplate>
+                                                <asp:Button ID="btnPhysiaclDesc" runat="server" Text="X" class="btn-danger" CommandName="PhyDelete" CommandArgument='<%# Container.DataItemIndex %>' />
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:Button ID="btnPhysiaclCounting" runat="server" Text="Attach" class="btn btn-info" OnClick="btnPhysiaclCounting_Click" />
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
                             <hr />
                             <div class="form-group">
                                 <asp:CheckBox ID="cbRemarks" runat="server" Text="&nbsp;I declare that all relevant documents have been scanned and placed on cloud for Data Entry of EOD."

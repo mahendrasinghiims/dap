@@ -86,12 +86,12 @@ namespace IMS.Audit
                 if (Session["mRoleID"] != null)
                 {
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] WHERE [DesignationId]!='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
                     //Query.FillDDNon(ddlEmployee, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] ORDER BY [EmpName]", "EmpName", "EmpId");
                     //ddlEmployee.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
                     string str = "CP" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
                     txtDocNo.Text = new CashPayOutProvider().GenerateDocumentNoBySiteId(str);
@@ -1407,7 +1407,8 @@ namespace IMS.Audit
         {
 
             if (txtCashInHand.Text != "" && txtTotAvailDepositeBank.Text != "")
-                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                //txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+            txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
 
         }
         protected void txtCashReceivedRent_TextChanged(object sender, EventArgs e)

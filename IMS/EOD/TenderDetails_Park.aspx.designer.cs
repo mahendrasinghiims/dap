@@ -195,6 +195,24 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.TextBox txtActivationFee;
 
         /// <summary>
+        /// txtMilkSale control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtMilkSale;
+
+        /// <summary>
+        /// txtWWFSale control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtWWFSale;
+
+        /// <summary>
         /// txtGSTCollected control.
         /// </summary>
         /// <remarks>
@@ -211,6 +229,15 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPSTCollected;
+
+        /// <summary>
+        /// txtOthersale control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtOthersale;
 
         /// <summary>
         /// txtTotalNonCash control.
