@@ -1213,7 +1213,7 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<SalesComparisonReportModel>(); }
-        } 
+        }
         #endregion
 
         #region [Get Company Report]
@@ -1306,6 +1306,7 @@ namespace IMSDataProvider
                 DateTime fromDate = new DateTime(year, month, 1);
                 int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
                 DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
+                int workingHours = 0;
 
                 var result = new TimesheetReportModel();
                 var timesheetEmployee = new TimesheetEmployeeModel();
@@ -1341,18 +1342,14 @@ namespace IMSDataProvider
 
                     for (int j = 1; j <= numberOfDaysInMonth; j++)
                     {
-
-                        //timesheetDetail = new TimesheetDetailReportModel();
-                        //timesheetDetail.Date = new DateTime(year, month, j);
-                        //timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
-                        //timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
-
+                        workingHours = 0;
                         for (int e = 1; e <= maxRowRank; e++)
                         {
                             timesheetDetail = new TimesheetDetailReportModel();
                             timesheetDetail.Date = new DateTime(year, month, j);
                             timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
                             timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
+                            timesheetDetail.BusinessHours = queryResult[0].BusinessHours;
 
                             bool doBlankEntry = false;
                             timesheetEmployee = new TimesheetEmployeeModel();
@@ -1364,7 +1361,13 @@ namespace IMSDataProvider
                                 {
                                     timesheetDetail.Timings = employeeTimeSheet.Timings;
                                     timesheetDetail.Hours = employeeTimeSheet.Hours;
+                                    workingHours = workingHours + employeeTimeSheet.Hours;
                                     timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    timesheetDetail.SiteCode = employeeTimeSheet.SiteCode;
+                                    timesheetDetail.Remark = employeeTimeSheet.Remark;
+                                    timesheetDetail.CompanyName = employeeTimeSheet.CompanyName;
+                                    timesheetDetail.OpeningTime = employeeTimeSheet.OpeningTime;
+                                    timesheetDetail.ClosingTime = employeeTimeSheet.ClosingTime;
                                     timesheetDetail.RowRank = e;
                                     timesheetDetail.RowDateRank = j;
                                 }
@@ -1376,16 +1379,20 @@ namespace IMSDataProvider
                             {
                                 timesheetDetail.Timings = "Off";
                                 timesheetDetail.Hours = 0;
+                                timesheetDetail.HoursDifference = 0;
                                 timesheetDetail.StrHours = String.Empty;
+                                timesheetDetail.Remark = String.Empty;
                                 timesheetDetail.RowDateRank = j;
                                 timesheetDetail.RowRank = e;
                                 doBlankEntry = false;
                             }
+                            if (workingHours > timesheetDetail.BusinessHours)
+                                timesheetDetail.HoursDifference = workingHours - timesheetDetail.BusinessHours;
+                            timesheetDetail.WorkingHours = workingHours;
                             result.TimesheetDetail.Add(timesheetDetail);
                         }
                     }
                 }
-                var rr = result.TimesheetDetail.Where(cc => cc.RowDateRank == 1).ToList();
                 return result;
             }
             catch (Exception ex)
