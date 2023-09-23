@@ -137,7 +137,7 @@ namespace IMSCommon
         DoordashSaleDailyReport = 19,
         SalesComparisonReport = 21,
         DepartmentWiseSalesComparisonReport = 22,
-        GSTPayableMonthlyReport=23,
+        GSTPayableMonthlyReport = 23,
         GSTPayableQuaterlyReport = 24,
     }
     public class SkipSaleReportModel
@@ -291,6 +291,13 @@ namespace IMSCommon
         public int Hours { get; set; }
         public int NumOfDaysInMonth { get; set; }
         public Int64 RowRank { get; set; }
+
+        public string Remark { get; set; }
+        public TimeSpan OpeningTime { get; set; }
+        public TimeSpan ClosingTime { get; set; }
+        public int BusinessHours { get; set; }
+
+
         public List<TimesheetEmployeeModel> EmployeeList { get; set; } = new List<TimesheetEmployeeModel>();
         public List<TimesheetDetailReportModel> TimesheetDetail { get; set; } = new List<TimesheetDetailReportModel>();
     }
@@ -314,6 +321,16 @@ namespace IMSCommon
         public string StrHours { get; set; }
         public long RowRank { get; set; }
         public int RowDateRank { get; set; }
+        public int WorkingHours { get; set; }
+
+
+        public string Remark { get; set; }
+        public string SiteCode { get; set; }
+        public string CompanyName { get; set; }
+        public TimeSpan OpeningTime { get; set; }
+        public TimeSpan ClosingTime { get; set; }
+        public int BusinessHours { get; set; }
+        public int HoursDifference { get; set; }
 
     }
 }
