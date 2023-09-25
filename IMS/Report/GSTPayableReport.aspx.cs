@@ -14,23 +14,20 @@ namespace IMS.Report
 {
     public partial class GSTPayableReport : System.Web.UI.Page
     {
-        static IReport report;
-        protected void Page_Load(object sender, EventArgs e) { report = new ReportsProvider(); }
+        static IGSTPayable report;
+        protected void Page_Load(object sender, EventArgs e) { report = new GSTPayableProvider(); }
 
         #region [Web Method - Get GST Payable Report]
         /// <summary>
         /// Get GST Payable Report
         /// </summary>
+        /// <param name="company"></param>
         /// <param name="isMonthly"></param>
-        /// <param name="siteCode"></param>
-        /// <param name="fromDate"></param>
-        /// <param name="toDate"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetGSTPayableReport(string isMonthly, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetGSTPayableReport(string company, string paramName, bool isMonthly)
         {
-            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.GSTPayableQuaterlyReport : ReportTypeEnum.GSTPayableMonthlyReport;
-            List<GSTPayableReportModel> lstGSTReport = report.GetGSTPayableReport(reportType, siteCode, fromDate, toDate);
+            List<GSTPayableModel> lstGSTReport = report.GetGSTPayableReport(company, paramName, isMonthly);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstGSTReport);
             HttpContext.Current.Response.ContentType = "application/json";
