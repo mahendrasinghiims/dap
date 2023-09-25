@@ -1,22 +1,15 @@
-﻿
+﻿/*const { is } = require("core-js/fn/object");*/
+var fileName = "";
+var gstId = 0;
+
 $(document).ready(function () {
+    hideInputFields();
     reset();
     showHideTables();
     getCurrentMonthDateRange();
-    getSiteList();
+    getCompanyList();
     bindMonths();
     toggle_Report();
-    $('#ddlMonth').change(function () {
-        var selectedMonth = parseInt($("#ddlMonth").val(), 10);
-        var currentYear = (new Date()).getFullYear();
-        var firstDate = new Date(currentYear, selectedMonth - 1, 1);
-        var lastDate = new Date(currentYear, selectedMonth, 0);
-        var firstDateString = formatDateString(firstDate);
-        var lastDateString = formatDateString(lastDate);
-        $("#fm_Datepicker").val(firstDateString);
-        $("#to_Datepicker").val(lastDateString);
-        bindTable();
-    });
     $("#quarterSelector").change(function () {
         var quarter = parseInt($("#quarterSelector").val());
         var currentDate = new Date();
@@ -27,9 +20,89 @@ $(document).ready(function () {
             var endDate = formatDateString(dateRange.end.toLocaleDateString());
             $("#fm_Datepicker").val(startDate);
             $("#to_Datepicker").val(endDate);
+            debugger;
+            if (quarter > 0) {
+                let companyName = $("#ddlCompany option:selected").text() || "";
+                let quarterVal = $("#quarterSelector option:selected").text() || "";
+                gstId= getGSTPayableId(companyName, 0, quarterVal);
+            }
+            if (gstId > 0) {
+                getGSTPayableRecordByID();
+            }
+            else {
+                bindTable();
+            }
         }
     });
+    $("#ddlCompany").on("change", function () {
+        let companyName = $("#ddlCompany option:selected").text() || "";
+        if (gstId == 0) {
+            if (companyName != "") {
+                bindTable();
+            }
+        }
+        else {
+            getGSTPayableRecordByID();
+        }
+    });
+    $('#ddlMonth').change(function () {
+        var selectedMonth = parseInt($("#ddlMonth").val(), 10);
+        var currentYear = (new Date()).getFullYear();
+        var firstDate = new Date(currentYear, selectedMonth - 1, 1);
+        var lastDate = new Date(currentYear, selectedMonth, 0);
+        var firstDateString = formatDateString(firstDate);
+        var lastDateString = formatDateString(lastDate);
+        $("#fm_Datepicker").val(firstDateString);
+        $("#to_Datepicker").val(lastDateString);
+        if (selectedMonth > 0) {
+            let companyName = $("#ddlCompany option:selected").text() || "";
+            gstId = getGSTPayableId(companyName, selectedMonth,"");
+        }
+        if (gstId > 0) {
+            getGSTPayableRecordByID();
+        }
+        else {
+            bindTable();
+        }
+    });
+    $("#chkIsPenality").change(function () {
+        if (this.checked) {
+            showInputFields()
+        } else {
+            hideInputFields();
+        }
+    });
+    $('#gstFile').change(function () {
+        uploadFile();
+    });
 });
+function uploadFile() {
+    var fileInput = document.getElementById("gstFile");
+    var file = fileInput.files[0];
+
+    if (file) {
+        var formData = new FormData();
+        formData.append("file", file);
+
+        $.ajax({
+            url: 'FileUploadWebService.asmx/UploadFile',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                var data = response.all[0].innerHTML;
+                if (data !== "")
+                    //data = $.parseJSON(data);
+                fileName = data;
+                $('#hd_Filename').val(data);
+            },
+            error: function (error) {
+                console.error(error);
+            }
+        });
+    }
+}
 function formatDate(date) {
     var year = date.getFullYear();
     var month = String(date.getMonth() + 1).padStart(2, '0');
@@ -39,13 +112,13 @@ function formatDate(date) {
 function bindTable() {
     let isChecked = $("#chkToggle").is(':checked');
     reset();
-    var siteId = $("#ddlSite").val() || "";
+    let companyName = $("#ddlCompany option:selected").text() || "";
     var empId = $("#ddlEmployee").val() || "";
     var fromDate = $("#fm_Datepicker").val();
     var toDate = $("#to_Datepicker").val();
     var dataToSend = {
         isMonthly: isChecked,
-        siteCode: siteId,
+        siteCode: companyName,
         empId: empId,
         fromDate: fromDate,
         toDate: toDate
@@ -54,49 +127,26 @@ function bindTable() {
         if (isChecked) {
             $.ajax({
                 type: 'POST',
-                url: 'GSTPayableReport.aspx/GetGSTPayableReport',
+                url: 'GSTPayable.aspx/GetGSTPayableReport',
                 data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 async: true,
                 success: function (response) {
-                    tblFuelCommissionMontlyReportBody.empty();
                     if (response != null && response.d != null) {
                         var data = response.d;
                         data = $.parseJSON(data);
                         if (data.length > 0) {
-                            $("#div1").addClass("div1");
                             $.each(data, function (index, item) {
-                                GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
-                                GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
-                                GlbReport.TotalGSTPayable = parseFloat(GlbReport.TotalGSTPayable) + parseFloat(item.TotalGSTPayable);
-                                GlbReport.TotalAmountPaid = parseFloat(GlbReport.TotalAmountPaid) + parseFloat(item.TotalAmountPaid);
-                                GlbReport.TotalBalance = parseFloat(GlbReport.TotalBalance) + parseFloat(item.TotalBalance);
-                                var row = '<tr>' +
-                                    '<td>' + (index + 1) + '</td>' +
-                                    '<td>' + item.MonthName + '</td>' +
-                                    '<td>' + item.SiteName + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount">' + '<input type="text" class="form-control" value="0.00" style="text-align: right" id="exampleFormControlFile1" />' + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
-                                    '</tr>';
-                                tblFuelCommissionMontlyReportBody.append(row);
+                                let totalGSTPayable = item.TotalGSTReceived - item.TotalGSTPaid;
+                                $('#TotalGSTPaid').val(item.TotalGSTPaid);
+                                $('#TotalGSTReceived').val(item.TotalGSTReceived);
+                                $('#TotalGSTPayable').val(totalGSTPayable);
                             });
-                            $("#lbl_MTotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
-                            $("#lbl_MTotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
-                            $("#lbl_MTotalGSTPayable").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
-                            $("#lbl_MTotalAmountPaid").text(formatAmount("0.00"));
-                            $("#lbl_MTotalBalance").text(formatAmount(GlbReport.TotalBalance.toFixed(2)));
+
                         }
                         else {
                             reset();
-                            $("#div1").removeClass("div1");
-                            var row = '<tr>' +
-                                '<td colspan="8" class="text-center"> NO RECORDS FOUND </td>' +
-                                '</tr>';
-                            tblFuelCommissionMontlyReportBody.append(row);
                         }
                     }
                 },
@@ -108,51 +158,25 @@ function bindTable() {
         else {
             $.ajax({
                 type: 'POST',
-                url: 'GSTPayableReport.aspx/GetGSTPayableReport',
+                url: 'GSTPayable.aspx/GetGSTPayableReport',
                 data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 async: true,
                 success: function (response) {
-                    tblFuelCommissionDailyReportBody.empty();
                     if (response != null && response.d != null) {
                         var data = response.d;
                         data = $.parseJSON(data);
                         if (data.length > 0) {
-                            $("#div1").addClass("div1");
                             $.each(data, function (index, item) {
-                                GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
-                                GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
-                                GlbReport.TotalGSTPayable = parseFloat(GlbReport.TotalGSTPayable) + parseFloat(item.TotalGSTPayable);
-                                GlbReport.TotalAmountPaid = parseFloat(GlbReport.TotalAmountPaid) + parseFloat(item.TotalAmountPaid);
-                                GlbReport.TotalBalance = parseFloat(GlbReport.TotalBalance) + parseFloat(item.TotalBalance);
-                                var row = '<tr>' +
-                                    '<td>' + (index + 1) + '</td>' +
-                                    '<td>' + item.MonthName + '</td>' +
-                                    '<td>' + item.Quarter + '</td>' +
-                                    '<td>' + item.SiteName + '</td>' +
-
-                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
-                                    '<td class="tableAmount">' + '<input type="text" class="form-control" id="exampleFormControlFile1" />' + '</td>' +
-                                    '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
-                                    '</tr>';
-                                tblFuelCommissionDailyReportBody.append(row);
+                                let totalGSTPayable = item.TotalGSTReceived - item.TotalGSTPaid;
+                                $('#TotalGSTPaid').val(item.TotalGSTPaid);
+                                $('#TotalGSTReceived').val(item.TotalGSTReceived);
+                                $('#TotalGSTPayable').val(totalGSTPayable);
                             });
-                            $("#lbl_TotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
-                            $("#lbl_TotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
-                            $("#lbl_TotalGSTPayable").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
-                            $("#lbl_TotalAmountPaid").text(formatAmount(GlbReport.TotalAmountPaid.toFixed(2)));
-                            $("#lbl_TotalBalance").text(formatAmount(GlbReport.TotalBalance.toFixed(2)));
                         }
                         else {
                             reset();
-                            $("#div1").removeClass("div1");
-                            var row = '<tr>' +
-                                '<td colspan="8" class="text-center"> NO RECORDS FOUND </td>' +
-                                '</tr>';
-                            tblFuelCommissionDailyReportBody.append(row);
                         }
                     }
                 },
@@ -184,61 +208,18 @@ function bindMonths() {
     }
 }
 function reset() {
-    $("#lbl_TotalGSTPaid").text("");
-    $("#lbl_TotalGSTReceived").text("");
-    $("#lbl_TotalGSTPayable").text("");
-    $("#lbl_TotalAmountPaid").text("");
-    $("#lbl_TotalBalance").text("");
-    $("#lbl_MTotalGSTPaid").text("");
-    $("#lbl_MTotalGSTReceived").text("");
-    $("#lbl_MTotalGSTPayable").text("");
-    $("#lbl_MTotalAmountPaid").text("");
-    $("#lbl_MTotalBalance").text("");
-    GlbReport = {
-        TotalGSTPaid: 0,
-        TotalGSTReceived: 0,
-        TotalGSTPayable: 0,
-        TotalAmountPaid: 0,
-        TotalBalance: 0
-    };
-}
-function getSiteList() {
-    $.ajax({
-        type: 'POST',
-        url: 'CashSettlement.aspx/GetSite',
-        data: {},
-        contentType: 'application/json; charset=utf-8',
-        dataType: 'json',
-        async: true,
-        success: function (response) {
-            if (response != null && response.d != null) {
-                var data = response.d;
-                data = $.parseJSON(data);
-                if (data.length > 0) {
-                    populateDropdown(data);
-                }
-                else {
-                }
-            }
-        },
-        error: function (error) {
-            console.log('Error:', error);
-        }
-    });
-}
-function populateDropdown(data) {
-    const dropdown = $('#ddlSite');
-    dropdown.empty();
-    dropdown.append($('<option>', {
-        value: '',
-        text: 'Select an option'
-    }));
-    $.each(data, function (index, item) {
-        dropdown.append($('<option>', {
-            value: item.SiteId,
-            text: item.SiteName
-        }));
-    });
+    gstId = 0;
+    $('#TotalGSTPaid').val('');
+    $('#TotalGSTReceived').val('');
+    $('#TotalGSTPayable').val('');
+    $('#btnSubmit').text('Submit');
+    $('#hd_Filename').val('');
+    $('#hd_ID').val(0);
+    $('#TotalBalance').val('');
+    $('#TotalAmountPaid').val('');
+    $('#PenalityAmount').val('');
+    $('#PenalityAmountPaid').val('');
+    $('#txt_Remark').val('');
 }
 function getCurrentMonthDateRange() {
     $.ajax({
@@ -255,7 +236,12 @@ function getCurrentMonthDateRange() {
                 $("#fm_Datepicker").val(data.FirstDate);
                 $("#to_Datepicker").val(data.LastDate);
                 if (data.FirstDate !== "" && data.LastDate != "") {
-                    bindTable();
+                    if (gstId > 0) {
+                        getGSTPayableRecordByID();
+                    }
+                    else {
+                        bindTable();
+                    }
                 }
             }
         },
@@ -265,7 +251,6 @@ function getCurrentMonthDateRange() {
     });
 }
 function getQuarterDateRange(quarter, year) {
-    debugger;
     var startDate, endDate;
 
     switch (quarter) {
@@ -292,17 +277,13 @@ function getQuarterDateRange(quarter, year) {
     return { start: startDate, end: endDate };
 }
 function toggle_Report() {
-    tblFuelCommissionDailyReportBody.empty();
-    tblFuelCommissionMontlyReportBody.empty();
     reset();
-    showHideTables()
-    if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
-        bindTable();
-    }
+    showHideTables();
 }
 function showHideTables() {
     let isChecked = $("#chkToggle").is(':checked');
     if (isChecked) {
+        $('#quarterSelector').val(0);
         quarterSelector.hide();
         ddlMonth.show();
         let currentMonth = (new Date()).getMonth() + 1;
@@ -313,12 +294,12 @@ function showHideTables() {
         var lastDateString = formatDateString(lastDate);
         $("#fm_Datepicker").val(firstDateString);
         $("#to_Datepicker").val(lastDateString);
-        tblFuelCommissionDailyReport.hide();
-        tblFuelCommissionMontlyReport.show();
+        //tblFuelCommissionDailyReport.hide();
+        //tblFuelCommissionMontlyReport.show();
     } else {
+        $('#ddlMonth').val(0);
         quarterSelector.show();
         ddlMonth.hide();
-        $("#div1").removeClass("div1");
         var currentDate = new Date();
         var currentYear = currentDate.getFullYear();
         var dateRange = getQuarterDateRange(1, currentYear);
@@ -328,8 +309,8 @@ function showHideTables() {
             $("#fm_Datepicker").val(startDate);
             $("#to_Datepicker").val(endDate);
         }
-        tblFuelCommissionMontlyReport.hide();
-        tblFuelCommissionDailyReport.show();
+        //tblFuelCommissionMontlyReport.hide();
+        //tblFuelCommissionDailyReport.show();
     }
 }
 function formatDateString(dateString) {
@@ -339,4 +320,205 @@ function formatDateString(dateString) {
     var year = date.getFullYear();
     var formattedDate = `${day}-${monthAbbreviation}-${year}`;
     return formattedDate;
+}
+function getCompanyList() {
+    $.ajax({
+        type: 'POST',
+        url: 'GSTPayable.aspx/GetPayrollCompany',
+        data: {},
+        contentType: 'application/json; charset=utf-8',
+        dataType: 'json',
+        async: true,
+        success: function (response) {
+            if (response != null && response.d != null) {
+                var data = response.d;
+                data = $.parseJSON(data);
+                if (data.length > 0) {
+                    populateCompanyDropdown(data);
+                }
+                else {
+                }
+            }
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
+}
+function populateCompanyDropdown(data) {
+    const dropdown = $('#ddlCompany');
+    dropdown.empty();
+    dropdown.append($('<option>', {
+        value: '',
+        text: 'Select an option'
+    }));
+    $.each(data, function (index, item) {
+        dropdown.append($('<option>', {
+            value: item.PayrollCompanyId,
+            text: item.PayrollCompanyName
+        }));
+    });
+}
+function calucateBalance() {
+    let totalAmountPaid = parseFloat($("#TotalAmountPaid").val()) || 0;
+    let totalGSTPayable = parseFloat($("#TotalGSTPayable").val()) || 0;
+    let balance = totalAmountPaid - totalGSTPayable;
+    $("#TotalBalance").val(balance.toFixed(2));
+}
+function hideInputFields() {
+    $('#dvRow1').hide();
+    $('#dvRow2').hide();
+}
+function showInputFields() {
+    $('#dvRow1').show();
+    $('#dvRow2').show();
+}
+function saveRecord() {
+    let isChecked = $("#chkToggle").is(':checked');
+    let IsQuaterly = false;
+    let QuarterName = "";
+    if (!isChecked) {
+        IsQuaterly = true;
+        QuarterName = $("#quarterSelector option:selected").text() || "";
+    }
+    let ID = $('#hd_ID').val()||0;
+    let CompanyName = $("#ddlCompany option:selected").text() || "";
+    let MonthName = $("#ddlMonth option:selected").text() || "";
+    let MonthNo = $("#ddlMonth").val() || "";
+    let TotalGSTPaid = $("#TotalGSTPaid").val();
+    let TotalGSTReceived = $("#TotalGSTReceived").val();
+    let TotalGSTPayable = $("#TotalGSTPayable").val();
+    let TotalAmountPaid = $("#TotalAmountPaid").val();
+    let TotalBalance = $("#TotalBalance").val();
+    let IsPenality = $("#chkIsPenality").is(':checked');
+    let PenalityAmount = $("#PenalityAmount").val();
+    let PenalityAmountPaid = $("#PenalityAmountPaid").val();
+    let FileName = $('#hd_Filename').val();
+    let Remarks = $("#txt_Remark").val();
+    var model = {
+        ID: ID,
+        CompanyName: CompanyName,
+        MonthName: MonthName,
+        MonthNo: MonthNo,
+        TotalGSTPaid: TotalGSTPaid,
+        TotalGSTReceived: TotalGSTReceived,
+        TotalGSTPayable: TotalGSTPayable,
+        TotalAmountPaid: TotalAmountPaid,
+        TotalBalance: TotalBalance,
+        IsQuaterly: IsQuaterly,
+        QuarterName: QuarterName,
+        IsPenality: IsPenality,
+        PenalityAmount: PenalityAmount,
+        PenalityAmountPaid: PenalityAmountPaid,
+        GSTFileName: FileName,
+        Remarks: Remarks
+    };
+    $.ajax({
+        type: 'POST',
+        url: 'GSTPayable.aspx/SaveUpdateGSTPayable',
+        data: JSON.stringify({ model: model }),
+        contentType: 'application/json; charset=utf-8',
+        dataType: 'json',
+        async: true,
+        success: function (response) {
+            debugger;
+            if (response != null && response.d != null) {
+                var data = response.d;
+                data = $.parseJSON(data);
+                alert(data);
+                //$('#myModal').modal('show');
+                //$('#Message').text(data);
+            }
+        },
+        error: function (error) {
+            debugger;
+            console.log('Error:', error);
+        }
+    });
+}
+
+function getGSTPayableId(company_Name, selectedMonth,selectedQuarter) {
+    let isChecked = $("#chkToggle").is(':checked');
+    reset();
+    let companyName = company_Name;
+    let month = selectedMonth;
+    let quarter = selectedQuarter;
+    var fromDate = $("#fm_Datepicker").val();
+    var toDate = $("#to_Datepicker").val();
+    var dataToSend = {
+        companyName: companyName,
+        month: month,
+        quarter: quarter
+    };
+    if (fromDate !== "" && toDate !== "") {
+        $.ajax({
+            type: 'POST',
+            url: 'GSTPayable.aspx/GETGSTPayableID',
+            data: JSON.stringify(dataToSend),
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            async: true,
+            success: function (response) {
+                if (response != null && response.d != null) {
+                    var data = response.d;
+                    data = $.parseJSON(data);
+                    if (data > 0) {
+                        gstId = data;
+                        getGSTPayableRecordByID(gstId);
+                        return gstId;
+                    }
+                }
+            },
+            error: function (error) {
+                console.log('Error:', error);
+            }
+        });
+    }
+}
+function getGSTPayableRecordByID(gstId) {
+    var dataToSend = {
+        id: gstId
+    };
+    $.ajax({
+        type: 'POST',
+        url: 'GSTPayable.aspx/GetGSTPayableListById',
+        data: JSON.stringify(dataToSend),
+        contentType: 'application/json; charset=utf-8',
+        dataType: 'json',
+        async: true,
+        success: function (response) {
+            if (response != null && response.d != null) {
+                var data = response.d;
+                data = $.parseJSON(data);
+                if (data != null ) {
+                    $('#btnSubmit').text('Update');
+                    let isCheckedPenality = data.IsPenality;
+                    $('#hd_ID').val(data.ID);
+                    $('#TotalGSTPaid').val(data.TotalGSTPaid.toFixed(2));
+                    $('#TotalGSTReceived').val(data.TotalGSTReceived.toFixed(2));
+                    $('#TotalGSTPayable').val(data.TotalGSTPayable.toFixed(2));
+                    $('#TotalAmountPaid').val(data.TotalAmountPaid);
+                    $('#TotalBalance').val(data.TotalBalance.toFixed(2));
+                    $('#txt_Remark').val(data.Remarks);
+                    $("#chkIsPenality").prop("checked", isCheckedPenality);
+                    if (isCheckedPenality) {
+                        showInputFields();
+                    }
+                    else {
+                        hideInputFields();
+                    }
+                    $('#PenalityAmount').val(data.PenalityAmount.toFixed(2));
+                    $('#PenalityAmountPaid').val(data.PenalityAmountPaid.toFixed(2));
+                    $('#gst_FileName').text(data.GSTFileName);
+                }
+                else {
+                    reset();
+                }
+            }
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
+
 }
