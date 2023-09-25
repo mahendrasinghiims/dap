@@ -142,12 +142,14 @@ namespace IMS.EOD
         }
         private void DisableEnable()
         {
-            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatusWithInvoice '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
+            decimal invId = 0;
+            if (ViewState["_InvoiceId"] != null) { invId = Convert.ToDecimal(ViewState["_InvoiceId"]); }
+            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatusWithInvoice '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'," + invId + "");
             if (dtCon.Rows[0][0].ToString() != "0")
             {
                 if (Session["mRoleID"].ToString() == "1")
                 {
-                    DataTable dtCon1 = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatusWithInvoice '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
+                    DataTable dtCon1 = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatusWithInvoice '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'," + invId + "");
                     if (dtCon1.Rows[0][0].ToString() != "0")
                     {
                         if (Session["mRoleID"].ToString() != "8")

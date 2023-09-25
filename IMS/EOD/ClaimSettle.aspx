@@ -9,7 +9,7 @@
     <div class="content-wrapper" style="min-height: 560px;">
         <section class="content-header">
             <h1>
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a>
+                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
             </h1>
             <ol class="breadcrumb">
                 <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
@@ -65,7 +65,7 @@
                                 <div class="col-md-6">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b5" runat="server" style="color: red; font-size: 14px">*</b>Claim Date.</span>
-                                        <asp:TextBox ID="txtClaimDate" runat="server" class="form-control pull-right" ClientIDMode="Static" autocomplete="off" ></asp:TextBox>
+                                        <asp:TextBox ID="txtClaimDate" runat="server" class="form-control pull-right" ClientIDMode="Static" autocomplete="off"></asp:TextBox>
                                     </div>
                                 </div>
                             </div>
@@ -138,6 +138,11 @@
                                                                 <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
+                                                        <asp:TemplateField HeaderText="Select">
+                                                            <ItemTemplate>
+                                                                <asp:LinkButton ID="lnkStatus" runat="server" Text="Select" OnCommand="lnkSelect" CommandArgument='<%#Eval("ShortageSettlementID")%>'></asp:LinkButton>
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
                                                         <asp:TemplateField HeaderText="Site Name">
                                                             <ItemTemplate>
                                                                 <asp:Label ID="lblSiteName" runat="server" Text='<%# Eval("SiteName") %>'></asp:Label>
@@ -174,11 +179,13 @@
                                 </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
-                            <div class="col-md-12">
+                            <div class="col-md-12" style="text-align:center;">
                                 <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
                                     Text="Save" OnClick="btnSubmit_Click"></asp:Button>
                                 <asp:HiddenField ID="PK_InvoiceId" runat="server" />
                                 <asp:HiddenField ID="pk_InvoiceDetailID" runat="server" />
+                                 <asp:Button ID="btnDeleet" runat="server" class="btn btn-danger"
+                                    Text="Delete" OnClick="btnDeleet_Click" Visible="false"></asp:Button>
                             </div>
 
 
@@ -198,6 +205,12 @@
                 autoclose: true,
                 format: 'd-M-yyyy'
             });
+            $('#txtClaimDate').datepicker({
+                autoclose: true,
+                format: 'd-M-yyyy'
+            });
+
         });
     </script>
 </asp:Content>
+

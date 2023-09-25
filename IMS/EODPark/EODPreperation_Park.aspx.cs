@@ -25,6 +25,7 @@ namespace IMS.EOD.Park
                     rbclaim_SelectedIndexChanged(null, null);
                 }
                 else { Response.Redirect("../default.aspx"); }
+                DisableEnable();
             }
         }
         private void DisableEnable()

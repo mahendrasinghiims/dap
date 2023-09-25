@@ -313,7 +313,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.IsManagedInInventory
+                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.IsManagedInInventory && cc.ParentItem == 0
                 && (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0) &&
                 (cc.tbl_SubCategory.SubCategoryID == itemSubCategoryId || itemSubCategoryId == 0))
                       .Select(cc => new ItemModel
@@ -348,7 +348,7 @@ namespace IMSDataProvider
                           Volume = cc.Volume ?? 0,
                           DisplayOrder = cc.DisplayOrder ?? 0,
                           PriceMasterId = cc.PriceMasters.Select(pp => pp.PriceMasterID).FirstOrDefault()
-                      }).OrderByDescending(cc => cc.DisplayOrder).ToList();
+                      }).OrderByDescending(cc => cc.Brand).ToList();
                 return result;
             }
         }

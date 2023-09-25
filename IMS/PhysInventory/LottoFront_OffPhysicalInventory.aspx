@@ -46,7 +46,7 @@
     <div class="content-wrapper" style="min-height: 560px;">
         <%-- <div class="box-header with-border">
             <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
+                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a></h5>
         </div>--%>
         <section class="content-header">
             <h1>
@@ -65,7 +65,7 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title">Lotto Front Office Physical Inventory</h3>
-                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
+                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow:auto;">
                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                     <ItemTemplate>
                                         <table class="table">
@@ -163,7 +163,7 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Quantity">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Enabled='<%# Eval("IsEditEnabled") %>' Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
+                                            <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume"  Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
                                             <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                         </ItemTemplate>
                                         <FooterTemplate>

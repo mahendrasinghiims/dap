@@ -15,7 +15,7 @@ namespace IMS.EOD
 {
     public partial class TenderDetails_Park : System.Web.UI.Page
     {
-        decimal cStoreSale = 0M, cigarettes = 0M, btlDepositSkipDish = 0M, skipDishes = 0M, phoneCardSaleAndActFees = 0M, tobaccoSale = 0M, onlineLottoSale = 0M, scratchandwin = 0M, milkSale = 0M, wwfSale = 0M,
+        decimal cStoreSale = 0M, cigarettes = 0M, btlDepositSkipDish = 0M, skipDishes = 0M, phoneCardSaleAndActFees = 0M, GiftCardSale = 0M, tobaccoSale = 0M, onlineLottoSale = 0M, scratchandwin = 0M, milkSale = 0M, wwfSale = 0M,
                     giftCardSale = 0M, otherSale = 0M, giftCardGiftCertificates = 0M, totalPOS = 0M, coupons = 0M, totalFuelSale = 0M, totalFuelVolume = 0M, totalFuelVolumePDI = 0M, totalNonCash = 0M,
                     giftCardPDI = 0M, rentableSalesGMRent = 0M, cigaretteGMRent = 0M, totalGST = 0M, fuelCommission = 0M, settlement = 0M, eFTNotification = 0M, otherCharges = 0M, otherCredits = 0M,
                     skpiCstoreGSTRefund = 0M, gSTFuelCommission = 0M, totalFuelSalePDI = 0M, diffPOS = 0M, totalDailyRent = 0M, totalDailyCharges = 0M, totalDailyCredits = 0M, totalSettlements = 0M, diffEFTNotification = 0M, diffSettlements = 0M, TotalCStoreSale = 0M;
@@ -146,6 +146,7 @@ namespace IMS.EOD
                 decimal.TryParse(txtCigarettes.Text, out cigarettes);
                 decimal.TryParse(txtSkipDishes.Text, out skipDishes);
                 decimal.TryParse(txtPhoneCardSaleAndActFees.Text, out phoneCardSaleAndActFees);
+                decimal.TryParse(txtGiftCard.Text, out GiftCardSale);
                 decimal.TryParse(txtGSTCollected.Text, out giftCardSale);
                 decimal.TryParse(txtActivationFee.Text, out TotalCStoreSale);
                 decimal.TryParse(txtPSTCollected.Text, out otherSale);
@@ -160,7 +161,7 @@ namespace IMS.EOD
                 tenderDetailModel.BottleDepositSkipSale = btlDepositSkipDish;
                 tenderDetailModel.SkipDishesSale = skipDishes;
                 tenderDetailModel.TotalOnlineSale = Convert.ToDecimal(txtTotalonlineSale.Text);
-                tenderDetailModel.PhoneCardActivationFeesSale = phoneCardSaleAndActFees;
+                tenderDetailModel.PhoneCardActivationFeesSale = phoneCardSaleAndActFees+ GiftCardSale;
                 tenderDetailModel.MiscChargesDep = Convert.ToDecimal(txtMiscChargesandDep.Text);
                 tenderDetailModel.TotalCStoreSale = TotalCStoreSale;
                 tenderDetailModel.DEOComment = txtInit.Text.Trim();
@@ -310,7 +311,7 @@ namespace IMS.EOD
 
         public void BindEODfile()
         {
-            string SurveyShift = "EOD Reconciliation";
+            string SurveyShift = "End Of Day Report";
             List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
            
 

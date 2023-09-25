@@ -349,10 +349,11 @@ namespace IMS.EOD
                 txtMiscChargesandDep.Text = model.MiscChargesDep.ToString();
                 txtTotalonlineSale.Text = model.TotalOnlineSale.ToString();
                 txtActivationFee.Text = model.TotalCStoreSale.ToString();
-                txtTotalNonCash.Text = model.TotalNonCash.ToString();
+                txtTotalNonCashTransaction.Text = model.TotalNonCash.ToString();
                 txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
                 txtInit.Text = model.DEOComment;
                 GetElectronicSettlement();
+                
             }
         }
         void GetElectronicSettlement()
@@ -364,7 +365,7 @@ namespace IMS.EOD
             {
                 txtTotalFuelVolumePDI.Text = dt.Rows[0]["TotalFuelVolume"].ToString();
                 txtTotalFuelSalePDI.Text = dt.Rows[0]["TotalFuelSale"].ToString();
-                txtTotalNonCash.Text = dt.Rows[0]["TotalNonCashTransaction"].ToString();
+                txtTotalNonCashTransaction.Text = dt.Rows[0]["TotalNonCashTransaction"].ToString();
                 txtGiftCardPDI.Text = dt.Rows[0]["GiftCardSale"].ToString();
                 txtRentableSalesGMRent.Text = dt.Rows[0]["RentableSaleGMRent"].ToString();
                 txtCigaretteGMRent.Text = dt.Rows[0]["CigaretteSale"].ToString();

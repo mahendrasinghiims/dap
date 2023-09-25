@@ -22,7 +22,7 @@ namespace IMS.PhysInventory
         SqlDatabase db; SqlConnection contran; SqlCommand cmd;
         String sql, field; DataSet ds; IDataReader DataReader = null;//IDataReader
         bool _flag = false;
-        static private int _CategoryId = 0;
+        private int _CategoryId = 0;
         private string companyId, siteId, _EmployeeId = string.Empty;
         #region [Physical Inventory Voucher Primary Key]
         /// <summary>
@@ -241,7 +241,7 @@ namespace IMS.PhysInventory
                 physicalInventoryModel.Status = 0;
 
                 physicalInventoryModel.TotalQuantity = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Sum(cc => cc.Quantity);
-                int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, _CategoryId);
+                int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.Lotto);
                 BindLottoGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.Lotto);
                 tran.Commit(); contran.Close();
                 //lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
