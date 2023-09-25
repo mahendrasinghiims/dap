@@ -28,10 +28,10 @@ namespace IMS.Report
         /// <param name="toDate"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetTimesheetReport(string isMonthly, string siteCode, int year, int month)
+        public static string GetTimesheetReport(string isMonthly, string siteCode, string companyName, int year, int month)
         {
             ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.GSTMonthlyReport;
-            TimesheetReportModel timesheetReport= report.GetTimesheetReport("",siteCode, year, month, "");
+            TimesheetReportModel timesheetReport = report.GetTimesheetReport(companyName, siteCode, year, month, "");
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(timesheetReport);
             HttpContext.Current.Response.ContentType = "application/json";
