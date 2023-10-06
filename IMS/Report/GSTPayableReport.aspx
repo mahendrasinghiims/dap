@@ -9,7 +9,7 @@
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
-    <script type="text/javascript" src="../Scripts/gstPayable.js"></script>
+   
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -102,9 +102,10 @@
                                 <div class="row mb-3">
                                     <br />
                                     <div class="row mb-3 col-sm-4">
-                                        <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
+                                        <label for="Company" title="Company" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Company</label>
                                         <div class="col-sm-10">
-                                            <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
+                                            <%--<select class="form-control" id="ddlSite" onchange="bindTable()"></select>--%>
+                                            <select class="form-control" id="ddlCompany"></select>
                                         </div>
                                     </div>
 
@@ -130,7 +131,7 @@
                                     <div class="row mb-3 col-sm-4">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
-                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
+                                            <input type="text" disabled autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
                                         </div>
                                     </div>
 
@@ -138,7 +139,7 @@
                                     <div class="row mb-3 col-sm-4">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
-                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
+                                            <input type="text" disabled autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-4">
@@ -156,13 +157,19 @@
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Month</th>
-                                                <th class="thead1">Site Name</th>
+                                                <th class="thead1">Company Name</th>
 
-                                                <th class="thead1">Sum Of GST Paid</th>
-                                                <th class="thead1">Sum Of GST Received</th>
-                                                <th class="thead1">Sum Of GST Payable</th>
-                                                <th class="thead1">Sum Of Amount Paid</th>
-                                                <th class="thead1">Sum Of GST Balance</th>
+                                                <th class="thead1">Total GST Paid</th>
+                                                <th class="thead1">Total GST Received</th>
+                                                <th class="thead1">Total GST Payable</th>
+                                                <th class="thead1">Total Amount Paid</th>
+                                                <th class="thead1">Total Balance</th>
+                                               <%-- <th class="thead1">IsQuaterly</th>
+                                                <th class="thead1">Quarter Name</th>--%>
+                                                <th class="thead1">Is Penality</th>
+                                                <th class="thead1">Penality Amount</th>
+                                                <th class="thead1">Penality Amount Paid</th>
+                                                <th class="thead1">Remarks</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -185,6 +192,18 @@
                                                 <td class="tableAmount">
                                                     <label id="lbl_MTotalBalance"></label>
                                                 </td>
+                                                 <td >
+                                                    <label id="lbl_MPenality"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MPenalityAmount"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_MPenalityAmountPaid"></label>
+                                                </td>
+                                                <td >
+                                                    <label id="lbl_MRemarks"></label>
+                                                </td>
                                             </tr>
                                         </tfoot>
                                     </table>
@@ -193,22 +212,25 @@
                                         <thead>
                                             <tr>
                                                 <th class="thead1">#</th>
-                                                <th class="thead1">Month</th>
-                                                <th class="thead1">Quarter</th>
-                                                <th class="thead1">Site Name</th>
+                                                <th class="thead1">Quarter Name</th>
+                                                <th class="thead1">Company Name</th>
 
-                                                <th class="thead1">Sum Of GST Paid</th>
-                                                <th class="thead1">Sum Of GST Received</th>
-                                                <th class="thead1">Sum Of GST Payable</th>
-                                                <th class="thead1">Sum Of Amount Paid</th>
-                                                <th class="thead1">Sum Of GST Balance</th>
+                                                <th class="thead1">Total GST Paid</th>
+                                                <th class="thead1">Total GST Received</th>
+                                                <th class="thead1">Total GST Payable</th>
+                                                <th class="thead1">Total Amount Paid</th>
+                                                <th class="thead1">Total Balance</th>
+                                                <th class="thead1">Is Penality</th>
+                                                <th class="thead1">Penality Amount</th>
+                                                <th class="thead1">Penality Amount Paid</th>
+                                                <th class="thead1">Remarks</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount">
                                                     <label id="lbl_TotalGSTPaid"></label>
@@ -225,41 +247,21 @@
                                                 <td class="tableAmount">
                                                     <label id="lbl_TotalBalance"></label>
                                                 </td>
+                                                <td >
+                                                    <label id="lbl_Penality"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_PenalityAmount"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_PenalityAmountPaid"></label>
+                                                </td>
+                                                <td >
+                                                    <label id="lbl_Remarks"></label>
+                                                </td>
                                             </tr>
                                         </tfoot>
                                     </table>
-                                </div>
-
-                                <div>
-                                    <div class="form-group form-check">
-                                        <input type="checkbox" class="form-check-input" id="exampleCheck1" checked />
-                                        <label class="form-check-label" for="exampleCheck1">Is Penality</label>
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="Month">Month</label>
-                                        <select class="form-control" id="ddlMonthPenality"></select>
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="exampleInputPassword1">Penality Amount</label>
-                                        <input type="text" class="text form-control" />
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="exampleInputPassword1">Penality Amount Paid</label>
-                                        <input type="text" class="text form-control" />
-                                    </div>
-
-                                    <div class="form-group col-md-4">
-                                        <label for="exampleFormControlFile1">Upload File</label>
-                                        <input type="file" class="form-control-file" id="exampleFormControlFile1" />
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="exampleFormControlTextarea1">Remarks</label>
-                                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="exampleFormControlTextarea1">&nbsp;</label>
-                                       <button type="button" class="btn btn-primary" style="margin-top: 10%;">Submit</button>
-                                    </div>
                                 </div>
 
                             </div>
@@ -287,348 +289,427 @@
             TotalGSTReceived: 0,
             TotalGSTPayable: 0,
             TotalAmountPaid: 0,
-            TotalBalance: 0
+            TotalBalance: 0,
+            PenalityAmount: 0,
+            PenalityAmountPaid: 0
         };
-        //$(document).ready(function () {
-        //    reset();
-        //    showHideTables();
-        //    getCurrentMonthDateRange();
-        //    getSiteList();
-        //    bindMonths();
-        //    toggle_Report();
-        //    $('#ddlMonth').change(function () {
-        //        var selectedMonth = parseInt($("#ddlMonth").val(), 10);
-        //        var currentYear = (new Date()).getFullYear();
-        //        var firstDate = new Date(currentYear, selectedMonth - 1, 1);
-        //        var lastDate = new Date(currentYear, selectedMonth, 0);
-        //        var firstDateString = formatDateString(firstDate);
-        //        var lastDateString = formatDateString(lastDate);
-        //        $("#fm_Datepicker").val(firstDateString);
-        //        $("#to_Datepicker").val(lastDateString);
-        //        bindTable();
-        //    });
-        //    $("#quarterSelector").change(function () {
-        //        var quarter = parseInt($("#quarterSelector").val());
-        //        var currentDate = new Date();
-        //        var currentYear = currentDate.getFullYear();
-        //        var dateRange = getQuarterDateRange(quarter, currentYear);
-        //        if (dateRange) {
-        //            var startDate = formatDateString(dateRange.start.toLocaleDateString());
-        //            var endDate = formatDateString(dateRange.end.toLocaleDateString());
-        //            $("#fm_Datepicker").val(startDate);
-        //            $("#to_Datepicker").val(endDate);
-        //        }
-        //    });
-        //});
-        //function formatDate(date) {
-        //    var year = date.getFullYear();
-        //    var month = String(date.getMonth() + 1).padStart(2, '0');
-        //    var day = String(date.getDate()).padStart(2, '0');
-        //    return `${year}-${month}-${day}`;
-        //}
-        //function bindTable() {
-        //    let isChecked = $("#chkToggle").is(':checked');
-        //    reset();
-        //    var siteId = $("#ddlSite").val() || "";
-        //    var empId = $("#ddlEmployee").val() || "";
-        //    var fromDate = $("#fm_Datepicker").val();
-        //    var toDate = $("#to_Datepicker").val();
-        //    var dataToSend = {
-        //        isMonthly: isChecked,
-        //        siteCode: siteId,
-        //        empId: empId,
-        //        fromDate: fromDate,
-        //        toDate: toDate
-        //    };
-        //    if (fromDate !== "" && toDate !== "") {
-        //        if (isChecked) {
-        //            $.ajax({
-        //                type: 'POST',
-        //                url: 'GSTPayableReport.aspx/GetGSTPayableReport',
-        //                data: JSON.stringify(dataToSend),
-        //                contentType: 'application/json; charset=utf-8',
-        //                dataType: 'json',
-        //                async: true,
-        //                success: function (response) {
-        //                    tblFuelCommissionMontlyReportBody.empty();
-        //                    if (response != null && response.d != null) {
-        //                        var data = response.d;
-        //                        data = $.parseJSON(data);
-        //                        if (data.length > 0) {
-        //                            $("#div1").addClass("div1");
-        //                            $.each(data, function (index, item) {
-        //                                GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
-        //                                GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
-        //                                GlbReport.TotalGSTPayable = parseFloat(GlbReport.TotalGSTPayable) + parseFloat(item.TotalGSTPayable);
-        //                                GlbReport.TotalAmountPaid = parseFloat(GlbReport.TotalAmountPaid) + parseFloat(item.TotalAmountPaid);
-        //                                GlbReport.TotalBalance = parseFloat(GlbReport.TotalBalance) + parseFloat(item.TotalBalance);
-        //                                var row = '<tr>' +
-        //                                    '<td>' + (index + 1) + '</td>' +
-        //                                    '<td>' + item.MonthName + '</td>' +
-        //                                    '<td>' + item.SiteName + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalAmountPaid).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
-        //                                    '</tr>';
-        //                                tblFuelCommissionMontlyReportBody.append(row);
-        //                            });
-        //                            $("#lbl_MTotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
-        //                            $("#lbl_MTotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
-        //                            $("#lbl_MTotalGSTPayable").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
-        //                            $("#lbl_MTotalAmountPaid").text(formatAmount(GlbReport.TotalAmountPaid.toFixed(2)));
-        //                            $("#lbl_MTotalBalance").text(formatAmount(GlbReport.TotalBalance.toFixed(2)));
-        //                        }
-        //                        else {
-        //                            reset();
-        //                            $("#div1").removeClass("div1");
-        //                            var row = '<tr>' +
-        //                                '<td colspan="8" class="text-center"> NO RECORDS FOUND </td>' +
-        //                                '</tr>';
-        //                            tblFuelCommissionMontlyReportBody.append(row);
-        //                        }
-        //                    }
-        //                },
-        //                error: function (error) {
-        //                    console.log('Error:', error);
-        //                }
-        //            });
-        //        }
-        //        else {
-        //            $.ajax({
-        //                type: 'POST',
-        //                url: 'GSTPayableReport.aspx/GetGSTPayableReport',
-        //                data: JSON.stringify(dataToSend),
-        //                contentType: 'application/json; charset=utf-8',
-        //                dataType: 'json',
-        //                async: true,
-        //                success: function (response) {
-        //                    tblFuelCommissionDailyReportBody.empty();
-        //                    if (response != null && response.d != null) {
-        //                        var data = response.d;
-        //                        data = $.parseJSON(data);
-        //                        if (data.length > 0) {
-        //                            $("#div1").addClass("div1");
-        //                            $.each(data, function (index, item) {
-        //                                GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
-        //                                GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
-        //                                GlbReport.TotalGSTPayable = parseFloat(GlbReport.TotalGSTPayable) + parseFloat(item.TotalGSTPayable);
-        //                                GlbReport.TotalAmountPaid = parseFloat(GlbReport.TotalAmountPaid) + parseFloat(item.TotalAmountPaid);
-        //                                GlbReport.TotalBalance = parseFloat(GlbReport.TotalBalance) + parseFloat(item.TotalBalance);
-        //                                var row = '<tr>' +
-        //                                    '<td>' + (index + 1) + '</td>' +
-        //                                    '<td>' + item.MonthName + '</td>' +
-        //                                    '<td>' + item.Quarter + '</td>' +
-        //                                    '<td>' + item.SiteName + '</td>' +
+        $(document).ready(function () {
+            reset();
+            showHideTables();
+            getCurrentMonthDateRange();
+            getCompanyList();
+            bindMonths();
+            toggle_Report();
+            $('#ddlMonth').change(function () {
+                var selectedMonth = parseInt($("#ddlMonth").val(), 10);
+                var currentYear = (new Date()).getFullYear();
+                var firstDate = new Date(currentYear, selectedMonth - 1, 1);
+                var lastDate = new Date(currentYear, selectedMonth, 0);
+                var firstDateString = formatDateString(firstDate);
+                var lastDateString = formatDateString(lastDate);
+                $("#fm_Datepicker").val(firstDateString);
+                $("#to_Datepicker").val(lastDateString);
+                bindTable();
+            });
+            $("#quarterSelector").change(function () {
+                var quarter = parseInt($("#quarterSelector").val());
+                var currentDate = new Date();
+                var currentYear = currentDate.getFullYear();
+                var dateRange = getQuarterDateRange(quarter, currentYear);
+                if (dateRange) {
+                    var startDate = formatDateString(dateRange.start.toLocaleDateString());
+                    var endDate = formatDateString(dateRange.end.toLocaleDateString());
+                    $("#fm_Datepicker").val(startDate);
+                    $("#to_Datepicker").val(endDate);
+                    bindTable();
+                }
+            });
 
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalAmountPaid).toFixed(2) + '</td>' +
-        //                                    '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
-        //                                    '</tr>';
-        //                                tblFuelCommissionDailyReportBody.append(row);
-        //                            });
-        //                            $("#lbl_TotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
-        //                            $("#lbl_TotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
-        //                            $("#lbl_TotalGSTPayable").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
-        //                            $("#lbl_TotalAmountPaid").text(formatAmount(GlbReport.TotalAmountPaid.toFixed(2)));
-        //                            $("#lbl_TotalBalance").text(formatAmount(GlbReport.TotalBalance.toFixed(2)));
-        //                        }
-        //                        else {
-        //                            reset();
-        //                            $("#div1").removeClass("div1");
-        //                            var row = '<tr>' +
-        //                                '<td colspan="8" class="text-center"> NO RECORDS FOUND </td>' +
-        //                                '</tr>';
-        //                            tblFuelCommissionDailyReportBody.append(row);
-        //                        }
-        //                    }
-        //                },
-        //                error: function (error) {
-        //                    console.log('Error:', error);
-        //                }
-        //            });
-        //        }
-        //    }
-        //}
-        //function formatAmount(inputValue) {
-        //    var cleanValue = inputValue.replace(/,/g, '');
-        //    var formattedValue = cleanValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        //    return formattedValue;
-        //}
-        //function bindMonths() {
-        //    var monthDropdown = $('#ddlMonth');
-        //    var months = [
-        //        "Select Month", "January", "February", "March", "April", "May", "June",
-        //        "July", "August", "September", "October", "November", "December"
-        //    ];
-        //    var option = "";
-        //    for (var i = 0; i < months.length; i++) {
-        //        option = $('<option>', {
-        //            value: i,
-        //            text: months[i]
-        //        });
-        //        monthDropdown.append(option);
-        //    }
-        //}
-        //function reset() {
-        //    $("#lbl_TotalGSTPaid").text("");
-        //    $("#lbl_TotalGSTReceived").text("");
-        //    $("#lbl_TotalGSTPayable").text("");
-        //    $("#lbl_TotalAmountPaid").text("");
-        //    $("#lbl_TotalBalance").text("");
-        //    $("#lbl_MTotalGSTPaid").text("");
-        //    $("#lbl_MTotalGSTReceived").text("");
-        //    $("#lbl_MTotalGSTPayable").text("");
-        //    $("#lbl_MTotalAmountPaid").text("");
-        //    $("#lbl_MTotalBalance").text("");
-        //    GlbReport = {
-        //        TotalGSTPaid: 0,
-        //        TotalGSTReceived: 0,
-        //        TotalGSTPayable: 0,
-        //        TotalAmountPaid: 0,
-        //        TotalBalance: 0
-        //    };
-        //}
-        //function getSiteList() {
-        //    $.ajax({
-        //        type: 'POST',
-        //        url: 'CashSettlement.aspx/GetSite',
-        //        data: {},
-        //        contentType: 'application/json; charset=utf-8',
-        //        dataType: 'json',
-        //        async: true,
-        //        success: function (response) {
-        //            if (response != null && response.d != null) {
-        //                var data = response.d;
-        //                data = $.parseJSON(data);
-        //                if (data.length > 0) {
-        //                    populateDropdown(data);
-        //                }
-        //                else {
-        //                }
-        //            }
-        //        },
-        //        error: function (error) {
-        //            console.log('Error:', error);
-        //        }
-        //    });
-        //}
-        //function populateDropdown(data) {
-        //    const dropdown = $('#ddlSite');
-        //    dropdown.empty();
-        //    dropdown.append($('<option>', {
-        //        value: '',
-        //        text: 'Select an option'
-        //    }));
-        //    $.each(data, function (index, item) {
-        //        dropdown.append($('<option>', {
-        //            value: item.SiteId,
-        //            text: item.SiteName
-        //        }));
-        //    });
-        //}
-        //function getCurrentMonthDateRange() {
-        //    $.ajax({
-        //        type: 'POST',
-        //        url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
-        //        data: {},
-        //        contentType: 'application/json; charset=utf-8',
-        //        dataType: 'json',
-        //        async: true,
-        //        success: function (response) {
-        //            if (response != null && response.d != null) {
-        //                var data = response.d;
-        //                data = $.parseJSON(data);
-        //                $("#fm_Datepicker").val(data.FirstDate);
-        //                $("#to_Datepicker").val(data.LastDate);
-        //                if (data.FirstDate !== "" && data.LastDate != "") {
-        //                    bindTable();
-        //                }
-        //            }
-        //        },
-        //        error: function (error) {
-        //            console.log('Error:', error);
-        //        }
-        //    });
-        //}
-        //function getQuarterDateRange(quarter, year) {
-        //    debugger;
-        //    var startDate, endDate;
+            $("#ddlCompany").on("change", function () {
+               
+                let monthVal = $('#ddlMonth').val() || 0;
+                let compVal = $('#ddlCompany').val() || 0;
+                let qtVal = $('#quarterSelector').val() || 0;
+                if (compVal > 0 && (monthVal > 0 || qtVal > 0) && $("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
+                    bindTable();
+                }
+            });
+        });
+        function formatDate(date) {
+            var year = date.getFullYear();
+            var month = String(date.getMonth() + 1).padStart(2, '0');
+            var day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        function bindTable() {
+            let isChecked = $("#chkToggle").is(':checked');
+            reset();
+            let comp = $("#ddlCompany option:selected").text() || "";
+            let paramName = "";
+            if (isChecked)
+                paramName = $("#ddlMonth option:selected").text() || "";
+            else
+                paramName = $("#quarterSelector option:selected").text() || "";
+            var fromDate = $("#fm_Datepicker").val();
+            var toDate = $("#to_Datepicker").val();
+            var dataToSend = {
+                company: comp,
+                paramName: paramName,
+                isMonthly: isChecked
+            };
+            debugger;
+            if (fromDate !== "" && toDate !== "") {
+                if (isChecked) {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'GSTPayableReport.aspx/GetGSTPayableReport',
+                        data: JSON.stringify(dataToSend),
+                        contentType: 'application/json; charset=utf-8',
+                        dataType: 'json',
+                        async: true,
+                        success: function (response) {
+                            tblFuelCommissionMontlyReportBody.empty();
+                            if (response != null && response.d != null) {
+                                var data = response.d;
+                                data = $.parseJSON(data);
+                                if (data.length > 0) {
+                                    $.each(data, function (index, item) {
+                                        debugger;
+                                        GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
+                                        GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
+                                        GlbReport.TotalGSTPayable = parseFloat(GlbReport.TotalGSTPayable) + parseFloat(item.TotalGSTPayable);
+                                        GlbReport.TotalAmountPaid = parseFloat(GlbReport.TotalAmountPaid) + parseFloat(item.TotalAmountPaid);
+                                        GlbReport.TotalBalance = parseFloat(GlbReport.TotalBalance) + parseFloat(item.TotalBalance);
+                                        GlbReport.PenalityAmount = parseFloat(GlbReport.PenalityAmount||0) + parseFloat(item.PenalityAmount);
+                                        GlbReport.PenalityAmountPaid = parseFloat(GlbReport.PenalityAmountPaid||0) + parseFloat(item.PenalityAmountPaid);
+                                        var row = '<tr>' +
+                                            '<td>' + (index + 1) + '</td>' +
+                                            '<td>' + item.MonthName + '</td>' +
+                                            '<td>' + item.CompanyName + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalAmountPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
+                                            //'<td class="tableAmount">' + item.IsQuaterly + '</td>' +
+                                            //'<td class="tableAmount">' + item.QuarterName + '</td>' +
+                                            '<td class="tableAmount">' + item.IsPenality + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.PenalityAmount).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.PenalityAmountPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + item.Remarks + '</td>' +
+                                            '</tr>';
+                                        tblFuelCommissionMontlyReportBody.append(row);
+                                    });
+                                    $("#lbl_MTotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
+                                    $("#lbl_MTotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
+                                    $("#lbl_MTotalGSTPayable").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
+                                    $("#lbl_MTotalAmountPaid").text(formatAmount(GlbReport.TotalAmountPaid.toFixed(2)));
+                                    $("#lbl_MTotalBalance").text(formatAmount(GlbReport.TotalBalance.toFixed(2)));
 
-        //    switch (quarter) {
-        //        case 1:
-        //            startDate = new Date(year, 0, 1);
-        //            endDate = new Date(year, 2, 31);
-        //            break;
-        //        case 2:
-        //            startDate = new Date(year, 3, 1);
-        //            endDate = new Date(year, 5, 30);
-        //            break;
-        //        case 3:
-        //            startDate = new Date(year, 6, 1);
-        //            endDate = new Date(year, 8, 30);
-        //            break;
-        //        case 4:
-        //            startDate = new Date(year, 9, 1);
-        //            endDate = new Date(year, 11, 31);
-        //            break;
-        //        default:
-        //            return null;
-        //    }
+                                    $("#lbl_MPenalityAmount").text(formatAmount(GlbReport.PenalityAmount.toFixed(2)));
+                                    $("#lbl_MPenalityAmountPaid").text(formatAmount(GlbReport.PenalityAmountPaid.toFixed(2)));
+                                }
+                                else {
+                                    reset();
+                                    $("#div1").removeClass("div1");
+                                    var row = '<tr>' +
+                                        '<td colspan="12" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '</tr>';
+                                    tblFuelCommissionMontlyReportBody.append(row);
+                                }
+                            }
+                        },
+                        error: function (error) {
+                            console.log('Error:', error);
+                        }
+                    });
+                }
+                else {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'GSTPayableReport.aspx/GetGSTPayableReport',
+                        data: JSON.stringify(dataToSend),
+                        contentType: 'application/json; charset=utf-8',
+                        dataType: 'json',
+                        async: true,
+                        success: function (response) {
+                            tblFuelCommissionDailyReportBody.empty();
+                            if (response != null && response.d != null) {
+                                var data = response.d;
+                                data = $.parseJSON(data);
+                                if (data.length > 0) {
+                                    $.each(data, function (index, item) {
+                                        GlbReport.TotalGSTPaid = parseFloat(GlbReport.TotalGSTPaid) + parseFloat(item.TotalGSTPaid);
+                                        GlbReport.TotalGSTReceived = parseFloat(GlbReport.TotalGSTReceived) + parseFloat(item.TotalGSTReceived);
+                                        GlbReport.TotalGSTPayable = parseFloat(GlbReport.TotalGSTPayable) + parseFloat(item.TotalGSTPayable);
+                                        GlbReport.TotalAmountPaid = parseFloat(GlbReport.TotalAmountPaid) + parseFloat(item.TotalAmountPaid);
+                                        GlbReport.TotalBalance = parseFloat(GlbReport.TotalBalance) + parseFloat(item.TotalBalance);
+                                        GlbReport.PenalityAmount = parseFloat(GlbReport.PenalityAmount || 0) + parseFloat(item.PenalityAmount);
+                                        GlbReport.PenalityAmountPaid = parseFloat(GlbReport.PenalityAmountPaid || 0) + parseFloat(item.PenalityAmountPaid);
+                                        
+                                        var row = '<tr>' +
+                                            '<td>' + (index + 1) + '</td>' +
+                                            '<td>' + item.QuarterName + '</td>' +
+                                            '<td>' + item.CompanyName + '</td>' +
 
-        //    return { start: startDate, end: endDate };
-        //}
-        //function toggle_Report() {
-        //    tblFuelCommissionDailyReportBody.empty();
-        //    tblFuelCommissionMontlyReportBody.empty();
-        //    reset();
-        //    showHideTables()
-        //    if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
-        //        bindTable();
-        //    }
-        //}
-        //function showHideTables() {
-        //    let isChecked = $("#chkToggle").is(':checked');
-        //    if (isChecked) {
-        //        quarterSelector.hide();
-        //        ddlMonth.show();
-        //        let currentMonth = (new Date()).getMonth()+1;
-        //        var currentYear = (new Date()).getFullYear();
-        //        var firstDate = new Date(currentYear, currentMonth - 1, 1);
-        //        var lastDate = new Date(currentYear, currentMonth, 0);
-        //        var firstDateString = formatDateString(firstDate);
-        //        var lastDateString = formatDateString(lastDate);
-        //        $("#fm_Datepicker").val(firstDateString);
-        //        $("#to_Datepicker").val(lastDateString);
-        //        tblFuelCommissionDailyReport.hide();
-        //        tblFuelCommissionMontlyReport.show();
-        //    } else {
-        //        quarterSelector.show();
-        //        ddlMonth.hide();
-        //        var currentDate = new Date();
-        //        var currentYear = currentDate.getFullYear();
-        //        var dateRange = getQuarterDateRange(1, currentYear);
-        //        if (dateRange) {
-        //            var startDate = formatDateString(dateRange.start.toLocaleDateString());
-        //            var endDate = formatDateString(dateRange.end.toLocaleDateString());
-        //            $("#fm_Datepicker").val(startDate);
-        //            $("#to_Datepicker").val(endDate);
-        //        }
-        //        tblFuelCommissionMontlyReport.hide();
-        //        tblFuelCommissionDailyReport.show();
-        //    }
-        //}
-        //function formatDateString(dateString) {
-        //    var date = new Date(dateString);
-        //    var day = String(date.getDate()).padStart(2, '0');
-        //    var monthAbbreviation = new Intl.DateTimeFormat('en', { month: 'short' }).format(date);
-        //    var year = date.getFullYear();
-        //    var formattedDate = `${day}-${monthAbbreviation}-${year}`;
-        //    return formattedDate;
-        //}
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalAmountPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + item.IsPenality + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.PenalityAmount).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + parseFloat(item.PenalityAmountPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount">' + item.Remarks + '</td>' +
+                                            '</tr>';
+                                        tblFuelCommissionDailyReportBody.append(row);
+                                    });
+                                    $("#lbl_TotalGSTPaid").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
+                                    $("#lbl_TotalGSTReceived").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
+                                    $("#lbl_TotalGSTPayable").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
+                                    $("#lbl_TotalAmountPaid").text(formatAmount(GlbReport.TotalAmountPaid.toFixed(2)));
+                                    $("#lbl_TotalBalance").text(formatAmount(GlbReport.TotalBalance.toFixed(2)));
+                                    $("#lbl_PenalityAmount").text(formatAmount(GlbReport.PenalityAmount.toFixed(2)));
+                                    $("#lbl_PenalityAmountPaid").text(formatAmount(GlbReport.PenalityAmountPaid.toFixed(2)));
+                                }
+                                else {
+                                    reset();
+                                    $("#div1").removeClass("div1");
+                                    var row = '<tr>' +
+                                        '<td colspan="12" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '</tr>';
+                                    tblFuelCommissionDailyReportBody.append(row);
+                                }
+                            }
+                        },
+                        error: function (error) {
+                            console.log('Error:', error);
+                        }
+                    });
+                }
+            }
+        }
+        function formatAmount(inputValue) {
+            var cleanValue = inputValue.replace(/,/g, '');
+            var formattedValue = cleanValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return formattedValue;
+        }
+        function bindMonths() {
+            var monthDropdown = $('#ddlMonth');
+            var months = [
+                "Select Month", "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            var option = "";
+            for (var i = 0; i < months.length; i++) {
+                option = $('<option>', {
+                    value: i,
+                    text: months[i]
+                });
+                monthDropdown.append(option);
+            }
+        }
+        function reset() {
+            $("#lbl_TotalGSTPaid").text("");
+            $("#lbl_TotalGSTReceived").text("");
+            $("#lbl_TotalGSTPayable").text("");
+            $("#lbl_TotalAmountPaid").text("");
+            $("#lbl_TotalBalance").text("");
+            $("#lbl_MTotalGSTPaid").text("");
+            $("#lbl_MTotalGSTReceived").text("");
+            $("#lbl_MTotalGSTPayable").text("");
+            $("#lbl_MTotalAmountPaid").text("");
+            $("#lbl_MTotalBalance").text("");
+            GlbReport = {
+                TotalGSTPaid: 0,
+                TotalGSTReceived: 0,
+                TotalGSTPayable: 0,
+                TotalAmountPaid: 0,
+                TotalBalance: 0,
+                PenalityAmount: 0,
+                PenalityAmountPaid: 0
+            };
+        }
+        function getSiteList() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetSite',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
+        }
+        function getCurrentMonthDateRange() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        $("#fm_Datepicker").val(data.FirstDate);
+                        $("#to_Datepicker").val(data.LastDate);
+                        if (data.FirstDate !== "" && data.LastDate != "") {
+                            /*bindTable();*/
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function getQuarterDateRange(quarter, year) {
+            debugger;
+            var startDate, endDate;
+
+            switch (quarter) {
+                case 1:
+                    startDate = new Date(year, 0, 1);
+                    endDate = new Date(year, 2, 31);
+                    break;
+                case 2:
+                    startDate = new Date(year, 3, 1);
+                    endDate = new Date(year, 5, 30);
+                    break;
+                case 3:
+                    startDate = new Date(year, 6, 1);
+                    endDate = new Date(year, 8, 30);
+                    break;
+                case 4:
+                    startDate = new Date(year, 9, 1);
+                    endDate = new Date(year, 11, 31);
+                    break;
+                default:
+                    return null;
+            }
+
+            return { start: startDate, end: endDate };
+        }
+        function toggle_Report() {
+            tblFuelCommissionDailyReportBody.empty();
+            tblFuelCommissionMontlyReportBody.empty();
+            let monthVal = $('#ddlMonth').val() || 0;
+            let compVal = $('#ddlCompany').val() || 0;
+            let qtVal = $('#quarterSelector').val(0);
+            reset();
+            showHideTables()
+            if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
+                bindTable();
+            }
+        }
+        function showHideTables() {
+            let isChecked = $("#chkToggle").is(':checked');
+            if (isChecked) {
+                $('#quarterSelector').val(0);
+                quarterSelector.hide();
+                ddlMonth.show();
+                let currentMonth = (new Date()).getMonth()+1;
+                var currentYear = (new Date()).getFullYear();
+                var firstDate = new Date(currentYear, currentMonth - 1, 1);
+                var lastDate = new Date(currentYear, currentMonth, 0);
+                var firstDateString = formatDateString(firstDate);
+                var lastDateString = formatDateString(lastDate);
+                $("#fm_Datepicker").val(firstDateString);
+                $("#to_Datepicker").val(lastDateString);
+                tblFuelCommissionDailyReport.hide();
+                tblFuelCommissionMontlyReport.show();
+            } else {
+                $('#ddlMonth').val(0);
+                quarterSelector.show();
+                ddlMonth.hide();
+                var currentDate = new Date();
+                var currentYear = currentDate.getFullYear();
+                var dateRange = getQuarterDateRange(1, currentYear);
+                if (dateRange) {
+                    var startDate = formatDateString(dateRange.start.toLocaleDateString());
+                    var endDate = formatDateString(dateRange.end.toLocaleDateString());
+                    $("#fm_Datepicker").val(startDate);
+                    $("#to_Datepicker").val(endDate);
+                }
+                tblFuelCommissionMontlyReport.hide();
+                tblFuelCommissionDailyReport.show();
+            }
+        }
+        function formatDateString(dateString) {
+            var date = new Date(dateString);
+            var day = String(date.getDate()).padStart(2, '0');
+            var monthAbbreviation = new Intl.DateTimeFormat('en', { month: 'short' }).format(date);
+            var year = date.getFullYear();
+            var formattedDate = `${day}-${monthAbbreviation}-${year}`;
+            return formattedDate;
+        }
+        function getCompanyList() {
+            $.ajax({
+                type: 'POST',
+                url: 'CompanyReport.aspx/GetPayrollCompany',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateCompanyDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateCompanyDropdown(data) {
+            const dropdown = $('#ddlCompany');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.PayrollCompanyId,
+                    text: item.PayrollCompanyName
+                }));
+            });
+        }
     </script>
 </asp:Content>
 

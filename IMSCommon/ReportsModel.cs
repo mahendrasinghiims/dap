@@ -275,6 +275,7 @@ namespace IMSCommon
         public decimal TotalBalance { get; set; }
         public string SiteName { get; set; }
         public string Quarter { get; set; }
+        public string CompanyName { get; set; }
     }
 
     public class TimesheetReportModel
