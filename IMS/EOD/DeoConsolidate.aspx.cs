@@ -236,89 +236,80 @@ namespace IMS.EOD
         {
             try
             {
-                sql = "";
-                sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='C-Store' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
-                DataReader = db.ExecuteReader(CommandType.Text, sql);
-                if (DataReader.Read())
+                if (txtDate.Text.Trim() != "")
                 {
-                    arr.Add(DataReader.GetValue(5).ToString().Trim());
-                    arr.Add(DataReader.GetValue(6).ToString().Trim());
-                    arr.Add(DataReader.GetValue(7).ToString().Trim());
-                    arr.Add(DataReader.GetValue(8).ToString().Trim());
-                    arr.Add(DataReader.GetValue(9).ToString().Trim());
-                    arr.Add(DataReader.GetValue(10).ToString().Trim());
-                    arr.Add(DataReader.GetValue(14).ToString().Trim());
-                    arr.Add(DataReader.GetValue(15).ToString().Trim());
+                    bool invoiceStatus = false;
+                    foreach (GridViewRow row in grdPendingInvoices.Rows)
+                    {
+                        string status = row.Cells[3].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    foreach (GridViewRow row in gvMonthly.Rows)
+                    {
+                        string status = row.Cells[4].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    foreach (GridViewRow row in gvCreditReturn.Rows)
+                    {
+                        string status = row.Cells[3].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    foreach (GridViewRow row in gvReturnInvoice.Rows)
+                    {
+                        string status = row.Cells[3].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    foreach (GridViewRow row in gvFuelInvoice.Rows)
+                    {
+                        string status = row.Cells[3].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    foreach (GridViewRow row in gvOtherinvoice.Rows)
+                    {
+                        string status = row.Cells[3].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    if (invoiceStatus == false)
+                    {
+                        sql = "";
+                        sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='C-Store' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
+                        DataReader = db.ExecuteReader(CommandType.Text, sql);
+                        if (DataReader.Read())
+                        {
+                            arr.Add(DataReader.GetValue(5).ToString().Trim());
+                            arr.Add(DataReader.GetValue(6).ToString().Trim());
+                            arr.Add(DataReader.GetValue(7).ToString().Trim());
+                            arr.Add(DataReader.GetValue(8).ToString().Trim());
+                            arr.Add(DataReader.GetValue(9).ToString().Trim());
+                            arr.Add(DataReader.GetValue(10).ToString().Trim());
+                            arr.Add(DataReader.GetValue(14).ToString().Trim());
+                            arr.Add(DataReader.GetValue(15).ToString().Trim());
 
+                        }
+                        else
+                        {
+                            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
+                            return;
+                        }                        
+                        sql = "";
+                        sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + txtCStoreSale.Text + "','" + txtCigarettes.Text + "','" + txtTobaccoSale.Text + "','" + txtOnlineLottoSale.Text + "','" + txtScratchandWin.Text + "','" + txtBtlDepositSkipDish.Text + "','" + txtSkipDishes.Text + "', " +
+                            "'" + txtTotalonlineSale.Text + "','" + txtPhoneCardSaleAndActFees.Text + "','" + txtMiscChargesandDep.Text + "','" + txtActivationFee.Text + "','" + txtGSTCollected.Text + "','" + txtPSTCollected.Text + "','" + txtTotalNonCash.Text + "','" + txtDiffPDIvsCStoreSale.Text + "','" + txtTotalFuelVolumePDI.Text + "','" + txtTotalFuelSalePDI.Text + "','" + txtTotalNonCashTransaction.Text + "','" + txtGiftCardPDI.Text + "','" + txtRentableSalesGMRent.Text + "','" + txtCarWashRent.Text + "','" + txtTotalGstpaidonRentable.Text + "'," +
+                            "'" + txtSkipRent.Text + "','" + txtSkipRentGst.Text + "','" + txtDoordashRent.Text + "','" + txtDoordashRentGst.Text + "','" + txtSkipUber.Text + "','" + txtGrandTotalGSTPaid.Text + "','" + txtFuelCommission.Text + "','" + txtTotalGST.Text + "','" + txtSkipCstoresaleandGstRefund.Text + "','" + txtUberCstoresaleandGstRefund.Text + "','" + txtOtherCharges.Text + "','" + txtOtherCredits.Text + "','" + txtTotalSettlement.Text + "','" + txtEFTNotification.Text + "',0,0,0,'" + Session["EId"].ToString() + "','" + txtInit.Text + "','" + arr[0].ToString() + "'";
+                        DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);                        
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Consolidation Details saved successfully.');", true);
+                        
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Invoice Details...!');", true);
+                    }
                 }
-                else
-                {
-                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
-                    return;
-                }
-                //DataReader.Close();
-                //if (!string.IsNullOrEmpty(txtDate.Text))
-                //    ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
-                //decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
-                //int msgCode = 0;
-                //decimal.TryParse(txtCStoreSale.Text, out cStoreSale);
-                //decimal.TryParse(txtTobaccoSale.Text, out tobaccoSale);
-                //decimal.TryParse(txtOnlineLottoSale.Text, out onlineLottoSale);
-                //decimal.TryParse(txtScratchandWin.Text, out scratchandwin);
-                //decimal.TryParse(txtBtlDepositSkipDish.Text, out btlDepositSkipDish);
-                //decimal.TryParse(txtCigarettes.Text, out cigarettes);
-                //decimal.TryParse(txtSkipDishes.Text, out skipDishes);
-                //decimal.TryParse(txtPhoneCardSaleAndActFees.Text, out phoneCardSaleAndActFees);
-                //decimal.TryParse(txtGSTCollected.Text, out giftCardSale);
-                //decimal.TryParse(txtActivationFee.Text, out TotalCStoreSale);
-                //decimal.TryParse(txtPSTCollected.Text, out otherSale);
-
-                //TenderDetailModel tenderDetailModel = new TenderDetailModel();
-                //tenderDetailModel.TenderId = tenderId;
-                //tenderDetailModel.CStoreSale = cStoreSale;
-                //tenderDetailModel.CigaretteSales = cigarettes;
-                //tenderDetailModel.TobaccoSale = tobaccoSale;
-                //tenderDetailModel.OnlineLottoSale = onlineLottoSale;
-                //tenderDetailModel.ScratchandWin = scratchandwin;
-                //tenderDetailModel.BottleDepositSkipSale = btlDepositSkipDish;
-                //tenderDetailModel.SkipDishesSale = skipDishes;
-                //tenderDetailModel.TotalOnlineSale = Convert.ToDecimal(txtTotalonlineSale.Text);
-                //tenderDetailModel.PhoneCardActivationFeesSale = phoneCardSaleAndActFees;
-                //tenderDetailModel.MiscChargesDep = Convert.ToDecimal(txtMiscChargesandDep.Text);
-                //tenderDetailModel.TotalCStoreSale = TotalCStoreSale;
-                //tenderDetailModel.DEOComment = txtInit.Text.Trim();
-                //tenderDetailModel.TenderDocNo = txtDocNo.Text.Trim();
-                //tenderDetailModel.SaleDocDate = Convert.ToDateTime(txtDate.Text);
-                //tenderDetailModel.StrSessionDate = txtDate.Text.Trim();
-                //tenderDetailModel.InitiateBy = Session["EId"].ToString();
-                //tenderDetailModel.SiteCode = Session["SId"].ToString();
-                //tenderDetailModel.DEOComment = txtInit.Text;
-                //tenderDetailModel.InitiateBy = "";
-                //tenderDetailModel.InitiateDate = DateTime.Now;
-                //tenderDetailModel.ApprovedDate = DateTime.Now;
-                //tenderDetailModel.GSTCollected = Convert.ToDecimal(txtGSTCollected.Text);
-                //tenderDetailModel.PSTCollected = Convert.ToDecimal(txtPSTCollected.Text);
-                //tenderDetailModel.PDIvsCStoreSale = Convert.ToDecimal(txtDiffPDIvsCStoreSale.Text);
-                //tenderDetailModel.TotalNonCash = Convert.ToDecimal(txtTotalNonCash.Text);
-
-                sql = "";
-                sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + txtCStoreSale.Text + "','" + txtCigarettes.Text + "','" + txtTobaccoSale.Text + "','" + txtOnlineLottoSale.Text + "','" + txtScratchandWin.Text + "','" + txtBtlDepositSkipDish.Text + "','"+ txtSkipDishes.Text+ "', " +
-                    "'" + txtTotalonlineSale.Text + "','" + txtPhoneCardSaleAndActFees.Text + "','" + txtMiscChargesandDep.Text + "','" + txtActivationFee.Text + "','" + txtGSTCollected.Text + "','" + txtPSTCollected.Text + "','" + txtTotalNonCash.Text + "','" + txtDiffPDIvsCStoreSale.Text + "','" + txtTotalFuelVolumePDI.Text + "','" + txtTotalFuelSalePDI.Text + "','" + txtTotalNonCashTransaction.Text + "','" + txtGiftCardPDI.Text + "','" + txtRentableSalesGMRent.Text + "','"+ txtCarWashRent.Text+ "','"+ txtTotalGstpaidonRentable.Text+ "'," +
-                    "'"+ txtSkipRent.Text+ "','"+ txtSkipRentGst.Text+ "','"+ txtDoordashRent.Text+ "','"+ txtDoordashRentGst.Text+ "','"+ txtSkipUber.Text+ "','"+ txtGrandTotalGSTPaid.Text+ "','"+ txtFuelCommission.Text+ "','"+ txtTotalGST.Text+ "','"+ txtSkipCstoresaleandGstRefund.Text+ "','"+ txtUberCstoresaleandGstRefund.Text+ "','"+ txtOtherCharges.Text+ "','"+ txtOtherCredits.Text+ "','"+ txtTotalSettlement.Text+ "','"+ txtEFTNotification .Text+ "',0,0,0,'"+ Session["EId"].ToString() + "','"+ txtInit.Text + "','"+ arr[0].ToString()+"'";
-                DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);
-                //msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
-                //string msg = ScreenMessage.GetScreenMessage(msgCode);
-                //Response.Write(msg);
-                //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
-                //ClearScreen();
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Consolidation Details saved successfully.');", true);
-                //Response.Redirect("~/EOD/TenderDetails_Park.aspx");
-                //}
-                //else
-                //{
-                //    msgCode = (int)ScreenMessageEnum.FieldsCannotBeLeftBlank;
-                //    lblMsg.Text = ScreenMessage.GetScreenMessage(msgCode);
-                //}
             }
             catch (Exception ex)
             {
@@ -349,7 +340,7 @@ namespace IMS.EOD
                 txtMiscChargesandDep.Text = model.MiscChargesDep.ToString();
                 txtTotalonlineSale.Text = model.TotalOnlineSale.ToString();
                 txtActivationFee.Text = model.TotalCStoreSale.ToString();
-                txtTotalNonCashTransaction.Text = model.TotalNonCash.ToString();
+                txtTotalNonCash.Text = model.TotalNonCash.ToString();
                 txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
                 txtInit.Text = model.DEOComment;
                 GetElectronicSettlement();

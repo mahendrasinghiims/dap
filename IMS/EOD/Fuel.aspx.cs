@@ -330,7 +330,7 @@ namespace IMS.EOD
         /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            btnSubmit.Enabled = false;
+            //btnSubmit.Enabled = false;
             SalesDocVoucherModel salesDocVoucherModel = new SalesDocVoucherModel();
             salesDocVoucherModel.SalesDocId = Pk_SalesDocId;
             if (!string.IsNullOrWhiteSpace(txtApp1.Text))
@@ -397,7 +397,12 @@ namespace IMS.EOD
                         decimal.TryParse(txtAdjustQty.Text, out AdjustQty);
                         //if (soldAmount > 0 && soldQty > 0)
                         //{
-                        decimal unitPirce = soldAmount / soldQty;
+                        decimal unitPirce = 0;
+                        if (soldQty == 0) { unitPirce = 0; }
+                        else
+                        {
+                            unitPirce = soldAmount / soldQty;
+                        }
                         salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(new SalesDocVoucherDetailModel
                         {
                             Pk_ItemId = pk_ItemId,
@@ -453,7 +458,7 @@ namespace IMS.EOD
                     //}
 
                 }
-                catch
+                catch(Exception EX)
                 {
                     tran.Rollback();
                     lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);

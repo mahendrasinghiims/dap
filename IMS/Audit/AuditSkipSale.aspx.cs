@@ -23,17 +23,34 @@ namespace IMS.Audit
         String field; DataSet ds; IDataReader DataReader = null;
         bool _flag = false;
         static string _RoleId, _SiteId = string.Empty;
-       // int Pk_SalesDocId;
-        
+        // int Pk_SalesDocId;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                BindEODfile();
-                FillSkipSaleList();
-                FillConversation();
-                fillForwardTo();
+                if (Session["SId"] != null)
+                {
+                    if (Request.QueryString["Date"] != null)
+                    {
+                        Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+                        txtEntryDate.Text = Request.QueryString["Date"].ToString();
+                        FillSkipSaleList();
+                        
+                        BindEODfile();
+                        FillConversation();
+                        fillForwardTo();
+
+                    }
+                    else
+                    {
+                        Response.Redirect("../Default.aspx");
+                    }
+                }
+                else
+                {
+                    Response.Redirect("../Default.aspx");
+                }
             }
         }
         private void fillForwardTo()
@@ -70,7 +87,7 @@ namespace IMS.Audit
         private void FillSkipSaleList()
         {
             sql = "";
-            sql = "EXEC [dbo].[usp_getSkipSaleList] '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(Session["DEODt"].ToString()).ToString("yyyy-MM-dd") + "'";
+            sql = "EXEC [dbo].[usp_getSkipSaleList] '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
@@ -80,6 +97,7 @@ namespace IMS.Audit
                 txtDifference.Text = dt.Rows[0]["Difference"].ToString();
                 txtTotal.Text = dt.Rows[0]["Total"].ToString();
                 txtTotalRefund.Text = dt.Rows[0]["TotalRefund"].ToString();
+                GetCurrentStatusOfTransaction(Convert.ToBoolean(dt.Rows[0]["IsApproved"]));
             }
         }
 
@@ -126,6 +144,17 @@ namespace IMS.Audit
         }
         protected void txtTotalRefund_TextChanged(object sender, EventArgs e)
         {
+            if (!string.IsNullOrEmpty(txtDifference.Text))
+            {
+                txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
+            }
+        }
+        protected void txtBottleDeposit_TextChanged(object sender, EventArgs e)
+        {
+            if (txtBottleDeposit.Text != "" || txtSkipSale.Text != "")
+            {
+                txtTotal.Text = (Convert.ToDecimal(txtSkipSale.Text) + Convert.ToDecimal(txtBottleDeposit.Text)).ToString();
+            }
             if (!string.IsNullOrEmpty(txtDifference.Text))
             {
                 txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();

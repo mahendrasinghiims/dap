@@ -42,7 +42,7 @@ namespace IMS.EOD
                         else
                             txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                         if (!string.IsNullOrEmpty(txtDate.Text))
-                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
                         decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
 
                         if (tenderId > 0M)
@@ -100,7 +100,7 @@ namespace IMS.EOD
                 }
                 DataReader.Close();
                 if (!string.IsNullOrEmpty(txtDate.Text))
-                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text,Session["SId"].ToString());
                 decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                 int msgCode = 0;
                 decimal.TryParse(txtTotalFuelVolumePDI.Text, out TotalFuelVolumePDI);
@@ -224,7 +224,7 @@ namespace IMS.EOD
         }
         void GetTenderDetails()
         {
-            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailParkModel model = new TenderProvider().GetParkTenderDetailById(tenderId);
             txtDate.Text = model.StrSessionDate;

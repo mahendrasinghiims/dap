@@ -42,7 +42,7 @@ namespace IMS.EOD
         void GetCStoreDetails()
         {
             
-            cStoreId = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+            cStoreId = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             TenderDetailParkModel consolidateModel = new TenderProvider().GetParkTenderDetailById(cStoreId);
             txtDocNo.Text = consolidateModel.TenderDocNo;
             txtCStore.Text = consolidateModel.CStoreSale.ToString();
@@ -183,7 +183,7 @@ namespace IMS.EOD
             if (!string.IsNullOrEmpty(txtDate.Text))
             {
                 
-                cStoreId = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                cStoreId = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
                 if (cStoreId > 0)
                 {
                     GetCStoreDetails();
