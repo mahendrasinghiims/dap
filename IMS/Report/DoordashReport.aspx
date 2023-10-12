@@ -146,21 +146,22 @@
                                         <thead>
                                             <tr>
                                                 <th class="thead1" style="text-align: center;">#</th>
+                                                <th class="thead1" style="text-align: center;">Year</th>
                                                 <th class="thead1" style="text-align: center;">Month</th>
 
                                                 <th class="thead1" style="text-align: center;width:200px">Site</th>
-                                                <th class="thead1" style="text-align: center;">Sum Of Doordash Sale from Reconcillation</th>
-                                                <th class="thead1" style="text-align: center;">Sum Of Doordash Sale From Portal</th>
-                                                <th class="thead1" style="text-align: center;">Sum Of Doordash Sale Difference</th>
-                                                <th class="thead1" style="text-align: center;">Sum Of Doordash Settlement</th>
-                                                <th class="thead1" style="text-align: center;">Sum Of Difference In Settlement</th>
+                                                <th class="thead1" style="text-align: center;">Sum Of Doordash Sale</th>
+                                                <th class="thead1" style="text-align: center;">Sum Of Bottle Deposit</th>
+                                                <th class="thead1" style="text-align: center;">Total</th>
+                                                <th class="thead1" style="text-align: center;">Sum Of Total Refund</th>
+                                                <th class="thead1" style="text-align: center;">Sum Of Difference</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="3" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="4" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MDoordashSalefromReconcillation"></label>
@@ -187,11 +188,11 @@
                                                 <th class="thead1" style="text-align: center;">Date</th>
 
                                                 <th class="thead1" style="text-align: center;width:200px">Site</th>
-                                                <th class="thead1" style="text-align: center;">Doordash Sale from Reconcillation</th>
-                                                <th class="thead1" style="text-align: center;">Doordash Sale From Portal</th>
-                                                <th class="thead1" style="text-align: center;">Doordash Sale Diff</th>
-                                                <th class="thead1" style="text-align: center;">Doordash Settlement</th>
-                                                <th class="thead1" style="text-align: center;">Difference Settlement</th>
+                                                <th class="thead1" style="text-align: center;">Doordash Sale</th>
+                                                <th class="thead1" style="text-align: center;">Bottle Deposit</th>
+                                                <th class="thead1" style="text-align: center;">Total</th>
+                                                <th class="thead1" style="text-align: center;">Total Refund</th>
+                                                <th class="thead1" style="text-align: center;">Difference</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -311,7 +312,8 @@
                                         GlbReport.SumOfDoordashSettlement = parseFloat(GlbReport.SumOfDoordashSettlement || 0) + parseFloat(item.SumOfDoordashSettlement);
                                         GlbReport.SumOfDiffSettlement = parseFloat(GlbReport.SumOfDiffSettlement || 0) + parseFloat(item.SumOfDiffSettlement);
                                         var row = '<tr>' +
-                                            '<td style="text-align: center;">' + (index + 1) + '</td>' +
+                                            '<td style="text-align: center;">' + (index + 1) + '</td>' + 
+                                            '<td style="text-align: center;">' + item.YearNumber + '</td>' +
                                             '<td style="text-align: center;">' + item.MonthName + '</td>' +
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfDoordashSalefromReconcillation).toFixed(2) + '</td>' +
@@ -331,7 +333,7 @@
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="8" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="9" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblDoordashMonthlyReportBody.append(row);
                                 }

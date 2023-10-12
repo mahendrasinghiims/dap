@@ -1,0 +1,92 @@
+﻿$(document).ready(function () {
+    getSiteList();
+    bindMonths();
+    getCurrentMonthDateRange();
+    $('#ddlMonth').change(function () {
+        var selectedMonth = parseInt($("#ddlMonth").val(), 10);
+        var currentYear = (new Date()).getFullYear();
+        var firstDate = new Date(currentYear, selectedMonth - 1, 1);
+        var lastDate = new Date(currentYear, selectedMonth, 0);
+        var firstDateString = formatDate(firstDate);
+        var lastDateString = formatDate(lastDate);
+        $("#fm_Datepicker").val(firstDateString);
+        $("#to_Datepicker").val(lastDateString);
+        bindTable()
+    });
+})
+function getSiteList() {
+    $.ajax({
+        type: 'POST',
+        url: 'CashSettlement.aspx/GetSite',
+        data: {},
+        contentType: 'application/json; charset=utf-8',
+        dataType: 'json',
+        async: true,
+        success: function (response) {
+            if (response != null && response.d != null) {
+                var data = response.d;
+                data = $.parseJSON(data);
+                if (data.length > 0) {
+                    populateDropdown(data);
+                }
+                else {
+                }
+            }
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
+}
+function populateDropdown(data) {
+    const dropdown = $('#ddlSite');
+    dropdown.empty();
+    dropdown.append($('<option>', {
+        value: '',
+        text: 'Select an option'
+    }));
+    $.each(data, function (index, item) {
+        dropdown.append($('<option>', {
+            value: item.SiteId,
+            text: item.SiteName
+        }));
+    });
+}
+function bindMonths() {
+    var monthDropdown = $('#ddlMonth');
+    var months = [
+        "Select Month", "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+    var option = "";
+    for (var i = 0; i < months.length; i++) {
+        option = $('<option>', {
+            value: i,
+            text: months[i]
+        });
+        monthDropdown.append(option);
+    }
+}
+function getCurrentMonthDateRange() {
+    $.ajax({
+        type: 'POST',
+        url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
+        data: {},
+        contentType: 'application/json; charset=utf-8',
+        dataType: 'json',
+        async: true,
+        success: function (response) {
+            if (response != null && response.d != null) {
+                var data = response.d;
+                data = $.parseJSON(data);
+                $("#fm_Datepicker").val(data.FirstDate);
+                $("#to_Datepicker").val(data.LastDate);
+                bindTable();
+            }
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
+}
+

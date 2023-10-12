@@ -131,6 +131,7 @@
                                     <thead>
                                         <tr>
                                             <th style="text-align: center" class="thead1">#</th>
+                                            <th style="text-align: center" class="thead1">Year</th>
                                             <th style="text-align: center" class="thead1">Month</th>
                                             <th style="text-align: center" class="thead1">Site</th>
                                             <th style="text-align: center" class="thead1">Sum Of Total Invoice Amount(Cash)</th>
@@ -141,7 +142,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="3" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                            <td colspan="4" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
                                             <td class="tableAmount">
                                                 <label id="lblM_InvoiceAmount"></label>
                                             </td>
@@ -158,6 +159,8 @@
                                             <th style="text-align: center" class="thead1">#</th>
                                             <th style="text-align: center" class="thead1">Date</th>
                                             <th style="text-align: center" class="thead1">Site</th>
+                                            <th style="text-align: center" class="thead1">Vendor</th>
+                                            <th style="text-align: center" class="thead1">File</th>
                                             <th style="text-align: center" class="thead1">Invoice Amount</th>
                                             <th style="text-align: center" class="thead1">GST</th>
                                         </tr>
@@ -166,7 +169,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="3" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                            <td colspan="5" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
                                             <td class="tableAmount">
                                                 <label id="lbl_InvoiceAmount"></label>
                                             </td>
@@ -214,6 +217,11 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
+            $('a[download]').on('click', function (e) {
+                e.preventDefault();
+                var downloadLink = $(this).attr('href');
+                window.location.href = downloadLink; // Trigger the download
+            });
         });
         function formatDate(date) {
             var year = date.getFullYear();
@@ -253,6 +261,7 @@
                                         GlbReport.SumOfInvoiceGSTAmount = parseFloat(GlbReport.SumOfInvoiceGSTAmount) + parseFloat(item.SumOfInvoiceGSTAmount);
                                         var row = '<tr>' +
                                             '<td style="text-align:center">' + (index + 1) + '</td>' +
+                                            '<td style="text-align:center">' + item.YearNumber + '</td>' +
                                             '<td style="text-align:center">' + item.MonthName + '</td>' +
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td style="text-align:right">' + item.SumOfAmountPaidByDrawer.toFixed(2) + '</td>' +
@@ -267,7 +276,7 @@
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblInvoiceMonthlyReportBody.append(row);
                                 }
@@ -299,6 +308,8 @@
                                             '<td style="text-align:center">' + (index + 1) + '</td>' +
                                             '<td style="text-align:center">' + item.StrReceiptDate + '</td>' +
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
+                                            '<td style="text-align:center">' + item.VendorName + '</td>' +
+                                            '<td style="text-align:center"><a href=' + item.InvoiceFileName +' download>' + item.InvoiceFileName + '</a></td>' +
                                             '<td style="text-align:right">' + item.AmountPaidByDrawer + '</td>' +
                                             '<td style="text-align:right">' + item.InvoiceGSTAmount + '</td>' +
                                             '</tr>';
@@ -311,7 +322,7 @@
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="7" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblInvoiceDailyReportBody.append(row);
                                 }
@@ -400,12 +411,10 @@
             });
         }
         function reset() {
-            $("#lbl_TotalCStoreSale").text("");
-            $("#lbl_GSTCollected").text("");
-            $("#lbl_PSTCollected").text("");
-            $("#lblM_TotalCStoreSale").text("");
-            $("#lblM_GSTCollected").text("");
-            $("#lblM_PSTCollected").text("");
+            $("#lblM_InvoiceAmount").text("");
+            $("#lblM_GST").text("");
+            $("#lbl_InvoiceAmount").text("");
+            $("#lbl_GST").text("");
             GlbReport = {
                 SumOfAmountPaidByDrawer: 0,
                 SumOfInvoiceGSTAmount: 0,
