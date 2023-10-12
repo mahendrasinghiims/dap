@@ -69,6 +69,7 @@ namespace IMSCommon
     }
     public class InvoiceRportModel
     {
+        public int YearNumber { get; set; }
         public int MonthNumber { get; set; }
         public string MonthName { get; set; }
         public string StrReceiptDate { get; set; }
@@ -77,10 +78,13 @@ namespace IMSCommon
         public string SiteName { get; set; }
         public decimal AmountPaidByDrawer { get; set; }
         public decimal InvoiceGSTAmount { get; set; }
+        public string VendorName { get; set; }
+        public string InvoiceFileName { get; set; }
     }
 
     public class GSTReportModel
     {
+        public int YearNumber { get; set; }
         public int MonthNumber { get; set; }
         public string MonthName { get; set; }
         public DateTime TransactionDate { get; set; }
@@ -139,9 +143,12 @@ namespace IMSCommon
         DepartmentWiseSalesComparisonReport = 22,
         GSTPayableMonthlyReport = 23,
         GSTPayableQuaterlyReport = 24,
+        DepartmentSalesMonthlyReport=25,
+        DepartmentSalesDailyReport=26
     }
     public class SkipSaleReportModel
     {
+        public int YearNumber { get; set; }
         public string SiteName { get; set; }
         public string StrDate { get; set; }
         public decimal SkipSalefromReconcillation { get; set; }
@@ -159,6 +166,7 @@ namespace IMSCommon
     }
     public class UberSaleReportModel
     {
+        public int YearNumber { get; set; }
         public string SiteName { get; set; }
         public string StrDate { get; set; }
         public decimal SumOfUberSalefromReconcillation { get; set; }
@@ -176,6 +184,7 @@ namespace IMSCommon
     }
     public class DoordashSaleReportModel
     {
+        public int YearNumber { get; set; }
         public string SiteName { get; set; }
         public string StrDate { get; set; }
         public decimal SumOfDoordashSalefromReconcillation { get; set; }
@@ -333,5 +342,42 @@ namespace IMSCommon
         public int BusinessHours { get; set; }
         public int HoursDifference { get; set; }
 
+    }
+
+    public class DepartmentSalesReportModel
+    {
+        public int YearNumber { get; set; }
+        public string SaleDocDate { get; set; }
+        public string SiteName { get; set; }
+        public decimal CStoreSale { get; set; }
+        public decimal TobaccoSale { get; set; }
+        public decimal OnlineLottoSale { get; set; }
+        public decimal ScratchandWin { get; set; }
+        public decimal MilkSale { get; set; }
+        public decimal WWFSale { get; set; }
+        public decimal PhoneCardSale { get; set; }
+        public decimal GiftCardSale { get; set; }
+        public decimal ActivationFee { get; set; }
+        public decimal OtherSale { get; set; }
+        public decimal CigaretteSales { get; set; }
+        public decimal TotalOfCategoriesSale { get; set; }
+        public decimal DifferenceOfCategory { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public decimal SumOfCStoreSale { get; set; }
+        public decimal SumOfTobaccoSale { get; set; }
+        public decimal SumOfOnlineLottoSale { get; set; }
+        public decimal SumOfScratchandWin { get; set; }
+        public decimal SumOfMilkSale { get; set; }
+        public decimal SumOfWWFSale { get; set; }
+        public decimal SumOfPhoneCardSale { get; set; }
+        public decimal SumOfGiftCardSale { get; set; }
+        public decimal SumOfActivationFee { get; set; }
+        public decimal SumOfOtherSale { get; set; }
+        public decimal SumOfCigaretteSales { get; set; }
+        public decimal SumOfTotalOfCategoriesSale { get; set; }
+        public decimal SumOfDifferenceOfCategory { get; set; }
+        public decimal SumOfTax { get; set; }
+        public decimal Tax { get; set; }
     }
 }

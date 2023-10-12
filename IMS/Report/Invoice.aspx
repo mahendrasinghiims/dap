@@ -69,6 +69,11 @@
                                             <asp:Label ID="lblSNo" runat="server" Width="50px" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Mode Of Payment">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblMOP" runat="server" Width="150px" Text='<%# Eval("ModeOfPaymentName") %>'></asp:Label>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
                         <asp:BoundField HeaderText="Invoice No" DataField="InvoiceNo" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
                         <asp:BoundField HeaderText="Invoice Date" DataField="InvoiceDate" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
                         <asp:BoundField HeaderText="Receipt No" DataField="ReceiptNo" HeaderStyle-Wrap="false" ItemStyle-Wrap="false"/>
