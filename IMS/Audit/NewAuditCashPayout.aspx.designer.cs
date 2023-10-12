@@ -51,6 +51,15 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.DropDownList ddlThirdPartyEmp;
 
         /// <summary>
+        /// ddlpaymenttype control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlpaymenttype;
+
+        /// <summary>
         /// txtPaidtoEmployee control.
         /// </summary>
         /// <remarks>

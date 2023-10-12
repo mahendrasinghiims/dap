@@ -58,20 +58,26 @@
                                 </div>
                                 <%--<div class="box-body">--%>
                                 <div class="box-body">
-                                    <div class="col-md-7">
+                                    <div class="col-md-5">
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>To third parties/ employee</i></span>
                                             <asp:DropDownList ID="ddlThirdPartyEmp" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i>Payment Type</i></span>
+                                            <asp:DropDownList ID="ddlpaymenttype" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Cash</i></span>
                                             <asp:TextBox ID="txtPaidtoEmployee" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="ftePaidtoEmployee" runat="server" TargetControlID="txtPaidtoEmployee" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </div>
                                     </div>
-                                    <div class="col-md-2" style="text-align: right;">
+                                    <div class="col-md-1" style="text-align: right;">
                                         <asp:Button ID="btnAddEmployee" runat="server" Text="Add" CssClass="btn btn-primary"
                                             OnClick="btnAddEmployee_Click"></asp:Button>
                                     </div>
@@ -88,6 +94,7 @@
                                                 </asp:TemplateField>
                                                 <asp:BoundField DataField="EmployeeName" HeaderText="Employee Name" HeaderStyle-ForeColor="Black" HeaderStyle-BackColor="#DEB886" HeaderStyle-Height="1px" ItemStyle-Height="1px" />
                                                 <asp:BoundField DataField="CashPaidAmount" HeaderText="Amount" HeaderStyle-ForeColor="Black" HeaderStyle-BackColor="#DEB886" HeaderStyle-Height="1px" ItemStyle-Height="1px" />
+                                                <asp:BoundField DataField="PaymentType" HeaderText="PaymentType" HeaderStyle-ForeColor="Black" HeaderStyle-BackColor="#DEB886" HeaderStyle-Height="1px" ItemStyle-Height="1px" />
                                                 <asp:TemplateField HeaderStyle-BackColor="#DEB886">
                                                     <ItemTemplate>
                                                         <asp:Button ID="btnDelete" runat="server" Text="X" class="btn-danger" CommandArgument='<%# Container.DataItemIndex %>' CommandName="DeleteRow" HeaderStyle-Height="1px" ItemStyle-Height="1px"
@@ -485,6 +492,7 @@
             </div>           
             </div>           
             </i></i></i></i>           
+            </i>           
         </ContentTemplate>
     </asp:UpdatePanel>
     <script type="text/javascript">

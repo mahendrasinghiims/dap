@@ -12,6 +12,7 @@
                 debugger;
                 var balanceQty = 0.00;
                 var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
+                var fDiff = 0.00;
                 $('.txtVolume').each(function () {
                     Ftotal = Number($(this).val()) + Ftotal;
                 });
@@ -22,6 +23,11 @@
                 $('.txtFVolume').val(Ftotal.toFixed(3));
                 $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
                 $(currow.find('td:eq(8)').html(differenceQty));
+
+                //$('.lblDifferenceQuantity').each(function () {
+                //    fDiff = Number($('#lblDifferenceQuantity').val()) + fDiff;
+                //});
+                //$('.lblFDifferenceQuantity').val(fDiff.toFixed(3));
             });
             $('.txtReturnQuantity').on('change', function (evt) {
                 debugger;
@@ -165,6 +171,9 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFTotalDiff" runat="server" CssClass="lblFDifferenceQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Hidden Fields" Visible="false">
                                         <ItemTemplate>

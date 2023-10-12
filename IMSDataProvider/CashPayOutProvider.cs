@@ -147,12 +147,12 @@ namespace IMSDataProvider
                     Tbl_EODCashPayoutEmployee tblEODCashPayoutEmployee = new Tbl_EODCashPayoutEmployee();
                     Tbl_EODCashPayoutManagement tblEODCashPayoutManagement = new Tbl_EODCashPayoutManagement();
                     tbl_EODCashOut tblEODCashOutNew = new tbl_EODCashOut();
-                    tblEODCashOutNew = db.tbl_EODCashOut.Where(cc => cc.SiteId == cashPayoutModel.SiteId && cc.TransactionDocDate==cashPayoutModel.TransactionDocDate).FirstOrDefault();
-                    if(tblEODCashOutNew!=null)
+                    tblEODCashOutNew = db.tbl_EODCashOut.Where(cc => cc.SiteId == cashPayoutModel.SiteId && cc.TransactionDocDate == cashPayoutModel.TransactionDocDate).FirstOrDefault();
+                    if (tblEODCashOutNew != null)
                     {
                         cashPayoutModel.EODCashpayoutId = tblEODCashOutNew.EODCashpayoutID;
                     }
-                    if (cashPayoutModel.EODCashpayoutId > 0) 
+                    if (cashPayoutModel.EODCashpayoutId > 0)
                         tblEODCashOut = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == cashPayoutModel.EODCashpayoutId).FirstOrDefault();
                     if (tblEODCashOut != null)
                     {
@@ -295,6 +295,8 @@ namespace IMSDataProvider
                             tblEODCashPayoutEmployee.EmployeeName = itemEmployeeCashPayout.EmployeeName;
                             tblEODCashPayoutEmployee.EmployeeAmount = itemEmployeeCashPayout.CashPaidAmount;
                             tblEODCashPayoutEmployee.EntryDate = DateTime.Now;
+                            tblEODCashPayoutEmployee.PaymentTypeId = itemEmployeeCashPayout.PaymentTypeId;
+                            tblEODCashPayoutEmployee.PaymentType = itemEmployeeCashPayout.PaymentType;
                             if (itemEmployeeCashPayout.EODCashPayoutEmployeeId == 0)
                                 db.Tbl_EODCashPayoutEmployee.AddObject(tblEODCashPayoutEmployee);
                         }
@@ -411,7 +413,8 @@ namespace IMSDataProvider
                             CashOnHand = cc.CashOnHand ?? 0M,
                             CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
                             CarWash = cc.CarWash ?? 0M,
-                            IsApproved=cc.IsApproved,
+                            IsApproved = cc.IsApproved,
+                            PaymentTypeId = cc.PaymentTypeId ?? 0,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {
                                 EODCashpayoutDetailId = ii.EODCashpayoutDetailID,
@@ -456,6 +459,8 @@ namespace IMSDataProvider
                                 EmployeeCode = ee.EmployeeCode,
                                 CashPaidAmount = ee.EmployeeAmount,
                                 CreatedBy = ee.CreatedBy,
+                                PaymentTypeId = ee.PaymentTypeId??0,
+                                PaymentType=ee.PaymentType,
                             }).ToList(),
                             CashPayoutManagementEmployeeList = cc.Tbl_EODCashPayoutManagement.Select(mm => new CashPayoutDetailModel
                             {
@@ -683,7 +688,7 @@ namespace IMSDataProvider
                             Difference = cc.Difference ?? 0M,
                             CashOnHand = cc.CashOnHand ?? 0M,
                             CarWash = cc.CarWash ?? 0M,
-                            IsApproved=cc.IsApproved,
+                            IsApproved = cc.IsApproved,
                             CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {

@@ -67,7 +67,7 @@ namespace IMS.EOD
 
                 }
                 else { Response.Redirect("../default.aspx"); }
-                //DisableEnable();
+                DisableEnable();
 
             }
         }

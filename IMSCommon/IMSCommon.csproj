@@ -72,6 +72,8 @@
     <Compile Include="EODMilkModel.cs" />
     <Compile Include="FrontOfficePhysicalInventoryDetailModel.cs" />
     <Compile Include="FrontOfficePhysicalInventoryModel.cs" />
+    <Compile Include="GSTPayableModel.cs" />
+    <Compile Include="Interfaces\IGSTPayable.cs" />
     <Compile Include="Interfaces\IReport.cs" />
     <Compile Include="InternalStockTransferDetailModel.cs" />
     <Compile Include="InternalStockTransferModel.cs" />

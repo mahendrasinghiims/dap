@@ -970,10 +970,12 @@
     <Content Include="EOD\eCigaretteSale.aspx" />
     <Content Include="EOD\EODPhysicalInventory.aspx" />
     <Content Include="EOD\EODPreperation.aspx" />
+    <Content Include="EOD\FileUploadWebService.asmx" />
     <Content Include="EOD\Fuel.aspx" />
     <Content Include="EOD\FuelInvoiceEntry.aspx" />
     <Content Include="EOD\FuelStatus.aspx" />
     <Content Include="EOD\FuelSurvey.aspx" />
+    <Content Include="EOD\GSTPayable.aspx" />
     <Content Include="EOD\Incomm.aspx" />
     <Content Include="EOD\InternalStockTransfer.aspx" />
     <Content Include="EOD\Invoice.aspx" />
@@ -1923,6 +1925,7 @@
     <Content Include="plugins\timepicker\bootstrap-timepicker.js" />
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.css" />
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.js" />
+    <Content Include="Report\GSTPayableReport.aspx" />
     <Content Include="Report\GSTReport.aspx" />
     <Content Include="Report\InventoryRpt.aspx" />
     <Content Include="Report\Invoice.aspx" />
@@ -1932,11 +1935,13 @@
     <Content Include="Report\PSTReport.aspx" />
     <Content Include="Report\RentReport.aspx" />
     <Content Include="Report\RPT_CarWash.aspx" />
+    <Content Include="Report\SalesComparisonDepartmentWise.aspx" />
     <Content Include="Report\SalesComparisonReport.aspx" />
     <Content Include="Report\SalesReport.aspx" />
     <Content Include="Report\Sales_Report.aspx" />
     <Content Include="Report\SkipSaleReport.aspx" />
     <Content Include="Report\TenderReport.aspx" />
+    <Content Include="Report\TimesheetReport.aspx" />
     <Content Include="Report\UberReport.aspx" />
     <Content Include="SalaryDetails.aspx" />
     <Content Include="Scripts\AuditCarWash.js" />
@@ -2463,6 +2468,10 @@
     <Compile Include="EOD\EODPreperation.aspx.designer.cs">
       <DependentUpon>EODPreperation.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\FileUploadWebService.asmx.cs">
+      <DependentUpon>FileUploadWebService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="EOD\Fuel.aspx.cs">
       <DependentUpon>Fuel.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2490,6 +2499,13 @@
     </Compile>
     <Compile Include="EOD\FuelSurvey.aspx.designer.cs">
       <DependentUpon>FuelSurvey.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\GSTPayable.aspx.cs">
+      <DependentUpon>GSTPayable.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\GSTPayable.aspx.designer.cs">
+      <DependentUpon>GSTPayable.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\Incomm.aspx.cs">
       <DependentUpon>Incomm.aspx</DependentUpon>
@@ -3345,6 +3361,13 @@
       <DependentUpon>Vendor.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\GSTPayableReport.aspx.cs">
+      <DependentUpon>GSTPayableReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\GSTPayableReport.aspx.designer.cs">
+      <DependentUpon>GSTPayableReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\GSTReport.aspx.cs">
       <DependentUpon>GSTReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3408,6 +3431,13 @@
     <Compile Include="Report\RPT_CarWash.aspx.designer.cs">
       <DependentUpon>RPT_CarWash.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\SalesComparisonDepartmentWise.aspx.cs">
+      <DependentUpon>SalesComparisonDepartmentWise.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\SalesComparisonDepartmentWise.aspx.designer.cs">
+      <DependentUpon>SalesComparisonDepartmentWise.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\SalesComparisonReport.aspx.cs">
       <DependentUpon>SalesComparisonReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3442,6 +3472,13 @@
     </Compile>
     <Compile Include="Report\TenderReport.aspx.designer.cs">
       <DependentUpon>TenderReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\TimesheetReport.aspx.cs">
+      <DependentUpon>TimesheetReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\TimesheetReport.aspx.designer.cs">
+      <DependentUpon>TimesheetReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\UberReport.aspx.cs">
       <DependentUpon>UberReport.aspx</DependentUpon>

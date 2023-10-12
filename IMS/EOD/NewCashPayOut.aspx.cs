@@ -92,6 +92,12 @@ namespace IMS.EOD
                     PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
+                    DataTable dt=ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
+                    ddlpaymenttype.DataSource = dt;                    
+                    ddlpaymenttype.DataValueField = "ID";
+                    ddlpaymenttype.DataTextField = "PaymentType";
+                    ddlpaymenttype.DataBind();
+
                     string str = "CP" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
                     txtDocNo.Text = new CashPayOutProvider().GenerateDocumentNoBySiteId(str);
                     if (Request.QueryString["VId"] == null)
@@ -488,6 +494,7 @@ namespace IMS.EOD
                     model.CashOnHand = Convert.ToDecimal(txtCashOnHand.Text);
                     model.CarWash = Convert.ToDecimal(txtCarWash.Text);
                     model.CashReceivedRentOther = Convert.ToDecimal(txtCashReceivedRent.Text);
+                    model.PaymentTypeId = Convert.ToInt32(ddlpaymenttype.SelectedValue);
                     var msgCode = new CashPayOutProvider().SaveUpdateCashPayout(model);
                     _lstCashPayoutDetail = new List<CashPayoutDetailModel>();
                     _lstCashPayoutInvoice = new List<EODFileModel>();
@@ -988,6 +995,8 @@ namespace IMS.EOD
                 EmployeeCode = ddlThirdPartyEmp.SelectedValue.ToString(),
                 CreatedBy = Session["EId"].ToString(),
                 SessionEntryDate = Convert.ToDateTime(txtDate.Text),
+                PaymentType=ddlpaymenttype.SelectedItem.ToString(),
+                PaymentTypeId=Convert.ToInt32(ddlpaymenttype.SelectedValue),
             });
             lstEmp = lstEmployee;
             gvInternalPayment.DataSource = lstEmp;

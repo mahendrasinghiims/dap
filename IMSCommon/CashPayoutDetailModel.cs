@@ -34,5 +34,7 @@ namespace IMSCommon
         public string ManagementEmpName { get; set; }
         public decimal ManagementEmpAmount { get; set; }
         public string ManagementEmpCode { get; set; }
+        public int PaymentTypeId { get; set; }
+        public string PaymentType { get; set; }
     }
 }

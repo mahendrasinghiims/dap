@@ -243,11 +243,11 @@ namespace IMSDataProvider
                 return tenderId;
             }
         }
-        public decimal GetParkTenderIdByDate(string strSessionDate)
+        public decimal GetParkTenderIdByDate(string strSessionDate,string SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                decimal tenderId = db.TenderDetailsParks.Where(cc => cc.StrSessionDate == strSessionDate)
+                decimal tenderId = db.TenderDetailsParks.Where(cc => cc.StrSessionDate == strSessionDate && cc.SiteCode== SiteCode)
                     .Select(cc => cc.ParkTenderID).FirstOrDefault();
                 return tenderId;
             }
