@@ -1399,6 +1399,35 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new TimesheetReportModel(); }
         }
         #endregion
+        #region [Get Department Sales Report]
+        /// <summary>
+        /// Data Provider - Get Department Sales Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<DepartmentSalesReportModel> GetDepartmentSalesReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                List<DepartmentSalesReportModel> lst = new List<DepartmentSalesReportModel>();
+
+                // This code will send Electronic Settlement Mothly Report
+                if (reportType == ReportTypeEnum.DepartmentSalesMonthlyReport)
+                    lst = ExecuteCommonReportProcedure<DepartmentSalesReportModel>(reportType, siteCode, "", fromDate, toDate);
+
+                // This code will send Electronic Settlement Daily Report
+                if (reportType == ReportTypeEnum.DepartmentSalesDailyReport)
+                    lst = ExecuteCommonReportProcedure<DepartmentSalesReportModel>(reportType, siteCode, "", fromDate, toDate);
+                return lst;
+
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<DepartmentSalesReportModel>(); }
+        }
+        #endregion
     }
 }
 

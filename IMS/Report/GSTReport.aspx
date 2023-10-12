@@ -141,6 +141,7 @@
                                         <thead>
                                             <tr>
                                                 <th class="thead1">#</th>
+                                                <th class="thead1">Year</th>
                                                 <th class="thead1">Month</th>
                                                 <th class="thead1">Site Name</th>
                                                 <th class="thead1">Sum Of Sales Exculding GST</th>
@@ -160,7 +161,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount">
                                                     <label id="lbl_SumOfTotalSaleExcludeGST"></label>
@@ -372,6 +373,7 @@
 
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
+                                            '<td>' + item.YearNumber + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
                                             '<td>' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfTotalSaleExcludeGST).toFixed(2) + '</td>' +
@@ -403,7 +405,7 @@
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="13" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="14" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblFuelCommissionMontlyReportBody.append(row);
                                 }

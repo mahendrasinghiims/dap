@@ -197,6 +197,7 @@ namespace IMSCommon.Interfaces
         /// <returns></returns>
         TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
                              int year, int month, string empId = "");
+        List<DepartmentSalesReportModel> GetDepartmentSalesReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
 
     }
 }
