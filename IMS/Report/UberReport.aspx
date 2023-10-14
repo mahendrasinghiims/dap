@@ -189,11 +189,11 @@
                                                 <th class="thead1" style="text-align: center;">Date</th>
 
                                                 <th class="thead1" style="text-align: center;">Site</th>
-                                                <th class="thead1" style="text-align: center;">Uber Sale from Reconcillation</th>
-                                                <th class="thead1" style="text-align: center;">Uber Sale From Portal</th>
-                                                <th class="thead1" style="text-align: center;">Uber Sale Diff</th>
-                                                <th class="thead1" style="text-align: center;">Uber Settlement</th>
-                                                <th class="thead1" style="text-align: center;">Difference Settlement</th>
+                                                <th class="thead1" style="text-align: center;">Uber Sale</th>
+                                                <th class="thead1" style="text-align: center;">Bottle Deposit</th>
+                                                <th class="thead1" style="text-align: center;">Total</th>
+                                                <th class="thead1" style="text-align: center;">Total Refund</th>
+                                                <th class="thead1" style="text-align: center;">Difference</th>
                                             </tr>
                                         </thead>
                                         <tbody>

@@ -217,10 +217,11 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
-            $('a[download]').on('click', function (e) {
+            $('a').on('click', function (e) {
+                debugger;
                 e.preventDefault();
                 var downloadLink = $(this).attr('href');
-                window.location.href = downloadLink; // Trigger the download
+                window.location.href ='~/FileUpload/'+ downloadLink; // Trigger the download
             });
         });
         function formatDate(date) {
@@ -309,7 +310,7 @@
                                             '<td style="text-align:center">' + item.StrReceiptDate + '</td>' +
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td style="text-align:center">' + item.VendorName + '</td>' +
-                                            '<td style="text-align:center"><a href=' + item.InvoiceFileName +' download>' + item.InvoiceFileName + '</a></td>' +
+                                            '<td style="text-align:center"><a href="../FileUpload/' + item.InvoiceFileName +'" target="_blank">' + item.InvoiceFileName + '</a></td>' +
                                             '<td style="text-align:right">' + item.AmountPaidByDrawer + '</td>' +
                                             '<td style="text-align:right">' + item.InvoiceGSTAmount + '</td>' +
                                             '</tr>';
