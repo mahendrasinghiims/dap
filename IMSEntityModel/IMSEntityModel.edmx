@@ -8251,7 +8251,6 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySet Name="tbl_EODBankDrop" EntityType="RetailERPModel.tbl_EODBankDrop" />
           <EntitySet Name="tbl_EODBankDropDetailA" EntityType="RetailERPModel.tbl_EODBankDropDetailA" />
           <EntitySet Name="tbl_EODBankDropDetailB" EntityType="RetailERPModel.tbl_EODBankDropDetailB" />
-          <EntitySet Name="tbl_EODCashOut" EntityType="RetailERPModel.tbl_EODCashOut" />
           <EntitySet Name="tbl_EODCashPayoutdetail" EntityType="RetailERPModel.tbl_EODCashPayoutdetail" />
           <EntitySet Name="Tbl_EODCashPayoutEmployee" EntityType="RetailERPModel.Tbl_EODCashPayoutEmployee" />
           <EntitySet Name="Tbl_EODCashPayoutManagement" EntityType="RetailERPModel.Tbl_EODCashPayoutManagement" />
@@ -8451,22 +8450,6 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <AssociationSet Name="FK_tbl_EODBankDropDetailB_tbl_EODBankDrop" Association="RetailERPModel.FK_tbl_EODBankDropDetailB_tbl_EODBankDrop">
             <End Role="tbl_EODBankDrop" EntitySet="tbl_EODBankDrop" />
             <End Role="tbl_EODBankDropDetailB" EntitySet="tbl_EODBankDropDetailB" />
-          </AssociationSet>
-          <AssociationSet Name="FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" Association="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut">
-            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
-            <End Role="tbl_EODCashPayoutdetail" EntitySet="tbl_EODCashPayoutdetail" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut">
-            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
-            <End Role="Tbl_EODCashPayoutEmployee" EntitySet="Tbl_EODCashPayoutEmployee" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut">
-            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
-            <End Role="Tbl_EODCashPayoutManagement" EntitySet="Tbl_EODCashPayoutManagement" />
-          </AssociationSet>
-          <AssociationSet Name="FK_tbl_EODFile_tbl_EODCashOut" Association="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut">
-            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
-            <End Role="tbl_EODFile" EntitySet="tbl_EODFile" />
           </AssociationSet>
           <AssociationSet Name="FK_tbl_EODCashPayoutdetail_tbl_Invoice" Association="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_Invoice">
             <End Role="tbl_Invoice" EntitySet="tbl_Invoice" />
@@ -8745,6 +8728,23 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="DeleteAmount" Mode="In" Type="Decimal" />
             <Parameter Name="Remark" Mode="In" Type="String" />
           </FunctionImport>
+          <EntitySet Name="tbl_EODCashOut" EntityType="RetailERPModel.tbl_EODCashOut" />
+          <AssociationSet Name="FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" Association="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut">
+            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+            <End Role="tbl_EODCashPayoutdetail" EntitySet="tbl_EODCashPayoutdetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut">
+            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+            <End Role="Tbl_EODCashPayoutEmployee" EntitySet="Tbl_EODCashPayoutEmployee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut">
+            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+            <End Role="Tbl_EODCashPayoutManagement" EntitySet="Tbl_EODCashPayoutManagement" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_EODFile_tbl_EODCashOut" Association="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut">
+            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+            <End Role="tbl_EODFile" EntitySet="tbl_EODFile" />
+          </AssociationSet>
           </EntityContainer>
         <ComplexType Name="spGetUOMName_Result">
           <Property Type="Decimal" Name="CompoundValue" Nullable="true" Precision="18" Scale="2" />
@@ -10613,72 +10613,6 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="CashAmount" Type="Decimal" Nullable="false" Precision="12" Scale="3" />
           <NavigationProperty Name="tbl_EODBankDrop" Relationship="RetailERPModel.FK_tbl_EODBankDropDetailB_tbl_EODBankDrop" FromRole="tbl_EODBankDropDetailB" ToRole="tbl_EODBankDrop" />
         </EntityType>
-        <EntityType Name="tbl_EODCashOut">
-          <Key>
-            <PropertyRef Name="EODCashpayoutID" />
-          </Key>
-          <Property Name="EODCashpayoutID" Type="Decimal" Nullable="false" Precision="10" Scale="0" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="SNo" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="TransactionDocId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="TransactionDocDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="SaleType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="PaymentBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CashRecieved" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
-          <Property Name="GranTotalCashPaid" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
-          <Property Name="AvailableCashToDepositInBank" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="ActualBankDeposit" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashPayOutFromTill" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashPayoutFromDrawer" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashLottoPayOutFromTill" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="TotalPayout" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashPaidToStorePurchase" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashPaidToEmployee" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashPaidToManagement" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashShortAddedChange" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="TotalInternalCashPaid" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="CashPaidToEmmployeeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CashPaidToManagementName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="GiftCertificateUSDollar" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="GrandTotalCashPaid" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="InitiateBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="InitiateDate" Type="DateTime" Precision="3" />
-          <Property Name="InitiateComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="App1Date" Type="DateTime" Precision="3" />
-          <Property Name="App1Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="App2Date" Type="DateTime" Precision="3" />
-          <Property Name="App2Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="App3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="App3Date" Type="DateTime" Precision="3" />
-          <Property Name="App3Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="App4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="App4Date" Type="DateTime" Precision="3" />
-          <Property Name="App4Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="App5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="App5Date" Type="DateTime" Precision="3" />
-          <Property Name="App5Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="PrintComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="Status" Type="Int32" />
-          <Property Name="PrintDate" Type="DateTime" Precision="3" />
-          <Property Name="CompId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="CheckedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="VerifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IsApproved" Type="Boolean" Nullable="false" />
-          <Property Name="IsReturn" Type="Boolean" Nullable="false" />
-          <Property Name="ToSafeDrop" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="CashInHand" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="CashOnHand" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="CashReceivedRentOther" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="CarWash" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="PaymentTypeId" Type="Int32" />
-          <NavigationProperty Name="tbl_EODCashPayoutdetail" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODCashPayoutdetail" />
-          <NavigationProperty Name="Tbl_EODCashPayoutEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutEmployee" />
-          <NavigationProperty Name="Tbl_EODCashPayoutManagement" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutManagement" />
-          <NavigationProperty Name="tbl_EODFile" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODFile" />
-        </EntityType>
         <EntityType Name="tbl_EODCashPayoutdetail">
           <Key>
             <PropertyRef Name="EODCashpayoutDetailID" />
@@ -10699,8 +10633,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="StorePurchPO" Type="Decimal" Precision="12" Scale="2" />
           <Property Name="InvDate" Type="DateTime" Precision="3" />
           <Property Name="ShortQty" Type="Decimal" Precision="8" Scale="3" />
-          <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" FromRole="tbl_EODCashPayoutdetail" ToRole="tbl_EODCashOut" />
           <NavigationProperty Name="tbl_Invoice" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_Invoice" FromRole="tbl_EODCashPayoutdetail" ToRole="tbl_Invoice" />
+          <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" FromRole="tbl_EODCashPayoutdetail" ToRole="tbl_EODCashOut" />
         </EntityType>
         <EntityType Name="Tbl_EODCashPayoutEmployee">
           <Key>
@@ -10714,9 +10648,9 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="SessionEntryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="EntryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="Tbl_EODCashPayoutEmployee" ToRole="tbl_EODCashOut" />
           <Property Name="PaymentTypeId" Type="Int32" />
           <Property Name="PaymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="Tbl_EODCashPayoutEmployee" ToRole="tbl_EODCashOut" />
         </EntityType>
         <EntityType Name="Tbl_EODCashPayoutManagement">
           <Key>
@@ -13943,54 +13877,6 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_tbl_EODCashPayoutdetail_tbl_EODCashOut">
-          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
-          <End Type="RetailERPModel.tbl_EODCashPayoutdetail" Role="tbl_EODCashPayoutdetail" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="tbl_EODCashOut">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Principal>
-            <Dependent Role="tbl_EODCashPayoutdetail">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut">
-          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
-          <End Type="RetailERPModel.Tbl_EODCashPayoutEmployee" Role="Tbl_EODCashPayoutEmployee" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="tbl_EODCashOut">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Principal>
-            <Dependent Role="Tbl_EODCashPayoutEmployee">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut">
-          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
-          <End Type="RetailERPModel.Tbl_EODCashPayoutManagement" Role="Tbl_EODCashPayoutManagement" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="tbl_EODCashOut">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Principal>
-            <Dependent Role="Tbl_EODCashPayoutManagement">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_tbl_EODFile_tbl_EODCashOut">
-          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="0..1" />
-          <End Type="RetailERPModel.tbl_EODFile" Role="tbl_EODFile" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="tbl_EODCashOut">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Principal>
-            <Dependent Role="tbl_EODFile">
-              <PropertyRef Name="EODCashpayoutID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_tbl_EODCashPayoutdetail_tbl_Invoice">
           <End Type="RetailERPModel.tbl_Invoice" Role="tbl_Invoice" Multiplicity="1" />
           <End Type="RetailERPModel.tbl_EODCashPayoutdetail" Role="tbl_EODCashPayoutdetail" Multiplicity="*" />
@@ -14556,6 +14442,120 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Type="Int32" Name="DeleteNoOfitems" Nullable="true" />
           <Property Type="Decimal" Name="DeleteAmount" Nullable="true" Precision="18" Scale="2" />
         </ComplexType>
+        <EntityType Name="tbl_EODCashOut">
+          <Key>
+            <PropertyRef Name="EODCashpayoutID" />
+          </Key>
+          <Property Name="EODCashpayoutID" Type="Decimal" Nullable="false" Precision="10" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SNo" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="TransactionDocId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TransactionDocDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SaleType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CashRecieved" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="GranTotalCashPaid" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AvailableCashToDepositInBank" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ActualBankDeposit" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashPayOutFromTill" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashPayoutFromDrawer" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashLottoPayOutFromTill" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="TotalPayout" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashPaidToStorePurchase" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashPaidToEmployee" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashPaidToManagement" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashShortAddedChange" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="TotalInternalCashPaid" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CashPaidToEmmployeeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CashPaidToManagementName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GiftCertificateUSDollar" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="GrandTotalCashPaid" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="InitiateBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InitiateDate" Type="DateTime" Precision="3" />
+          <Property Name="InitiateComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App1Date" Type="DateTime" Precision="3" />
+          <Property Name="App1Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App2Date" Type="DateTime" Precision="3" />
+          <Property Name="App2Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App3Date" Type="DateTime" Precision="3" />
+          <Property Name="App3Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App4Date" Type="DateTime" Precision="3" />
+          <Property Name="App4Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="App5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App5Date" Type="DateTime" Precision="3" />
+          <Property Name="App5Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PrintComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="PrintDate" Type="DateTime" Precision="3" />
+          <Property Name="CompId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CheckedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="VerifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+          <Property Name="IsReturn" Type="Boolean" Nullable="false" />
+          <Property Name="ToSafeDrop" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CashInHand" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CashOnHand" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CashReceivedRentOther" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CarWash" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentTypeId" Type="Int32" />
+          <NavigationProperty Name="tbl_EODCashPayoutdetail" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODCashPayoutdetail" />
+          <NavigationProperty Name="Tbl_EODCashPayoutEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutEmployee" />
+          <NavigationProperty Name="Tbl_EODCashPayoutManagement" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutManagement" />
+          <NavigationProperty Name="tbl_EODFile" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODFile" />
+        </EntityType>
+        <Association Name="FK_tbl_EODCashPayoutdetail_tbl_EODCashOut">
+          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
+          <End Type="RetailERPModel.tbl_EODCashPayoutdetail" Role="tbl_EODCashPayoutdetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_EODCashOut">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Principal>
+            <Dependent Role="tbl_EODCashPayoutdetail">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut">
+          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
+          <End Type="RetailERPModel.Tbl_EODCashPayoutEmployee" Role="Tbl_EODCashPayoutEmployee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_EODCashOut">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Principal>
+            <Dependent Role="Tbl_EODCashPayoutEmployee">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut">
+          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
+          <End Type="RetailERPModel.Tbl_EODCashPayoutManagement" Role="Tbl_EODCashPayoutManagement" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_EODCashOut">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Principal>
+            <Dependent Role="Tbl_EODCashPayoutManagement">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbl_EODFile_tbl_EODCashOut">
+          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="0..1" />
+          <End Type="RetailERPModel.tbl_EODFile" Role="tbl_EODFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_EODCashOut">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Principal>
+            <Dependent Role="tbl_EODFile">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -16786,69 +16786,6 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
                 <ScalarProperty Name="SaleDocId" ColumnName="SaleDocId" />
                 <ScalarProperty Name="BankDropID" ColumnName="BankDropID" />
                 <ScalarProperty Name="BankDropCashDetailID" ColumnName="BankDropCashDetailID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="tbl_EODCashOut">
-            <EntityTypeMapping TypeName="RetailERPModel.tbl_EODCashOut">
-              <MappingFragment StoreEntitySet="tbl_EODCashOut">
-                <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
-                <ScalarProperty Name="CarWash" ColumnName="CarWash" />
-                <ScalarProperty Name="CashReceivedRentOther" ColumnName="CashReceivedRentOther" />
-                <ScalarProperty Name="CashOnHand" ColumnName="CashOnHand" />
-                <ScalarProperty Name="Difference" ColumnName="Difference" />
-                <ScalarProperty Name="CashInHand" ColumnName="CashInHand" />
-                <ScalarProperty Name="ToSafeDrop" ColumnName="ToSafeDrop" />
-                <ScalarProperty Name="IsReturn" ColumnName="IsReturn" />
-                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
-                <ScalarProperty Name="VerifiedBy" ColumnName="VerifiedBy" />
-                <ScalarProperty Name="CheckedBy" ColumnName="CheckedBy" />
-                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-                <ScalarProperty Name="CompId" ColumnName="CompId" />
-                <ScalarProperty Name="PrintDate" ColumnName="PrintDate" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="PrintComment" ColumnName="PrintComment" />
-                <ScalarProperty Name="App5Comment" ColumnName="App5Comment" />
-                <ScalarProperty Name="App5Date" ColumnName="App5Date" />
-                <ScalarProperty Name="App5" ColumnName="App5" />
-                <ScalarProperty Name="App4Comment" ColumnName="App4Comment" />
-                <ScalarProperty Name="App4Date" ColumnName="App4Date" />
-                <ScalarProperty Name="App4" ColumnName="App4" />
-                <ScalarProperty Name="App3Comment" ColumnName="App3Comment" />
-                <ScalarProperty Name="App3Date" ColumnName="App3Date" />
-                <ScalarProperty Name="App3" ColumnName="App3" />
-                <ScalarProperty Name="App2Comment" ColumnName="App2Comment" />
-                <ScalarProperty Name="App2Date" ColumnName="App2Date" />
-                <ScalarProperty Name="App2" ColumnName="App2" />
-                <ScalarProperty Name="App1Comment" ColumnName="App1Comment" />
-                <ScalarProperty Name="App1Date" ColumnName="App1Date" />
-                <ScalarProperty Name="App1" ColumnName="App1" />
-                <ScalarProperty Name="InitiateComment" ColumnName="InitiateComment" />
-                <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
-                <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
-                <ScalarProperty Name="GrandTotalCashPaid" ColumnName="GrandTotalCashPaid" />
-                <ScalarProperty Name="GiftCertificateUSDollar" ColumnName="GiftCertificateUSDollar" />
-                <ScalarProperty Name="CashPaidToManagementName" ColumnName="CashPaidToManagementName" />
-                <ScalarProperty Name="CashPaidToEmmployeeName" ColumnName="CashPaidToEmmployeeName" />
-                <ScalarProperty Name="TotalInternalCashPaid" ColumnName="TotalInternalCashPaid" />
-                <ScalarProperty Name="CashShortAddedChange" ColumnName="CashShortAddedChange" />
-                <ScalarProperty Name="CashPaidToManagement" ColumnName="CashPaidToManagement" />
-                <ScalarProperty Name="CashPaidToEmployee" ColumnName="CashPaidToEmployee" />
-                <ScalarProperty Name="CashPaidToStorePurchase" ColumnName="CashPaidToStorePurchase" />
-                <ScalarProperty Name="TotalPayout" ColumnName="TotalPayout" />
-                <ScalarProperty Name="CashLottoPayOutFromTill" ColumnName="CashLottoPayOutFromTill" />
-                <ScalarProperty Name="CashPayoutFromDrawer" ColumnName="CashPayoutFromDrawer" />
-                <ScalarProperty Name="CashPayOutFromTill" ColumnName="CashPayOutFromTill" />
-                <ScalarProperty Name="ActualBankDeposit" ColumnName="ActualBankDeposit" />
-                <ScalarProperty Name="AvailableCashToDepositInBank" ColumnName="AvailableCashToDepositInBank" />
-                <ScalarProperty Name="GranTotalCashPaid" ColumnName="GranTotalCashPaid" />
-                <ScalarProperty Name="CashRecieved" ColumnName="CashRecieved" />
-                <ScalarProperty Name="PaymentBy" ColumnName="PaymentBy" />
-                <ScalarProperty Name="SaleType" ColumnName="SaleType" />
-                <ScalarProperty Name="TransactionDocDate" ColumnName="TransactionDocDate" />
-                <ScalarProperty Name="TransactionDocId" ColumnName="TransactionDocId" />
-                <ScalarProperty Name="SNo" ColumnName="SNo" />
-                <ScalarProperty Name="EODCashpayoutID" ColumnName="EODCashpayoutID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -19845,6 +19782,69 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <FunctionImportMapping FunctionImportName="usp_InsertDoordashSale" FunctionName="RetailERPModel.Store.usp_InsertDoordashSale" />
           <FunctionImportMapping FunctionImportName="usp_InsertUberSale" FunctionName="RetailERPModel.Store.usp_InsertUberSale" />
           <FunctionImportMapping FunctionImportName="usp_insertUnwantedFunction" FunctionName="RetailERPModel.Store.usp_insertUnwantedFunction" />
+          <EntitySetMapping Name="tbl_EODCashOut">
+            <EntityTypeMapping TypeName="RetailERPModel.tbl_EODCashOut">
+              <MappingFragment StoreEntitySet="tbl_EODCashOut">
+                <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
+                <ScalarProperty Name="CarWash" ColumnName="CarWash" />
+                <ScalarProperty Name="CashReceivedRentOther" ColumnName="CashReceivedRentOther" />
+                <ScalarProperty Name="CashOnHand" ColumnName="CashOnHand" />
+                <ScalarProperty Name="Difference" ColumnName="Difference" />
+                <ScalarProperty Name="CashInHand" ColumnName="CashInHand" />
+                <ScalarProperty Name="ToSafeDrop" ColumnName="ToSafeDrop" />
+                <ScalarProperty Name="IsReturn" ColumnName="IsReturn" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="VerifiedBy" ColumnName="VerifiedBy" />
+                <ScalarProperty Name="CheckedBy" ColumnName="CheckedBy" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="PrintDate" ColumnName="PrintDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PrintComment" ColumnName="PrintComment" />
+                <ScalarProperty Name="App5Comment" ColumnName="App5Comment" />
+                <ScalarProperty Name="App5Date" ColumnName="App5Date" />
+                <ScalarProperty Name="App5" ColumnName="App5" />
+                <ScalarProperty Name="App4Comment" ColumnName="App4Comment" />
+                <ScalarProperty Name="App4Date" ColumnName="App4Date" />
+                <ScalarProperty Name="App4" ColumnName="App4" />
+                <ScalarProperty Name="App3Comment" ColumnName="App3Comment" />
+                <ScalarProperty Name="App3Date" ColumnName="App3Date" />
+                <ScalarProperty Name="App3" ColumnName="App3" />
+                <ScalarProperty Name="App2Comment" ColumnName="App2Comment" />
+                <ScalarProperty Name="App2Date" ColumnName="App2Date" />
+                <ScalarProperty Name="App2" ColumnName="App2" />
+                <ScalarProperty Name="App1Comment" ColumnName="App1Comment" />
+                <ScalarProperty Name="App1Date" ColumnName="App1Date" />
+                <ScalarProperty Name="App1" ColumnName="App1" />
+                <ScalarProperty Name="InitiateComment" ColumnName="InitiateComment" />
+                <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
+                <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+                <ScalarProperty Name="GrandTotalCashPaid" ColumnName="GrandTotalCashPaid" />
+                <ScalarProperty Name="GiftCertificateUSDollar" ColumnName="GiftCertificateUSDollar" />
+                <ScalarProperty Name="CashPaidToManagementName" ColumnName="CashPaidToManagementName" />
+                <ScalarProperty Name="CashPaidToEmmployeeName" ColumnName="CashPaidToEmmployeeName" />
+                <ScalarProperty Name="TotalInternalCashPaid" ColumnName="TotalInternalCashPaid" />
+                <ScalarProperty Name="CashShortAddedChange" ColumnName="CashShortAddedChange" />
+                <ScalarProperty Name="CashPaidToManagement" ColumnName="CashPaidToManagement" />
+                <ScalarProperty Name="CashPaidToEmployee" ColumnName="CashPaidToEmployee" />
+                <ScalarProperty Name="CashPaidToStorePurchase" ColumnName="CashPaidToStorePurchase" />
+                <ScalarProperty Name="TotalPayout" ColumnName="TotalPayout" />
+                <ScalarProperty Name="CashLottoPayOutFromTill" ColumnName="CashLottoPayOutFromTill" />
+                <ScalarProperty Name="CashPayoutFromDrawer" ColumnName="CashPayoutFromDrawer" />
+                <ScalarProperty Name="CashPayOutFromTill" ColumnName="CashPayOutFromTill" />
+                <ScalarProperty Name="ActualBankDeposit" ColumnName="ActualBankDeposit" />
+                <ScalarProperty Name="AvailableCashToDepositInBank" ColumnName="AvailableCashToDepositInBank" />
+                <ScalarProperty Name="GranTotalCashPaid" ColumnName="GranTotalCashPaid" />
+                <ScalarProperty Name="CashRecieved" ColumnName="CashRecieved" />
+                <ScalarProperty Name="PaymentBy" ColumnName="PaymentBy" />
+                <ScalarProperty Name="SaleType" ColumnName="SaleType" />
+                <ScalarProperty Name="TransactionDocDate" ColumnName="TransactionDocDate" />
+                <ScalarProperty Name="TransactionDocId" ColumnName="TransactionDocId" />
+                <ScalarProperty Name="SNo" ColumnName="SNo" />
+                <ScalarProperty Name="EODCashpayoutID" ColumnName="EODCashpayoutID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

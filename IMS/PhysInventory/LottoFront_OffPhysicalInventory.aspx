@@ -9,6 +9,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <script>
         $(document).ready(function () {
+            CalculateDiff();
             $('.txtVolume').on('change', function (evt) {
                 debugger;
                 var balanceQty = 0.00;
@@ -23,6 +24,16 @@
                 $('.txtFVolume').val(Ftotal.toFixed(3));
                 $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
                 $(currow.find('td:eq(8)').html(differenceQty));
+
+                var sumOfColumn8 = 0;
+                $('table tr').each(function () {
+                    var value = parseFloat($(this).find('td:eq(8)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn8 += value;
+                    }
+                });
+                $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+
             });
             $('.txtReturnQuantity').on('change', function (evt) {
                 debugger;
@@ -34,6 +45,26 @@
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
         });
+        function CalculateDiff() {
+            var sumOfColumn8 = 0; var Ftotal = 0; var totalReturn = 0;
+            $('table tr').each(function () {
+                var value = parseFloat($(this).find('td:eq(8)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn8 += value;
+                }
+            });
+            $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+
+            $('.txtVolume').each(function () {
+                Ftotal = Number($(this).val()) + Ftotal;
+            });
+            $('.txtFVolume').val(Ftotal.toFixed(3));
+
+            $('.txtReturnQuantity').each(function () {
+                totalReturn = Number($(this).val()) + totalReturn;
+            });
+            $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
+        }
     </script>
 
 
@@ -175,6 +206,9 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
+                                          <FooterTemplate>
+                                            <asp:TextBox ID="lblFVolumeDiff" runat="server" CssClass="txtFVolumeDiff" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Difference Quantity" Visible="false">
                                         <ItemTemplate>

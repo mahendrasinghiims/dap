@@ -150,6 +150,11 @@ namespace IMS.EOD.Park
                                             file = txtDatePark.Text.Trim() + "_End_Of_Day_Report" + Path.GetExtension(fileName);
                                             _shift = "End Of Day Report";
                                         }
+                                        else if (ddlSale.SelectedValue == "CarWash")
+                                        {
+                                            file = txtDatePark.Text.Trim() + "_CarWash_" + Path.GetExtension(fileName);
+                                            _shift = "CarWash";
+                                        }
                                     }
                                     else
                                     {
@@ -173,6 +178,11 @@ namespace IMS.EOD.Park
                                         {
                                             file = txtDatePark.Text.Trim() + "_End_Of_Day_Report" + Path.GetExtension(fileName);
                                             _shift = "End Of Day Report";
+                                        }
+                                        else if (ddlSale.SelectedValue == "CarWash")
+                                        {
+                                            file = txtDatePark.Text.Trim() + "_CarWash_" + Path.GetExtension(fileName);
+                                            _shift = "CarWash";
                                         }
                                     }
                                     srchdt.Dispose(); srchdt.Clear(); srchdt = null;

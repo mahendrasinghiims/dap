@@ -1107,6 +1107,7 @@
     <Content Include="Report\CompanyReport.aspx" />
     <Content Include="Report\CompositeSale.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
+    <Content Include="Report\DepartmentSalesReport.aspx" />
     <Content Include="Report\DoordashReport.aspx" />
     <Content Include="Report\ElectronicSettlement.aspx" />
     <Content Include="Report\EmployeePayment.aspx" />
@@ -1946,6 +1947,9 @@
     <Content Include="SalaryDetails.aspx" />
     <Content Include="Scripts\AuditCarWash.js" />
     <Content Include="Scripts\CarWas.js" />
+    <Content Include="Scripts\commonReport.js" />
+    <Content Include="Scripts\gstPayable.js" />
+    <Content Include="Scripts\jquery-ui.min-v1.11.4.js" />
     <Content Include="Scripts\jquery.min2.1.1.js" />
     <Content Include="Site.aspx" />
     <Content Include="Styles\font-awesome4.5.0.min.css" />
@@ -3237,6 +3241,13 @@
     </Compile>
     <Compile Include="Report\CStoreSale.aspx.designer.cs">
       <DependentUpon>CStoreSale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DepartmentSalesReport.aspx.cs">
+      <DependentUpon>DepartmentSalesReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\DepartmentSalesReport.aspx.designer.cs">
+      <DependentUpon>DepartmentSalesReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\DoordashReport.aspx.cs">
       <DependentUpon>DoordashReport.aspx</DependentUpon>

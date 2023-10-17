@@ -7,6 +7,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <script type="text/javascript">
         $(document).ready(function () {
+            calculateTotal();
             $('.txtVolume').on('change', function (evt) {
                 debugger;
                 var balanceQty = 0.00;
@@ -20,10 +21,18 @@
                 differenceQty = physicalQty - balanceQty;
                 $('.txtFVolume').val(Ftotal.toFixed(3));
                 $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-                $(currow.find('td:eq(8)').html(differenceQty));
+                $(currow.find('td:eq(12)').html(differenceQty));
+
+                var sumOfColumn12 = 0;
+                $('table tr').each(function () {
+                    var value = parseFloat($(this).find('td:eq(12)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn12 += value;
+                    }
+                });
+                $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn12.toFixed(3));
             });
-            $('.txtReturnQuantity').on('change', function (evt) {
-                debugger;
+            $('.txtReturnQuantity').on('change', function (evt) {                
                 var Ftotal = 0.00;
                 $('.txtReturnQuantity').each(function () {
                     Ftotal = Number($(this).val()) + Ftotal;
@@ -31,6 +40,25 @@
                 var currow = $(this).closest('tr');
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
+            function calculateTotal() {
+                var sumOfColumn12 = 0, Ftotal = 0, sumOfColumn5 = 0;
+                $('table tr').each(function () {
+                    var value = parseFloat($(this).find('td:eq(12)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn12 += value;
+                    }                    
+                });
+                $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn12.toFixed(3));
+                $('.txtVolume').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
+                });
+                $('.txtFVolume').val(Ftotal.toFixed(3));
+
+                $('.txtReturnQuantity').each(function () {
+                    sumOfColumn5 = Number($(this).val()) + sumOfColumn5;
+                });
+                $('.txtFReturnQuantity').val(sumOfColumn5.toFixed(3));
+            }
         });
     </script>
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"

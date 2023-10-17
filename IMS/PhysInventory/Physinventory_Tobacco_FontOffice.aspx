@@ -9,6 +9,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <script type="text/javascript">
         $(document).ready(function () {
+            CalculateDiff();
             $('.txtVolume').on('change', function (evt) {
                 debugger;
                 var balanceQty = 0.00;
@@ -40,6 +41,23 @@
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
         });
+        function CalculateDiff() {
+            var FtotalDifferenceQty = 0; var Ftotal = 0; var totalReturn = 0;
+            $('.lblTobaccoDifferenceQuantity').each(function (index, element) {
+                FtotalDifferenceQty = Number(element.innerHTML) + FtotalDifferenceQty;
+            });
+            $('.lblFTobaccoDifferenceQuantity').val(FtotalDifferenceQty.toFixed(2));
+
+            $('.txtVolume').each(function () {
+                Ftotal = Number($(this).val()) + Ftotal;
+            });
+            $('.txtFVolume').val(Ftotal.toFixed(3));
+
+            $('.txtReturnQuantity').each(function () {
+                totalReturn = Number($(this).val()) + totalReturn;
+            });
+            $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
+        }
     </script>
 
 
@@ -188,7 +206,7 @@
                                             <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right; display: none" Enabled="false"></asp:TextBox>
+                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
 

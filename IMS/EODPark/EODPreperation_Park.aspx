@@ -69,7 +69,7 @@
                             <div class="box box-success">
                                 <div class="box-header with-border" style="color: #00A65A">
                                     <h3 class="box-title">
-                                        <b>Shift Report/Merchandise Sales/Day Sheet Report</b></h3>
+                                        <b>Shift Report/Merchandise Sales/Day Sheet Report/End of day Report/Car Wash Report </b></h3>                                   
                                     &nbsp;&nbsp;<asp:CheckBox ID="cbNoSaleEOD" runat="server" Text=" No Sale"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvSale" runat="server" AutoGenerateColumns="false" ShowFooter="true"
@@ -91,6 +91,7 @@
                                                     <asp:ListItem Text="Merchandise Sales" Value="Merchandise Sales"></asp:ListItem>
                                                     <asp:ListItem Text="Day sheet report" Value="Day Sheet Report"></asp:ListItem>
                                                     <asp:ListItem Text="End Of Day Report" Value="End Of Day Report"></asp:ListItem>
+                                                    <asp:ListItem Text="CarWash" Value="CarWash"></asp:ListItem>
                                                 </asp:DropDownList>
                                             </FooterTemplate>
                                         </asp:TemplateField>

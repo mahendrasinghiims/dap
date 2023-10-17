@@ -213,7 +213,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-4">
-                                        <asp:Button ID="btnAllote" runat="server" Text="Save Roster"
+                                        <asp:Button ID="btnAllote" runat="server" Text="Add Employee"
                                             CssClass="btn btn-primary" OnClick="btnAllote_Click"></asp:Button>
                                     </div>
                                 </div>

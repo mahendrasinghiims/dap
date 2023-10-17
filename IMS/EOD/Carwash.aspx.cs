@@ -24,8 +24,23 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
-                DisableEnable();
+                if (Session["DEODt"] != null)
+                {
+                    DisableEnable();
+                    BindEODfile();
+                }
+                else
+                {
+                    Response.Redirect("../Default.aspx");
+                }
             }
+        }
+        public void BindEODfile()
+        {
+            string saleType = "CarWash";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, Convert.ToDateTime(Session["DEODt"]), Session["SId"].ToString());
+            dlImg.DataSource = result1;
+            dlImg.DataBind();
         }
         private void DisableEnable()
         {
@@ -63,7 +78,7 @@ namespace IMS.EOD
                 + model.TotalCoins + ","
                 + model.CashDiff + ",'"
                 + model.SiteCode + "','"
-                +Convert.ToDateTime(model.Date).ToString("yyyy-MM-dd") + "','"
+                + Convert.ToDateTime(model.Date).ToString("yyyy-MM-dd") + "','"
                 + model.AccupumpTapWash + "','"
                 + model.AccupumpCashIncomeIncludeDummy + "','"
                 + model.DiffCashAccuVSActual + "','"
@@ -98,7 +113,7 @@ namespace IMS.EOD
             CarsWashModel model = new CarWashProvider().GetCarWash(Convert.ToDateTime(date), sitecode);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(model);
-            HttpContext.Current.Response.ContentType = "application/json";
+            HttpContext.Current.Response.ContentType = "application/json";            
             return jsonData;
         }
     }

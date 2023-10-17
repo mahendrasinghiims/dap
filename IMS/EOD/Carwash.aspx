@@ -23,6 +23,21 @@
                     <div class="box-header with-border" style="padding-left: 5%">
                         <h3 class="box-title">Car Wash</h3>
                     </div>
+                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
+                        <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                            <ItemTemplate>
+                                <table class="table">
+                                    <tr>
+                                        <td colspan="2">
+                                            <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </ItemTemplate>
+                        </asp:DataList>
+                    </asp:Panel>
                     <!-- /.box-header -->
 
                     <div class="box-body">
@@ -37,7 +52,7 @@
                                             <div class="form-group row">
                                                 <label class="col-sm-3 col-form-label">Date</label>
                                                 <div class="col-sm-9">
-                                                    <input type="text" onchange="getRecord()" id="txtDate"  class="form-control form-control-sm" />
+                                                    <input type="text" onchange="getRecord()" id="txtDate" class="form-control form-control-sm" />
                                                 </div>
                                             </div>
                                             <div class="form-group row">
@@ -270,33 +285,32 @@
 
                 </div>
                 <div class="modal" id="myModal">
-    <div class="modal-dialog">
-      <div class="modal-content">
-      
-        <!-- Modal Header -->
-        <div class="modal-header">
-          <h4 id="MessageHeading" class="modal-title"></h4>
-          <button type="button" class="close" data-dismiss="modal">&times;</button>
-        </div>
-        
-        <!-- Modal body -->
-        <div id="Message" class="modal-body">
-          
-        </div>
-        
-        <!-- Modal footer -->
-        <div class="modal-footer">
-          <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-        </div>
-        
-      </div>
-    </div>
-  </div>
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+
+                            <!-- Modal Header -->
+                            <div class="modal-header">
+                                <h4 id="MessageHeading" class="modal-title"></h4>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+
+                            <!-- Modal body -->
+                            <div id="Message" class="modal-body">
+                            </div>
+
+                            <!-- Modal footer -->
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
             </div>
             <script type="text/javascript">
                 var sessionSiteCode = '<%= Session["SId"] %>';
                 var sessionDate = '<%= Session["DEODt"] %>';
-                var empId='<%= Session["EId"]%>'
+                var empId ='<%= Session["EId"]%>'
                 $(function () {
                     //Initialize Select2 Elements
                     $(".select2").select2();
