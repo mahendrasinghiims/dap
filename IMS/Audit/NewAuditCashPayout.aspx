@@ -143,6 +143,60 @@
                                 </asp:GridView>
                             </div>
                         </div>
+                         <div class="col-md-12"> <span class="input-group-addon" style="text-align:left">Cash Received</span></div>
+                                <br /><br />
+                                <div class="box-body">
+                                    <div class="col-md-5">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i>To third parties/ employee</i></span>
+                                            <asp:DropDownList ID="ddlCashreceived" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i>Payment Type</i></span>
+                                            <asp:DropDownList ID="ddlCashReceivedType" runat="server" CssClass="select2 form-control custom-select">
+                                                <asp:ListItem Text="Payroll Tax" Value="1"></asp:ListItem>
+                                                <asp:ListItem Text="Return of Advance/Loan" Value="2"></asp:ListItem>
+                                                <asp:ListItem Text="Third Party Payment" Value="3"></asp:ListItem>
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i>Cash</i></span>
+                                            <asp:TextBox ID="txtEmpCashreceived" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender3" runat="server" TargetControlID="txtEmpCashreceived" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1" style="text-align: right;">
+                                        <asp:Button ID="btnCashReceived" runat="server" Text="Add" CssClass="btn btn-primary"
+                                            OnClick="btnCashReceived_Click"></asp:Button>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="grid_scroll">
+                                        <asp:GridView ID="gvCashReceived" runat="server" AutoGenerateColumns="false" CssClass="table" GridLines="Both" HeaderStyle-Height="1px" ItemStyle-Height="1px"
+                                            ShowHeader="true" HeaderStyle-HorizontalAlign="Center" OnRowCommand="gvCashReceived_RowCommand">
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="SNo" HeaderStyle-BackColor="#DEB886" HeaderStyle-ForeColor="Black" HeaderStyle-Height="1px" ItemStyle-Height="1px">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblSNo" ForeColor="Black" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField DataField="EmployeeName" HeaderText="Employee Name" HeaderStyle-ForeColor="Black" HeaderStyle-BackColor="#DEB886" HeaderStyle-Height="1px" ItemStyle-Height="1px" />
+                                                <asp:BoundField DataField="CashPaidAmount" HeaderText="Amount" HeaderStyle-ForeColor="Black" HeaderStyle-BackColor="#DEB886" HeaderStyle-Height="1px" ItemStyle-Height="1px" />
+                                                <asp:BoundField DataField="PaymentType" HeaderText="PaymentType" HeaderStyle-ForeColor="Black" HeaderStyle-BackColor="#DEB886" HeaderStyle-Height="1px" ItemStyle-Height="1px" />
+                                                <asp:TemplateField HeaderStyle-BackColor="#DEB886">
+                                                    <ItemTemplate>
+                                                        <asp:Button ID="btnDelete" runat="server" Text="X" class="btn-danger" CommandArgument='<%# Container.DataItemIndex %>' CommandName="DeleteRow" HeaderStyle-Height="1px" ItemStyle-Height="1px"
+                                                            OnClientClick="return confirm('Are you sure! you want to delete this record?')" />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                            </Columns>
+                                        </asp:GridView>
+                                    </div>
+                                </div>
                         <%--</div>--%>
                         <div class="box-body">
                             <div class="col-md-6">

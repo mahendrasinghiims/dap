@@ -445,255 +445,255 @@ namespace IMS.EOD
 
             if (txtDate.Text.Trim() != "")
             {
-                if (gvCS4.Rows.Count > 0)
+                //if (gvCS4.Rows.Count > 0)
+                //{
+                sql = "";
+                sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='ConsolidateFile' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
+                DataReader = db.ExecuteReader(CommandType.Text, sql);
+                if (DataReader.Read())
                 {
-                    sql = "";
-                    sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='ConsolidateFile' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
-                    DataReader = db.ExecuteReader(CommandType.Text, sql);
-                    if (DataReader.Read())
-                    {
-                        arr.Add(DataReader.GetValue(5).ToString().Trim());
-                        arr.Add(DataReader.GetValue(6).ToString().Trim());
-                        arr.Add(DataReader.GetValue(7).ToString().Trim());
-                        arr.Add(DataReader.GetValue(8).ToString().Trim());
-                        arr.Add(DataReader.GetValue(9).ToString().Trim());
-                        arr.Add(DataReader.GetValue(10).ToString().Trim());
-                        arr.Add(DataReader.GetValue(14).ToString().Trim());
-                        arr.Add(DataReader.GetValue(15).ToString().Trim());
+                    arr.Add(DataReader.GetValue(5).ToString().Trim());
+                    arr.Add(DataReader.GetValue(6).ToString().Trim());
+                    arr.Add(DataReader.GetValue(7).ToString().Trim());
+                    arr.Add(DataReader.GetValue(8).ToString().Trim());
+                    arr.Add(DataReader.GetValue(9).ToString().Trim());
+                    arr.Add(DataReader.GetValue(10).ToString().Trim());
+                    arr.Add(DataReader.GetValue(14).ToString().Trim());
+                    arr.Add(DataReader.GetValue(15).ToString().Trim());
 
-                    }
-                    else
-                    {
-                        ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
-                        return;
-                    }
-                    DataReader.Close();
-
-                    consolidateModel.ConsolidateFileId = _ConsolidateFileId;
-                    contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                    contran.Open();
-                    SqlTransaction tran = contran.BeginTransaction("mytran");
-
-                    string EODRecon = "", FuelS = "", TobaccoS = "", LottoS = "", MilkS = "", WWF = "", GiftC = "", PhoneC = "", Purchases = "", BankD = "", MiscS = "", TobaccoF = "", TobaccoB = "", ECigBack = "", ECigFront = "", MilkPhy = "", WWFIn = "", LottoF = "", LottoB = "";
-                    foreach (GridViewRow rw in gvCS1.Rows)
-                    {
-                        HiddenField hfOk = (HiddenField)rw.FindControl("hfOk");
-                        HtmlGenericControl dvOk = (HtmlGenericControl)rw.FindControl("dvOk");
-                        if (dvOk.Style["display"] == "inline-block")
-                        {
-                            if (hfOk.Value.Trim() == "Sale")
-                            {
-                                EODRecon = hfOk.Value;
-                                consolidateModel.EODReconsolidation = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Fuel")
-                            {
-                                FuelS = hfOk.Value;
-                                consolidateModel.FuelSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Tobacco")
-                            {
-                                TobaccoS = hfOk.Value;
-                                consolidateModel.TobaccoSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Lotto")
-                            {
-                                LottoS = hfOk.Value;
-                                consolidateModel.LottoSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Milk")
-                            {
-                                MilkS = hfOk.Value;
-                                consolidateModel.MilkSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "WWF")
-                            {
-                                WWF = hfOk.Value;
-                                consolidateModel.WWFSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Gift Card")
-                            {
-                                GiftC = hfOk.Value;
-                                consolidateModel.GiftSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Phone Card")
-                            {
-                                PhoneC = hfOk.Value;
-                                consolidateModel.PhoneSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Purchase/invoice")
-                            {
-                                Purchases = hfOk.Value;
-                                consolidateModel.PurchaseSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Bank Drops")
-                            {
-                                BankD = hfOk.Value;
-                                consolidateModel.BankSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Misc")
-                            {
-                                MiscS = hfOk.Value;
-                                consolidateModel.MiscSale = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Tobacco Front")
-                            {
-                                TobaccoF = hfOk.Value;
-                                consolidateModel.TobbacoF = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Tobacco Back")
-                            {
-                                TobaccoB = hfOk.Value;
-                                consolidateModel.TobbacoB = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "E-CigBack")
-                            {
-                                ECigBack = hfOk.Value;
-                                consolidateModel.E_CigBack = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "E-Cig Front")
-                            {
-                                ECigFront = hfOk.Value;
-                                consolidateModel.E_CigFront = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Milk Physical")
-                            {
-                                MilkPhy = hfOk.Value;
-                                consolidateModel.MilkPhy = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "WWF Inventory")
-                            {
-                                WWFIn = hfOk.Value;
-                                consolidateModel.WWFInv = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Lotto Back")
-                            {
-                                LottoB = hfOk.Value;
-                                consolidateModel.LottoBack = hfOk.Value;
-                            }
-                            else if (hfOk.Value.Trim() == "Lotto Front")
-                            {
-                                LottoF = hfOk.Value;
-                                consolidateModel.LottoFront = hfOk.Value;
-                            }
-                        }
-                    }
-
-                    string VPO = "0", LPO = "0", CP = "0", SPO = "0", TPPO = "0", MPO = "0", shortage = "0", gift = "0";
-                    decimal vendorPayout, cashPayoutFromDrawer, storePurchasePO, lottoPayout, thirdPartyEmpPO, mgtPO, cashPaid = 0M, giftCertificate = 0M, shortAddedAMount = 0M;
-                    foreach (GridViewRow rw2 in gvCS3.Rows)
-                    {
-                        Label lblDocNm3 = (Label)rw2.FindControl("lblDocNm3");
-                        Label lblDocFile3 = (Label)rw2.FindControl("lblDocFile3");
-                        if (lblDocNm3.Text.Trim() == "Cash Payout")
-                        {
-                            VPO = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out vendorPayout);
-                            consolidateModel.VendorPayout = vendorPayout;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Safe Payout")
-                        {
-                            SPO = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out cashPayoutFromDrawer);
-                            consolidateModel.CashPayoutFromDrawer = cashPayoutFromDrawer;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Lotto Payout")
-                        {
-                            LPO = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out lottoPayout);
-                            consolidateModel.LottoPayout = lottoPayout;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Third parties/employee Payout")
-                        {
-                            TPPO = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out thirdPartyEmpPO);
-                            consolidateModel.ThirdPartyEmpPO = thirdPartyEmpPO;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Management Payout")
-                        {
-                            MPO = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out mgtPO);
-                            consolidateModel.MgtPO = mgtPO;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Total Cash Paid")
-                        {
-                            CP = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out cashPaid);
-                            consolidateModel.CashPaid = cashPaid;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Gift Certificate")
-                        {
-
-                            gift = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out giftCertificate);
-                            consolidateModel.GiftCertificateUSDollar = giftCertificate;
-                        }
-                        else if (lblDocNm3.Text.Trim() == "Cash Short/Added")
-                        {
-                            shortage = lblDocFile3.Text;
-                            decimal.TryParse(lblDocFile3.Text, out shortAddedAMount);
-                            consolidateModel.CashShortAddedChange = shortAddedAMount;
-                        }
-
-                    }
-                    string CR = "0", ABD = "0", ActBD, grandTotal = "0";
-                    decimal cashReceived, availBankDrop, actualBankDrop, grandTotalBankDrops = 0M;
-                    foreach (GridViewRow rw in gvCS2.Rows)
-                    {
-                        Label lblDocNm2 = (Label)rw.FindControl("lblDocNm2");
-                        Label lblDocFile2 = (Label)rw.FindControl("lblDocFile2");
-                        if (lblDocNm2.Text.Trim() == "Cash Received")
-                        {
-                            CR = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
-                            decimal.TryParse(lblDocFile2.Text, out cashReceived);
-                            consolidateModel.CashReceived = cashReceived;
-                        }
-                        else if (lblDocNm2.Text.Trim() == "Available Bank Drops")
-                        {
-                            ABD = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
-                            decimal.TryParse(lblDocFile2.Text, out availBankDrop);
-                            consolidateModel.AvailBankDrop = availBankDrop;
-                        }
-                        else if (lblDocNm2.Text.Trim() == "Actual Bank Drop")
-                        {
-                            ActBD = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
-                            decimal.TryParse(lblDocFile2.Text, out actualBankDrop);
-                            consolidateModel.ActualBankDrop = actualBankDrop;
-                        }
-                        else if (lblDocNm2.Text.Trim() == "Total Cash/Cheque BankDrops")
-                        {
-                            grandTotal = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
-                            decimal.TryParse(lblDocFile2.Text, out grandTotalBankDrops);
-                        }
-                    }
-                    decimal fuelSaleAmount, merchandise = 0M;
-                    consolidateModel.InitiateDate = DateTime.Now;
-                    consolidateModel.InitiateBy = Session["EId"].ToString();
-                    consolidateModel.CompId = Session["VId"].ToString();
-                    consolidateModel.SiteId = Session["SId"].ToString();
-                    consolidateModel.SaleDocId = txtDocNo.Text.Trim();
-                    if (!string.IsNullOrWhiteSpace(txtDate.Text))
-                    {
-                        consolidateModel.SaleDate = txtDate.Text.Trim();
-                        consolidateModel.SaleDocDate = Convert.ToDateTime(txtDate.Text);
-                    }
-
-                    consolidateModel.Status = 2;
-                    decimal.TryParse(lblFuelSaleAmount.Text, out fuelSaleAmount);
-                    decimal.TryParse(lblMerchandise.Text, out merchandise);
-                    consolidateModel.FuelSaleAmount = fuelSaleAmount;
-                    consolidateModel.MerchandiseAmount = merchandise;
-                    consolidateModel.App1 = arr[0].ToString();
-                    consolidateModel.App2 = arr[1].ToString();
-                    consolidateModel.App3 = arr[2].ToString();
-                    var msgCode = new ConsolidateProvider().SaveUpdateConsolidateFile(consolidateModel);
-                    Response.Write("<script>alert('" + ScreenMessage.GetScreenMessage(msgCode) + " & forwarded to next level!!" + "')</script>");
-                    btnSubmit.Style["display"] = "none";
                 }
                 else
                 {
-                    Response.Write("<script>alert(Please save attendance before consolidate)</script>");
+                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
+                    return;
                 }
+                DataReader.Close();
+
+                consolidateModel.ConsolidateFileId = _ConsolidateFileId;
+                contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+                contran.Open();
+                SqlTransaction tran = contran.BeginTransaction("mytran");
+
+                string EODRecon = "", FuelS = "", TobaccoS = "", LottoS = "", MilkS = "", WWF = "", GiftC = "", PhoneC = "", Purchases = "", BankD = "", MiscS = "", TobaccoF = "", TobaccoB = "", ECigBack = "", ECigFront = "", MilkPhy = "", WWFIn = "", LottoF = "", LottoB = "";
+                foreach (GridViewRow rw in gvCS1.Rows)
+                {
+                    HiddenField hfOk = (HiddenField)rw.FindControl("hfOk");
+                    HtmlGenericControl dvOk = (HtmlGenericControl)rw.FindControl("dvOk");
+                    if (dvOk.Style["display"] == "inline-block")
+                    {
+                        if (hfOk.Value.Trim() == "Sale")
+                        {
+                            EODRecon = hfOk.Value;
+                            consolidateModel.EODReconsolidation = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Fuel")
+                        {
+                            FuelS = hfOk.Value;
+                            consolidateModel.FuelSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Tobacco")
+                        {
+                            TobaccoS = hfOk.Value;
+                            consolidateModel.TobaccoSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Lotto")
+                        {
+                            LottoS = hfOk.Value;
+                            consolidateModel.LottoSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Milk")
+                        {
+                            MilkS = hfOk.Value;
+                            consolidateModel.MilkSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "WWF")
+                        {
+                            WWF = hfOk.Value;
+                            consolidateModel.WWFSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Gift Card")
+                        {
+                            GiftC = hfOk.Value;
+                            consolidateModel.GiftSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Phone Card")
+                        {
+                            PhoneC = hfOk.Value;
+                            consolidateModel.PhoneSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Purchase/invoice")
+                        {
+                            Purchases = hfOk.Value;
+                            consolidateModel.PurchaseSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Bank Drops")
+                        {
+                            BankD = hfOk.Value;
+                            consolidateModel.BankSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Misc")
+                        {
+                            MiscS = hfOk.Value;
+                            consolidateModel.MiscSale = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Tobacco Front")
+                        {
+                            TobaccoF = hfOk.Value;
+                            consolidateModel.TobbacoF = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Tobacco Back")
+                        {
+                            TobaccoB = hfOk.Value;
+                            consolidateModel.TobbacoB = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "E-CigBack")
+                        {
+                            ECigBack = hfOk.Value;
+                            consolidateModel.E_CigBack = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "E-Cig Front")
+                        {
+                            ECigFront = hfOk.Value;
+                            consolidateModel.E_CigFront = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Milk Physical")
+                        {
+                            MilkPhy = hfOk.Value;
+                            consolidateModel.MilkPhy = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "WWF Inventory")
+                        {
+                            WWFIn = hfOk.Value;
+                            consolidateModel.WWFInv = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Lotto Back")
+                        {
+                            LottoB = hfOk.Value;
+                            consolidateModel.LottoBack = hfOk.Value;
+                        }
+                        else if (hfOk.Value.Trim() == "Lotto Front")
+                        {
+                            LottoF = hfOk.Value;
+                            consolidateModel.LottoFront = hfOk.Value;
+                        }
+                    }
+                }
+
+                string VPO = "0", LPO = "0", CP = "0", SPO = "0", TPPO = "0", MPO = "0", shortage = "0", gift = "0";
+                decimal vendorPayout, cashPayoutFromDrawer, storePurchasePO, lottoPayout, thirdPartyEmpPO, mgtPO, cashPaid = 0M, giftCertificate = 0M, shortAddedAMount = 0M;
+                foreach (GridViewRow rw2 in gvCS3.Rows)
+                {
+                    Label lblDocNm3 = (Label)rw2.FindControl("lblDocNm3");
+                    Label lblDocFile3 = (Label)rw2.FindControl("lblDocFile3");
+                    if (lblDocNm3.Text.Trim() == "Cash Payout")
+                    {
+                        VPO = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out vendorPayout);
+                        consolidateModel.VendorPayout = vendorPayout;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Safe Payout")
+                    {
+                        SPO = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out cashPayoutFromDrawer);
+                        consolidateModel.CashPayoutFromDrawer = cashPayoutFromDrawer;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Lotto Payout")
+                    {
+                        LPO = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out lottoPayout);
+                        consolidateModel.LottoPayout = lottoPayout;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Third parties/employee Payout")
+                    {
+                        TPPO = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out thirdPartyEmpPO);
+                        consolidateModel.ThirdPartyEmpPO = thirdPartyEmpPO;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Management Payout")
+                    {
+                        MPO = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out mgtPO);
+                        consolidateModel.MgtPO = mgtPO;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Total Cash Paid")
+                    {
+                        CP = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out cashPaid);
+                        consolidateModel.CashPaid = cashPaid;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Gift Certificate")
+                    {
+
+                        gift = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out giftCertificate);
+                        consolidateModel.GiftCertificateUSDollar = giftCertificate;
+                    }
+                    else if (lblDocNm3.Text.Trim() == "Cash Short/Added")
+                    {
+                        shortage = lblDocFile3.Text;
+                        decimal.TryParse(lblDocFile3.Text, out shortAddedAMount);
+                        consolidateModel.CashShortAddedChange = shortAddedAMount;
+                    }
+
+                }
+                string CR = "0", ABD = "0", ActBD, grandTotal = "0";
+                decimal cashReceived, availBankDrop, actualBankDrop, grandTotalBankDrops = 0M;
+                foreach (GridViewRow rw in gvCS2.Rows)
+                {
+                    Label lblDocNm2 = (Label)rw.FindControl("lblDocNm2");
+                    Label lblDocFile2 = (Label)rw.FindControl("lblDocFile2");
+                    if (lblDocNm2.Text.Trim() == "Cash Received")
+                    {
+                        CR = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
+                        decimal.TryParse(lblDocFile2.Text, out cashReceived);
+                        consolidateModel.CashReceived = cashReceived;
+                    }
+                    else if (lblDocNm2.Text.Trim() == "Available Bank Drops")
+                    {
+                        ABD = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
+                        decimal.TryParse(lblDocFile2.Text, out availBankDrop);
+                        consolidateModel.AvailBankDrop = availBankDrop;
+                    }
+                    else if (lblDocNm2.Text.Trim() == "Actual Bank Drop")
+                    {
+                        ActBD = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
+                        decimal.TryParse(lblDocFile2.Text, out actualBankDrop);
+                        consolidateModel.ActualBankDrop = actualBankDrop;
+                    }
+                    else if (lblDocNm2.Text.Trim() == "Total Cash/Cheque BankDrops")
+                    {
+                        grandTotal = lblDocFile2.Text.Trim() != "" ? lblDocFile2.Text : "0";
+                        decimal.TryParse(lblDocFile2.Text, out grandTotalBankDrops);
+                    }
+                }
+                decimal fuelSaleAmount, merchandise = 0M;
+                consolidateModel.InitiateDate = DateTime.Now;
+                consolidateModel.InitiateBy = Session["EId"].ToString();
+                consolidateModel.CompId = Session["VId"].ToString();
+                consolidateModel.SiteId = Session["SId"].ToString();
+                consolidateModel.SaleDocId = txtDocNo.Text.Trim();
+                if (!string.IsNullOrWhiteSpace(txtDate.Text))
+                {
+                    consolidateModel.SaleDate = txtDate.Text.Trim();
+                    consolidateModel.SaleDocDate = Convert.ToDateTime(txtDate.Text);
+                }
+
+                consolidateModel.Status = 2;
+                decimal.TryParse(lblFuelSaleAmount.Text, out fuelSaleAmount);
+                decimal.TryParse(lblMerchandise.Text, out merchandise);
+                consolidateModel.FuelSaleAmount = fuelSaleAmount;
+                consolidateModel.MerchandiseAmount = merchandise;
+                consolidateModel.App1 = arr[0].ToString();
+                consolidateModel.App2 = arr[1].ToString();
+                consolidateModel.App3 = arr[2].ToString();
+                var msgCode = new ConsolidateProvider().SaveUpdateConsolidateFile(consolidateModel);
+                Response.Write("<script>alert('" + ScreenMessage.GetScreenMessage(msgCode) + " & forwarded to next level!!" + "')</script>");
+                btnSubmit.Style["display"] = "none";
+                //}
+                //else
+                //{
+                //    Response.Write("<script>alert(Please save attendance before consolidate)</script>");
+                //}
                 //sql = "";
                 //sql = "INSERT INTO [tbl_ConsolidateFile]([CompId],[SiteId],[SaleDocId],[SaleDate],[EODReconsolidation],[FuelSale],[TobaccoSale],[LottoSale],[MilkSale],[WWFSale],[GiftSale],[PhoneSale],[PurchaseSale],[BankSale],[MiscSale],[VendorPayout],[LottoPayout],[CashPaid],[CashReceipt],[AvailBankDrop],[ActualBankDrop],[InitiateBy],[InitiateDate],[InitiateComment],[App1],[App2],[App3],[App4],[App5],[Status],[StorePurchasePO],[ThirdPartyEmpPO],[MgtPO]) VALUES('" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text.Trim() + "','" + EODRecon + "','" + FuelS + "','" + TobaccoS + "','" + LottoS + "','" + MilkS + "','" + WWF + "','" + GiftC + "','" + PhoneC + "','" + Purchases + "','" + BankD + "','" + MiscS + "','" + VPO + "','" + LPO + "','" + CP + "','" + CR + "','" + ABD + "','" + ActBD + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss") + "','','2','3','4','0','0','2','" + SPO + "','" + TPPO + "','" + MPO + "')";
                 //cmd = new SqlCommand(sql, contran);
@@ -906,7 +906,7 @@ namespace IMS.EOD
 
             srchdt = Data_Access.Query.ShowResult.FetchDataTable("EXEC usp_GetPhysicalInventoryStatus '" + Session["SId"].ToString() + "','" + txtDate.Text + "'");
             if (srchdt != null)
-            {                
+            {
                 //if (srchdt.Rows.Count < 8) { btnSubmit.Visible = false; }
                 //else
                 //{ btnSubmit.Visible = true; }
@@ -982,7 +982,7 @@ namespace IMS.EOD
                         //dvOk.Style["display"] = "inline-block";
                         //row++;
                     }
-                    else if ( lblDocNm.Text == "Tobacco Front")
+                    else if (lblDocNm.Text == "Tobacco Front")
                     {
                         for (int i = 0; i < srchdt.Rows.Count; i++)
                         {

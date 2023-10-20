@@ -354,6 +354,13 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.FormulaMaster' does not have 
           <Property Name="FormName" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6013: The table/view 'RetailERPDb_Park.dbo.M_SalaryInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="M_SalaryInfo">
+          <Property Name="ID" Type="int" />
+          <Property Name="SalaryType" Type="varchar" MaxLength="50" />
+          <Property Name="SalaryDay" Type="int" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.MasterControl' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="MasterControl">
           <Key>
@@ -1575,6 +1582,21 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_EODBankDropDetailC' does 
           <Property Name="EntryDate" Type="datetime" Nullable="false" />
           <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="Tbl_EODCashReceivedEmployee">
+          <Key>
+            <PropertyRef Name="EODCashReceivedEmployeeID" />
+          </Key>
+          <Property Name="EODCashReceivedEmployeeID" Type="decimal" Precision="10" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EODCashpayoutID" Type="decimal" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="EmployeeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="EmployeeAmount" Type="decimal" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="EmployeeCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="SessionEntryDate" Type="datetime" Nullable="false" />
+          <Property Name="EntryDate" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PaymentTypeId" Type="int" />
+          <Property Name="PaymentType" Type="varchar" MaxLength="100" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_EODDeposite' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="tbl_EODDeposite">
@@ -2459,8 +2481,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_InventoryDetail' does not
           <Property Name="SubCategory" Type="varchar" MaxLength="20" />
           <Property Name="SubSubCategoryId" Type="int" />
           <Property Name="SubSubCategory" Type="varchar" MaxLength="20" />
-          <Property Name="ItemId" Type="varchar" MaxLength="20" />
-          <Property Name="Item" Type="varchar" MaxLength="50" />
+          <Property Name="ItemId" Type="varchar" MaxLength="200" />
+          <Property Name="Item" Type="varchar" MaxLength="200" />
           <Property Name="ItemDescript" Type="text" />
           <Property Name="Brand" Type="varchar" MaxLength="50" />
           <Property Name="UOM" Type="varchar" MaxLength="20" />
@@ -4136,6 +4158,18 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut">
+          <End Role="tbl_EODCashOut" Type="Self.tbl_EODCashOut" Multiplicity="1" />
+          <End Role="Tbl_EODCashReceivedEmployee" Type="Self.Tbl_EODCashReceivedEmployee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_EODCashOut">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Principal>
+            <Dependent Role="Tbl_EODCashReceivedEmployee">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_tbl_EODFile_tbl_EODCashOut">
           <End Role="tbl_EODCashOut" Type="Self.tbl_EODCashOut" Multiplicity="0..1" />
           <End Role="tbl_EODFile" Type="Self.tbl_EODFile" Multiplicity="*" />
@@ -4870,9 +4904,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="PayrollCompanyId" Type="int" Mode="In" />
         </Function>
         <Function Name="usp_GetAttendanceStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="EmpId" Type="varchar" Mode="In" />
-          <Parameter Name="AttendanceDate" Type="datetime" Mode="In" />
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
+          <Parameter Name="AttendanceDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="usp_GetAuditDEOSalesList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="EmpId" Type="varchar" Mode="In" />
@@ -5791,6 +5824,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <EntitySet Name="tbl_EODCashPayoutdetail" EntityType="Self.tbl_EODCashPayoutdetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_EODCashPayoutEmployee" EntityType="Self.Tbl_EODCashPayoutEmployee" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_EODCashPayoutManagement" EntityType="Self.Tbl_EODCashPayoutManagement" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tbl_EODCashReceivedEmployee" EntityType="Self.Tbl_EODCashReceivedEmployee" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_EODFile" EntityType="Self.tbl_EODFile" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_FrontOfficePhysicalInventory" EntityType="Self.Tbl_FrontOfficePhysicalInventory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_FrontOfficePhysicalInventoryDetail" EntityType="Self.Tbl_FrontOfficePhysicalInventoryDetail" Schema="dbo" store:Type="Tables" />
@@ -7130,6 +7164,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
             <End Role="Tbl_EODCashPayoutManagement" EntitySet="Tbl_EODCashPayoutManagement" />
           </AssociationSet>
+          <AssociationSet Name="FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" Association="Self.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut">
+            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+            <End Role="Tbl_EODCashReceivedEmployee" EntitySet="Tbl_EODCashReceivedEmployee" />
+          </AssociationSet>
           <AssociationSet Name="FK_tbl_EODFile_tbl_EODCashOut" Association="Self.FK_tbl_EODFile_tbl_EODCashOut">
             <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
             <End Role="tbl_EODFile" EntitySet="tbl_EODFile" />
@@ -7628,9 +7666,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Parameter Name="PayrollCompanyId" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="usp_GetAttendanceStatus" ReturnType="Collection(RetailERPModel.usp_GetAttendanceStatus_Result)">
-            <Parameter Name="EmpId" Mode="In" Type="String" />
-            <Parameter Name="AttendanceDate" Mode="In" Type="DateTime" />
             <Parameter Name="SiteCode" Mode="In" Type="String" />
+            <Parameter Name="AttendanceDate" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="usp_GetCity" ReturnType="Collection(RetailERPModel.usp_GetCity_Result)" />
           <FunctionImport Name="usp_GetCompanyBookList" ReturnType="Collection(RetailERPModel.usp_GetCompanyBookList_Result)" />
@@ -8744,6 +8781,11 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <AssociationSet Name="FK_tbl_EODFile_tbl_EODCashOut" Association="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut">
             <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
             <End Role="tbl_EODFile" EntitySet="tbl_EODFile" />
+          </AssociationSet>
+          <EntitySet Name="Tbl_EODCashReceivedEmployee" EntityType="RetailERPModel.Tbl_EODCashReceivedEmployee" />
+          <AssociationSet Name="FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut">
+            <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+            <End Role="Tbl_EODCashReceivedEmployee" EntitySet="Tbl_EODCashReceivedEmployee" />
           </AssociationSet>
           </EntityContainer>
         <ComplexType Name="spGetUOMName_Result">
@@ -10996,8 +11038,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="SubCategory" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="SubSubCategoryId" Type="Int32" />
           <Property Name="SubSubCategory" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="ItemId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="Item" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ItemId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Item" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="ItemDescript" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
@@ -14507,6 +14549,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <NavigationProperty Name="Tbl_EODCashPayoutEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutEmployee" />
           <NavigationProperty Name="Tbl_EODCashPayoutManagement" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutManagement" />
           <NavigationProperty Name="tbl_EODFile" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODFile" />
+          <NavigationProperty Name="Tbl_EODCashReceivedEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashReceivedEmployee" />
         </EntityType>
         <Association Name="FK_tbl_EODCashPayoutdetail_tbl_EODCashOut">
           <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
@@ -14552,6 +14595,34 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
               <PropertyRef Name="EODCashpayoutID" />
             </Principal>
             <Dependent Role="tbl_EODFile">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Tbl_EODCashReceivedEmployee">
+          <Key>
+            <PropertyRef Name="EODCashReceivedEmployeeID" />
+          </Key>
+          <Property Name="EODCashReceivedEmployeeID" Type="Decimal" Nullable="false" Precision="10" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EODCashpayoutID" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
+          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EmployeeAmount" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="EmployeeCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SessionEntryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EntryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentTypeId" Type="Int32" />
+          <Property Name="PaymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" FromRole="Tbl_EODCashReceivedEmployee" ToRole="tbl_EODCashOut" />
+        </EntityType>
+        <Association Name="FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut">
+          <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
+          <End Type="RetailERPModel.Tbl_EODCashReceivedEmployee" Role="Tbl_EODCashReceivedEmployee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_EODCashOut">
+              <PropertyRef Name="EODCashpayoutID" />
+            </Principal>
+            <Dependent Role="Tbl_EODCashReceivedEmployee">
               <PropertyRef Name="EODCashpayoutID" />
             </Dependent>
           </ReferentialConstraint>
@@ -19842,6 +19913,22 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
                 <ScalarProperty Name="TransactionDocId" ColumnName="TransactionDocId" />
                 <ScalarProperty Name="SNo" ColumnName="SNo" />
                 <ScalarProperty Name="EODCashpayoutID" ColumnName="EODCashpayoutID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tbl_EODCashReceivedEmployee">
+            <EntityTypeMapping TypeName="RetailERPModel.Tbl_EODCashReceivedEmployee">
+              <MappingFragment StoreEntitySet="Tbl_EODCashReceivedEmployee">
+                <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+                <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+                <ScalarProperty Name="SessionEntryDate" ColumnName="SessionEntryDate" />
+                <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+                <ScalarProperty Name="EmployeeAmount" ColumnName="EmployeeAmount" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EODCashpayoutID" ColumnName="EODCashpayoutID" />
+                <ScalarProperty Name="EODCashReceivedEmployeeID" ColumnName="EODCashReceivedEmployeeID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

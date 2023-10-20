@@ -17,11 +17,13 @@ namespace IMSCommon
             EODFileModelList = new List<EODFileModel>();
             CashPayoutEmployeeList = new List<CashPayoutDetailModel>();
             CashPayoutManagementEmployeeList = new List<CashPayoutDetailModel>();
+            CashPayoutReceivedList = new List<CashPayoutDetailModel>();
         }
         // Public Properties
         public List<CashPayoutDetailModel> CashPayoutModelList { get; set; }
         public List<CashPayoutDetailModel> CashPayoutEmployeeList { get; set; }
         public List<CashPayoutDetailModel> CashPayoutManagementEmployeeList { get; set; }
+        public List<CashPayoutDetailModel> CashPayoutReceivedList { get; set; }
         public List<EODFileModel> EODFileModelList { get; set; }
 
         public decimal EODCashpayoutId { get; set; }

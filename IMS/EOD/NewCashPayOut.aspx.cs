@@ -61,6 +61,21 @@ namespace IMS.EOD
                 ViewState["EmpViewState"] = value;
             }
         }
+        public List<CashPayoutDetailModel> lstEmpReceived
+        {
+            get
+            {
+                if (ViewState["EmpCashReceived"] == null)
+                {
+                    return new List<CashPayoutDetailModel>();
+                }
+                return ViewState["EmpCashReceived"] as List<CashPayoutDetailModel>;
+            }
+            set
+            {
+                ViewState["EmpCashReceived"] = value;
+            }
+        }
 
         public List<CashPayoutDetailModel> lstManagementEmp
         {
@@ -91,6 +106,9 @@ namespace IMS.EOD
 
                     PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
+
+                    PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                    ddlCashreceived.Items.Insert(0, new ListItem("---Select---", "0"));
 
                     DataTable dt=ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
                     ddlpaymenttype.DataSource = dt;                    
@@ -263,6 +281,11 @@ namespace IMS.EOD
                 lstManagementEmp = result.CashPayoutManagementEmployeeList;
                 grdCashPaidtoManagement.DataSource = lstManagementEmp;
                 grdCashPaidtoManagement.DataBind();
+
+                lstEmpReceived = result.CashPayoutReceivedList;
+                gvCashReceived.DataSource = lstEmpReceived;
+                gvCashReceived.DataBind();
+
                 txtPayBy.Text = result.PaymentBy;
                 txtInit.Text = result.InitiateComment;
                 txtSafeDrop.Text = result.ToSafeDrop.ToString();
@@ -457,6 +480,13 @@ namespace IMS.EOD
                         foreach (var employee in lstEmp)
                         {
                             model.CashPayoutEmployeeList.Add(employee);
+                        }
+                    }
+                    if (lstEmpReceived.Count > 0)
+                    {
+                        foreach (var employee in lstEmpReceived)
+                        {
+                            model.CashPayoutReceivedList.Add(employee);
                         }
                     }
                     if (lstManagementEmp.Count > 0)
@@ -1009,6 +1039,7 @@ namespace IMS.EOD
             }
             txtPaidtoEmployee.Text = string.Empty;
         }
+        
 
         protected void gvInternalPayment_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -1039,7 +1070,7 @@ namespace IMS.EOD
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
             }
         }
-
+        
         protected void btnAddCashToManagement_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtCashPaidToManagement.Text))
@@ -1197,5 +1228,69 @@ namespace IMS.EOD
                 throw ex;
             }
         }
+
+        protected void btnCashReceived_Click(object sender, EventArgs e)
+        {
+            List<CashPayoutDetailModel> lstCashReceived = new List<CashPayoutDetailModel>();
+            lstCashReceived = lstEmpReceived;
+            decimal CashReceived = 0M;
+            decimal.TryParse(txtEmpCashreceived.Text, out CashReceived);
+            lstCashReceived.Add(new CashPayoutDetailModel
+            {
+                EmployeeName = ddlCashreceived.SelectedItem.Text.Trim(),
+                CashPaidAmount = CashReceived,
+                EmployeeCode = ddlCashreceived.SelectedValue.ToString(),
+                CreatedBy = Session["EId"].ToString(),
+                SessionEntryDate = Convert.ToDateTime(txtDate.Text),
+                PaymentType = ddlCashReceivedType.SelectedItem.ToString(),
+                PaymentTypeId = Convert.ToInt32(ddlCashReceivedType.SelectedValue),
+            });
+            lstEmpReceived = lstCashReceived;
+            gvCashReceived.DataSource = lstEmpReceived;
+            gvCashReceived.DataBind();
+            txtCashReceived.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
+            ddlCashreceived.SelectedIndex = 0;
+            txtEmpCashreceived.Text = string.Empty;
+        }        
+        protected void gvCashReceived_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName.Equals("DeleteRow"))
+                {
+                    GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
+                    int RowIndex = oItem.RowIndex;
+                    string employeeName = gvCashReceived.Rows[RowIndex].Cells[1].Text;
+                    decimal employeeAmount = Convert.ToDecimal(gvCashReceived.Rows[RowIndex].Cells[2].Text);
+
+                    // Create a list of items to remove
+                    List<CashPayoutDetailModel> itemsToRemove = new List<CashPayoutDetailModel>();
+
+                    foreach (var item in lstEmpReceived)
+                    {
+                        if (item.EmployeeName == employeeName && item.CashPaidAmount == employeeAmount)
+                        {
+                            itemsToRemove.Add(item);
+                        }
+                    }
+
+                    // Remove the items from the list
+                    foreach (var item in itemsToRemove)
+                    {
+                        lstEmpReceived.Remove(item);
+                    }
+
+                    gvCashReceived.DataSource = lstEmpReceived;
+                    gvCashReceived.DataBind();
+                    txtCashPaidToEmp.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
+            }
+        }
+
+
     }
 }

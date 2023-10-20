@@ -6,6 +6,8 @@
     <edmx:Diagrams>
       <Diagram DiagramId="3436dd6274344cdcbf2e24903a2516d7" Name="Diagram1" ZoomLevel="25">
         <EntityTypeShape EntityType="RetailERPModel.tbl_EODCashOut" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="RetailERPModel.Tbl_EODCashReceivedEmployee" Width="1.5" PointX="3" PointY="5.625" />
+        <AssociationConnector Association="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
