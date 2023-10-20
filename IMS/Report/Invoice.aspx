@@ -80,7 +80,7 @@
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="File">
                                 <ItemTemplate>
-                                    <a href='../FileUpload/<%# Eval("InvoiceFileName") %>' target="_blank"><%# Eval("InvoiceFileName") %></a>
+                                    <a href='../FileUpload/<%# Eval("SaleLink") %>' target="_blank"><%# Eval("InvoiceFileName") %></a>
                                 </ItemTemplate>
                             </asp:TemplateField>
 
