@@ -195,9 +195,12 @@ namespace IMSCommon.Interfaces
         /// <param name="toDate"></param>
         /// <param name="empId"></param>
         /// <returns></returns>
-        TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
+        TimesheetReportModel GetTimesheetReport(int companyId, string siteCode,
                              int year, int month, string empId = "");
         List<DepartmentSalesReportModel> GetDepartmentSalesReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
-
+        List<PayrollReportModel> GetPayrollReport(int payrollCompanyId, int year, int month, string CompId = "", string empId = "");
+        List<PayrollCompanyModel> GetCompanyForDropdown();
+        List<SiteCommonModel> GetSiteByCompanyNameForDropdown(string companyName = "");
+        List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId, string siteCode);
     }
 }

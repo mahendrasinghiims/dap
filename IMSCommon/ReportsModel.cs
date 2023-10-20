@@ -80,6 +80,7 @@ namespace IMSCommon
         public decimal InvoiceGSTAmount { get; set; }
         public string VendorName { get; set; }
         public string InvoiceFileName { get; set; }
+        public string SaleLink { get; set; }
     }
 
     public class GSTReportModel
@@ -379,5 +380,46 @@ namespace IMSCommon
         public decimal SumOfDifferenceOfCategory { get; set; }
         public decimal SumOfTax { get; set; }
         public decimal Tax { get; set; }
+    }
+    public class PayrollCompanyModel
+    {
+        public string PayrollCompanyId { get; set; }
+        public string PayrollCompanyName { get; set; }
+    }
+    public class SiteCommonModel
+    {
+        public string SiteId { get; set; }
+        public string SiteName { get; set; }
+    }
+    public class EmployeeModelDropdown
+    {
+        public string EmpId { get; set; }
+        public string EmpName { get; set; }
+    }
+    public class PayrollReportModel
+    {
+        public string Sitename { get; set; }
+        public string EmpName { get; set; }
+        public int StatementYear { get; set; }
+        public string Months { get; set; }
+        public decimal MonthHours { get; set; }
+        public decimal WageRate { get; set; }
+        public decimal Incentives { get; set; }
+        public decimal TotalAmount { get; set; }
+        public decimal PayrollAmount { get; set; }
+        public decimal TaxAmount { get; set; }
+        public decimal AmountToBePaid { get; set; }
+        public decimal PersonalLoan { get; set; }
+        public decimal Advance { get; set; }
+        public decimal Difference { get; set; }
+        public decimal FinalAdjustment { get; set; }
+        public decimal PayrollHours { get; set; }
+        public decimal OTHours { get; set; }
+        public decimal Stathrs_1_5 { get; set; }
+        public decimal Stathrs { get; set; }
+        public decimal CashRate { get; set; }
+        public decimal CashPayment { get; set; }
+        public decimal BalanceToBePay { get; set; }
+        public string PayrollCompanyName { get; set; }
     }
 }

@@ -1297,8 +1297,8 @@ namespace IMSDataProvider
         /// <param name="toDate"></param>
         /// <param name="empId"></param>
         /// <returns></returns>
-        public TimesheetReportModel GetTimesheetReport(string companyId, string siteCode,
-                              int year, int month, string empId = "")
+        public TimesheetReportModel GetTimesheetReport(int companyId, string siteCode,
+                                int year = 0, int month = 0, string empId = "")
         {
             try
             {
@@ -1399,6 +1399,7 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new TimesheetReportModel(); }
         }
         #endregion
+
         #region [Get Department Sales Report]
         /// <summary>
         /// Data Provider - Get Department Sales Report
@@ -1428,6 +1429,80 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<DepartmentSalesReportModel>(); }
         }
         #endregion
+        public List<PayrollReportModel> GetPayrollReport(int payrollCompanyId, int year, int month, string CompId = "", string empId = "")
+        {
+            try
+            {
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@PayrollCompanyId",Value=payrollCompanyId},
+                          new SqlParameter {ParameterName="@Year",Value=year},
+                          new SqlParameter {ParameterName="@Month",Value=month},
+                          new SqlParameter {ParameterName="@SiteCode",Value=CompId},
+                          new SqlParameter {ParameterName="@EmpId",Value=empId}
+                    };
+                var _proc = @"sp_PayrollReport @PayrollCompanyId,@Year, @Month,@SiteCode,@EmpId";
+                var queryResult = ExecuteSQLQueryToList<PayrollReportModel>(_proc, sqlparams);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<PayrollReportModel>(); }
+        }
+        public List<PayrollCompanyModel> GetCompanyForDropdown()
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                try
+                {
+                    List<PayrollCompanyModel> lstEmployee = db.tbl_PayrollCompany
+                                .Select(cc => new PayrollCompanyModel
+                                {
+                                    PayrollCompanyId = cc.PayrollCompanyId,
+                                    PayrollCompanyName = cc.PayrollCompanyName
+                                }).ToList();
+                    return lstEmployee;
+                }
+                catch (Exception ex)
+                {
+                    return new List<PayrollCompanyModel>();
+                }
+            }
+        }
+        public List<SiteCommonModel> GetSiteByCompanyNameForDropdown(string companyName = "")
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                try
+                {
+                    List<SiteCommonModel> result = db.tbl_Site.Where(cc => cc.CompanyName == companyName || companyName == "")
+                                .Select(cc => new SiteCommonModel
+                                {
+                                    SiteId = cc.SiteCode,
+                                    SiteName = cc.SiteName
+                                }).ToList();
+                    return result;
+                }
+                catch (Exception ex)
+                {
+                    return new List<SiteCommonModel>();
+                }
+            }
+        }
+        public List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId, string siteCode)
+        {
+            try
+            {
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@CompanyId",Value=companyId},
+                          new SqlParameter {ParameterName="@ProcId",Value=2}
+                    };
+                var _proc = @"sp_GetCommonData @ProcId,@CompanyId, @SiteCode";
+                var queryResult = ExecuteSQLQueryToList<EmployeeModelDropdown>(_proc, sqlparams);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<EmployeeModelDropdown>(); }
+        }
     }
 }
 

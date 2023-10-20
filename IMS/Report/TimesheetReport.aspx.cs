@@ -17,23 +17,79 @@ namespace IMS.Report
         static IReport report;
         protected void Page_Load(object sender, EventArgs e) { report = new ReportsProvider(); }
 
-
-        #region [Web Method - Get GST Report]
+        #region [Web Method - Get Timesheet Report]
         /// <summary>
-        /// Get GST Report
+        /// Get Timesheet Report
         /// </summary>
         /// <param name="isMonthly"></param>
         /// <param name="siteCode"></param>
-        /// <param name="fromDate"></param>
-        /// <param name="toDate"></param>
+        /// <param name="companyName"></param>
+        /// <param name="year"></param>
+        /// <param name="month"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetTimesheetReport(string isMonthly, string siteCode, string companyName, int year, int month)
+        public static string GetTimesheetReport(string siteCode, int companyName, int year, int month, string empId = "")
         {
-            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.GSTMonthlyReport;
-            TimesheetReportModel timesheetReport = report.GetTimesheetReport(companyName, siteCode, year, month, "");
+            TimesheetReportModel timesheetReport = report.GetTimesheetReport(companyName, siteCode, year, month, empId);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
+            serializer.MaxJsonLength = 5000000; // Set to a larger value
             string jsonData = serializer.Serialize(timesheetReport);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        #endregion
+
+        #region [Web Method - Get Payroll Companies For Dropdown]
+        /// <summary>
+        /// Get Company For Dropdown
+        /// </summary>
+        /// <param name="isMonthly"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="companyName"></param>
+        /// <param name="year"></param>
+        /// <param name="month"></param>
+        /// <returns></returns>
+        [WebMethod]
+        public static string GetCompanyForDropdown()
+        {
+            List<PayrollCompanyModel> result = report.GetCompanyForDropdown();
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(result);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        #endregion
+
+        #region [Get Site By CompanyName For Dropdown]
+        /// <summary>
+        /// Get Site By CompanyName For Dropdown
+        /// </summary>
+        /// <param name="companyName"></param>
+        /// <returns></returns>
+        [WebMethod]
+        public static string GetSiteByCompanyNameForDropdown(string companyName = "")
+        {
+            List<SiteCommonModel> result = report.GetSiteByCompanyNameForDropdown(companyName);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(result);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        #endregion
+
+        #region [Get Employee For Dropdown]
+        /// <summary>
+        /// Get Employee For Dropdown
+        /// </summary>
+        /// <param name="companyName"></param>
+        /// <param name="siteCode"></param>
+        /// <returns></returns>
+        [WebMethod]
+        public static string GetEmployeeForDropdown(int companyName = 0, string siteCode = "")
+        {
+            List<EmployeeModelDropdown> result = report.GetEmployeeFromClockin(companyName, siteCode);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
