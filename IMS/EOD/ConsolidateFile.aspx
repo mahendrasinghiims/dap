@@ -168,7 +168,7 @@
                                 <br />
 
                                 <div class="col-md-12" style="text-align: center;">
-                                    <span><b>Attendance</b>&nbsp;&nbsp;(<asp:CheckBox ID="cb4" runat="server" Text="Pending" />)</span>
+                                    <span><b>Attendance</b>&nbsp;&nbsp;(<asp:CheckBox ID="cb4" runat="server" Text="Status" />)</span>
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pCS4" runat="server" class="form-control" Style="height: 220px;">

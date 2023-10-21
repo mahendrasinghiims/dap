@@ -54,6 +54,8 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-12"><span class="input-group-addon" style="text-align: left">Cash Payment</span></div>
+                                <br /><br />
                         <div class="box-body">
                             <div class="col-md-5">
                                 <div class="input-group">

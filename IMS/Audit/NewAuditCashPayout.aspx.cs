@@ -107,6 +107,7 @@ namespace IMS.Audit
                     //ddlEmployee.Items.Insert(0, new ListItem("---Select---", "0"));
 
                     PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
                     DataTable dt = ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
