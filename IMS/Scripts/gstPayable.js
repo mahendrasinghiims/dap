@@ -6,7 +6,7 @@ $(document).ready(function () {
     hideInputFields();
     reset();
     showHideTables();
-    getCurrentMonthDateRange();
+    /*getCurrentMonthDateRange();*/
     getCompanyList();
     bindMonths();
     toggle_Report();
@@ -141,7 +141,7 @@ function bindTable() {
                                 let totalGSTPayable = item.TotalGSTReceived - item.TotalGSTPaid;
                                 $('#TotalGSTPaid').val(item.TotalGSTPaid);
                                 $('#TotalGSTReceived').val(item.TotalGSTReceived);
-                                $('#TotalGSTPayable').val(totalGSTPayable);
+                                $('#TotalGSTPayable').val(totalGSTPayable.toFixed(2));
                             });
 
                         }
@@ -221,35 +221,35 @@ function reset() {
     $('#PenalityAmountPaid').val('');
     $('#txt_Remark').val('');
 }
-function getCurrentMonthDateRange() {
-    $.ajax({
-        type: 'POST',
-        url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
-        data: {},
-        contentType: 'application/json; charset=utf-8',
-        dataType: 'json',
-        async: true,
-        success: function (response) {
-            if (response != null && response.d != null) {
-                var data = response.d;
-                data = $.parseJSON(data);
-                $("#fm_Datepicker").val(data.FirstDate);
-                $("#to_Datepicker").val(data.LastDate);
-                if (data.FirstDate !== "" && data.LastDate != "") {
-                    if (gstId > 0) {
-                        getGSTPayableRecordByID();
-                    }
-                    else {
-                        bindTable();
-                    }
-                }
-            }
-        },
-        error: function (error) {
-            console.log('Error:', error);
-        }
-    });
-}
+//function getCurrentMonthDateRange() {
+//    $.ajax({
+//        type: 'POST',
+//        url: 'Report/CashSettlement.aspx/GetCurrentMonthDateRange',
+//        data: {},
+//        contentType: 'application/json; charset=utf-8',
+//        dataType: 'json',
+//        async: true,
+//        success: function (response) {
+//            if (response != null && response.d != null) {
+//                var data = response.d;
+//                data = $.parseJSON(data);
+//                $("#fm_Datepicker").val(data.FirstDate);
+//                $("#to_Datepicker").val(data.LastDate);
+//                if (data.FirstDate !== "" && data.LastDate != "") {
+//                    if (gstId > 0) {
+//                        getGSTPayableRecordByID();
+//                    }
+//                    else {
+//                        bindTable();
+//                    }
+//                }
+//            }
+//        },
+//        error: function (error) {
+//            console.log('Error:', error);
+//        }
+//    });
+//}
 function getQuarterDateRange(quarter, year) {
     var startDate, endDate;
 
