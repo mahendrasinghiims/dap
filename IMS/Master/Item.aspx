@@ -10,7 +10,7 @@
     <div class="content-wrapper" style="min-height: 560px;">
         <section class="content-header">
             <h1>
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a>
+                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
             </h1>
             <ol class="breadcrumb">
                 <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
@@ -112,6 +112,9 @@
                                     <div class="input-group">
                                         <span class="input-group-addon">Pack Size</span>
                                         <asp:TextBox ID="txtPackSize" runat="server" CssClass="form-control"></asp:TextBox>
+                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" TargetControlID="txtPackSize"
+                                            FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789">
+                                        </asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -174,6 +177,13 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Item Parent</span>
+                                        <asp:DropDownList ID="ddlParent" runat="server" class="select2 form-control custom-select">
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
                                     <div id="dvCommission" runat="server" visible="false" class="input-group">
                                         <span class="input-group-addon">Commission</span>
                                         <asp:TextBox ID="txtCommission" runat="server" CssClass="form-control"></asp:TextBox>
@@ -197,14 +207,7 @@
                                         </span>
                                         <asp:TextBox ID="txtGST" runat="server" CssClass="form-control"></asp:TextBox>
                                     </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Item Parent</span>
-                                        <asp:DropDownList ID="ddlParent" runat="server" class="select2 form-control custom-select">
-                                        </asp:DropDownList>
-                                    </div>
-                                </div>
+                                </div>                                
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-4">
@@ -326,3 +329,4 @@
         });
     </script>
 </asp:Content>
+

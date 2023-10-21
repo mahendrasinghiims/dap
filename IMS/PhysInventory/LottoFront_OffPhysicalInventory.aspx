@@ -9,6 +9,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <script>
         $(document).ready(function () {
+            CalculateDiff();
             $('.txtVolume').on('change', function (evt) {
                 debugger;
                 var balanceQty = 0.00;
@@ -23,6 +24,16 @@
                 $('.txtFVolume').val(Ftotal.toFixed(3));
                 $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
                 $(currow.find('td:eq(8)').html(differenceQty));
+
+                var sumOfColumn8 = 0;
+                $('table tr').each(function () {
+                    var value = parseFloat($(this).find('td:eq(8)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn8 += value;
+                    }
+                });
+                $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+
             });
             $('.txtReturnQuantity').on('change', function (evt) {
                 debugger;
@@ -34,6 +45,26 @@
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
         });
+        function CalculateDiff() {
+            var sumOfColumn8 = 0; var Ftotal = 0; var totalReturn = 0;
+            $('table tr').each(function () {
+                var value = parseFloat($(this).find('td:eq(8)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn8 += value;
+                }
+            });
+            $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+
+            $('.txtVolume').each(function () {
+                Ftotal = Number($(this).val()) + Ftotal;
+            });
+            $('.txtFVolume').val(Ftotal.toFixed(3));
+
+            $('.txtReturnQuantity').each(function () {
+                totalReturn = Number($(this).val()) + totalReturn;
+            });
+            $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
+        }
     </script>
 
 
@@ -46,7 +77,7 @@
     <div class="content-wrapper" style="min-height: 560px;">
         <%-- <div class="box-header with-border">
             <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
+                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a></h5>
         </div>--%>
         <section class="content-header">
             <h1>
@@ -65,7 +96,7 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title">Lotto Front Office Physical Inventory</h3>
-                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
+                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow:auto;">
                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                     <ItemTemplate>
                                         <table class="table">
@@ -163,7 +194,7 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Quantity">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Enabled='<%# Eval("IsEditEnabled") %>' Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
+                                            <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume"  Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
                                             <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                         </ItemTemplate>
                                         <FooterTemplate>
@@ -175,6 +206,9 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
+                                          <FooterTemplate>
+                                            <asp:TextBox ID="lblFVolumeDiff" runat="server" CssClass="txtFVolumeDiff" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Difference Quantity" Visible="false">
                                         <ItemTemplate>

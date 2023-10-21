@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace IMS.EOD {
-    
-    
-    public partial class TenderDetails_Park {
-        
+namespace IMS.EOD
+{
+
+
+    public partial class TenderDetails_Park
+    {
+
         /// <summary>
         /// form control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl form;
-        
+
         /// <summary>
         /// pnlImg control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlImg;
-        
+
         /// <summary>
         /// dlImg control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlImg;
-        
+
         /// <summary>
         /// pCS control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pCS;
-        
+
         /// <summary>
         /// Label2 control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label2;
-        
+
         /// <summary>
         /// txtDocNo control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDocNo;
-        
+
         /// <summary>
         /// lblDate control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblDate;
-        
+
         /// <summary>
         /// txtDate control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDate;
-        
+
         /// <summary>
         /// txtCStoreSale control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCStoreSale;
-        
+
         /// <summary>
         /// txtCigarettes control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCigarettes;
-        
+
         /// <summary>
         /// txtTobaccoSale control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTobaccoSale;
-        
+
         /// <summary>
         /// txtOnlineLottoSale control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtOnlineLottoSale;
-        
+
         /// <summary>
         /// txtScratchandWin control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtScratchandWin;
-        
+
         /// <summary>
         /// txtBtlDepositSkipDish control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtBtlDepositSkipDish;
-        
+
         /// <summary>
         /// txtSkipDishes control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtSkipDishes;
-        
+
         /// <summary>
         /// txtTotalonlineSale control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTotalonlineSale;
-        
+
         /// <summary>
         /// txtPhoneCardSaleAndActFees control.
         /// </summary>
@@ -164,7 +166,16 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPhoneCardSaleAndActFees;
-        
+
+        /// <summary>
+        /// txtGiftCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGiftCard;
+
         /// <summary>
         /// txtMiscChargesandDep control.
         /// </summary>
@@ -173,7 +184,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtMiscChargesandDep;
-        
+
         /// <summary>
         /// txtActivationFee control.
         /// </summary>
@@ -182,7 +193,25 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtActivationFee;
-        
+
+        /// <summary>
+        /// txtMilkSale control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtMilkSale;
+
+        /// <summary>
+        /// txtWWFSale control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtWWFSale;
+
         /// <summary>
         /// txtGSTCollected control.
         /// </summary>
@@ -191,7 +220,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtGSTCollected;
-        
+
         /// <summary>
         /// txtPSTCollected control.
         /// </summary>
@@ -200,7 +229,16 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPSTCollected;
-        
+
+        /// <summary>
+        /// txtOthersale control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtOthersale;
+
         /// <summary>
         /// txtTotalNonCash control.
         /// </summary>
@@ -209,7 +247,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTotalNonCash;
-        
+
         /// <summary>
         /// txtDiffPDIvsCStoreSale control.
         /// </summary>
@@ -218,7 +256,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDiffPDIvsCStoreSale;
-        
+
         /// <summary>
         /// dvApp control.
         /// </summary>
@@ -227,7 +265,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvApp;
-        
+
         /// <summary>
         /// lblInit control.
         /// </summary>
@@ -236,7 +274,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblInit;
-        
+
         /// <summary>
         /// txtInit control.
         /// </summary>
@@ -245,7 +283,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtInit;
-        
+
         /// <summary>
         /// btnSubmit control.
         /// </summary>
@@ -254,7 +292,7 @@ namespace IMS.EOD {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSubmit;
-        
+
         /// <summary>
         /// lblMsg control.
         /// </summary>

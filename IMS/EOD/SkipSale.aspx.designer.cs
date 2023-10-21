@@ -15,6 +15,24 @@ namespace IMS.EOD
     {
 
         /// <summary>
+        /// pnlImg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlImg;
+
+        /// <summary>
+        /// dlImg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DataList dlImg;
+
+        /// <summary>
         /// b8 control.
         /// </summary>
         /// <remarks>
@@ -24,13 +42,13 @@ namespace IMS.EOD
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl b8;
 
         /// <summary>
-        /// txtSkipSaleReco control.
+        /// txtSkipSale control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSkipSaleReco;
+        protected global::System.Web.UI.WebControls.TextBox txtSkipSale;
 
         /// <summary>
         /// b9 control.
@@ -42,22 +60,40 @@ namespace IMS.EOD
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl b9;
 
         /// <summary>
-        /// txtSkipSaleportal control.
+        /// txtBottleDeposit control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSkipSaleportal;
+        protected global::System.Web.UI.WebControls.TextBox txtBottleDeposit;
 
         /// <summary>
-        /// txtDifference control.
+        /// b2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDifference;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl b2;
+
+        /// <summary>
+        /// txtTotal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotal;
+
+        /// <summary>
+        /// txtTotalRefund control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotalRefund;
 
         /// <summary>
         /// b5 control.
@@ -69,31 +105,31 @@ namespace IMS.EOD
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl b5;
 
         /// <summary>
-        /// txtSkipSettlement control.
+        /// txtDifference control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSkipSettlement;
+        protected global::System.Web.UI.WebControls.TextBox txtDifference;
 
         /// <summary>
-        /// b6 control.
+        /// b1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl b6;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl b1;
 
         /// <summary>
-        /// txtDiffInsettlement control.
+        /// txtEntryDate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDiffInsettlement;
+        protected global::System.Web.UI.WebControls.TextBox txtEntryDate;
 
         /// <summary>
         /// btnSubmit control.
@@ -103,14 +139,5 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSubmit;
-
-        /// <summary>
-        /// grdSkipSalelist control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView grdSkipSalelist;
     }
 }

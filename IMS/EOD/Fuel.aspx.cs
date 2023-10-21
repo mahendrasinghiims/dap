@@ -330,7 +330,7 @@ namespace IMS.EOD
         /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            btnSubmit.Enabled = false;
+            //btnSubmit.Enabled = false;
             SalesDocVoucherModel salesDocVoucherModel = new SalesDocVoucherModel();
             salesDocVoucherModel.SalesDocId = Pk_SalesDocId;
             if (!string.IsNullOrWhiteSpace(txtApp1.Text))
@@ -397,7 +397,12 @@ namespace IMS.EOD
                         decimal.TryParse(txtAdjustQty.Text, out AdjustQty);
                         //if (soldAmount > 0 && soldQty > 0)
                         //{
-                        decimal unitPirce = soldAmount / soldQty;
+                        decimal unitPirce = 0;
+                        if (soldQty == 0) { unitPirce = 0; }
+                        else
+                        {
+                            unitPirce = soldAmount / soldQty;
+                        }
                         salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(new SalesDocVoucherDetailModel
                         {
                             Pk_ItemId = pk_ItemId,
@@ -441,8 +446,8 @@ namespace IMS.EOD
                     int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Fuel);
                     lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
                     tran.Commit(); contran.Close();
-                    //ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/EOD/Fuel.aspx';", true);
+                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
+                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/EOD/Fuel.aspx';", true);
                     return;
                     //}
                     //else
@@ -453,7 +458,7 @@ namespace IMS.EOD
                     //}
 
                 }
-                catch
+                catch(Exception EX)
                 {
                     tran.Rollback();
                     lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
@@ -473,7 +478,12 @@ namespace IMS.EOD
         {
             string saleType = "Fuel";
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text), Session["SId"].ToString());
-            dlImg.DataSource = result;
+
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(datepicker.Text), Session["SId"].ToString());
+            List<EODFileModel> combinedResult = result1.Concat(result).ToList();
+
+            dlImg.DataSource = combinedResult;
             dlImg.DataBind();
         }
         public void BindUploadedEODfile()

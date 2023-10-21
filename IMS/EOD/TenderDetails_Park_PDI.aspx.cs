@@ -20,8 +20,6 @@ namespace IMS.EOD
             UberEatsGst = 0M, DoordashRent = 0M, DoordashRentGst = 0M, SkipUber = 0M, FuelCommission = 0M, TotalGST = 0M, GSTFuelCommission = 0M, SkpiCstoreGSTRefund = 0M, TotalSettlement = 0M, OtherCharges = 0M,
             OtherCredits = 0M, EFTNotification = 0M, FuelSale = 0M, TotalPos = 0M, FuelVolumeLiters = 0M, JournieFuel = 0M, DiffPOS = 0M, TotalDailyRent = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M, Settlements = 0M, DiffSettlements = 0M, DiffEFTNotification = 0M, skpiCstoreGSTRefund = 0M, GstReceivedOnFuelCommission = 0M, SkipCstoreSaleandGstRefund = 0M, DoordashCstoresaleandGstRefund = 0M,
             UberCstoreSaleandGstRefund = 0M;
-
-
         SqlDatabase db; SqlConnection contran; SqlCommand cmd;
         static ArrayList arr = new ArrayList();
         String sql, field; DataSet ds; IDataReader DataReader = null;
@@ -44,7 +42,7 @@ namespace IMS.EOD
                         else
                             txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                         if (!string.IsNullOrEmpty(txtDate.Text))
-                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
                         decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
 
                         if (tenderId > 0M)
@@ -102,7 +100,7 @@ namespace IMS.EOD
                 }
                 DataReader.Close();
                 if (!string.IsNullOrEmpty(txtDate.Text))
-                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text,Session["SId"].ToString());
                 decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                 int msgCode = 0;
                 decimal.TryParse(txtTotalFuelVolumePDI.Text, out TotalFuelVolumePDI);
@@ -192,10 +190,11 @@ namespace IMS.EOD
                 tenderDetailModel.SiteCode = Session["SId"].ToString();
                 tenderDetailModel.Remark = txtInit.Text;
                 tenderDetailModel.TotalSettlementfromPDI = Convert.ToDecimal(txtTotalSettlement.Text);
+                tenderDetailModel.DifferenceSettlements = DiffSettlements;
+                
                 msgCode = new TenderProvider().SaveUpdateParkTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Electronic Settlement saved successfully.');", true);
-
             }
             catch (Exception ex)
             {
@@ -207,19 +206,25 @@ namespace IMS.EOD
         {
             decimal TotalDailyRentExcedingGST = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M;
             TotalDailyRentExcedingGST = Convert.ToDecimal(txtRentableSalesGMRent.Text) + Convert.ToDecimal(txtCigaretteGMRent.Text) + Convert.ToDecimal(txtCarWashRent.Text) + Convert.ToDecimal(txtSkipRent.Text) + Convert.ToDecimal(txtUberEatsRent.Text) + Convert.ToDecimal(txtDoordashRent.Text);
-            TotalDailyCharges = Convert.ToDecimal(txtTotalFuelVolumePDI.Text) + Convert.ToDecimal(txtSkipUberDoordashAdjustments.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtOtherCharges.Text);
-            TotalDailyCredits = Convert.ToDecimal(txtTotalPos.Text) + Convert.ToDecimal(txtJournieFuel.Text) + Convert.ToDecimal(txtGSTReceivedOnFuelcommission.Text) + Convert.ToDecimal(txtSkipCstoreSaleandGstRefund.Text) + +Convert.ToDecimal(txtDoordashCstoresaleandGstRefund.Text) + Convert.ToDecimal(txUberCstoreSaleandGstRefund.Text) + Convert.ToDecimal(txtOtherCharges.Text) + Convert.ToDecimal(txtTotalSettlement.Text);// + Convert.ToDecimal(txtGiftCardPDI.Text) + Convert.ToDecimal(txtFuelCommission.Text)   + Convert.ToDecimal(txtDoordashRent.Text) + Convert.ToDecimal(txtOtherCredits.Text);
+            
+            TotalDailyCharges = Convert.ToDecimal(txtTotalFuelSalePDI.Text) + Convert.ToDecimal(txtSkipUberDoordashAdjustments.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtTotalDailyRent.Text) + Convert.ToDecimal(txtOtherCharges.Text);
+            
+            TotalDailyCredits = Convert.ToDecimal(txtTotalPos.Text) + Convert.ToDecimal(txtJournieFuel.Text) + Convert.ToDecimal(txtFuelCommission.Text) + Convert.ToDecimal(txtGSTReceivedOnFuelcommission.Text) + +Convert.ToDecimal(txtSkipCstoreSaleandGstRefund.Text) + Convert.ToDecimal(txtDoordashCstoresaleandGstRefund.Text) + Convert.ToDecimal(txUberCstoreSaleandGstRefund.Text) + Convert.ToDecimal(txtOtherCredits.Text);// + Convert.ToDecimal(txtGiftCardPDI.Text) + Convert.ToDecimal(txtFuelCommission.Text)   + Convert.ToDecimal(txtDoordashRent.Text) + Convert.ToDecimal(txtOtherCredits.Text);
 
-            txtDiffPOS.Text = (Convert.ToDecimal(txtTotalNonCash.Text) - TotalDailyRentExcedingGST).ToString();
-            txtTotalDailyRent.Text = TotalDailyRentExcedingGST.ToString();
+            txtDiffPOS.Text = ((Convert.ToDecimal(txtTotalNonCash.Text) - Convert.ToDecimal(txtTotalPos.Text))- Convert.ToDecimal(txtGiftCardPDI.Text)).ToString();
             txtTotalDailyCharges.Text = TotalDailyCharges.ToString();
+
+            txtTotalDailyRent.Text = TotalDailyRentExcedingGST.ToString();
+            
             txtTotalDailyCredits.Text = TotalDailyCredits.ToString();
             txtSettlements.Text = (TotalDailyCharges - TotalDailyCredits).ToString();
-            txtDiffEFTNotification.Text = (Convert.ToDecimal(txtSettlements.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
+            txtDiffEFTNotification.Text = (Convert.ToDecimal(txtEFTNotification.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
+            txtDiffSettlements.Text = (Convert.ToDecimal(txtSettlements.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
+            txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
         }
         void GetTenderDetails()
         {
-            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailParkModel model = new TenderProvider().GetParkTenderDetailById(tenderId);
             txtDate.Text = model.StrSessionDate;
@@ -258,7 +263,8 @@ namespace IMS.EOD
             txtTotalSettlement.Text = model.TotalSettlementfromPDI.ToString();
             txtGSTReceivedOnFuelcommission.Text = model.GstReceivedOnFuelCommission.ToString();
             txtInit.Text = model.Remark;
-
+            txtTotalPos.Text = model.TotalPOS.ToString();
+            txtJournieFuel.Text = model.JournieFuelMerchReimbursement.ToString();
         }
         protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)
         {

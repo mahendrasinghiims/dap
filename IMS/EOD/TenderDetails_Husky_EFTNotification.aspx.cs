@@ -106,7 +106,7 @@ namespace IMS.EOD
                 }
                 DataReader.Close();
                 if (!string.IsNullOrEmpty(txtDate.Text))
-                    ViewState["_huskyTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                    ViewState["_huskyTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
                 decimal.TryParse(ViewState["_huskyTenderDetailId"].ToString(), out decimal tenderId);
                 int msgCode = 0;
                 decimal.TryParse(txtFuelSaleSettlement.Text, out fuelSaleSettlement);
@@ -179,7 +179,7 @@ namespace IMS.EOD
         protected void btnCalculate_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtDate.Text))
-                ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+                ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailParkModel tenderDetailParkModel = new TenderDetailParkModel();
             tenderDetailParkModel = new TenderProvider().GetParkTenderDetailById(tenderId);
@@ -251,7 +251,7 @@ namespace IMS.EOD
         //}
         void GetTenderDetails()
         {
-            ViewState["_hsukyTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text);
+            ViewState["_hsukyTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             decimal.TryParse(ViewState["_huskyTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailsHuskyModel tenderDetailModel = new TenderProvider().GetHuskyTenderDetailById(tenderId);
             txtDate.Text = tenderDetailModel.StrSessionDate;

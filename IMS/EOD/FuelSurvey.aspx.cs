@@ -45,8 +45,20 @@ namespace IMS.EOD
                         _SiteId = Session["SId"].ToString();
                     //PoulateAmount();
                     lbMessage.Text = "";
+                    DisableEnable();
                 }
                 else { Response.Redirect("../default.aspx"); }
+            }
+        }
+        private void DisableEnable()
+        {
+            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
+            if (dtCon.Rows[0][0].ToString() != "0")
+            {
+                if (Session["mRoleID"].ToString() != "8")
+                {
+                    form.Style["pointer-events"] = "none";
+                }
             }
         }
         protected void btnAttachSurvey_Click(object sender, EventArgs e)

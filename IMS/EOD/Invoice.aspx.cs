@@ -142,28 +142,30 @@ namespace IMS.EOD
         }
         private void DisableEnable()
         {
-            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatusWithInvoice '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
-            if (dtCon.Rows[0][0].ToString() != "0")
+            if (Session["mRoleID"].ToString() == "2")
             {
-                if (Session["mRoleID"].ToString() == "1")
-                {
-                    DataTable dtCon1 = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatusWithInvoice '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
-                    if (dtCon1.Rows[0][0].ToString() != "0")
-                    {
-                        if (Session["mRoleID"].ToString() != "8")
-                        {
-                            form.Style["pointer-events"] = "none";
-                        }
-                    }
-                }
-                else
-                {
-                    if (Session["mRoleID"].ToString() != "8")
+                if (Request.QueryString["VId"] == null)
+                {                
+                    DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
+                    if (dtCon.Rows[0][0].ToString() != "0")
                     {
                         form.Style["pointer-events"] = "none";
                     }
                 }
             }
+            else if (Session["mRoleID"].ToString() == "1")
+            {
+                if (Request.QueryString["VId"] == null)
+                {
+                    DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
+                    if (dtCon.Rows[0][0].ToString() != "0")
+                    {
+                        form.Style["pointer-events"] = "none";
+                    }
+                }
+            }
+            else
+            { }
         }
         public void BindEODfile()
         {

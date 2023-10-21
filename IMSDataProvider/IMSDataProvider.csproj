@@ -50,6 +50,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Xml.Linq" />
@@ -64,12 +65,14 @@
     <Compile Include="AccountGroupProvider.cs" />
     <Compile Include="AuditProvider.cs" />
     <Compile Include="BankDropProvider.cs" />
+    <Compile Include="BaseDataProvider.cs" />
     <Compile Include="CarWashProvider.cs" />
     <Compile Include="CashPayOutProvider.cs" />
     <Compile Include="CommonProvider.cs" />
     <Compile Include="ConsolidateProvider.cs" />
     <Compile Include="CSStoreProvider.cs" />
     <Compile Include="FrontOfficePhysicalInventoryProvider.cs" />
+    <Compile Include="GSTPayableProvider.cs" />
     <Compile Include="InvoiceProvider.cs" />
     <Compile Include="ItemCategoryProvider.cs" />
     <Compile Include="LedgerProvider.cs" />

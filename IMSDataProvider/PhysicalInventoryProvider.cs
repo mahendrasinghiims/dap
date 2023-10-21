@@ -437,6 +437,12 @@ namespace IMSDataProvider
                     tbl_PhysicalInventory tbl_physicalInventory = new tbl_PhysicalInventory();
                     Tbl_PhysicalInventoryDetail tbl_PhysicalInventoryDetail = new Tbl_PhysicalInventoryDetail();
                     Tbl_ItemInventory tblItemInventory = new Tbl_ItemInventory();
+                    tbl_PhysicalInventory tbl_physicalInventoryNew = new tbl_PhysicalInventory();
+                    tbl_physicalInventoryNew = db.tbl_PhysicalInventory.Where(cc => cc.SiteId == physicalInventoryModel.SiteId && cc.PhysicalInventoryDocDate == physicalInventoryModel.PhysicalInventoryDocDate && cc.ItemCategoryID == itemCategoryId && cc.StockPointID == physicalInventoryModel.StockPointId).FirstOrDefault();
+                    if (tbl_physicalInventoryNew != null)
+                    {
+                        physicalInventoryModel.PhysicalInventoryId = tbl_physicalInventoryNew.PhysicalInventoryID;
+                    }
                     if (physicalInventoryModel.PhysicalInventoryId > 0)
                         tbl_physicalInventory = db.tbl_PhysicalInventory.Where(cc => cc.PhysicalInventoryID == physicalInventoryModel.PhysicalInventoryId).FirstOrDefault();
 

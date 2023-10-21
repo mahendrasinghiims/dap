@@ -83,6 +83,7 @@ namespace IMS.EOD
                         // BindPhoneCardGrid();
                         bindgv();
                         BindUploadedEODfile();
+                        FillPhoneCardGidtCard();
                     }
                     else { Response.Redirect("Default.aspx"); }
                 }
@@ -248,7 +249,7 @@ namespace IMS.EOD
         }
 
         protected void Button1_Click(object sender, EventArgs e)
-        {
+         {
             if (ddlItem.SelectedIndex > 0)
             {
                 DataTable dtItem = new DataTable();
@@ -264,8 +265,9 @@ namespace IMS.EOD
                             if (dtItemSearch.Rows.Count > 0)
                             {
                                 Query.ShowResult.DMLanguage("INSERT INTO [Tbl_PhoneCardSaleVoucherDetail]([PhoneCardSaleVoucherID],[PK_PhoneCardID],[Quantity],[Total],[ItemId],[Item],[Price],[ActivationFee],[GST],[VoucherNo],[voucherDate],[InitDate]) VALUES('" + dtItemSearch.Rows[0]["PhoneCardSaleVoucherID"].ToString() + "','" + dtItem.Rows[0]["PK_PhoneCardID"].ToString() + "','" + "1" + "','" + dtItem.Rows[0]["Total"].ToString() + "','" + dtItem.Rows[0]["ItemId"].ToString() + "','" + dtItem.Rows[0]["Item"].ToString().Replace("'", " ") + "','" + dtItem.Rows[0]["Price"].ToString() + "','" + dtItem.Rows[0]["ActivationFee"].ToString() + "','" + dtItem.Rows[0]["GST"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "')");
+                                
+                                Query.ShowResult.DMLanguage("UPDATE [Tbl_PhoneCardSaleVoucher] SET [TotalAmount]='" + _gvTotAmt.ToString() + "',[TotalQuantity]='" + _gvTotQty.ToString() + "',[PhoneCardSale]='"+txtPhoneCard.Text+ "',[GiftCardSale]='"+txtGiftCard.Text+"' WHERE [PhoneCardSaleVoucherNo]='" + txtDocNo.Text + "' AND [StrSessionDate]='" + txtDate.Text + "'");
                                 bindgv();
-                                Query.ShowResult.DMLanguage("UPDATE [Tbl_PhoneCardSaleVoucher] SET [TotalAmount]='" + _gvTotAmt.ToString() + "',[TotalQuantity]='" + _gvTotQty.ToString() + "' WHERE [PhoneCardSaleVoucherNo]='" + txtDocNo.Text + "' AND [StrSessionDate]='" + txtDate.Text + "'");
                             }
                             else
                             {
@@ -291,11 +293,11 @@ namespace IMS.EOD
                                     return;
                                 }
                                 DataReader.Close();
-                                Query.ShowResult.DMLanguage("INSERT INTO [Tbl_PhoneCardSaleVoucher]([PhoneCardSaleVoucherNo],[TotalAmount],[TotalQuantity],[SiteID],[CreatedDate],[StrSessionDate],[CreatedBy],[App1],[App2],[App3],[App4],[Status]) VALUES('" + txtDocNo.Text + "','" + dtItem.Rows[0]["Price"].ToString() + "','" + "1" + "','" + Session["SId"].ToString() + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtDate.Text + "','" + Session["EId"].ToString() + "','" + arr[0].ToString() + "','" + arr[1].ToString() + "','" + arr[2].ToString() + "','" + arr[3].ToString() + "',0)");
+                                Query.ShowResult.DMLanguage("INSERT INTO [Tbl_PhoneCardSaleVoucher]([PhoneCardSaleVoucherNo],[TotalAmount],[TotalQuantity],[SiteID],[CreatedDate],[StrSessionDate],[CreatedBy],[App1],[App2],[App3],[App4],[Status],[PhoneCardSale],[GiftCardSale]) VALUES('" + txtDocNo.Text + "','" + dtItem.Rows[0]["Price"].ToString() + "','" + "1" + "','" + Session["SId"].ToString() + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtDate.Text + "','" + Session["EId"].ToString() + "','" + arr[0].ToString() + "','" + arr[1].ToString() + "','" + arr[2].ToString() + "','" + arr[3].ToString() + "',0,'"+txtPhoneCard.Text+"','"+txtGiftCard.Text+"')");
                                 dtItemSearch = Query.ShowResult.FetchDataTable("SELECT [PhoneCardSaleVoucherID] FROM [Tbl_PhoneCardSaleVoucher] WHERE [PhoneCardSaleVoucherNo]='" + txtDocNo.Text + "' AND [StrSessionDate]='" + txtDate.Text + "'");
                                 if (dtItemSearch != null && dtItemSearch.Rows.Count > 0)
                                 {
-                                    Query.ShowResult.DMLanguage("INSERT INTO [Tbl_PhoneCardSaleVoucherDetail]([PhoneCardSaleVoucherID],[PK_PhoneCardID],[Quantity],[Total],[ItemId],[Item],[Price],[ActivationFee],[GST],[VoucherNo],[voucherDate],[InitDate]) VALUES('" + dtItemSearch.Rows[0]["PhoneCardSaleVoucherID"].ToString() + "','" + dtItem.Rows[0]["PK_PhoneCardID"].ToString() + "','" + "1" + "','" + dtItem.Rows[0]["Total"].ToString() + "','" + dtItem.Rows[0]["ItemId"].ToString() + "','" + dtItem.Rows[0]["Item"].ToString() + "','" + dtItem.Rows[0]["Price"].ToString() + "','" + dtItem.Rows[0]["ActivationFee"].ToString() + "','" + dtItem.Rows[0]["GST"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "')");
+                                    Query.ShowResult.DMLanguage("INSERT INTO [Tbl_PhoneCardSaleVoucherDetail]([PhoneCardSaleVoucherID],[PK_PhoneCardID],[Quantity],[Total],[ItemId],[Price],[ActivationFee],[GST],[VoucherNo],[voucherDate],[InitDate]) VALUES('" + dtItemSearch.Rows[0]["PhoneCardSaleVoucherID"].ToString() + "','" + dtItem.Rows[0]["PK_PhoneCardID"].ToString() + "','" + "1" + "','" + dtItem.Rows[0]["Total"].ToString() + "','" + dtItem.Rows[0]["ItemId"].ToString() + "','" + dtItem.Rows[0]["Price"].ToString() + "','" + dtItem.Rows[0]["ActivationFee"].ToString() + "','" + dtItem.Rows[0]["GST"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "')");
                                 }
                                 bindgv();
                             }
@@ -304,16 +306,30 @@ namespace IMS.EOD
 
                     }
                 }
+                FillPhoneCardGidtCard();
+            }
+        }
+        private void FillPhoneCardGidtCard()
+        {
+            sql = "EXEC [dbo].[usp_GetPhoneCardGiftcardSale] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtPhoneCard.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
+                txtGiftCard.Text = ds.Tables[0].Rows[0]["GiftCard"].ToString();
             }
         }
         public void bindgv()
         {
-            DataTable dtSrchHead = Query.ShowResult.FetchDataTable("SELECT [PhoneCardSaleVoucherNo] FROM [Tbl_PhoneCardSaleVoucher] WHERE [StrSessionDate]='" + txtDate.Text + "' AND SIteId='" + Session["SId"].ToString() + "'");// AND [SiteID]='"++"'
+            DataTable dtSrchHead = Query.ShowResult.FetchDataTable("SELECT [PhoneCardSaleVoucherNo],[PhoneCardSale],GiftCardSale,App1Comment FROM [Tbl_PhoneCardSaleVoucher] WHERE [StrSessionDate]='" + txtDate.Text + "' AND SIteId='" + Session["SId"].ToString() + "'");// AND [SiteID]='"++"'
             if (dtSrchHead != null)
             {
                 if (dtSrchHead.Rows.Count > 0)
                 {
                     txtDocNo.Text = dtSrchHead.Rows[0]["PhoneCardSaleVoucherNo"].ToString();
+                    txtPhoneCard.Text= dtSrchHead.Rows[0]["PhoneCardSale"].ToString();
+                    txtGiftCard.Text = dtSrchHead.Rows[0]["GiftCardSale"].ToString();
+                    txtApp1.Text= dtSrchHead.Rows[0]["App1Comment"].ToString();
                 }
                 else
                 {
@@ -324,7 +340,7 @@ namespace IMS.EOD
             {
                 GenerateDocNo();
             }
-            DataTable dtSrch = Query.ShowResult.FetchDataTable("SELECT a.* FROM [Tbl_PhoneCardSaleVoucherDetail] a INNER JOIN [Tbl_PhoneCardSaleVoucher] b ON a.[PhoneCardSaleVoucherID]=b.[PhoneCardSaleVoucherID] WHERE b.[PhoneCardSaleVoucherNo]='" + txtDocNo.Text + "' AND b.[StrSessionDate]='" + txtDate.Text + "' AND b.SiteId='" + Session["SId"].ToString() + "'");
+            DataTable dtSrch = Query.ShowResult.FetchDataTable("SELECT PhoneCardSaleVoucherDetailID,b.PhoneCardSaleVoucherID,PK_PhoneCardID,Quantity,Total,a.ItemId,Price,a.ActivationFee,a.GST,VoucherNo,voucherDate,InitDate,tbl_Item.Item FROM [Tbl_PhoneCardSaleVoucherDetail] a INNER JOIN [Tbl_PhoneCardSaleVoucher] b ON a.[PhoneCardSaleVoucherID]=b.[PhoneCardSaleVoucherID] INNER JOIN tbl_Item ON a.PK_PhoneCardID=tbl_Item.Pk_ItemId WHERE b.[PhoneCardSaleVoucherNo]='" + txtDocNo.Text + "' AND b.[StrSessionDate]='" + txtDate.Text + "' AND b.SiteId='" + Session["SId"].ToString() + "'");
             if (dtSrch != null)
             {
                 if (dtSrch.Rows.Count > 0)
@@ -416,6 +432,7 @@ namespace IMS.EOD
                 ClientScript.RegisterClientScriptBlock(this.GetType(), "alert", sbmail.ToString());
             }
             bindgv();
+            FillPhoneCardGidtCard();
         }
         protected void lblActivationFees_TextChanged(object sender, EventArgs e)
         {
@@ -464,128 +481,7 @@ namespace IMS.EOD
                 sbmail.Append("</script>");
                 ClientScript.RegisterClientScriptBlock(this.GetType(), "alert", sbmail.ToString());
             }
-            //try
-            //{
-            //    PhoneCardModel salesDocVoucherModel = new PhoneCardModel();
-            //    salesDocVoucherModel.PhoneCardSaleVoucherId = Pk_SalesDocId;
-            //    if (!string.IsNullOrWhiteSpace(txtApp1.Text))
-            //    {
-            //        sql = "";
-            //        sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='PhoneCardSale' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
-            //        DataReader = db.ExecuteReader(CommandType.Text, sql);
-            //        if (DataReader.Read())
-            //        {
-            //            arr.Add(DataReader.GetValue(5).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(6).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(7).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(8).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(9).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(10).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(14).ToString().Trim());
-            //            arr.Add(DataReader.GetValue(15).ToString().Trim());
-
-            //        }
-            //        else
-            //        {
-            //            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
-            //            return;
-            //        }
-            //        DataReader.Close();
-
-            //        string NetSale = "", Redn = "", Refunds = "", PackSize = "";
-            //        contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-            //        contran.Open();
-            //        SqlTransaction tran = contran.BeginTransaction("mytran");
-            //        try
-            //        {
-            //            //  string txtFValueSold = ((TextBox)gvTobacco.FooterRow.FindControl("lblFValueSold")).Text;
-            //            string txtTotalSoldQuantity = ((TextBox)gvPhoneCardSale.FooterRow.FindControl("lblTotalQuantity")).Text;
-            //            decimal totalAmount = 0M, totalSoldQty = 0M;
-            //            // decimal.TryParse(txtFValueSold, out totalValue);
-            //            decimal.TryParse(txtTotalSoldQuantity, out totalSoldQty);
-            //            DateTime salesDocDate = new DateTime();
-            //            DateTime.TryParse(txtDate.Text, out salesDocDate);
-            //            salesDocVoucherModel.PhoneCardSaleVoucherNo = txtDocNo.Text.Trim();
-            //            salesDocVoucherModel.StrSessionDate = txtDate.Text.Trim();
-            //            salesDocVoucherModel.TotalQuantity = totalSoldQty;
-            //            salesDocVoucherModel.SiteId = ddlSite.SelectedValue;
-            //            foreach (GridViewRow rw in gvPhoneCardSale.Rows)
-            //            {
-            //                Int64 pk_ItemId = 0;
-            //                HiddenField hdfPk_ItemId = (HiddenField)rw.FindControl("hdfItemId");//itemId
-            //                Int64.TryParse(hdfPk_ItemId.Value, out pk_ItemId);
-            //                Label lblSellPrice = (Label)rw.FindControl("lblPrice");
-            //                TextBox lblActivationFee = (TextBox)rw.FindControl("lblActivationFees");//activationfee
-            //                Label lblValueSold = (Label)rw.FindControl("lblTotallPrice");//activationfee
-            //                TextBox lblGST = (TextBox)rw.FindControl("lblGST");//lblGST
-            //                TextBox txtVolume = (TextBox)rw.FindControl("txtQuantity");//qty
-            //                                                                           //lblTotallPrice
-            //                if (lblSellPrice.Text.Trim() == "") lblSellPrice.Text = "0";
-            //                if (lblValueSold.Text.Trim() == "") lblValueSold.Text = "0";
-            //                if (lblGST.Text.Trim() == "") lblGST.Text = "0";
-            //                if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
-            //                NetSale = "0";
-            //                decimal soldAmount = 0, soldQty = 0, gst = 0M, sellPrice = 0M, activationFee = 0M;
-            //                decimal.TryParse(lblValueSold.Text, out soldAmount);
-            //                decimal.TryParse(txtVolume.Text, out soldQty);
-            //                decimal.TryParse(lblGST.Text, out gst);
-            //                decimal.TryParse(lblSellPrice.Text, out sellPrice);
-            //                decimal.TryParse(lblActivationFee.Text, out activationFee);
-            //                if (soldQty > 0)
-            //                {
-            //                    PhoneCardSalesDocVoucherDetailModel model = new PhoneCardSalesDocVoucherDetailModel();
-            //                    model.PK_PhoneCardId = pk_ItemId;
-            //                    model.Quantity = soldQty;
-            //                    model.GST = gst;
-            //                    model.Price = sellPrice;
-            //                    model.ActivationFee = activationFee;
-            //                    model.Total = (sellPrice * soldQty) + gst;
-            //                    salesDocVoucherModel.SalesDocVoucherDetailModelList.Add(model);
-
-            //                }
-            //            }
-
-            //            /**************************** Saving To New Sales Doc Table ****************************************/
-            //            /*****************************************************************************************************/
-
-            //            salesDocVoucherModel.CreatedBy = Session["EId"].ToString();
-            //            if (!string.IsNullOrEmpty(txtInit.Text))
-            //                salesDocVoucherModel.InitiateComment = txtInit.Text.Trim();
-            //            salesDocVoucherModel.App1 = arr[0].ToString();
-            //            if (!string.IsNullOrEmpty(txtApp1.Text))
-            //                salesDocVoucherModel.App1Comment = txtApp1.Text.Trim();
-            //            salesDocVoucherModel.App2 = arr[1].ToString();
-            //            if (!string.IsNullOrEmpty(txtApp2.Text))
-            //                salesDocVoucherModel.App2Comment = txtApp2.Text.Trim();
-            //            salesDocVoucherModel.App3 = arr[2].ToString();
-            //            if (!string.IsNullOrEmpty(txtApp3.Text))
-            //                salesDocVoucherModel.App3Comment = txtApp3.Text.Trim();
-
-            //            salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.Total);
-            //            salesDocVoucherModel.TotalQuantity = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity);
-            //            int screenMsgCode = new PhoneCardProvider().SavePhoneSaleDocVoucher(salesDocVoucherModel);
-            //            tran.Commit(); contran.Close();
-            //            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
-            //            return;
-            //        }
-            //        catch (Exception ex)
-            //        {
-            //            tran.Rollback();
-            //            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Oops, something went worng');", true);
-            //            return;
-            //        }
-
-            //    }
-
-            //    else
-            //    {
-            //        ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please Enter Comment...!');", true);
-            //        return;
-            //    }
-            //}
-            //catch
-            //{
-            //}
+            
         }
     }
 }

@@ -106,7 +106,7 @@ namespace IMS.Master
                 string constr = ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString;
                 using (SqlConnection con = new SqlConnection(constr))
                 {
-                    using (SqlCommand cmd = new SqlCommand("INSERT INTO tbl_User([CompId],[SiteId],[EmpId],[UserId],[UserPwd],[Islogin],[SiteInfo],[SiteInfoNm]) VALUES(@VendorId,@SiteId,@EmpId,@UserId, @Password,'0','" + strSite + "','" + strSiteNm + "')"))
+                    using (SqlCommand cmd = new SqlCommand("INSERT INTO tbl_User([CompId],[SiteId],[EmpId],[UserId],[UserPwd],[Islogin],[SiteInfo],[SiteInfoNm],usertype) VALUES(@VendorId,@SiteId,@EmpId,@UserId, @Password,'0','" + strSite + "','" + strSiteNm + "',2)"))
                     {
                         cmd.CommandType = CommandType.Text;
                         cmd.Parameters.AddWithValue("@VendorId", ddlVendorId.SelectedValue);

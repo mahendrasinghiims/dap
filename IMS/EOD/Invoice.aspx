@@ -45,26 +45,26 @@
                                 <div class="box-body">
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;Receipt No</span>
+                                            <span class="input-group-addon">&nbsp;Receipt No <span style="color:red">*</span> </span>
                                             <asp:TextBox ID="txtReceiptNo" runat="server" class="form-control"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="input-group date">
-                                            <span class="input-group-addon">Receipt Date</span>
+                                            <span class="input-group-addon">Receipt Date<span style="color:red">*</span></span>
                                             <asp:TextBox ID="txtReceiptDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right"
                                                 ClientIDMode="Static"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;&nbsp;Invoice No</span>
+                                         <div class="input-group date">
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Invoice No<span style="color:red">*</span></span>
                                             <asp:TextBox ID="txtInvNo" runat="server" class="form-control"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="input-group date">
-                                            <span class="input-group-addon">&nbsp;Invoice Date</span>
+                                            <span class="input-group-addon">&nbsp;Invoice Date<span style="color:red">*</span></span>
                                             <asp:TextBox ID="txtInvDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
                                             <%-- <asp:CalendarExtender ID="ceReceiptDate" runat="server" TargetControlID="txtInvDate" Format="dd-MMM-yyyy"></asp:CalendarExtender>--%>
                                         </div>
@@ -87,7 +87,7 @@
 
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vendor</span>
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vendor<span style="color:red">*</span></span>
                                             <asp:DropDownList ID="ddlVendor" runat="server" AutoPostBack="True" class="form-control"
                                                 OnSelectedIndexChanged="ddlVendor_SelectedIndexChanged">
                                             </asp:DropDownList>
@@ -96,7 +96,7 @@
 
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Invoices</span>
+                                            <span class="input-group-addon">Invoices<span style="color:red">*</span></span>
                                             <asp:DropDownList ID="ddlInvoices" runat="server" class="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlInvoices_SelectedIndexChanged"></asp:DropDownList>
                                             <asp:RequiredFieldValidator ID="RFddlInvoices" runat="server" ErrorMessage="select invoice" Display="Dynamic" ForeColor="Red" ControlToValidate="ddlInvoices" InitialValue="<-Select->"></asp:RequiredFieldValidator>
                                         </div>
@@ -162,14 +162,14 @@
                                     </asp:Panel>
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;&nbsp;Checked By</span>
+                                            <span class="input-group-addon">&nbsp;&nbsp;Received by<span style="color:red">*</span></span>
                                             <asp:DropDownList ID="ddlCheckedBy" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
 
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="input-group date">
-                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verified By</span>
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verified By<span style="color:red">*</span></span>
                                             <asp:DropDownList ID="ddlVerifiedBy" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
 
                                         </div>

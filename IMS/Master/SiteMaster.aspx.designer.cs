@@ -141,6 +141,42 @@ namespace IMS.Master
         protected global::System.Web.UI.WebControls.DropDownList ddlCloseTime;
 
         /// <summary>
+        /// txtSiteSup1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSiteSup1;
+
+        /// <summary>
+        /// txtSiteCont1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSiteCont1;
+
+        /// <summary>
+        /// txtSiteSup2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSiteSup2;
+
+        /// <summary>
+        /// txtSiteCont2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSiteCont2;
+
+        /// <summary>
         /// gvEmpDoc control.
         /// </summary>
         /// <remarks>

@@ -350,7 +350,7 @@
                                                     </td>
                                                     <td>
                                                         <asp:TextBox ID="txtScratchWin" runat="server" CssClass="form-control" Style="background-color: red; font-size: 16px; color: black; font-weight: 700" Enabled="False">0.00</asp:TextBox>
-                                                        <asp:FilteredTextBoxExtender ID="fteScratchWin" runat="server" TargetControlID="txtScratchWin" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                                        <%--<asp:FilteredTextBoxExtender ID="fteScratchWin" runat="server" TargetControlID="txtScratchWin" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                                     </td>
                                                     <td></td>
                                                 </tr>

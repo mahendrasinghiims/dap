@@ -38,7 +38,7 @@ namespace IMS.Controls
 
                 if (!IsPostBack)
                 {
-                    if (Session["SId"].ToString() != "" && Session["SId"] != null)
+                    if (Session["SId"]!= "" && Session["SId"] != null)
                     {
                         lblUser.Text = Session["EmpNm"].ToString();
                         lblVendor.Text = Session["VName"].ToString();

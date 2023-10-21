@@ -74,5 +74,7 @@ namespace IMSCommon
         public string StrDate { get; set; }
         public string MonthName { get; set; }
         public int MonthNumber { get; set; }
+        public decimal MilkSalel { get; set; }
+        
     }
 }

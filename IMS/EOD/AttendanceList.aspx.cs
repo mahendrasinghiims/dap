@@ -760,7 +760,7 @@ namespace IMS.EOD
                 }
                 txtDate_TextChanged(null, null);
                 if (row == true)
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Duty Roster is Saved Successfully.');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Added Successfully.');", true);
                 else
                 { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Duty Roster Already Exists.');", true); }
 

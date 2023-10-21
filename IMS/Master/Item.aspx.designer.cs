@@ -123,6 +123,15 @@ namespace IMS.Master
         protected global::System.Web.UI.WebControls.TextBox txtPackSize;
 
         /// <summary>
+        /// FilteredTextBoxExtender1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender1;
+
+        /// <summary>
         /// txtBrand control.
         /// </summary>
         /// <remarks>
@@ -222,6 +231,15 @@ namespace IMS.Master
         protected global::AjaxControlToolkit.FilteredTextBoxExtender fteQty;
 
         /// <summary>
+        /// ddlParent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlParent;
+
+        /// <summary>
         /// dvCommission control.
         /// </summary>
         /// <remarks>
@@ -292,15 +310,6 @@ namespace IMS.Master
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtGST;
-
-        /// <summary>
-        /// ddlParent control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlParent;
 
         /// <summary>
         /// cbInventoryManaged control.

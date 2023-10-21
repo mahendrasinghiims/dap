@@ -92,7 +92,16 @@ namespace IMSDataProvider
                 {
                     tbl_Item product = new tbl_Item();
                     PriceMaster priceMaster = new PriceMaster();
-                    if (productitem.Pk_ItemId > 0) product = db.tbl_Item.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).FirstOrDefault();
+                    if (productitem.Pk_ItemId > 0)
+                    {
+                        product = db.tbl_Item.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).FirstOrDefault();
+                        var PMaster = db.PriceMasters.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).ToList();
+                        foreach (var salesDocDtl in PMaster)
+                        {
+                            db.PriceMasters.DeleteObject(salesDocDtl);
+                        }
+                        db.SaveChanges();
+                    }
                     if (product != null)
                     {
                         product.Brand = productitem.Brand;
@@ -123,13 +132,13 @@ namespace IMSDataProvider
                         product.UpdatedDate = DateTime.Now;
                         product.GST = productitem.GST;
                         product.ActivationFee = productitem.ActivationFee;
+                        product.ParentItem = productitem.ParentItem;
                         if (productitem.Pk_ItemId == 0)
                         { product.CreatedDate = DateTime.Now; db.tbl_Item.AddObject(product); }
                         var priceMasterinfo = db.PriceMasters.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).OrderByDescending(cc => cc.PriceMasterID).FirstOrDefault();
                         if (priceMasterinfo == null)
                             priceMasterinfo = new PriceMaster();
-                        if (priceMasterinfo.SalePrice != productitem.SalePrice || priceMasterinfo.SalePricePerUOM != productitem.SalePricePerUOM ||
-                            priceMasterinfo.PurchasePricePerPack != productitem.PurchasePricePerPack || priceMasterinfo.PurchasePricePerUOM != productitem.PurchasePricePerUOM)
+                        if (priceMasterinfo.Pk_ItemId != productitem.Pk_ItemId)
                         {
                             priceMaster.tbl_Item = product;
                             priceMaster.SalePrice = productitem.SalePrice;
@@ -217,49 +226,6 @@ namespace IMSDataProvider
                 return result;
             }
         }
-        public List<ItemModel> GetItemListWithInventoryManagedForDropdownInvoice(int itemCategoryId, int itemSubCategoryId = 0)
-        {
-            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
-            {
-                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.IsManagedInInventory
-                && (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0) &&
-                (cc.tbl_SubCategory.SubCategoryID == itemSubCategoryId || itemSubCategoryId == 0))
-                      .Select(cc => new ItemModel
-                      {
-                          Pk_ItemId = cc.Pk_ItemId,
-                          Item = cc.Item,
-                          ItemDescript = cc.ItemDescript,
-                          ItemId = cc.ItemId,
-                          Brand = cc.Brand,
-                          CommissionRate = cc.Commission,
-                          ItemCategoryId = cc.ItemCategoryID,
-                          Category = cc.Category,
-                          CreatedDate = cc.CreatedDate,
-                          Discount = cc.Discount ?? 0,
-                          PackSize = cc.PackSize,
-                          SubCategoryId = cc.SubCategoryID ?? 0,
-                          SubSubCategoryId = cc.SubSubCategoryId ?? 0,
-                          PurchasePricePerPack = cc.PurchasePricePerPack ?? 0,
-                          PurchasePricePerUOM = cc.PurchasePricePerUOM ?? 0,
-                          SalePrice = cc.SalePrice ?? 0,
-                          SalePricePerUOM = cc.SalePricePerUOM ?? 0,
-                          SiteId = cc.SiteId,
-                          StockPointId = cc.StockPointID ?? 0,
-                          SubCategory = cc.SubCategory,
-                          SubSubCategory = cc.SubSubCategory,
-                          UOM = cc.UOM,
-                          UOMId = cc.UOMID ?? 0,
-                          UOMCompoundId = cc.tbl_UOMMaster.UOMCompoundID ?? 0,
-                          UOMCompoundValue = cc.tbl_UOMMaster.UOMCompoundValue ?? 0M,
-                          UOMName = cc.tbl_UOMMaster.UOMName,
-                          VendorId = cc.VendorId,
-                          Volume = cc.Volume ?? 0,
-                          DisplayOrder = cc.DisplayOrder ?? 0,
-                          PriceMasterId = cc.PriceMasters.Select(pp => pp.PriceMasterID).FirstOrDefault()
-                      }).OrderByDescending(cc => cc.DisplayOrder).ToList();
-                return result;
-            }
-        }
         #endregion
 
         #region [Delete Item]
@@ -310,6 +276,49 @@ namespace IMSDataProvider
         /// </summary>
         /// <returns></returns>
         public List<ItemModel> GetItemListWithInventoryManagedForDropdown(int itemCategoryId, int itemSubCategoryId = 0)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.IsManagedInInventory && cc.ParentItem == 0
+                && (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0) &&
+                (cc.tbl_SubCategory.SubCategoryID == itemSubCategoryId || itemSubCategoryId == 0))
+                      .Select(cc => new ItemModel
+                      {
+                          Pk_ItemId = cc.Pk_ItemId,
+                          Item = cc.Item,
+                          ItemDescript = cc.ItemDescript,
+                          ItemId = cc.ItemId,
+                          Brand = cc.Brand,
+                          CommissionRate = cc.Commission,
+                          ItemCategoryId = cc.ItemCategoryID,
+                          Category = cc.Category,
+                          CreatedDate = cc.CreatedDate,
+                          Discount = cc.Discount ?? 0,
+                          PackSize = cc.PackSize,
+                          SubCategoryId = cc.SubCategoryID ?? 0,
+                          SubSubCategoryId = cc.SubSubCategoryId ?? 0,
+                          PurchasePricePerPack = cc.PurchasePricePerPack ?? 0,
+                          PurchasePricePerUOM = cc.PurchasePricePerUOM ?? 0,
+                          SalePrice = cc.SalePrice ?? 0,
+                          SalePricePerUOM = cc.SalePricePerUOM ?? 0,
+                          SiteId = cc.SiteId,
+                          StockPointId = cc.StockPointID ?? 0,
+                          SubCategory = cc.SubCategory,
+                          SubSubCategory = cc.SubSubCategory,
+                          UOM = cc.UOM,
+                          UOMId = cc.UOMID ?? 0,
+                          UOMCompoundId = cc.tbl_UOMMaster.UOMCompoundID ?? 0,
+                          UOMCompoundValue = cc.tbl_UOMMaster.UOMCompoundValue ?? 0M,
+                          UOMName = cc.tbl_UOMMaster.UOMName,
+                          VendorId = cc.VendorId,
+                          Volume = cc.Volume ?? 0,
+                          DisplayOrder = cc.DisplayOrder ?? 0,
+                          PriceMasterId = cc.PriceMasters.Select(pp => pp.PriceMasterID).FirstOrDefault()
+                      }).OrderByDescending(cc => cc.Brand).ToList();
+                return result;
+            }
+        }
+        public List<ItemModel> GetItemListWithInventoryManagedForDropdownInvoice(int itemCategoryId, int itemSubCategoryId = 0)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
@@ -519,6 +528,7 @@ namespace IMSDataProvider
                           Volume = cc.Volume ?? 0,
                           GST = cc.GST ?? 0,
                           ActivationFee = cc.ActivationFee ?? 0,
+                          ParentItem = cc.ParentItem ?? 0,
                           PriceMasterId = cc.PriceMasters.Select(pp => pp.PriceMasterID).FirstOrDefault()
                       }).FirstOrDefault();
                 return result;

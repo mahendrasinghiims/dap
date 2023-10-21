@@ -98,7 +98,14 @@ namespace IMSDataProvider
                 tbl_EODBankDrop tblEODBankDrop = new tbl_EODBankDrop();
                 tbl_EODBankDropDetailA tblChequeDetail = new tbl_EODBankDropDetailA();
                 tbl_EODBankDropDetailB tblCashDetail = new tbl_EODBankDropDetailB();
-                if (bankDropModel.BankDropId > 0) tblEODBankDrop = db.tbl_EODBankDrop.Where(cc => cc.BankDropID == bankDropModel.BankDropId).FirstOrDefault();
+                tbl_EODBankDrop tblEODBankDropnew = new tbl_EODBankDrop();
+                tblEODBankDropnew = db.tbl_EODBankDrop.Where(cc => cc.SiteId == bankDropModel.SiteId && cc.SaleDocDate==bankDropModel.SaleDocDate).FirstOrDefault();
+                if(tblEODBankDropnew!=null)
+                {
+                    bankDropModel.BankDropId = tblEODBankDropnew.BankDropID;
+                }
+                if (bankDropModel.BankDropId > 0) 
+                    tblEODBankDrop = db.tbl_EODBankDrop.Where(cc => cc.BankDropID == bankDropModel.BankDropId).FirstOrDefault();
                 if (tblEODBankDrop != null)
                 {
                     tblEODBankDrop.BankDropID = bankDropModel.BankDropId;

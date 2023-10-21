@@ -15,6 +15,24 @@ namespace IMS.EOD
     {
 
         /// <summary>
+        /// pnlImg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlImg;
+
+        /// <summary>
+        /// dlImg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DataList dlImg;
+
+        /// <summary>
         /// form control.
         /// </summary>
         /// <remarks>

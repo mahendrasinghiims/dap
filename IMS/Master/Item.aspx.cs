@@ -32,8 +32,26 @@ namespace IMS.Master
                 {
                     BindUOM();
                     BindItemCategory();
+                    BidParent();
                 }
                 else { Response.Redirect("../default.aspx"); }
+            }
+        }
+        private void BidParent()
+        {
+            sql = "";
+            sql = "SELECT Pk_ItemId,Item FROM tbl_Item WHERE Pk_ItemId IN(1,2)";
+            DataTable dt = Query.ShowResult.FetchDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                ddlParent.Items.Clear();
+                ddlParent.DataSource = dt;
+                ddlParent.DataTextField = "Item";
+                ddlParent.DataValueField = "Pk_ItemId";
+                ddlParent.DataBind();
+                ddlParent.Items.Insert(0, new ListItem("<-Select->", "0"));
+                ddlParent.SelectedIndex = 0;
+
             }
         }
         private void BindUOM()
@@ -184,10 +202,12 @@ namespace IMS.Master
                 objPhoneCardModel.Price = Convert.ToDecimal(txtPurchasePriceUOM.Text);
                 objPhoneCardModel.CreatedBy = Session["EId"].ToString();
                 objPhoneCardModel.StrCreatedDate = DateTime.Now.ToString("dd-MMM-yyyy");
+
             }
             if (ddlCategoryId.SelectedValue != null && !string.IsNullOrWhiteSpace(txtItemName.Text))
             {
                 model.CategoryId = categoyId;
+                model.ParentItem = Convert.ToInt32(ddlParent.SelectedValue);
                 var msgCode = ProductItemProvider.SaveUpdateProductItem(model);
                 if (categoyId == 8)
                 {
@@ -291,6 +311,7 @@ namespace IMS.Master
             ItemModel model = new ProductItemProvider().GetItemByItemId(pk_ItmeId);
             if (model != null)
             {
+                BidParent();
                 txtItemQuantity.Enabled = false;
                 txtItemQuantity.Text = model.ItemQuantity.ToString();
                 ddlCategoryId.SelectedValue = model.CategoryId.ToString();
@@ -309,6 +330,7 @@ namespace IMS.Master
                 txtCommission.Text = Convert.ToString(model.CommissionRate);
                 txtActivationFee.Text = Convert.ToString(model.ActivationFee);
                 txtGST.Text = Convert.ToString(model.GST);
+                //ddlParent.SelectedValue = model.ParentItem.ToString();
                 fillPhoneDetails(model.Item);
             }
         }
@@ -326,7 +348,7 @@ namespace IMS.Master
             Reset();
             if (msgCode > 0)
                 Response.Write("<script>alert('" + ScreenMessage.GetScreenMessage(msgCode) + "')</script>");
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "/Master/Item.aspx';", true);
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !'); window.location='" + Request.ApplicationPath + "Master/Item.aspx';", true);
         }
         public void BindItemGrid(ItemModel searchParameter)
         {

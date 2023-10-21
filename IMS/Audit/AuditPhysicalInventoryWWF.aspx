@@ -7,24 +7,8 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <script type="text/javascript">
-        //$(document).ready(function () {
-        //    $('.txtVolume').on('change', function (evt) {
-        //        debugger;
-        //        var balanceQty = 0.00;
-        //        var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
-        //        $('.txtVolume').each(function () {
-        //            Ftotal = Number($(this).val()) + Ftotal;
-        //        });
-        //        var currow = $(this).closest('tr');
-        //        balanceQty = Number(currow.find('td:eq(5)').text());
-        //        physicalQty = Number($(this).val());
-        //        differenceQty = physicalQty - balanceQty;
-        //        $('.txtFVolume').val(Ftotal.toFixed(3));
-        //        $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-        //        $(currow.find('td:eq(7)').html(differenceQty));
-        //    });
-        //});
         $(document).ready(function () {
+            calculateTotal();
             $('.txtVolume').on('change', function (evt) {
                 debugger;
                 var balanceQty = 0.00;
@@ -39,17 +23,47 @@
                 $('.txtFVolume').val(Ftotal.toFixed(3));
                 $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
                 $(currow.find('td:eq(8)').html(differenceQty));
+
+                var sumOfColumn8 = 0;
+                $('table tr').each(function () {
+                    var value = parseFloat($(this).find('td:eq(8)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn8 += value;
+                    }
+                });
+                $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn8.toFixed(3));
             });
-            //$('.txtReturnQuantity').on('change', function (evt) {
-            //    debugger;
-            //    var Ftotal = 0.00;
-            //    $('.txtReturnQuantity').each(function () {
-            //        Ftotal = Number($(this).val()) + Ftotal;
-            //    });
-            //    var currow = $(this).closest('tr');
-            //    $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
-            //});
+            $('.txtReturnQuantity').on('change', function (evt) {
+                debugger;
+                var Ftotal = 0.00;
+                $('.txtReturnQuantity').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
+                });
+                var currow = $(this).closest('tr');
+                $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
+            });
         });
+        function calculateTotal() {
+            var sumOfColumn8 = 0, Ftotal = 0, sumOfColumn5 = 0;
+            var sumOfColumn8 = 0;
+            $('table tr').each(function () {
+                var value = parseFloat($(this).find('td:eq(8)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn8 += value;
+                }
+            });
+            $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn8.toFixed(3));
+
+            $('.txtVolume').each(function () {
+                Ftotal = Number($(this).val()) + Ftotal;
+            });
+            $('.txtFVolume').val(Ftotal.toFixed(3));
+
+            $('.txtReturnQuantity').each(function () {
+                sumOfColumn5 = Number($(this).val()) + sumOfColumn5;
+            });
+            $('.txtFReturnQuantity').val(sumOfColumn5.toFixed(3));
+        }
     </script>
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
@@ -221,6 +235,7 @@
                                             <asp:Label ID="lblTobaccoDifferenceQuantityTheDayBefore" CssClass="lblTobaccoDifferenceQuantityTheDayBefore" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("Difference2") %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
+
                                 </Columns>
                             </asp:GridView>
                             <div class="col-md-12">

@@ -96,106 +96,115 @@
                                     <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-12" style="height:20px;">
+                            <div class="col-md-12" style="height: 20px;">
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-4">
                                     <div class="input-group">
-                                    <span class="input-group-addon">Phone/Gift Card</span>
-                                    <asp:DropDownList ID="ddlItem" runat="server" class="form-control pull-right" style="width: 100%; height:36px;">
-
-                                    </asp:DropDownList>
-                                        </div>
+                                        <span class="input-group-addon">Phone/Gift Card</span>
+                                        <asp:DropDownList ID="ddlItem" runat="server" class="form-control pull-right" Style="width: 100%; height: 36px;">
+                                        </asp:DropDownList>
+                                    </div>
                                 </div>
                                 <div class="col-md-4">
                                     <asp:Button ID="Button1" runat="server" Text="Add Item to Sale" CssClass="btn btn-success" OnClick="Button1_Click"></asp:Button>
                                 </div>
-                                <div class="col-md-4" style="display:none;" id="dvBack" runat="server">
+                                <div class="col-md-4" style="display: none;" id="dvBack" runat="server">
                                     <asp:Button ID="btnBack" runat="server" Text="Back to Consolidate" CssClass="btn btn-success" OnClick="btnBack_Click"></asp:Button>
                                 </div>
                             </div>
                             <div class="col-md-12">
-                            <asp:GridView ID="gvPhoneCardSale" runat="server" AutoGenerateColumns="false" class="table table-bordered tbl" ShowFooter="true" OnRowCommand="gvPhoneCardSale_RowCommand" >
-                                <Columns>
-                                    <asp:TemplateField HeaderText="SNo">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Items">
-                                        <ItemTemplate>
-                                            <asp:HiddenField ID="hdfItemId" runat="server" Value='<%# Eval("PK_PhoneCardId") %>'></asp:HiddenField>
-                                            <asp:HiddenField ID="hfSnoDetail" runat="server" Value='<%# Eval("PhoneCardSaleVoucherDetailID") %>'></asp:HiddenField>
-                                            <asp:Label ID="lblPhoneCard" runat="server" Text='<%# Eval("Item") %>' Width="200px"></asp:Label><%--PhoneCard--%>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    
-                                    <asp:TemplateField HeaderText="UPC">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblUPC" runat="server" Text='<%# Eval("ItemId") %>' Width="120px"></asp:Label><%--PhoneCard--%>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
+                                <asp:GridView ID="gvPhoneCardSale" runat="server" AutoGenerateColumns="false" class="table table-bordered tbl" ShowFooter="true" OnRowCommand="gvPhoneCardSale_RowCommand">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="SNo">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Items">
+                                            <ItemTemplate>
+                                                <asp:HiddenField ID="hdfItemId" runat="server" Value='<%# Eval("PK_PhoneCardId") %>'></asp:HiddenField>
+                                                <asp:HiddenField ID="hfSnoDetail" runat="server" Value='<%# Eval("PhoneCardSaleVoucherDetailID") %>'></asp:HiddenField>
+                                                <asp:Label ID="lblPhoneCard" runat="server" Text='<%# Eval("Item") %>' Width="200px"></asp:Label><%--PhoneCard--%>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="Price">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="lblPrice" runat="server" CssClass="lblPrice" Style="text-align: right; padding-right: 5px;width:80px;" Text='<%# Eval("Price") %>' Enabled="false"></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTotalPrice" runat="server" CssClass="lblTotalPrice" Text="0.00" Style="text-align: right;width:80px;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="UPC">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblUPC" runat="server" Text='<%# Eval("ItemId") %>' Width="120px"></asp:Label><%--PhoneCard--%>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="Activation Fee">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="lblActivationFees" runat="server" Style="text-align: right; padding-right: 5px;width:80px;" CssClass="lblActivationFee" Text='<%# Eval("ActivationFee") %>' AutoPostBack="true" OnTextChanged="lblActivationFees_TextChanged"></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTotalActivationFee" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;width:80px;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Price">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="lblPrice" runat="server" CssClass="lblPrice" Style="text-align: right; padding-right: 5px; width: 80px;" Text='<%# Eval("Price") %>' Enabled="false"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTotalPrice" runat="server" CssClass="lblTotalPrice" Text="0.00" Style="text-align: right; width: 80px;" Enabled="false"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="GST">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="lblGST" runat="server" Style="text-align: right; padding-right: 5px;width:80px;" CssClass="lblGST" Text='<%# Eval("GST") %>' AutoPostBack="true" OnTextChanged="lblActivationFees_TextChanged"></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTotalGST" runat="server" CssClass="lblFValueSold" Text="0.00" Style="text-align: right;width:80px;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Quantity">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="txtQuantity" CssClass="txtQuantity" runat="server" Style="text-align: right; padding-right: 5px;width:50px;" Text='<%# Eval("Quantity") %>' Enabled="false"></asp:TextBox><%-- AutoPostBack="True" OnTextChanged="txtQuantity_TextChanged"--%>
-                                            <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtQuantity" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTotalQuantity" runat="server" CssClass="txtFBalanceStock" Text="0.00" Style="text-align: right;width:50px;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Total Price">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="lblTotallPrice" CssClass="lblTotallPrice" runat="server" Text='<%# Eval("Total") %>' Style="text-align: right;width:80px;" Enabled="false"></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTotal" runat="server" CssClass="lblFValueSold" Text="0.00" Style="text-align: right;width:80px;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Action">
-                                        <ItemTemplate>
-                                            <asp:LinkButton ID="btngvUpdate" runat="server" CommandArgument='<%#Container.DataItemIndex %>' CommandName="gvupdate" CssClass="fa fa-edit btn btn-success" OnClientClick="return confirm('Are You Sure Want to Update.');"></asp:LinkButton>
-                                            <asp:LinkButton ID="btngvDel" runat="server" CommandArgument='<%#Container.DataItemIndex %>' CommandName="gvdelete" CssClass="fa fa-trash-o btn btn-danger" OnClientClick="return confirm('Are You Sure Want to Delete.');"></asp:LinkButton>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                            </asp:GridView>
+                                        <asp:TemplateField HeaderText="Activation Fee">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="lblActivationFees" runat="server" Style="text-align: right; padding-right: 5px; width: 80px;" CssClass="lblActivationFee" Text='<%# Eval("ActivationFee") %>' AutoPostBack="true" OnTextChanged="lblActivationFees_TextChanged"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTotalActivationFee" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right; width: 80px;" Enabled="false"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+
+                                        <asp:TemplateField HeaderText="GST">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="lblGST" runat="server" Style="text-align: right; padding-right: 5px; width: 80px;" CssClass="lblGST" Text='<%# Eval("GST") %>' AutoPostBack="true" OnTextChanged="lblActivationFees_TextChanged"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTotalGST" runat="server" CssClass="lblFValueSold" Text="0.00" Style="text-align: right; width: 80px;" Enabled="false"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Quantity">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="txtQuantity" CssClass="txtQuantity" runat="server" Style="text-align: right; padding-right: 5px; width: 50px;" Text='<%# Eval("Quantity") %>' Enabled="false"></asp:TextBox><%-- AutoPostBack="True" OnTextChanged="txtQuantity_TextChanged"--%>
+                                                <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtQuantity" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTotalQuantity" runat="server" CssClass="txtFBalanceStock" Text="0.00" Style="text-align: right; width: 50px;" Enabled="false"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Total Price">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="lblTotallPrice" CssClass="lblTotallPrice" runat="server" Text='<%# Eval("Total") %>' Style="text-align: right; width: 80px;" Enabled="false"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTotal" runat="server" CssClass="lblFValueSold" Text="0.00" Style="text-align: right; width: 80px;" Enabled="false"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Action">
+                                            <ItemTemplate>
+                                                <asp:LinkButton ID="btngvUpdate" runat="server" CommandArgument='<%#Container.DataItemIndex %>' CommandName="gvupdate" CssClass="fa fa-edit btn btn-success" OnClientClick="return confirm('Are You Sure Want to Update.');"></asp:LinkButton>
+                                                <asp:LinkButton ID="btngvDel" runat="server" CommandArgument='<%#Container.DataItemIndex %>' CommandName="gvdelete" CssClass="fa fa-trash-o btn btn-danger" OnClientClick="return confirm('Are You Sure Want to Delete.');"></asp:LinkButton>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <asp:Label ID="Label1" runat="server" Text="Total Phone Card"></asp:Label>
+                                    <asp:TextBox ID="txtPhoneCard" runat="server" class="form-control" ReadOnly="true" Style="width: 200px"></asp:TextBox>
+
+                                </div>
+                                  <div class="col-md-4">
+                                    <asp:Label ID="Label3" runat="server" Text="Total Gift Card"></asp:Label>
+                                    <asp:TextBox ID="txtGiftCard" runat="server" class="form-control" ReadOnly="true"  Style="width: 200px"></asp:TextBox>
+
+                                </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-6">

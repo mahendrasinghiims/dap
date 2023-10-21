@@ -72,8 +72,9 @@ namespace IMSDataProvider
                     tenderDetail.MiscChargesDep = tenderDetailMdel.MiscChargesDep;
 
                     tenderDetail.TotalCStoreSale = tenderDetailMdel.TotalCStoreSale;
-
-                    //tenderDetail.Shortage = tenderDetailMdel.Shortage;
+                    tenderDetail.MilkSale = tenderDetailMdel.MilkSale;
+                    tenderDetail.WWFSale = tenderDetailMdel.WWFSale;
+                    tenderDetail.OtherSale = tenderDetailMdel.OtherSale;
                     tenderDetail.DEOComment = tenderDetailMdel.DEOComment;
                     tenderDetail.GSTCollected = tenderDetailMdel.GSTCollected;
                     tenderDetail.PSTCollected = tenderDetailMdel.PSTCollected;
@@ -158,11 +159,13 @@ namespace IMSDataProvider
                    //TotalOfTender = cc.TotalOfTender ?? 0M,
                    IsApproved = cc.IsApproved ?? false,
                    DEOComment = cc.DEOComment,
-                   InitiateBy = cc.InitiateBy,
-                   //Shortage = cc.Shortage ?? 0M,
+                   InitiateBy = cc.InitiateBy,                   
                    CigaretteSales = cc.CigaretteSales ?? 0M,
                    GSTCollected = cc.GSTCollected ?? 0M,
-                   PSTCollected = cc.PSTCollected ?? 0M
+                   PSTCollected = cc.PSTCollected ?? 0M,
+                   MilkSale=cc.MilkSale??0M,
+                   WWFSale=cc.WWFSale??0M,
+                   OtherSale=cc.OtherSale??0M
                    // CarWash = cc.CarWash ?? 0M,
                }).FirstOrDefault();
                 return tenderDetail;
@@ -183,7 +186,7 @@ namespace IMSDataProvider
                     tenderDetail.StrSessionDate = tenderDetailMdel.StrSessionDate;
                     tenderDetail.SaleDocDate = tenderDetailMdel.SaleDocDate;
                     tenderDetail.FuelSale = tenderDetailMdel.FuelSale;
-                    tenderDetail.TotalPOS = tenderDetailMdel.TotalPOS;
+                    tenderDetail.TotalPOS = tenderDetailMdel.TotalPos;
                     tenderDetail.TotalFuelVolumeLiters = tenderDetailMdel.FuelVolumeLiters;
                     tenderDetail.JournieFuelMerchReimbursement = tenderDetailMdel.JournieFuel;
                     tenderDetail.DifferencePOS = tenderDetailMdel.DifferencePOS;
@@ -192,7 +195,7 @@ namespace IMSDataProvider
                     tenderDetail.TotalDailyCredits = tenderDetailMdel.TotalDailyCredits;
                     tenderDetail.Settlements = tenderDetailMdel.Settlements;
                     tenderDetail.DifferenceSettlements = tenderDetailMdel.DifferenceSettlements;
-                    tenderDetail.DifferenceEFTNotifications = tenderDetailMdel.DifferenceEFTNotifications;
+                    tenderDetail.DifferenceEFTNotifications = tenderDetailMdel.DiffEFTNotification;
 
                     tenderDetail.TotalFuelVolume = tenderDetailMdel.TotalFuelVolumePDI;
                     tenderDetail.TotalFuelSale = tenderDetailMdel.TotalFuelSalePDI;
@@ -221,6 +224,7 @@ namespace IMSDataProvider
                     tenderDetail.GrandTotalGSTPaid = tenderDetailMdel.GrandTotalGSTPaid;
                     tenderDetail.Remark = tenderDetailMdel.Remark;
                     tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGstpaidonRentable;
+                    tenderDetail.DifferencePOS = tenderDetailMdel.DiffPOS;
                     if (tenderDetailMdel.ParkTenderID == 0)
                     {
                         db.TenderDetailsParks.AddObject(tenderDetail);
@@ -239,11 +243,11 @@ namespace IMSDataProvider
                 return tenderId;
             }
         }
-        public decimal GetParkTenderIdByDate(string strSessionDate)
+        public decimal GetParkTenderIdByDate(string strSessionDate,string SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                decimal tenderId = db.TenderDetailsParks.Where(cc => cc.StrSessionDate == strSessionDate)
+                decimal tenderId = db.TenderDetailsParks.Where(cc => cc.StrSessionDate == strSessionDate && cc.SiteCode== SiteCode)
                     .Select(cc => cc.ParkTenderID).FirstOrDefault();
                 return tenderId;
             }

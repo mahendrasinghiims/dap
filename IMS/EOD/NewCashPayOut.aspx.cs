@@ -61,6 +61,21 @@ namespace IMS.EOD
                 ViewState["EmpViewState"] = value;
             }
         }
+        public List<CashPayoutDetailModel> lstEmpReceived
+        {
+            get
+            {
+                if (ViewState["EmpCashReceived"] == null)
+                {
+                    return new List<CashPayoutDetailModel>();
+                }
+                return ViewState["EmpCashReceived"] as List<CashPayoutDetailModel>;
+            }
+            set
+            {
+                ViewState["EmpCashReceived"] = value;
+            }
+        }
 
         public List<CashPayoutDetailModel> lstManagementEmp
         {
@@ -86,11 +101,21 @@ namespace IMS.EOD
                 {
                     btnSubmit.Visible = true;
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] WHERE [DesignationId]!='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString()+"'  ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
+
+                    PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                    ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));
+                    ddlCashreceived.Items.Insert(0, new ListItem("---Select---", "0"));
+
+                    DataTable dt=ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
+                    ddlpaymenttype.DataSource = dt;                    
+                    ddlpaymenttype.DataValueField = "ID";
+                    ddlpaymenttype.DataTextField = "PaymentType";
+                    ddlpaymenttype.DataBind();
 
                     string str = "CP" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
                     txtDocNo.Text = new CashPayOutProvider().GenerateDocumentNoBySiteId(str);
@@ -257,6 +282,11 @@ namespace IMS.EOD
                 lstManagementEmp = result.CashPayoutManagementEmployeeList;
                 grdCashPaidtoManagement.DataSource = lstManagementEmp;
                 grdCashPaidtoManagement.DataBind();
+
+                lstEmpReceived = result.CashPayoutReceivedList;
+                gvCashReceived.DataSource = lstEmpReceived;
+                gvCashReceived.DataBind();
+
                 txtPayBy.Text = result.PaymentBy;
                 txtInit.Text = result.InitiateComment;
                 txtSafeDrop.Text = result.ToSafeDrop.ToString();
@@ -453,6 +483,13 @@ namespace IMS.EOD
                             model.CashPayoutEmployeeList.Add(employee);
                         }
                     }
+                    if (lstEmpReceived.Count > 0)
+                    {
+                        foreach (var employee in lstEmpReceived)
+                        {
+                            model.CashPayoutReceivedList.Add(employee);
+                        }
+                    }
                     if (lstManagementEmp.Count > 0)
                     {
                         foreach (var mgmtEmployee in lstManagementEmp)
@@ -488,6 +525,7 @@ namespace IMS.EOD
                     model.CashOnHand = Convert.ToDecimal(txtCashOnHand.Text);
                     model.CarWash = Convert.ToDecimal(txtCarWash.Text);
                     model.CashReceivedRentOther = Convert.ToDecimal(txtCashReceivedRent.Text);
+                    model.PaymentTypeId = Convert.ToInt32(ddlpaymenttype.SelectedValue);
                     var msgCode = new CashPayOutProvider().SaveUpdateCashPayout(model);
                     _lstCashPayoutDetail = new List<CashPayoutDetailModel>();
                     _lstCashPayoutInvoice = new List<EODFileModel>();
@@ -647,7 +685,7 @@ namespace IMS.EOD
         {
             //txtPayOut.Text = (Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.000") +
             //    Convert.ToDouble(txtCashLottoPayoutTill.Text.Trim() != "" ? txtCashLottoPayoutTill.Text : "0.000")).ToString("0.000");
-            txtPayOut.Text = (Convert.ToDouble(txtCashPaidToSP.Text.Trim() != "" ? txtCashPaidToSP.Text : "0.000")
+            txtPayOut.Text = (Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.000")
                              //+ Convert.ToDouble(txtGiftCerti.Text.Trim() != "" ? txtGiftCerti.Text : "0.000")
                              //+ Convert.ToDouble(txtCashShort.Text.Trim() != "" ? txtCashShort.Text : "0.000")
                              //+ Convert.ToDouble(txtCashPaidToEmp.Text.Trim() != "" ? txtCashPaidToEmp.Text : "0.000")
@@ -988,6 +1026,8 @@ namespace IMS.EOD
                 EmployeeCode = ddlThirdPartyEmp.SelectedValue.ToString(),
                 CreatedBy = Session["EId"].ToString(),
                 SessionEntryDate = Convert.ToDateTime(txtDate.Text),
+                PaymentType=ddlpaymenttype.SelectedItem.ToString(),
+                PaymentTypeId=Convert.ToInt32(ddlpaymenttype.SelectedValue),
             });
             lstEmp = lstEmployee;
             gvInternalPayment.DataSource = lstEmp;
@@ -1000,6 +1040,7 @@ namespace IMS.EOD
             }
             txtPaidtoEmployee.Text = string.Empty;
         }
+        
 
         protected void gvInternalPayment_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -1030,7 +1071,7 @@ namespace IMS.EOD
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
             }
         }
-
+        
         protected void btnAddCashToManagement_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtCashPaidToManagement.Text))
@@ -1147,7 +1188,9 @@ namespace IMS.EOD
         private void FillDiff()
         {
             if (txtCashInHand.Text != "" && txtTotAvailDepositeBank.Text != "")
-                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                //txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) + Convert.ToDecimal(txtCarWash.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+
         }
 
         protected void txtCashOnHand_TextChanged(object sender, EventArgs e)
@@ -1166,7 +1209,7 @@ namespace IMS.EOD
         {
             try
             {
-                txtCashInHand.Text = (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtCashOnHand.Text) + Convert.ToDecimal(txtCashReceivedRent.Text) - Convert.ToDecimal(txtInternalPayOut.Text)).ToString();
+                //txtCashInHand.Text = (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtCashOnHand.Text) + Convert.ToDecimal(txtCashReceivedRent.Text) - Convert.ToDecimal(txtInternalPayOut.Text)).ToString();
             }
             catch (Exception ex)
             {
@@ -1186,5 +1229,69 @@ namespace IMS.EOD
                 throw ex;
             }
         }
+
+        protected void btnCashReceived_Click(object sender, EventArgs e)
+        {
+            List<CashPayoutDetailModel> lstCashReceived = new List<CashPayoutDetailModel>();
+            lstCashReceived = lstEmpReceived;
+            decimal CashReceived = 0M;
+            decimal.TryParse(txtEmpCashreceived.Text, out CashReceived);
+            lstCashReceived.Add(new CashPayoutDetailModel
+            {
+                EmployeeName = ddlCashreceived.SelectedItem.Text.Trim(),
+                CashPaidAmount = CashReceived,
+                EmployeeCode = ddlCashreceived.SelectedValue.ToString(),
+                CreatedBy = Session["EId"].ToString(),
+                SessionEntryDate = Convert.ToDateTime(txtDate.Text),
+                PaymentType = ddlCashReceivedType.SelectedItem.ToString(),
+                PaymentTypeId = Convert.ToInt32(ddlCashReceivedType.SelectedValue),
+            });
+            lstEmpReceived = lstCashReceived;
+            gvCashReceived.DataSource = lstEmpReceived;
+            gvCashReceived.DataBind();
+            txtCashReceived.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
+            ddlCashreceived.SelectedIndex = 0;
+            txtEmpCashreceived.Text = string.Empty;
+        }        
+        protected void gvCashReceived_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName.Equals("DeleteRow"))
+                {
+                    GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
+                    int RowIndex = oItem.RowIndex;
+                    string employeeName = gvCashReceived.Rows[RowIndex].Cells[1].Text;
+                    decimal employeeAmount = Convert.ToDecimal(gvCashReceived.Rows[RowIndex].Cells[2].Text);
+
+                    // Create a list of items to remove
+                    List<CashPayoutDetailModel> itemsToRemove = new List<CashPayoutDetailModel>();
+
+                    foreach (var item in lstEmpReceived)
+                    {
+                        if (item.EmployeeName == employeeName && item.CashPaidAmount == employeeAmount)
+                        {
+                            itemsToRemove.Add(item);
+                        }
+                    }
+
+                    // Remove the items from the list
+                    foreach (var item in itemsToRemove)
+                    {
+                        lstEmpReceived.Remove(item);
+                    }
+
+                    gvCashReceived.DataSource = lstEmpReceived;
+                    gvCashReceived.DataBind();
+                    txtCashPaidToEmp.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
+            }
+        }
+
+
     }
 }
