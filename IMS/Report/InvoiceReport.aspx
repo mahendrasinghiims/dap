@@ -310,7 +310,7 @@
                                             '<td style="text-align:center">' + item.StrReceiptDate + '</td>' +
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td style="text-align:center">' + item.VendorName + '</td>' +
-                                            '<td style="text-align:center"><a href="../FileUpload/' + item.SaleLink +'" target="_blank">' + item.InvoiceFileName + '</a></td>' +
+                                            '<td style="text-align:center"><a href="../../FileUpload/' + item.SaleLink +'" target="_blank">' + item.InvoiceFileName + '</a></td>' +
                                             '<td style="text-align:right">' + item.AmountPaidByDrawer + '</td>' +
                                             '<td style="text-align:right">' + item.InvoiceGSTAmount + '</td>' +
                                             '</tr>';

@@ -84,7 +84,7 @@
             </h1>
             <ol class="breadcrumb">
                 <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-                <li class="active">Timesheet Report</li>
+                <li class="active">Payroll Hours Report</li>
             </ol>
         </section>
         <section class="content">
@@ -94,7 +94,7 @@
                         <div class="box-header with-border">
                             <div class="row">
                                 <div class="col-sm-3">
-                                    <h3 class="box-title" style="padding: 4%;">Timesheet Report</h3>
+                                    <h3 class="box-title" style="padding: 4%;">Payroll Hours Report</h3>
                                 </div>
                                 
                             </div>
