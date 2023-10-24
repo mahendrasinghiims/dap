@@ -20,9 +20,9 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetSalesComparisonReport(string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetSalesComparisonReport(int month, int year, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            List<SalesComparisonReportModel> result = report.GetSalesComparisonReport(siteCode, fromDate, toDate);
+            List<SalesComparisonReportModel> result = report.GetSalesComparisonReport(month, year, siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

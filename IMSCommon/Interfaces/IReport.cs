@@ -151,7 +151,7 @@ namespace IMSCommon.Interfaces
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        List<SalesComparisonReportModel> GetSalesComparisonReport(int month, int year, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         #endregion
         #region [Get Company Report]
         /// <summary>
