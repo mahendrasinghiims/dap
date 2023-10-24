@@ -3,6 +3,10 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <%-------------------  Toggle Reports-----------------%>
+    <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    <%-------------------  Toggle Reports-----------------%>
 
     <script type="text/javascript">
         $(function () {
@@ -20,8 +24,9 @@
     </script>
     <style type="text/css">
         .tb_DiffCol {
-           background-color:#f95738;
+            background-color: #f95738;
         }
+
         .tb_Col {
             text-align: center;
             background-color: #F4D35E;
@@ -92,6 +97,9 @@
                                 <div class="col-sm-3">
                                     <h3 class="box-title" style="padding: 4%;">Sales Comparison Report</h3>
                                 </div>
+                                <div class="col-sm-1">
+                                    <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Year Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
                             </div>
                         </div>
                         <div class="box-body">
@@ -111,16 +119,36 @@
                                             <select class="form-control" id="ddlMonth"></select>
                                         </div>
                                     </div>--%>
+
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Year" title="Year" style="padding: 5px"
+                                            class="col-sm-2 col-form-label col-form-label-sm">
+                                            Year</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="yearDropdown">
+                                                <option>Select Year</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Month" title="Month" style="padding: 5px"
+                                            class="col-sm-2 col-form-label col-form-label-sm">
+                                            Month</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlMonth"></select>
+                                        </div>
+                                    </div>
+
                                     <div class="row mb-3 col-sm-3">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
-                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
+                                            <input type="text" disabled autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-3">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
-                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
+                                            <input type="text" disabled autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-1">
@@ -151,7 +179,7 @@
                                                 <th class="thead1" style="text-align: center;">Sum Of Current Year Fuel Volume(litre)</th>
                                                 <th class="thead1" style="text-align: center;">Sum Of Previous Year Fuel Volume(litre)</th>
                                                 <th class="thead1" style="text-align: center;">Fuel Volume Difference</th>
-                                                  <th class="thead1" style="text-align: center;">Fuel Volume Difference(In %)</th>
+                                                <th class="thead1" style="text-align: center;">Fuel Volume Difference(In %)</th>
 
                                                 <th class="thead1" style="text-align: center;">Sum Of Current Year Fuel Commission</th>
                                                 <th class="thead1" style="text-align: center;">Sum Of Previous Year Fuel Commission</th>
@@ -161,7 +189,7 @@
                                         </thead>
                                         <tbody>
                                         </tbody>
-                                        
+
                                     </table>
                                 </div>
                             </div>
@@ -175,16 +203,28 @@
     <script type="text/javascript">
         const tbltblSalesComparisonReportBody = $('#tblSalesComparisonReport tbody');
         const tblSalesComparisonReport = $("#tblSalesComparisonReport");
+
+        const $yearDropdown = $('#yearDropdown');
+        const monthDropdown = $('#ddlMonth');
+
         var sessionSiteCode = '<%= Session["SId"] %>';
         $(document).ready(function () {
+            bindYear();
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
+            $yearDropdown.prop("disabled", true);
             $('#ddlMonth').change(function () {
-                var selectedMonth = parseInt($("#ddlMonth").val(), 10);
-                var currentYear = (new Date()).getFullYear();
-                var firstDate = new Date(currentYear, selectedMonth - 1, 1);
-                var lastDate = new Date(currentYear, selectedMonth, 0);
+                monthBind();
+            });
+
+
+
+
+            $('#yearDropdown').change(function () {
+                var currentYear = $yearDropdown.val();
+                var firstDate = new Date(currentYear, 0, 1);
+                var lastDate = new Date(currentYear, 12, 0);
                 var firstDateString = formatDate(firstDate);
                 var lastDateString = formatDate(lastDate);
                 $("#fm_Datepicker").val(firstDateString);
@@ -201,11 +241,19 @@
             return `${day}-${monthAbbreviation}-${year}`;
         }
         function bindTable() {
+            let isMonthlyReport = $("#chkToggle").is(':checked');
             var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
+            let monthVal = 0;
+            var yearVal = $yearDropdown.val() || 0;
+            if (isMonthlyReport)
+                monthVal = monthDropdown.val();
+
             var dataToSend = {
                 siteCode: siteId,
+                year: yearVal,
+                month: monthVal,
                 fromDate: fromDate,
                 toDate: toDate
             };
@@ -233,7 +281,7 @@
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_CStoreSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_CStoreSale).toFixed(2) + '</td>' +
                                         '<td class="tb_Col">' + item.YearlyCStoreSaleDifferenceInPercent + '</td>' +
-                                        
+
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_FuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_FuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_FuelSale).toFixed(2) + '</td>' +
@@ -252,11 +300,11 @@
                                         '</tr>';
                                     tbltblSalesComparisonReportBody.append(row);
                                 });
-                               
+
                             }
                             else {
                                 var row = '<tr>' +
-                                    '<td colspan="15" class="text-center"> NO RECORDS FOUND </td>' +
+                                    '<td colspan="19" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
                                 tbltblSalesComparisonReportBody.append(row);
                             }
@@ -269,7 +317,7 @@
             }
         }
         function bindMonths() {
-            var monthDropdown = $('#ddlMonth');
+
             var months = [
                 "Select Month", "January", "February", "March", "April", "May", "June",
                 "July", "August", "September", "October", "November", "December"
@@ -342,6 +390,58 @@
                     console.log('Error:', error);
                 }
             });
+        }
+
+
+        function toggle_Report() {
+            debugger;
+            let isMonthlyReport = $("#chkToggle").is(':checked');
+            const currentYearSelect = new Date().getFullYear();
+            if (!isMonthlyReport) {
+                $("#ddlMonth").val(0);
+                $("#ddlMonth").prop("disabled", true);
+                $yearDropdown.prop("disabled", false);
+            }
+            else {
+
+                $("#ddlMonth").val(0);
+
+                $("#ddlMonth").prop("disabled", false);
+                $yearDropdown.prop("disabled", true);
+                $yearDropdown.val(currentYearSelect);
+            }
+            monthBind();
+            if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
+                bindTable();
+            }
+        }
+
+        function monthBind() {
+            debugger;
+            let selectedMonth = parseInt($("#ddlMonth").val(), 10);
+            let currentYear = (new Date()).getFullYear();
+            let firstDate = new Date(currentYear, selectedMonth - 1, 1);
+            let lastDate = new Date(currentYear, selectedMonth, 0);
+            let firstDateString = formatDate(firstDate);
+            let lastDateString = formatDate(lastDate);
+            $("#fm_Datepicker").val(firstDateString);
+            $("#to_Datepicker").val(lastDateString);
+            bindTable();
+
+        }
+
+        function bindYear() {
+            const currentYearSelect = new Date().getFullYear();
+            let currentYear = 2020, endYear = 2050;
+
+
+            for (var year = currentYear; year <= endYear; year++) {
+                $yearDropdown.append($('<option>', {
+                    value: year,
+                    text: year
+                }));
+            }
+            $yearDropdown.val(currentYearSelect);
         }
     </script>
 </asp:Content>

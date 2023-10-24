@@ -1203,10 +1203,21 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<SalesComparisonReportModel> GetSalesComparisonReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<SalesComparisonReportModel> GetSalesComparisonReport(int month, int year, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
             try
             {
+                if (month > 0)
+                {
+                    fromDate = new DateTime(year, month, 1);
+                    toDate = new DateTime(year, month, 31);
+                }
+                else
+                {
+                    fromDate = new DateTime(year, 1, 1);
+                    toDate = new DateTime(year, 12, 31);
+                }
+
                 var result = new List<SalesComparisonReportModel>();
                 result = ExecuteCommonReportProcedure<SalesComparisonReportModel>(ReportTypeEnum.SalesComparisonReport, siteCode, "", fromDate, toDate);
                 return result;
