@@ -97,16 +97,10 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
-                                <%--<div class="col-sm-8" style="float:right">
-
-                                    <button type="button" style="float:right" class="btn btn-primary" id="btnExport" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                      <span class="glyphicon glyphicon-export"></span>   Export Report
-                                    </button>
-                                </div>--%>
-                                <div class="col-sm-8" style="float: right">
-                                    <i style="font-size: 24px; float: right" class="fa" id="btnExport">&#xf1c3;</i>
+                                 <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
                                     <span style="width: 5px; float: right">&nbsp; </span>
-                                    <i style="font-size: 24px; float: right" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
                                 </div>
                             </div>
                         </div>
@@ -282,19 +276,26 @@
                 let isChecked = $("#chkToggle").is(':checked');
                 if (isChecked) {
                     table = document.getElementsByClassName("tbl_Months")[0];
-                    customHeading = $('<title>' + siteName + ' C-Store Sale Monthly Report</title>');
+                    customHeading = siteName + ' C-Store Sale Monthly Report';
                 }
                 else {
                     table = document.getElementsByClassName("tbl_Dailys")[0];
-                    customHeading = $('<title>' + siteName + ' C-Store Sale Daily Report</title>');
+                    customHeading = siteName + ' C-Store Sale Daily Report';
                 }
                 if (count > 0) {
-                    var restorepage = document.body.innerHTML;
-                    var printcontent = table.innerHTML;
-                    document.body.innerHTML = printcontent;
-                    $('head').prepend(customHeading);
-                    window.print();
-                    document.body.innerHTML = restorepage;
+                    var style = "<style>";
+                    style = style + "table {width: 100%;font: 17px Calibri;}";
+                    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+                    style = style + "padding: 2px 3px;text-align: center;}";
+                    style = style + "table, th {color: black}";
+                    style = style + "</style>";
+                    var win = window.open('', '', 'height=700,width=700');
+                    win.document.write(style); //  add the style.
+                    win.document.write(table.innerHTML);
+                    win.document.close();
+                    win.document.title = customHeading;
+                    win.print();
+                    win.close();
                 }
                 else {
                     alert("NO RECORDS FOUND!");
