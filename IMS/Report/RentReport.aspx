@@ -10,6 +10,10 @@
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
 
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -28,7 +32,8 @@
         .toggle.ios, .toggle-on.ios, .toggle-off.ios {
             border-radius: 20px;
         }
-        .toggle.ios .toggle-handle {
+
+            .toggle.ios .toggle-handle {
                 border-radius: 20px;
             }
 
@@ -86,11 +91,16 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <div class="row">
-                                <div class="col-sm-3">
+                                <div class="col-sm-2">
                                     <h3 class="box-title" style="padding: 4%;">Rent Report</h3>
                                 </div>
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
                                 </div>
                             </div>
                         </div>
@@ -137,57 +147,59 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblRentMontlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Month</th>
-                                                <th class="thead1">Sum Of Total Daily Rent</th>
-                                                <th class="thead1">Sum Of Total GST</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                    <div id="tbl_Month" class="tbl_Months">
+                                        <table id="tblRentMontlyReport" class="tableMonthly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Month</th>
+                                                    <th class="thead1">Sum Of Total Daily Rent</th>
+                                                    <th class="thead1">Sum Of Total GST</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumTotalDailyRent"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumGrandTotalGSTPaid"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumTotalDailyRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumGrandTotalGSTPaid"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div id="tbl_Daily" class="tbl_Dailys">
+                                        <table id="tblRentDailyReport" class="tableDaily table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Date</th>
+                                                    <th class="thead1">Total Daily Rent</th>
+                                                    <th class="thead1">Total GST</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                    <table id="tblRentDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Date</th>
-                                                <th class="thead1">Total Daily Rent</th>
-                                                <th class="thead1">Total GST</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
-
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalDailyRent"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_GrandTotalGSTPaid"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalDailyRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_GrandTotalGSTPaid"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
                                 </div>
-
                             </div>
 
                         </div>
@@ -198,7 +210,7 @@
     </div>
 
     <script type="text/javascript">
-
+        var count = 0;
         const tblRentMontlyReportBody = $('#tblRentMontlyReport tbody');
         const tblRentMontlyReport = $("#tblRentMontlyReport");
         const tblRentDailyReportBody = $('#tblRentDailyReport tbody');
@@ -232,8 +244,63 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
-
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `RentMonthlyReport.xlsx` : `RentDailyReport.xlsx`,
+                            sheet: {
+                                name: 'Rent Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = $('<title>' + siteName + ' Rent Monthly Report</title>');
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = $('<title>' + siteName + ' Rent Daily Report</title>');
+                }
+                if (count > 0) {
+                    var restorepage = document.body.innerHTML;
+                    var printcontent = table.innerHTML;
+                    document.body.innerHTML = printcontent;
+                    $('head').prepend(customHeading);
+                    window.print();
+                    document.body.innerHTML = restorepage;
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
 
         function formatDate(date) {
             var year = date.getFullYear();
@@ -271,6 +338,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumTotalDailyRent = parseFloat(GlbReport.SumTotalDailyRent) + parseFloat(item.SumTotalDailyRent);
                                         GlbReport.SumGrandTotalGSTPaid = parseFloat(GlbReport.SumGrandTotalGSTPaid) + parseFloat(item.SumGrandTotalGSTPaid);
@@ -284,9 +352,10 @@
                                     });
                                     $("#lbl_SumTotalDailyRent").text(GlbReport.SumTotalDailyRent.toFixed(2));
                                     $("#lbl_SumGrandTotalGSTPaid").text(GlbReport.SumGrandTotalGSTPaid.toFixed(2));
-                                    
+
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="4" class="text-center"> NO RECORDS FOUND </td>' +
@@ -314,6 +383,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.TotalDailyRent = parseFloat(GlbReport.TotalDailyRent) + parseFloat(item.TotalDailyRent);
                                         GlbReport.GrandTotalGSTPaid = parseFloat(GlbReport.GrandTotalGSTPaid) + parseFloat(item.GrandTotalGSTPaid);
@@ -330,6 +400,7 @@
                                     $("#lbl_GrandTotalGSTPaid").text(GlbReport.GrandTotalGSTPaid.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +

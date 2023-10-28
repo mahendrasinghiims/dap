@@ -35,5 +35,36 @@ namespace IMS.Report
             return jsonData;
         }
         #endregion
+        #region [Web Method - Get Payroll Company]
+        /// <summary>
+        /// Get Payroll Company
+        /// </summary>
+        /// <returns></returns>
+        [WebMethod]
+        public static string GetPayrollCompany()
+        {
+            List<CommonModel> lstPayrollCompany = new CommonProvider().GetPayrollCompany();
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(lstPayrollCompany);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        #endregion
+        #region [Web Method - Get Site By Payroll Company]
+        /// <summary>
+        /// Get Site By Payroll CompanyId
+        /// </summary>
+        /// <param name="companyId"></param>
+        /// <returns></returns>
+        [WebMethod]
+        public static string GetSiteByCompanyId(int companyId)
+        {
+            List<SiteCommonModel> lstPayrollCompany = report.GetSiteByCompanyId(companyId);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(lstPayrollCompany);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        #endregion
     }
 }

@@ -60,16 +60,16 @@ namespace IMS.Report
         }
         #endregion
 
-        #region [Get Site By CompanyName For Dropdown]
+        #region [Get Site By CompanyId For Dropdown]
         /// <summary>
-        /// Get Site By CompanyName For Dropdown
+        /// Get Site By CompanyId For Dropdown
         /// </summary>
         /// <param name="companyName"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetSiteByCompanyNameForDropdown(string companyName = "")
+        public static string GetSiteByCompanyNameForDropdown(int companyName)
         {
-            List<SiteCommonModel> result = report.GetSiteByCompanyNameForDropdown(companyName);
+            List<SiteCommonModel> result = report.GetSiteByCompanyId(companyName);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

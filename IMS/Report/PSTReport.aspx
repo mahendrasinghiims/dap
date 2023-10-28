@@ -8,7 +8,11 @@
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
-
+    
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -104,6 +108,11 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
                         <div class="box-body">
@@ -143,7 +152,8 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblPSTMonthlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                <div id="tbl_Month" class="tbl_Months">
+                                    <table id="tblPSTMonthlyReport" class="tableMonthly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th class="thead1" style="text-align: center;">#</th>
@@ -164,7 +174,8 @@
                                                 </td>
                                             </tr>
                                         </tfoot>
-                                    </table>
+                                    </table></div>
+                                <div id="tbl_Daily" class="tbl_Dailys">
                                     <table id="tblPSTDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
@@ -188,7 +199,7 @@
                                         </tfoot>
                                     </table>
                                 </div>
-
+                                    </div>
                             </div>
 
                         </div>
@@ -199,7 +210,7 @@
     </div>
 
     <script type="text/javascript">
-
+        var count = 0;
         const tblPSTMonthlyReportBody = $('#tblPSTMonthlyReport tbody');
         const tblPSTMonthlyReport = $("#tblPSTMonthlyReport");
 
@@ -229,7 +240,63 @@
                 bindTable();
             });
 
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `PSTMonthlyReport.xlsx` : `PSTDailyReport.xlsx`,
+                            sheet: {
+                                name: 'PST Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = $('<title>' + siteName + ' PST Monthly Report</title>');
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = $('<title>' + siteName + ' PST Daily Report</title>');
+                }
+                if (count > 0) {
+                    var restorepage = document.body.innerHTML;
+                    var printcontent = table.innerHTML;
+                    document.body.innerHTML = printcontent;
+                    $('head').prepend(customHeading);
+                    window.print();
+                    document.body.innerHTML = restorepage;
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function formatAmount(inputValue) {
             var cleanValue = inputValue.replace(/,/g, '');
             var formattedValue = cleanValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -269,6 +336,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfPSTCollected = parseFloat(GlbReport.SumOfPSTCollected || 0) + parseFloat(item.SumOfPSTCollected);
                                         var row = '<tr>' +
@@ -283,6 +351,7 @@
                                     $("#lbl_MSumOfPST").text(formatAmount(GlbReport.SumOfPSTCollected.toFixed(2)));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="4" class="text-center"> NO RECORDS FOUND </td>' +
@@ -310,6 +379,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.PSTCollected = parseFloat(GlbReport.PSTCollected || 0) + parseFloat(item.PSTCollected);
                                         var row = '<tr>' +
@@ -324,6 +394,7 @@
                                     $("#lbl_PST").text(formatAmount(GlbReport.PSTCollected.toFixed(2)));
                                 }
                                 else {
+                                    count = 0 ;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
