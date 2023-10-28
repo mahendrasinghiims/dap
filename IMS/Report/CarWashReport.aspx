@@ -11,13 +11,10 @@
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
 
     <%-------------------  Export Reports-----------------%>
-    <script src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/TableExport/5.2.0/js/tableexport.js" integrity="sha512-Azqvrwc2opXWFeMnE5xq69qhUAw77VH57FtkbHIf01BzI+C1loZ7YlXzDnMbnvXO7lkv7QuZq0aDZA03h7WO0w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.4.1/jspdf.min.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/2.3.5/jspdf.plugin.autotable.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
+    
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -102,10 +99,10 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
-                                <div class="col-sm-8" style="float: right">
-                                    <i style="font-size: 24px; float: right" class="fa" id="btnExport">&#xf1c3;</i>
-                                    <span style="width:5px; float: right">&nbsp; </span>
-                                    <i style="font-size: 24px; float: right" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                 <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
                                 </div>
 
                             </div>
@@ -275,19 +272,26 @@
                 let isChecked = $("#chkToggle").is(':checked');
                 if (isChecked) {
                     table = document.getElementsByClassName("tbl_Months")[0];
-                    customHeading = $('<title>' + siteName + 'Car Wash Monthly Report</title>');
+                    customHeading =  siteName + 'Car Wash Monthly Report';
                 }
                 else {
                     table = document.getElementsByClassName("tbl_Dailys")[0];
-                    customHeading = $('<title>' + siteName + 'Car Wash Daily Report</title>');
+                    customHeading =  siteName + 'Car Wash Daily Report';
                 }
                 if (count > 0) {
-                    var restorepage = document.body.innerHTML;
-                    var printcontent = table.innerHTML;
-                    document.body.innerHTML = printcontent;
-                    $('head').prepend(customHeading);
-                    window.print();
-                    document.body.innerHTML = restorepage;
+                    var style = "<style>";
+                    style = style + "table {width: 100%;font: 17px Calibri;}";
+                    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+                    style = style + "padding: 2px 3px;text-align: center;}";
+                    style = style + "table, th {color: black}";
+                    style = style + "</style>";
+                    var win = window.open('', '', 'height=700,width=700');
+                    win.document.write(style); //  add the style.
+                    win.document.write(table.innerHTML);
+                    win.document.close();
+                    win.document.title = customHeading;
+                    win.print();
+                    win.close();
                 }
                 else {
                     alert("NO RECORDS FOUND!");

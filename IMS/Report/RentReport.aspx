@@ -279,19 +279,26 @@
                 let isChecked = $("#chkToggle").is(':checked');
                 if (isChecked) {
                     table = document.getElementsByClassName("tbl_Months")[0];
-                    customHeading = $('<title>' + siteName + ' Rent Monthly Report</title>');
+                    customHeading =  siteName + ' Rent Monthly Report';
                 }
                 else {
                     table = document.getElementsByClassName("tbl_Dailys")[0];
-                    customHeading = $('<title>' + siteName + ' Rent Daily Report</title>');
+                    customHeading = siteName + ' Rent Daily Report';
                 }
                 if (count > 0) {
-                    var restorepage = document.body.innerHTML;
-                    var printcontent = table.innerHTML;
-                    document.body.innerHTML = printcontent;
-                    $('head').prepend(customHeading);
-                    window.print();
-                    document.body.innerHTML = restorepage;
+                    var style = "<style>";
+                    style = style + "table {width: 100%;font: 17px Calibri;}";
+                    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+                    style = style + "padding: 2px 3px;text-align: center;}";
+                    style = style + "table, th {color: black}";
+                    style = style + "</style>";
+                    var win = window.open('', '', 'height=700,width=700');
+                    win.document.write(style); //  add the style.
+                    win.document.write(table.innerHTML);
+                    win.document.close();
+                    win.document.title = customHeading;
+                    win.print();
+                    win.close();
                 }
                 else {
                     alert("NO RECORDS FOUND!");
