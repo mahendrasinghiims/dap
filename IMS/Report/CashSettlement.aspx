@@ -8,6 +8,10 @@
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
+     <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -91,6 +95,11 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right ;color:#1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right;color:red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
                         <div class="box-body">
@@ -130,219 +139,221 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblCashSettlementMonthlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Month</th>
-                                                <th class="thead1">Payment By</th>
-                                                <th class="thead1">Sum Of Cash Recieved</th>
-                                                <th class="thead1">Sum Of Available Cash To Deposit In Bank</th>
-                                                <th class="thead1">Sum Of Actual Bank Deposit</th>
-                                                <th class="thead1">Sum Of Cash Payout From Till</th>
-                                                <th class="thead1">Sum Of Cash Payout From Drawer</th>
-                                                <th class="thead1">Sum Of Cash Lotto Payout From Till</th>
-                                                <th class="thead1">Sum Of Total Payout</th>
-                                                <th class="thead1">Sum Of Cash Paid To Store Purchase</th>
-                                                <th class="thead1">Sum Of Cash Paid To Employee</th>
-                                                <th class="thead1">Sum Of Cash Paid To Management</th>
-                                                <th class="thead1">Sum Of Cash Short Added Change</th>
-                                                <th class="thead1">Sum Of Total Cash Internal Paid</th>
-                                                <th class="thead1">Sum Of Cash Paid To Employee Name</th>
-                                                <th class="thead1">Sum Of Cash Paid To Management Name</th>
-                                                <th class="thead1">Sum Of Gift Certificate($)</th>
-                                                <th class="thead1">Sum Of Grand Total Cash Paid</th>
-                                                <th class="thead1">Sum Of Safe Drop</th>
-                                                <th class="thead1">Sum Of Cash In Hand</th>
-                                                <th class="thead1">Sum Of Difference</th>
-                                                <th class="thead1">Sum Of Cash On Hand</th>
-                                                <th class="thead1">Sum Of Other</th>
-                                                <th class="thead1">Sum Of Car Wash</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                    <div id="tbl_Month" class="tbl_Months">
+                                        <table id="tblCashSettlementMonthlyReport" class="tableMonthly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Month</th>
+                                                    <th class="thead1">Payment By</th>
+                                                    <th class="thead1">Sum Of Cash Recieved</th>
+                                                    <th class="thead1">Sum Of Available Cash To Deposit In Bank</th>
+                                                    <th class="thead1">Sum Of Actual Bank Deposit</th>
+                                                    <th class="thead1">Sum Of Cash Payout From Till</th>
+                                                    <th class="thead1">Sum Of Cash Payout From Drawer</th>
+                                                    <th class="thead1">Sum Of Cash Lotto Payout From Till</th>
+                                                    <th class="thead1">Sum Of Total Payout</th>
+                                                    <th class="thead1">Sum Of Cash Paid To Store Purchase</th>
+                                                    <th class="thead1">Sum Of Cash Paid To Employee</th>
+                                                    <th class="thead1">Sum Of Cash Paid To Management</th>
+                                                    <th class="thead1">Sum Of Cash Short Added Change</th>
+                                                    <th class="thead1">Sum Of Total Cash Internal Paid</th>
+                                                    <th class="thead1">Sum Of Cash Paid To Employee Name</th>
+                                                    <th class="thead1">Sum Of Cash Paid To Management Name</th>
+                                                    <th class="thead1">Sum Of Gift Certificate($)</th>
+                                                    <th class="thead1">Sum Of Grand Total Cash Paid</th>
+                                                    <th class="thead1">Sum Of Safe Drop</th>
+                                                    <th class="thead1">Sum Of Cash In Hand</th>
+                                                    <th class="thead1">Sum Of Difference</th>
+                                                    <th class="thead1">Sum Of Cash On Hand</th>
+                                                    <th class="thead1">Sum Of Other</th>
+                                                    <th class="thead1">Sum Of Car Wash</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashRecieved"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MAvailableCashToDepositInBank"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MActualBankDeposit"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPayOutFromTill"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPayoutFromDrawer"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashLottoPayOutFromTill"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MTotalPayout"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPaidToStorePurchase"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPaidToEmployee"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPaidToManagement"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashShortAddedChange"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MTotalInternalCashPaid"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPaidToEmmployeeName"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPaidToManagementName"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MGiftCertificateUSDollar"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MGrandTotalCashPaid"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MToSafeDrop"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashInHand"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MDifference"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashOnHand"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashReceivedRentOther"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCarWash"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashRecieved"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MAvailableCashToDepositInBank"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MActualBankDeposit"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPayOutFromTill"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPayoutFromDrawer"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashLottoPayOutFromTill"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MTotalPayout"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPaidToStorePurchase"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPaidToEmployee"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPaidToManagement"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashShortAddedChange"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MTotalInternalCashPaid"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPaidToEmmployeeName"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPaidToManagementName"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MGiftCertificateUSDollar"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MGrandTotalCashPaid"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MToSafeDrop"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashInHand"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MDifference"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashOnHand"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashReceivedRentOther"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCarWash"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div id="tbl_Daily" class="tbl_Dailys">
+                                        <table id="tblCashSettlementDailyReport" class="tableDaily table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Date</th>
+                                                    <th class="thead1">Payment By</th>
+                                                    <th class="thead1">Cash Recieved</th>
+                                                    <th class="thead1">Available Cash To Deposit In Bank</th>
+                                                    <th class="thead1">Actual Bank Deposit</th>
+                                                    <th class="thead1">Cash Payout From Till</th>
+                                                    <th class="thead1">Cash Payout From Drawer</th>
+                                                    <th class="thead1">Cash Lotto Payout From Till</th>
+                                                    <th class="thead1">Total Payout</th>
+                                                    <th class="thead1">Cash Paid To Store Purchase</th>
+                                                    <th class="thead1">Cash Paid To Employee</th>
+                                                    <th class="thead1">Cash Paid To Management</th>
+                                                    <th class="thead1">Cash Short Added Change</th>
+                                                    <th class="thead1">Total Cash Internal Paid</th>
+                                                    <th class="thead1">Cash Paid To Employee Name</th>
+                                                    <th class="thead1">Cash Paid To Management Name</th>
+                                                    <th class="thead1">Gift Certificate($)</th>
+                                                    <th class="thead1">Grand Total Cash Paid</th>
+                                                    <th class="thead1">Safe Drop</th>
+                                                    <th class="thead1">Cash In Hand</th>
+                                                    <th class="thead1">Difference</th>
+                                                    <th class="thead1">Cash On Hand</th>
+                                                    <th class="thead1">Other</th>
+                                                    <th class="thead1">Car Wash</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                    <table id="tblCashSettlementDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Date</th>
-                                                <th class="thead1">Payment By</th>
-                                                <th class="thead1">Cash Recieved</th>
-                                                <th class="thead1">Available Cash To Deposit In Bank</th>
-                                                <th class="thead1">Actual Bank Deposit</th>
-                                                <th class="thead1">Cash Payout From Till</th>
-                                                <th class="thead1">Cash Payout From Drawer</th>
-                                                <th class="thead1">Cash Lotto Payout From Till</th>
-                                                <th class="thead1">Total Payout</th>
-                                                <th class="thead1">Cash Paid To Store Purchase</th>
-                                                <th class="thead1">Cash Paid To Employee</th>
-                                                <th class="thead1">Cash Paid To Management</th>
-                                                <th class="thead1">Cash Short Added Change</th>
-                                                <th class="thead1">Total Cash Internal Paid</th>
-                                                <th class="thead1">Cash Paid To Employee Name</th>
-                                                <th class="thead1">Cash Paid To Management Name</th>
-                                                <th class="thead1">Gift Certificate($)</th>
-                                                <th class="thead1">Grand Total Cash Paid</th>
-                                                <th class="thead1">Safe Drop</th>
-                                                <th class="thead1">Cash In Hand</th>
-                                                <th class="thead1">Difference</th>
-                                                <th class="thead1">Cash On Hand</th>
-                                                <th class="thead1">Other</th>
-                                                <th class="thead1">Car Wash</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
-
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashRecieved"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_AvailableCashToDepositInBank"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_ActualBankDeposit"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPayOutFromTill"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPayoutFromDrawer"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashLottoPayOutFromTill"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalPayout"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPaidToStorePurchase"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPaidToEmployee"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPaidToManagement"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashShortAddedChange"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalInternalCashPaid"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPaidToEmmployeeName"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPaidToManagementName"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_GiftCertificateUSDollar"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_GrandTotalCashPaid"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_ToSafeDrop"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashInHand"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_Difference"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashOnHand"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashReceivedRentOther"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CarWash"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashRecieved"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_AvailableCashToDepositInBank"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_ActualBankDeposit"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPayOutFromTill"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPayoutFromDrawer"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashLottoPayOutFromTill"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalPayout"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPaidToStorePurchase"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPaidToEmployee"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPaidToManagement"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashShortAddedChange"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalInternalCashPaid"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPaidToEmmployeeName"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPaidToManagementName"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_GiftCertificateUSDollar"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_GrandTotalCashPaid"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_ToSafeDrop"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashInHand"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_Difference"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashOnHand"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashReceivedRentOther"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CarWash"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
                                 </div>
-
                             </div>
 
                         </div>
@@ -353,7 +364,7 @@
     </div>
 
     <script type="text/javascript">
-
+        var count = 0;
         const tblCashSettlementMonthlyReportBody = $('#tblCashSettlementMonthlyReport tbody');
         const tblCashSettlementMonthlyReport = $("#tblCashSettlementMonthlyReport");
 
@@ -422,8 +433,63 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
-
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `CashSettlementMonthlyReport.xlsx` : `CashSettlementDailyReport.xlsx`,
+                            sheet: {
+                                name: 'Cash Settlement Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = $('<title>' + siteName + ' C-Store Sale Monthly Report</title>');
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = $('<title>' + siteName + ' C-Store Sale Daily Report</title>');
+                }
+                if (count > 0) {
+                    var restorepage = document.body.innerHTML;
+                    var printcontent = table.innerHTML;
+                    document.body.innerHTML = printcontent;
+                    $('head').prepend(customHeading);
+                    window.print();
+                    document.body.innerHTML = restorepage;
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
@@ -458,6 +524,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfCashRecieved = parseFloat(GlbReport.SumOfCashRecieved) + parseFloat(item.SumOfCashRecieved);
                                         GlbReport.SumOfAvailableCashToDepositInBank = parseFloat(GlbReport.SumOfAvailableCashToDepositInBank) + parseFloat(item.SumOfAvailableCashToDepositInBank);
@@ -530,6 +597,7 @@
                                     $("#lbl_MCarWash").text(GlbReport.SumOfCarWash.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="25" class="text-center"> NO RECORDS FOUND </td>' +
@@ -557,6 +625,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.CashRecieved = parseFloat(GlbReport.CashRecieved) + parseFloat(item.CashRecieved);
                                         GlbReport.AvailableCashToDepositInBank = parseFloat(GlbReport.AvailableCashToDepositInBank) + parseFloat(item.AvailableCashToDepositInBank);

@@ -957,6 +957,7 @@ namespace IMSDataProvider
                                   .Select(cc => new TenderDetailParkModel()
                                   {
                                       StrSessionDate = cc.StrSessionDate,
+                                      SiteCode= GetSiteNameByCode(cc.SiteCode),
                                       TotalFuelSale = cc.TotalFuelSale ?? 0M,
                                       TotalVolume = cc.TotalFuelVolume ?? 0M,
                                       FuelCommission = cc.FuelCommission ?? 0M,
@@ -1002,7 +1003,14 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<TenderDetailParkModel>(); }
         }
         #endregion
-
+        public string GetSiteNameByCode(string code)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                string name = db.tbl_Site.Where(cc => cc.SiteCode == code).Select(cc => cc.SiteName).FirstOrDefault();
+                return name;
+            }
+        }
         #region [Get Invoice Report]
         /// <summary>
         /// Data Provider - Get Invoice Report
@@ -1513,6 +1521,20 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<EmployeeModelDropdown>(); }
+        }
+        public List<SiteCommonModel> GetSiteByCompanyId(int companyId=0)
+        {
+            try
+            {
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@PayrollCompanyId",Value=companyId}
+                    };
+                var _proc = @"usp_GetSiteByCompanyID @PayrollCompanyId";
+                var queryResult = ExecuteSQLQueryToList<SiteCommonModel>(_proc, sqlparams);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SiteCommonModel>(); }
         }
     }
 }

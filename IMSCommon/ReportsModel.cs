@@ -25,7 +25,9 @@ namespace IMSCommon
     public class CStoreReportModel
     {
         public int MonthNumber { get; set; }
+        public int YearNumber { get; set; }
         public string MonthName { get; set; }
+        public string SiteName { get; set; }
         public string CStoreDate { get; set; }
         public DateTime SaleDocDate { get; set; }
         public string TotalCStoreSale { get; set; }

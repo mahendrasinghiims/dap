@@ -9,6 +9,10 @@
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
 
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -92,6 +96,11 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
 
@@ -100,165 +109,171 @@
 
                                 <div class="row mb-3">
                                     <br />
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Company" title="Company" style="padding: 5px"
+                                            class="col-sm-2 col-form-label col-form-label-sm">
+                                            Company</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlCompany">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
                                         </div>
                                     </div>
-
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlMonth"></select>
                                         </div>
                                     </div>
-
-
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
                                         </div>
                                     </div>
-
-
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-1">
-                                        <div class="col-sm-10">
+                                    <div class="row mb-3 col-sm-4">
+                                        <div class="col-sm-10" style="margin-left: 17%;">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
                                         </div>
                                     </div>
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblFuelCommissionMontlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Year</th>
-                                                <th class="thead1">Month</th>
-                                                <th class="thead1">Site Name</th>
-                                                <th class="thead1">Sum Of Sales Exculding GST</th>
-                                                <th class="thead1">Sum Of Car Wash Sale</th>
-                                                <th class="thead1">Sum Of Fuel Commission</th>
-                                                <th class="thead1">Sum Of GST Received On Sale</th>
-                                                <th class="thead1">Sum Of GST Received On Fuel Commission</th>
-                                                <th class="thead1">Sum Of GST Paid On Invoice</th>
-                                                <th class="thead1">Sum Of GST Paid On Rent</th>
-                                                <th class="thead1">Sum Of GST Paid</th>
-                                                <th class="thead1">Sum Of GST Received</th>
-                                                <th class="thead1">Sum Of GST Balance</th>
+                                    <div id="tbl_Month" class="tbl_Months">
+                                        <table id="tblFuelCommissionMontlyReport" class="tableMonthly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Year</th>
+                                                    <th class="thead1">Month</th>
+                                                    <th class="thead1">Site Name</th>
+                                                    <th class="thead1">Sum Of Sales Exculding GST</th>
+                                                    <th class="thead1">Sum Of Car Wash Sale</th>
+                                                    <th class="thead1">Sum Of Fuel Commission</th>
+                                                    <th class="thead1">Sum Of GST Received On Sale</th>
+                                                    <th class="thead1">Sum Of GST Received On Fuel Commission</th>
+                                                    <th class="thead1">Sum Of GST Paid On Invoice</th>
+                                                    <th class="thead1">Sum Of GST Paid On Rent</th>
+                                                    <th class="thead1">Sum Of GST Paid</th>
+                                                    <th class="thead1">Sum Of GST Received</th>
+                                                    <th class="thead1">Sum Of GST Balance</th>
 
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalSaleExcludeGST"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalCarWashSale"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalFuelCommission"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalGSTReceivedOnSale"></label>
-                                                </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalSaleExcludeGST"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalCarWashSale"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalFuelCommission"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalGSTReceivedOnSale"></label>
+                                                    </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalGSTReceivedOnFuelCommission"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalGSTPaidOnInvoice"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_SumOfTotalGSTPaidOnRent"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTPaid"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTReceived"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTBalance"></label>
-                                                </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalGSTReceivedOnFuelCommission"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalGSTPaidOnInvoice"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_SumOfTotalGSTPaidOnRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTPaid"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTReceived"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTBalance"></label>
+                                                    </td>
 
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div id="tbl_Daily" class="tbl_Dailys">
+                                        <table id="tblFuelCommissionDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Date</th>
+                                                    <th class="thead1">Site Name</th>
+                                                    <th class="thead1">Total Sales Exculding GST</th>
+                                                    <th class="thead1">Total Car Wash Sale</th>
+                                                    <th class="thead1">Total Fuel Commission</th>
+                                                    <th class="thead1">Total GST Received On Sale</th>
+                                                    <th class="thead1">Total GST Received On Fuel Commission</th>
+                                                    <th class="thead1">Total GST Paid On Invoice</th>
+                                                    <th class="thead1">Total GST Paid On Rent</th>
+                                                    <th class="thead1">Total GST Paid</th>
+                                                    <th class="thead1">Total GST Received</th>
+                                                    <th class="thead1">Total GST Balance</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                    <table id="tblFuelCommissionDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Date</th>
-                                                <th class="thead1">Site Name</th>
-                                                <th class="thead1">Total Sales Exculding GST</th>
-                                                <th class="thead1">Total Car Wash Sale</th>
-                                                <th class="thead1">Total Fuel Commission</th>
-                                                <th class="thead1">Total GST Received On Sale</th>
-                                                <th class="thead1">Total GST Received On Fuel Commission</th>
-                                                <th class="thead1">Total GST Paid On Invoice</th>
-                                                <th class="thead1">Total GST Paid On Rent</th>
-                                                <th class="thead1">Total GST Paid</th>
-                                                <th class="thead1">Total GST Received</th>
-                                                <th class="thead1">Total GST Balance</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalSaleExcludeGST"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalCarWashSale"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalFuelCommission"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTReceivedOnSale"></label>
+                                                    </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalSaleExcludeGST"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalCarWashSale"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalFuelCommission"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTReceivedOnSale"></label>
-                                                </td>
-
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTReceivedOnFuelCommission"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTPaidOnInvoice"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_TotalGSTPaidOnRent"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_DTotalGSTPaid"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_DTotalGSTReceived"></label>
-                                                </td>
-                                                <td class="tableAmount">
-                                                    <label id="lbl_DTotalGSTBalance"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTReceivedOnFuelCommission"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTPaidOnInvoice"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGSTPaidOnRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_DTotalGSTPaid"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_DTotalGSTReceived"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_DTotalGSTBalance"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
                                 </div>
-
                             </div>
 
                         </div>
@@ -267,9 +282,9 @@
             </div>
         </section>
     </div>
-    
-    <script type="text/javascript">
 
+    <script type="text/javascript">
+        var count = 0;
         const tblFuelCommissionMontlyReportBody = $('#tblFuelCommissionMontlyReport tbody');
         const tblFuelCommissionMontlyReport = $("#tblFuelCommissionMontlyReport");
         const tblFuelCommissionDailyReportBody = $('#tblFuelCommissionDailyReport tbody');
@@ -305,7 +320,9 @@
             showHideTables();
 
             getCurrentMonthDateRange();
-            getSiteList();
+            getCompanyList();
+            let compId = $('#ddlCompany').val() || 0;
+            getSiteList(compId);
             bindMonths();
             toggle_Report();
             $('#ddlMonth').change(function () {
@@ -319,8 +336,67 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
+            $('#ddlCompany').change(function () {
+                getSiteList($('#ddlCompany').val() || 0);
+            });
 
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `GSTMonthlyReport.xlsx` : `GSTDailyReport.xlsx`,
+                            sheet: {
+                                name: 'GST Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = $('<title>' + siteName + ' GST Monthly Report</title>');
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = $('<title>' + siteName + ' GST Daily Report</title>');
+                }
+                if (count > 0) {
+                    var restorepage = document.body.innerHTML;
+                    var printcontent = table.innerHTML;
+                    document.body.innerHTML = printcontent;
+                    $('head').prepend(customHeading);
+                    window.print();
+                    document.body.innerHTML = restorepage;
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
 
         function formatDate(date) {
             var year = date.getFullYear();
@@ -358,6 +434,8 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfTotalSaleExcludeGST = parseFloat(GlbReport.SumOfTotalSaleExcludeGST) + parseFloat(item.SumOfTotalSaleExcludeGST);
                                         GlbReport.SumOfTotalCarWashSale = parseFloat(GlbReport.SumOfTotalCarWashSale) + parseFloat(item.SumOfTotalCarWashSale);
@@ -389,7 +467,7 @@
                                             '</tr>';
                                         tblFuelCommissionMontlyReportBody.append(row);
                                     });
-                                    
+
                                     $("#lbl_SumOfTotalSaleExcludeGST").text(formatAmount(GlbReport.SumOfTotalSaleExcludeGST.toFixed(2)));
                                     $("#lbl_SumOfTotalCarWashSale").text(formatAmount(GlbReport.SumOfTotalCarWashSale.toFixed(2)));
                                     $("#lbl_SumOfTotalFuelCommission").text(formatAmount(GlbReport.SumOfTotalFuelCommission.toFixed(2)));
@@ -403,6 +481,7 @@
 
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="14" class="text-center"> NO RECORDS FOUND </td>' +
@@ -430,6 +509,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.TotalSaleExcludeGST = parseFloat(GlbReport.TotalSaleExcludeGST) + parseFloat(item.TotalSaleExcludeGST);
                                         GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
@@ -470,6 +550,7 @@
                                     $("#lbl_DTotalGSTBalance").text(formatAmount(GlbReport.TotalGSTBalance.toFixed(2)));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="13" class="text-center"> NO RECORDS FOUND </td>' +
@@ -553,11 +634,14 @@
             };
         }
 
-        function getSiteList() {
+        function getSiteList(companyId) {
+            var dataToSend = {
+                companyId: companyId
+            };
             $.ajax({
                 type: 'POST',
-                url: 'CashSettlement.aspx/GetSite',
-                data: {},
+                url: 'GSTReport.aspx/GetSiteByCompanyId',
+                data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 async: true,
@@ -641,6 +725,44 @@
             }
         }
 
+        function getCompanyList() {
+            $.ajax({
+                type: 'POST',
+                url: 'GSTReport.aspx/GetPayrollCompany',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateCompanyDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateCompanyDropdown(data) {
+            const dropdown = $('#ddlCompany');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '0',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.PayrollCompanyId,
+                    text: item.PayrollCompanyName
+                }));
+            });
+        }
     </script>
 </asp:Content>
 

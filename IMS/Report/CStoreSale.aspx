@@ -9,6 +9,11 @@
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
+
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -86,11 +91,22 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <div class="row">
-                                <div class="col-sm-3">
+                                <div class="col-sm-2">
                                     <h3 class="box-title" style="padding: 4%;">CStore Sales Report</h3>
                                 </div>
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
+                                <%--<div class="col-sm-8" style="float:right">
+
+                                    <button type="button" style="float:right" class="btn btn-primary" id="btnExport" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                      <span class="glyphicon glyphicon-export"></span>   Export Report
+                                    </button>
+                                </div>--%>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
                                 </div>
                             </div>
                         </div>
@@ -129,61 +145,64 @@
                                     </div>
                                 </div>
                                 <br />
-                                <table id="tblCStoreMonthlyReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align: center" class="thead1">#</th>
-                                            <th style="text-align: center" class="thead1">Month</th>
-                                            <th style="text-align: center" class="thead1">Sum Of C-Store Sale</th>
-                                            <th style="text-align: center" class="thead1">Sum Of GST Collected</th>
-                                            <th style="text-align: center" class="thead1">Sum Of PST Collected</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-                                            <td class="tableAmount">
-                                                <label id="lblM_TotalCStoreSale"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lblM_GSTCollected"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lblM_PSTCollected"></label>
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-
-                                <table id="tblCStoreDayReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align: center" class="thead1">#</th>
-                                            <th style="text-align: center" class="thead1">Date</th>
-                                            <th style="text-align: center" class="thead1">C-Store Sale</th>
-                                            <th style="text-align: center" class="thead1">GST Collected</th>
-                                            <th style="text-align: center" class="thead1">PST Collected</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-                                            <td class="tableAmount">
-                                                <label id="lbl_TotalCStoreSale"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lbl_GSTCollected"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lbl_PSTCollected"></label>
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
+                                <div id="tbl_Month" class="tbl_Months">
+                                    <table id="tblCStoreMonthlyReport" class="tableMonthly table table-striped table-hover table-bordered table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Month</th>
+                                                <th style="text-align: center" class="thead1">Sum Of C-Store Sale</th>
+                                                <th style="text-align: center" class="thead1">Sum Of GST Collected</th>
+                                                <th style="text-align: center" class="thead1">Sum Of PST Collected</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                                <td class="tableAmount">
+                                                    <label id="lblM_TotalCStoreSale"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lblM_GSTCollected"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lblM_PSTCollected"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <div id="tbl_Daily" class="tbl_Dailys">
+                                    <table id="tblCStoreDayReport" class="tableDaily table table-striped table-hover table-bordered table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Date</th>
+                                                <th style="text-align: center" class="thead1">C-Store Sale</th>
+                                                <th style="text-align: center" class="thead1">GST Collected</th>
+                                                <th style="text-align: center" class="thead1">PST Collected</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_TotalCStoreSale"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_GSTCollected"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_PSTCollected"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -191,8 +210,9 @@
             </div>
         </section>
     </div>
-    
+
     <script type="text/javascript">
+        var count = 0;
         const tblCStoreMonthlyReportBody = $('#tblCStoreMonthlyReport tbody');
         const tblCStoreMonthlyReport = $("#tblCStoreMonthlyReport");
 
@@ -224,7 +244,66 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    console.log(table);
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `SalesMonthlyReport.xlsx` : `SalesDailyReport.xlsx`,
+                            sheet: {
+                                name: 'Sales Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
+
         });
+
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = $('<title>' + siteName + ' C-Store Sale Monthly Report</title>');
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = $('<title>' + siteName + ' C-Store Sale Daily Report</title>');
+                }
+                if (count > 0) {
+                    var restorepage = document.body.innerHTML;
+                    var printcontent = table.innerHTML;
+                    document.body.innerHTML = printcontent;
+                    $('head').prepend(customHeading);
+                    window.print();
+                    document.body.innerHTML = restorepage;
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
@@ -258,6 +337,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfTotalCStoreSale = parseFloat(GlbReport.SumOfTotalCStoreSale) + parseFloat(item.SumOfTotalCStoreSale);
                                         GlbReport.SumOfGSTCollected = parseFloat(GlbReport.SumOfGSTCollected) + parseFloat(item.SumOfGSTCollected);
@@ -277,6 +357,7 @@
                                     $("#lblM_PSTCollected").text(GlbReport.SumOfPSTCollected.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
@@ -286,6 +367,7 @@
                             }
                         },
                         error: function (error) {
+                            count = 0;
                             console.log('Error:', error);
                         }
                     });
@@ -304,6 +386,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.TotalCStoreSale = parseFloat(GlbReport.TotalCStoreSale) + parseFloat(item.TotalCStoreSale);
                                         GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
@@ -323,6 +406,7 @@
                                     $("#lbl_PSTCollected").text(GlbReport.PSTCollected.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
@@ -332,6 +416,7 @@
                             }
                         },
                         error: function (error) {
+                            count = 0;
                             console.log('Error:', error);
                         }
                     });

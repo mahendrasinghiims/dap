@@ -1,15 +1,19 @@
-﻿<%@ Page Language="C#"  MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="EmployeePayment.aspx.cs" Inherits="IMS.Report.EmployeePayment" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="EmployeePayment.aspx.cs" Inherits="IMS.Report.EmployeePayment" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-   
+
     <%-------------------  Toggle Reports-----------------%>
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
-
+    
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -28,13 +32,16 @@
         .toggle.ios, .toggle-on.ios, .toggle-off.ios {
             border-radius: 20px;
         }
-        .toggle.ios .toggle-handle {
+
+            .toggle.ios .toggle-handle {
                 border-radius: 20px;
             }
-        table>thead:first-child>tr:first-child>th{
+
+        table > thead:first-child > tr:first-child > th {
             border-top: 2px solid #000000 !important;
-            border-top:0px !important;
+            border-top: 0px !important;
         }
+
         .div1 {
             height: 450px;
             overflow: auto
@@ -90,6 +97,11 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
                         <div class="box-body">
@@ -135,54 +147,57 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblCashSettlementMonthlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Month</th>
-                                                <th class="thead1">Site</th>
-                                                <th class="thead1">Payment By</th>
-                                                <th class="thead1">Cash Paid To Employee Name</th>
-                                                <th class="thead1">Total Cash Paid To Employee</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="5"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                    <div id="tbl_Month" class="tbl_Months">
+                                        <table id="tblCashSettlementMonthlyReport" class="tableMonthly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Month</th>
+                                                    <th class="thead1">Site</th>
+                                                    <th class="thead1">Payment By</th>
+                                                    <th class="thead1">Cash Paid To Employee Name</th>
+                                                    <th class="thead1">Total Cash Paid To Employee</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="5"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_MCashPaidToEmployee"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashPaidToEmployee"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
 
-                                    <table id="tblCashSettlementDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
-                                        <thead>
-                                            <tr>
-                                                <th class="thead1">#</th>
-                                                <th class="thead1">Date</th>
-                                                <th class="thead1">Payment By</th>
-                                                <th class="thead1">Cash Paid To Employee Name</th>
-                                                <th class="thead1">Cash Paid To Employee</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                    </div>
+                                    <div id="tbl_Daily" class="tbl_Dailys">
+                                        <table id="tblCashSettlementDailyReport" class="tableDaily table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1">#</th>
+                                                    <th class="thead1">Date</th>
+                                                    <th class="thead1">Payment By</th>
+                                                    <th class="thead1">Cash Paid To Employee Name</th>
+                                                    <th class="thead1">Cash Paid To Employee</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
-                                                <td class="tableAmount">
-                                                    <label id="lbl_CashPaidToEmployee"></label>
-                                                </td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashPaidToEmployee"></label>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
                                 </div>
-
                             </div>
 
                         </div>
@@ -191,8 +206,9 @@
             </div>
         </section>
     </div>
-    
+
     <script type="text/javascript">
+        let count = 0;
         const tblCashSettlementMonthlyReportBody = $('#tblCashSettlementMonthlyReport tbody');
         const tblCashSettlementMonthlyReport = $("#tblCashSettlementMonthlyReport");
 
@@ -201,7 +217,7 @@
         var sessionSiteCode = '<%= Session["SId"] %>';
         var GlbReport = {
             CashPaidToEmployee: 0,
-            SumOfCashPaidToEmployee:0,
+            SumOfCashPaidToEmployee: 0,
         };
         $(document).ready(function () {
             reset();
@@ -222,16 +238,64 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
-            $('#fm_Datepicker, #to_Datepicker').change(function () {
-                const fromDate = new Date($('#fm_Datepicker').val());
-                const toDate = new Date($('#to_Datepicker').val());
 
-                if (fromDate > toDate) {
-                    alert("To date should be greater than from date.");
-                    $('#to_Datepicker').val('');
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `EmployeePaymentMonthlyReport.xlsx` : `EmployeePaymentDailyReport.xlsx`,
+                            sheet: {
+                                name: 'Employee Payment Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
                 }
             });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = $('<title>' + siteName + ' Employee Payment Monthly Report</title>');
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = $('<title>' + siteName + ' Employee Payment Daily Report</title>');
+                }
+                if (count > 0) {
+                    var restorepage = document.body.innerHTML;
+                    var printcontent = table.innerHTML;
+                    document.body.innerHTML = printcontent;
+                    $('head').prepend(customHeading);
+                    window.print();
+                    document.body.innerHTML = restorepage;
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
@@ -267,6 +331,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfCashPaidToEmployee = parseFloat(GlbReport.SumOfCashPaidToEmployee) + parseFloat(item.SumOfCashPaidToEmployee);
                                         var row = '<tr>' +
@@ -282,6 +347,7 @@
                                     $("#lbl_MCashPaidToEmployee").text(GlbReport.SumOfCashPaidToEmployee.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
@@ -309,6 +375,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.CashPaidToEmployee = parseFloat(GlbReport.CashPaidToEmployee) + parseFloat(item.CashPaidToEmployee);
                                         var row = '<tr>' +
@@ -323,6 +390,7 @@
                                     $("#lbl_CashPaidToEmployee").text(GlbReport.CashPaidToEmployee.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
@@ -358,7 +426,7 @@
             $("#lbl_MCashPaidToEmployee").text("");
             GlbReport = {
                 CashPaidToEmployee: 0,
-                SumOfCashPaidToEmployee:0
+                SumOfCashPaidToEmployee: 0
             };
         }
         function getSiteList() {
