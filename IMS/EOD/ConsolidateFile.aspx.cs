@@ -692,7 +692,7 @@ namespace IMS.EOD
                 }
                 else
                 {
-                    Response.Write("<script>alert(Please save attendance before consolidate)</script>");
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please save attendance before consolidate');", true);
                 }
                 //sql = "";
                 //sql = "INSERT INTO [tbl_ConsolidateFile]([CompId],[SiteId],[SaleDocId],[SaleDate],[EODReconsolidation],[FuelSale],[TobaccoSale],[LottoSale],[MilkSale],[WWFSale],[GiftSale],[PhoneSale],[PurchaseSale],[BankSale],[MiscSale],[VendorPayout],[LottoPayout],[CashPaid],[CashReceipt],[AvailBankDrop],[ActualBankDrop],[InitiateBy],[InitiateDate],[InitiateComment],[App1],[App2],[App3],[App4],[App5],[Status],[StorePurchasePO],[ThirdPartyEmpPO],[MgtPO]) VALUES('" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text.Trim() + "','" + EODRecon + "','" + FuelS + "','" + TobaccoS + "','" + LottoS + "','" + MilkS + "','" + WWF + "','" + GiftC + "','" + PhoneC + "','" + Purchases + "','" + BankD + "','" + MiscS + "','" + VPO + "','" + LPO + "','" + CP + "','" + CR + "','" + ABD + "','" + ActBD + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss") + "','','2','3','4','0','0','2','" + SPO + "','" + TPPO + "','" + MPO + "')";

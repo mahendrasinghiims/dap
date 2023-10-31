@@ -106,7 +106,7 @@ namespace IMS.Audit
                     //Query.FillDDNon(ddlEmployee, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] ORDER BY [EmpName]", "EmpName", "EmpId");
                     //ddlEmployee.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
@@ -528,10 +528,15 @@ namespace IMS.Audit
             txtCashPaid.Text = (Convert.ToDouble(txtCashPaidToSP.Text.Trim() != "" ? txtCashPaidToSP.Text : "0.000") + Convert.ToDouble(txtCashPaidToEmp.Text.Trim() != "" ? txtCashPaidToEmp.Text : "0.000") + Convert.ToDouble(txtCashPaidToMgt.Text.Trim() != "" ? txtCashPaidToMgt.Text : "0.000") + Convert.ToDouble(txtCashShort.Text.Trim() != "" ? txtCashShort.Text : "0.000") + Convert.ToDouble(txtGiftCerti.Text.Trim() != "" ? txtGiftCerti.Text : "0.000")).ToString("0.000");
             txtTotCashPaid.Text = (Convert.ToDouble(txtPayOut.Text.Trim() != "" ? txtPayOut.Text : "0.000") - Convert.ToDouble(txtPaidFromSafe.Text)).ToString("0.00");
             //txtTotCPGross.Text = txtTotCashPaid.Text;
+            double CashReceived = 0;
+            if (lstEmpReceived.Count > 0)
+            {
+                CashReceived = Convert.ToDouble(lstEmpReceived.Sum(cc => cc.CashPaidAmount));
+            }
             if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
             {
                 //txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
-                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text) + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text))).ToString();
+                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text))).ToString();
             }
             else
             {
@@ -1507,7 +1512,7 @@ namespace IMS.Audit
             lstEmpReceived = lstCashReceived;
             gvCashReceived.DataSource = lstEmpReceived;
             gvCashReceived.DataBind();
-            txtCashReceived.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
+            //txtCashReceived.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
             ddlCashreceived.SelectedIndex = 0;
             txtEmpCashreceived.Text = string.Empty;
         }
@@ -1542,7 +1547,7 @@ namespace IMS.Audit
 
                     gvCashReceived.DataSource = lstEmpReceived;
                     gvCashReceived.DataBind();
-                    txtCashPaidToEmp.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
+                    //txtCashPaidToEmp.Text = lstEmpReceived.Sum(cc => cc.CashPaidAmount).ToString();
                 }
             }
             catch (Exception ex)
