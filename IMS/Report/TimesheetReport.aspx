@@ -13,6 +13,10 @@
     <script src="../Scripts/commonReport.js"></script>
     <%------------------- Toggle Reports-----------------%>
 
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -96,7 +100,11 @@
                                 <div class="col-sm-3">
                                     <h3 class="box-title" style="padding: 4%;">Payroll Hours Report</h3>
                                 </div>
-                                
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
 
@@ -177,9 +185,9 @@
                                     </div>
                                 </div>
                                 <br />
-                                <div class="div1 table-responsive" style="height: 100%;">
+                                <div class="div1 table-responsive tbl_Timesheet" style="height: 100%;">
                                     <table id="tblTimesheetSiteReport"
-                                        class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                        class="tableTimeSheet table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                         </thead>
                                         <tbody>
@@ -199,7 +207,7 @@
     </div>
 
     <script type="text/javascript">
-
+        var count = 0;
         const tblTimesheetSiteReportBody = $('#tblTimesheetSiteReport tbody');
         const tblTimesheetSiteReport = $("#tblTimesheetSiteReport");
         const tblFuelCommissionDailyReportBody = $('#tblFuelCommissionDailyReport tbody');
@@ -224,7 +232,60 @@
                     getEmployee();
                 }
             });
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    table = document.getElementsByClassName("tableTimeSheet");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: `TimesheetReport.xlsx`,
+                            sheet: {
+                                name: 'Timesheet Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                table = document.getElementsByClassName("tbl_Timesheet")[0];
+                customHeading = siteName + ' Timesheet Report';
+
+                if (count > 0) {
+                    var style = "<style>";
+                    style = style + "table {width: 100%;font: 17px Calibri;}";
+                    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+                    style = style + "padding: 2px 3px;text-align: center;}";
+                    style = style + "table, th {color: black}";
+                    style = style + "</style>";
+                    var win = window.open('', '', 'height=700,width=700');
+                    win.document.write(style); //  add the style.
+                    win.document.write(table.innerHTML);
+                    win.document.close();
+                    win.document.title = customHeading;
+                    win.print();
+                    win.close();
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function bindYear() {
             var currentYear = 2020;
             var endYear = 2050;
@@ -400,8 +461,11 @@
                                 }
                                 someRow = someRow + '</table>';
                                 newTable.append(someRow);
+
+                                count = someRow.length;
                             }
                             else {
+                                count = 0;
                                 var row = '<tr>' +
                                     '<td colspan="13" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';

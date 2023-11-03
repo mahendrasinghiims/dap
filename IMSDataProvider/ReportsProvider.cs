@@ -875,6 +875,7 @@ namespace IMSDataProvider
                     ).Select(x => new CarWashModel()
                     {
                         TransactionDate = x.Date,
+                        SiteCode = x.SiteCode,
                         CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
                         TotalCarWashSale = Convert.ToString(x.Total),
                         GSTCollected = Convert.ToString(x.GSTCollected)
@@ -887,7 +888,6 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<CarWashModel>(); }
         }
         #endregion
-
         #region [Get Rent Report]
         /// <summary>
         /// Data Provider - Get Rent Report
@@ -957,7 +957,7 @@ namespace IMSDataProvider
                                   .Select(cc => new TenderDetailParkModel()
                                   {
                                       StrSessionDate = cc.StrSessionDate,
-                                      SiteCode= GetSiteNameByCode(cc.SiteCode),
+                                      SiteCode = cc.SiteCode,
                                       TotalFuelSale = cc.TotalFuelSale ?? 0M,
                                       TotalVolume = cc.TotalFuelVolume ?? 0M,
                                       FuelCommission = cc.FuelCommission ?? 0M,
@@ -1522,7 +1522,7 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<EmployeeModelDropdown>(); }
         }
-        public List<SiteCommonModel> GetSiteByCompanyId(int companyId=0)
+        public List<SiteCommonModel> GetSiteByCompanyId(int companyId = 0)
         {
             try
             {
@@ -1536,6 +1536,43 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<SiteCommonModel>(); }
         }
+        public List<PhoneCardGiftCardSaleReportModel> GetPhoneCardGiftCardSaleReport(int reportType, int categorId = 0, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=reportType},
+                          new SqlParameter {ParameterName="@categoryId",Value=categorId},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+              };
+                var _proc = @"sp_PhoneCardGiftCardSalesReport @spTypeId,@categoryId,@SiteCode,@FromDate,@ToDate";
+                var result = ExecuteSQLQueryToList<PhoneCardGiftCardSaleReportModel>(_proc, sqlparams);
+                //  result.ForEach(cc => cc.StrTransactionDate = cc.TransactionDate.ToString("yyyy-MM-dd"));
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<PhoneCardGiftCardSaleReportModel>(); }
+        }
+        public List<EODFileModel> GetEodFileLinksByDateSurveyShift(string saleType, DateTime dt, string SiteId)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                DateTime date = dt.Date;
+                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == saleType && cc.SiteId == SiteId &&
+                EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+                    .Select(cc => new EODFileModel
+                    {
+                        SaleLink = cc.SaleLink,
+                        PhysicalName = cc.PhysicalName,
+                        EODFileId = cc.EODFileID,
+                    }).ToList();
+                return result;
+            }
+        }
+
     }
 }
 
