@@ -16,13 +16,114 @@ namespace IMSDataProvider
         /// Data Provider- Get All Items For Lotto Activation
         /// </summary>
         /// <returns></returns>
+        //public List<ItemModel> GetAllItemsForLottoActivation(DateTime voucherDt, string SiteCode)
+        //{
+        //    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+        //    {
+        //        List<ItemModel> itemList = new List<ItemModel>();
+        //        List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == (int)ItemCategoryEnum.Lotto
+        //                                                  && cc.SubCategoryID != 20).ToList()
+        //              .Select(cc => new ItemModel
+        //              {
+        //                  Pk_ItemId = cc.Pk_ItemId,
+        //                  Item = cc.Item,
+        //                  ItemDescript = cc.ItemDescript,
+        //                  ItemId = cc.ItemId,
+        //                  Brand = cc.Brand,
+        //                  ItemCategoryId = cc.ItemCategoryID,
+        //                  Category = cc.Category,
+        //                  CreatedDate = cc.CreatedDate,
+        //                  Discount = cc.Discount ?? 0,
+        //                  PackSize = cc.PackSize,
+        //                  SubCategoryId = cc.SubCategoryID ?? 0,
+        //                  SubSubCategoryId = cc.SubSubCategoryId ?? 0,
+        //                  PurchasePricePerPack = cc.PurchasePricePerPack ?? 0,
+        //                  PurchasePricePerUOM = cc.PurchasePricePerUOM ?? 0,
+        //                  SalePrice = cc.SalePrice ?? 0,
+        //                  SalePricePerUOM = cc.SalePricePerUOM ?? 0,
+        //                  SiteId = cc.SiteId,
+        //                  StockPointId = cc.StockPointID ?? 0,
+        //                  StockPointName = cc.StockPoint.StockPointName,
+        //                  SubCategory = cc.SubCategory,
+        //                  SubSubCategory = cc.SubSubCategory,
+        //                  // UOM = cc.UOM,
+        //                  UOMId = cc.UOMID ?? 0,
+        //                  UOMCompoundId = cc.tbl_UOMMaster.UOMCompoundID ?? 0,
+        //                  UOMCompoundValue = cc.tbl_UOMMaster.UOMCompoundValue ?? 0M,
+        //                  UOMValue = "one " + cc.tbl_UOMMaster.UOMName + " = " + cc.tbl_UOMMaster.UOMCompoundValue,
+        //                  UOMName = cc.tbl_UOMMaster.UOMName,
+        //                  VendorId = cc.VendorId,
+        //                  Volume = cc.Volume ?? 0,
+        //                  PriceMasterId = cc.PriceMasters.Select(pp => pp.PriceMasterID).FirstOrDefault(),
+
+        //              }).ToList();
+
+        //        foreach (var item in result)
+        //        {
+        //            // Getting Item Quantity
+        //            var itemInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.Store && EntityFunctions.TruncateTime(cc.ReferenceDate) <= EntityFunctions.TruncateTime(voucherDt) && cc.InvoiceDetailID != null && cc.SiteId==SiteCode).ToList();
+        //            //var itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && EntityFunctions.TruncateTime(Convert.ToDateTime(cc.StrSessionDate)) <= EntityFunctions.TruncateTime(voucherDt)).ToList();
+        //            DataTable dt = ERPDAL.ShowResult.FetchDataTable("EXEC usp_GetLotoActvatedQty '" + item.Pk_ItemId + "','" + voucherDt.ToString("yyyy-MM-dd") + "','"+ SiteCode + "'");
+        //            DataTable dtCurrent = ERPDAL.ShowResult.FetchDataTable("EXEC usp_GetLotoActvatedQtyCurrentDate '" + item.Pk_ItemId + "','" + voucherDt.ToString("yyyy-MM-dd") + "','"+ SiteCode + "'");
+
+        //            /***********Purchase Info***********/
+        //            var itemPurchaseInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.InvoiceDetailID != null
+        //                                           && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(voucherDt) && cc.SiteId==SiteCode).ToList();
+
+        //            int uomId = itemInfo.Where(cc => cc.tbl_Item.tbl_UOMMaster.UOMCompoundID == item.UOMCompoundId).Select(cc => cc.tbl_Item.tbl_UOMMaster.UOMID).FirstOrDefault();
+        //            int compoundId = itemInfo.Where(cc => cc.tbl_Item.tbl_UOMMaster.UOMCompoundID == item.UOMCompoundId).Select(cc => cc.tbl_Item.tbl_UOMMaster.UOMCompoundID ?? 0).FirstOrDefault();
+        //            string parentUOMName = db.tbl_UOMMaster.Where(cc => cc.UOMID == uomId).Select(cc => cc.UOMName).FirstOrDefault();
+        //            string uomName = db.tbl_UOMMaster.Where(cc => cc.UOMID == compoundId).Select(cc => cc.UOMName).FirstOrDefault();
+        //            decimal stockInHand = 0M;
+        //            stockInHand = itemInfo.Sum(cc => cc.InwardQuantity) - itemInfo.Sum(cc => cc.OutwardQuantity);
+        //            item.UOMCompoundValue = item.UOMCompoundValue;
+        //            //item.ItemQuantity = stockInHand;
+        //            decimal itemQty = 0M;
+        //            if (dt.Rows.Count > 0)
+        //            {
+        //                item.TransferredQuantity = Convert.ToDecimal(dt.Rows[0]["InwardQuantity"]); //itemActivationInfo.Sum(cc => cc.InwardQuantity);
+        //                itemQty = itemInfo.Sum(cc => cc.InwardQuantity) - (Convert.ToDecimal(dt.Rows[0]["InwardQuantity"]));// itemActivationInfo.Sum(cc => cc.InwardQuantity);
+        //            }
+        //            if (item.UOMCompoundValue > 0M)
+        //            {
+        //                item.ItemQuantity = decimal.Round((itemQty / item.UOMCompoundValue), 0, MidpointRounding.AwayFromZero);
+        //            }
+        //            else
+        //            {
+        //                item.ItemQuantity = decimal.Round(itemQty, 0, MidpointRounding.AwayFromZero);
+        //            }
+        //            //item.ItemQuantity = itemQty;
+        //            item.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) / item.UOMCompoundValue;// Purchased
+        //            decimal PurchaseQty = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity);
+        //            //itemQty = itemQty + PurchaseQty;// Converted Stock in Hand
+        //            //item.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity);// Purchased
+        //            if (uomName != null)
+        //                item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + itemQty + "(" + uomName + ")";
+        //            else
+        //                item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + itemQty + "(" + parentUOMName + ")";
+        //            if (dtCurrent.Rows.Count > 0)
+        //            {
+        //                if (item.UOMCompoundValue > 0M)
+        //                {
+        //                    item.CurrentQty = decimal.Round(Convert.ToDecimal(dtCurrent.Rows[0]["InwardQuantity"].ToString()) / item.UOMCompoundValue, 2, MidpointRounding.AwayFromZero);
+        //                }
+        //                else
+        //                {
+        //                    item.CurrentQty = decimal.Round(Convert.ToDecimal(dtCurrent.Rows[0]["InwardQuantity"].ToString()), 2, MidpointRounding.AwayFromZero);
+        //                }
+        //            }
+        //            itemList.Add(item);
+        //        }
+        //        return itemList;
+        //    }
+        //}
         public List<ItemModel> GetAllItemsForLottoActivation(DateTime voucherDt, string SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 List<ItemModel> itemList = new List<ItemModel>();
                 List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == (int)ItemCategoryEnum.Lotto
-                                                          && cc.SubCategoryID != 20).ToList()
+                                                          && cc.SubCategoryID != 20 && cc.ParentItem == 0).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -61,14 +162,24 @@ namespace IMSDataProvider
                 foreach (var item in result)
                 {
                     // Getting Item Quantity
-                    var itemInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.Store && EntityFunctions.TruncateTime(cc.ReferenceDate) <= EntityFunctions.TruncateTime(voucherDt) && cc.InvoiceDetailID != null && cc.SiteId==SiteCode).ToList();
+                    var itemInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId
+                    && cc.StockPointID == (int)StockPointEnum.Store
+                    && EntityFunctions.TruncateTime(cc.ReferenceDate) <= EntityFunctions.TruncateTime(voucherDt)
+                    && cc.InvoiceDetailID != null && cc.SiteId == SiteCode).ToList();
                     //var itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && EntityFunctions.TruncateTime(Convert.ToDateTime(cc.StrSessionDate)) <= EntityFunctions.TruncateTime(voucherDt)).ToList();
-                    DataTable dt = ERPDAL.ShowResult.FetchDataTable("EXEC usp_GetLotoActvatedQty '" + item.Pk_ItemId + "','" + voucherDt.ToString("yyyy-MM-dd") + "','"+ SiteCode + "'");
-                    DataTable dtCurrent = ERPDAL.ShowResult.FetchDataTable("EXEC usp_GetLotoActvatedQtyCurrentDate '" + item.Pk_ItemId + "','" + voucherDt.ToString("yyyy-MM-dd") + "','"+ SiteCode + "'");
+                    DataTable dt = ERPDAL.ShowResult.FetchDataTable("EXEC usp_GetLotoActvatedQty '" + item.Pk_ItemId + "','" + (voucherDt).ToString("yyyy-MM-dd") + "','" + SiteCode + "'");
+                    DataTable dtCurrent = ERPDAL.ShowResult.FetchDataTable("EXEC usp_GetLotoActvatedQtyCurrentDate '" + item.Pk_ItemId + "','" + (voucherDt).ToString("yyyy-MM-dd") + "','" + SiteCode + "'");
 
                     /***********Purchase Info***********/
                     var itemPurchaseInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.InvoiceDetailID != null
-                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(voucherDt) && cc.SiteId==SiteCode).ToList();
+                                                   && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(voucherDt) && cc.SiteId == SiteCode).ToList();
+                    // Lotto Return Non Activated  Qty
+                    var LottoNonActivatedReturnQty = db.Tbl_LottoReturn.Where(cc => cc.Pk_ItemID == item.Pk_ItemId
+                    && EntityFunctions.TruncateTime(cc.ReturnDate) <= EntityFunctions.TruncateTime(voucherDt)
+                    && cc.SiteId == SiteCode).ToList();
+
+                    var TodayLottoNonActivatedReturnQty = db.Tbl_LottoReturn.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && EntityFunctions.TruncateTime(cc.ReturnDate) == EntityFunctions.TruncateTime(voucherDt) && cc.SiteId == SiteCode).ToList();
+
 
                     int uomId = itemInfo.Where(cc => cc.tbl_Item.tbl_UOMMaster.UOMCompoundID == item.UOMCompoundId).Select(cc => cc.tbl_Item.tbl_UOMMaster.UOMID).FirstOrDefault();
                     int compoundId = itemInfo.Where(cc => cc.tbl_Item.tbl_UOMMaster.UOMCompoundID == item.UOMCompoundId).Select(cc => cc.tbl_Item.tbl_UOMMaster.UOMCompoundID ?? 0).FirstOrDefault();
@@ -78,7 +189,7 @@ namespace IMSDataProvider
                     stockInHand = itemInfo.Sum(cc => cc.InwardQuantity) - itemInfo.Sum(cc => cc.OutwardQuantity);
                     item.UOMCompoundValue = item.UOMCompoundValue;
                     //item.ItemQuantity = stockInHand;
-                    decimal itemQty = 0M;
+                    decimal itemQty = 0M, TotalNonAtivatedQty = 0M;
                     if (dt.Rows.Count > 0)
                     {
                         item.TransferredQuantity = Convert.ToDecimal(dt.Rows[0]["InwardQuantity"]); //itemActivationInfo.Sum(cc => cc.InwardQuantity);
@@ -86,11 +197,15 @@ namespace IMSDataProvider
                     }
                     if (item.UOMCompoundValue > 0M)
                     {
-                        item.ItemQuantity = decimal.Round((itemQty / item.UOMCompoundValue), 0, MidpointRounding.AwayFromZero);
+                        TotalNonAtivatedQty = LottoNonActivatedReturnQty.Sum(tt => tt.OutwardQuantity) / item.UOMCompoundValue;
+                        item.ReturnQuantity = TodayLottoNonActivatedReturnQty.Sum(rr => rr.OutwardQuantity) / item.UOMCompoundValue;
+                        item.ItemQuantity = decimal.Round((itemQty / item.UOMCompoundValue), 0, MidpointRounding.AwayFromZero) - TotalNonAtivatedQty;
                     }
                     else
                     {
-                        item.ItemQuantity = decimal.Round(itemQty, 0, MidpointRounding.AwayFromZero);
+                        item.ReturnQuantity = TodayLottoNonActivatedReturnQty.Sum(rr => rr.OutwardQuantity);
+                        TotalNonAtivatedQty = LottoNonActivatedReturnQty.Sum(tt => tt.OutwardQuantity);
+                        item.ItemQuantity = decimal.Round(itemQty, 0, MidpointRounding.AwayFromZero) - TotalNonAtivatedQty;
                     }
                     //item.ItemQuantity = itemQty;
                     item.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) / item.UOMCompoundValue;// Purchased

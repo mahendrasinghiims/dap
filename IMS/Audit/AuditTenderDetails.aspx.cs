@@ -50,11 +50,11 @@ namespace IMS.Audit
                     filltenderFor();
                     FillConversation();
                     fillForwardTo();
+                    BindEODfile();
                 }
                 else { Response.Redirect("../default.aspx"); }
             }
         }
-
         void GetSalesData()
         {
             sql = "";

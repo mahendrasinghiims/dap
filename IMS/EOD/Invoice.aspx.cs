@@ -792,7 +792,7 @@ namespace IMS.EOD
         }
         private void BindItemDropdown(int itemCategory, int subCategoryId = 0)
         {
-            List<ItemModel> result = new ProductItemProvider().GetItemListWithInventoryManagedForDropdown(itemCategoryId, subCategoryId);
+            List<ItemModel> result = new ProductItemProvider().GetItemListWithInventoryManagedForDropdownInvoice(itemCategoryId, subCategoryId);
             //item item binding for Inventory Items
             if (result.Count > 0)
             {

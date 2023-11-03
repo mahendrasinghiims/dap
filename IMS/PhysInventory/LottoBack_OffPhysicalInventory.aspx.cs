@@ -213,7 +213,10 @@ namespace IMS.PhysInventory
                             Pk_ItemId = pk_ItemId,
                             Quantity = soldQty,
                             DifferenceQuantity = diffenceQty,
-                            ReturnQuantity = ReturnQuantity,
+                            //ReturnQuantity = ReturnQuantity,
+                            //Quantity = soldQty * itemCompoundQuantity,
+                            //DifferenceQuantity = diffenceQty * itemCompoundQuantity,
+                            ReturnQuantity = ReturnQuantity * itemCompoundQuantity,
                         });
                     }
                     else
