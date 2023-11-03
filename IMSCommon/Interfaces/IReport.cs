@@ -203,5 +203,8 @@ namespace IMSCommon.Interfaces
         List<SiteCommonModel> GetSiteByCompanyNameForDropdown(string companyName = "");
         List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId, string siteCode);
         List<SiteCommonModel> GetSiteByCompanyId(int companyId=0);
+        List<PhoneCardGiftCardSaleReportModel> GetPhoneCardGiftCardSaleReport(int reportType, int categorId = 0, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        string GetSiteNameByCode(string code);
+        List<EODFileModel> GetEodFileLinksByDateSurveyShift(string saleType, DateTime dt, string SiteId);
     }
 }
