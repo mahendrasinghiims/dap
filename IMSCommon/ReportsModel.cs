@@ -11,6 +11,8 @@ namespace IMSCommon
     }
     public class CarWashModel
     {
+        public string SiteCode { get; set; }
+        public string SiteName { get; set; }
         public string CarWashDate { get; set; }
         public string TotalCarWashSale { get; set; }
         public string GSTCollected { get; set; }
@@ -146,8 +148,8 @@ namespace IMSCommon
         DepartmentWiseSalesComparisonReport = 22,
         GSTPayableMonthlyReport = 23,
         GSTPayableQuaterlyReport = 24,
-        DepartmentSalesMonthlyReport=25,
-        DepartmentSalesDailyReport=26
+        DepartmentSalesMonthlyReport = 25,
+        DepartmentSalesDailyReport = 26
     }
     public class SkipSaleReportModel
     {
@@ -423,5 +425,18 @@ namespace IMSCommon
         public decimal CashPayment { get; set; }
         public decimal BalanceToBePay { get; set; }
         public string PayrollCompanyName { get; set; }
+    }
+    public class PhoneCardGiftCardSaleReportModel
+    {
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string SiteName { get; set; }
+        public string ItemCategoryName { get; set; }
+        public string StrSessionDate { get; set; }
+        public decimal ActivationFee { get; set; }
+        public decimal GST { get; set; }
+        public decimal Quantity { get; set; }
+        public decimal Total { get; set; }
     }
 }

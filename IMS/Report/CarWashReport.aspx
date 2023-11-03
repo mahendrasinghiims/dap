@@ -149,6 +149,7 @@
                                                 <tr>
                                                     <th style="text-align: center" class="thead1">#</th>
                                                     <th style="text-align: center" class="thead1">Month</th>
+                                                    <th style="text-align: center" class="thead1">Site Name</th>
                                                     <th style="text-align: center" class="thead1">Sum Of Total Car Wash Sale</th>
                                                     <th style="text-align: center" class="thead1">Sum Of Total GST Collected</th>
                                                 </tr>
@@ -157,7 +158,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                                    <td colspan="3" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_MTotalCarWashSale"></label>
@@ -175,6 +176,7 @@
                                                 <tr>
                                                     <th style="text-align: center" class="thead1">#</th>
                                                     <th style="text-align: center" class="thead1">Date</th>
+                                                    <th style="text-align: center" class="thead1">Site Name</th>
                                                     <th style="text-align: center" class="thead1">Total Car Wash Sale</th>
                                                     <th style="text-align: center" class="thead1">Total GST Collected</th>
                                                 </tr>
@@ -183,7 +185,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="2" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                                    <td colspan="3" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_TotalCarWashSale"></label>
@@ -205,6 +207,8 @@
     </div>
     <script type="text/javascript">
         var count = 0;
+        var siteName = '';
+        var fileName = '';
         const tblCarWashMonthlyReportBody = $('#tblCarWashMonthlyReport tbody');
         const tblCarWashMonthlyReport = $("#tblCarWashMonthlyReport");
 
@@ -225,6 +229,7 @@
             toggle_Report();
             getCurrentMonthDateRange();
             getSiteList();
+
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = (new Date()).getFullYear();
@@ -301,11 +306,13 @@
                 return false;
             }
         }
+
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
+            var monthAbbreviation = new Intl.DateTimeFormat('en', { month: 'short' }).format(date);
             var day = String(date.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+            return `${day}-${monthAbbreviation}-${year}`;
         }
         function bindTable() {
             let isChecked = $("#chkToggle").is(':checked');
@@ -340,7 +347,8 @@
                                         GlbReport.SumOfTotalGSTCollected = parseFloat(GlbReport.SumOfTotalGSTCollected) + parseFloat(item.SumOfTotalGSTCollected);
                                         var row = '<tr>' +
                                             '<td style="text-align:center">' + (index + 1) + '</td>' +
-                                            '<td style="text-align:center">' + item.MonthName + '</td>' +
+                                            '<td style="text-align:center">' + item.MonthName + '</td>' + 
+                                            '<td style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td style="text-align:right">' + item.SumOfTotalCarWashSale + '</td>' +
                                             '<td style="text-align:right">' + item.SumOfTotalGSTCollected + '</td>' +
                                             '</tr>';
@@ -355,7 +363,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="4" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCarWashMonthlyReportBody.append(row);
                                 }
@@ -383,11 +391,15 @@
                                 if (data.length > 0) {
                                     count = data.length;
                                     $.each(data, function (index, item) {
+                                        getSiteNameByCode(item.SiteCode);
                                         GlbReport.TotalCarWashSale = parseFloat(GlbReport.TotalCarWashSale) + parseFloat(item.TotalCarWashSale);
                                         GlbReport.GSTCollected = parseFloat(GlbReport.GSTCollected) + parseFloat(item.GSTCollected);
+                                     
+                                        debugger
                                         var row = '<tr>' +
                                             '<td style="text-align:center">' + (index + 1) + '</td>' +
                                             '<td style="text-align:center">' + item.CarWashDate + '</td>' +
+                                            '<td style="text-align:center">' + siteName+ '</td>' +
                                             '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
                                             '<td style="text-align:right">' + item.GSTCollected + '</td>' +
                                             '</tr>';
@@ -401,7 +413,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="4" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCarWashDailyReportBody.append(row);
                                 }
@@ -490,9 +502,38 @@
                 }
             });
         }
+        function getSiteNameByCode(siteCode) {
+            siteName = '';
+            var dataToSend = {
+               code:siteCode
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'CarWashReport.aspx/GetSiteNameByCode',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: false,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        debugger;
+                        siteName = data;
+                        return siteName;
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
         function reset() {
             $("#lbl_TotalCarWashSale").text("");
             $("#lbl_GSTCollected").text("");
+            $("#lbl_MTotalCarWashSale").text('');
+            $("#lbl_MGSTCollected").text('');
+
             GlbReport = {
                 TotalCarWashSale: 0,
                 GSTCollected: 0,

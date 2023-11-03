@@ -7,7 +7,12 @@
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
-
+    
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
+    
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -103,6 +108,11 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
                         <div class="box-body">
@@ -142,7 +152,8 @@
                                 </div>
                                 <br />
                                 <div class="div1 table-responsive">
-                                    <table id="tblDoordashMonthlyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                    <div id="tbl_Month" class="tbl_Months">
+                                    <table id="tblDoordashMonthlyReport" class="tableMonthly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th class="thead1" style="text-align: center;">#</th>
@@ -181,7 +192,9 @@
                                             </tr>
                                         </tfoot>
                                     </table>
-                                    <table id="tblDoordashDailyReport" class="table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
+                                   </div>
+                                    <div id="tbl_Daily" class="tbl_Dailys">
+                                        <table id="tblDoordashDailyReport" class="tableDaily table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                         <thead>
                                             <tr>
                                                 <th class="thead1" style="text-align: center;">#</th>
@@ -220,6 +233,7 @@
                                         </tfoot>
                                     </table>
                                 </div>
+                                </div>
 
                             </div>
 
@@ -231,6 +245,7 @@
     </div>
 
     <script type="text/javascript">
+        var count = 0;
 
         const tblDoordashMonthlyReportBody = $('#tblDoordashMonthlyReport tbody');
         const tblDoordashMonthlyReport = $("#tblDoordashMonthlyReport");
@@ -270,7 +285,70 @@
                 bindTable();
             });
 
+            $("#btnExport").click(function () {
+                if (confirm("Are you sure you want to download this report?")) {
+                    let table = "";
+                    let isChecked = $("#chkToggle").is(':checked');
+                    if (isChecked)
+                        table = document.getElementsByClassName("tableMonthly");
+                    else
+                        table = document.getElementsByClassName("tableDaily");
+                    if (count > 0) {
+                        TableToExcel.convert(table[0], {
+                            name: isChecked ? `DoordashMonthlyReport.xlsx` : `DoordashDailyReport.xlsx`,
+                            sheet: {
+                                name: 'Doordash Report'
+                            }
+                        });
+                    }
+                    else {
+                        alert("NO RECORDS FOUND!")
+                    }
+                }
+                else {
+                    return false;
+                }
+            });
         });
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = siteName + ' Doordash Monthly Report';
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = siteName + ' Doordash Daily Report';
+                }
+                if (count > 0) {
+                    var style = "<style>";
+                    style = style + "table {width: 100%;font: 17px Calibri;}";
+                    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+                    style = style + "padding: 2px 3px;text-align: center;}";
+                    style = style + "table, th {color: black}";
+                    style = style + "</style>";
+                    var win = window.open('', '', 'height=700,width=700');
+                    win.document.write(style); //  add the style.
+                    win.document.write(table.innerHTML);
+                    win.document.close();
+                    win.document.title = customHeading;
+                    win.print();
+                    win.close();
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
@@ -305,6 +383,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfDoordashSalefromReconcillation = parseFloat(GlbReport.SumOfDoordashSalefromReconcillation || 0) + parseFloat(item.SumOfDoordashSalefromReconcillation);
                                         GlbReport.SumOfDoordashSaleFromPortal = parseFloat(GlbReport.SumOfDoordashSaleFromPortal || 0) + parseFloat(item.SumOfDoordashSaleFromPortal);
@@ -331,6 +410,7 @@
                                     $("#lbl_MDiffSettlement").text(GlbReport.SumOfDiffSettlement.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="9" class="text-center"> NO RECORDS FOUND </td>' +
@@ -358,6 +438,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.DoordashSalefromReconcillation = parseFloat(GlbReport.DoordashSalefromReconcillation || 0) + parseFloat(item.DoordashSalefromReconcillation);
                                         GlbReport.DoordashSaleFromPortal = parseFloat(GlbReport.DoordashSaleFromPortal || 0) + parseFloat(item.DoordashSaleFromPortal);
@@ -385,6 +466,7 @@
                                     $("#lbl_DiffSettlement").text(GlbReport.DiffSettlement.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="8" class="text-center"> NO RECORDS FOUND </td>' +

@@ -7,6 +7,11 @@
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <%-------------------  Toggle Reports-----------------%>
+    <%-------------------  Export Reports-----------------%>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <%-------------------  Export Reports-----------------%>
+
     <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
@@ -90,6 +95,11 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
+                                <div class="col-sm-8" style="float: right">
+                                    <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
+                                    <span style="width: 5px; float: right">&nbsp; </span>
+                                    <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
+                                </div>
                             </div>
                         </div>
                         <div class="box-body">
@@ -127,67 +137,71 @@
                                     </div>
                                 </div>
                                 <br />
-                                <table id="tblInvoiceMonthlyReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align: center" class="thead1">#</th>
-                                            <th style="text-align: center" class="thead1">Year</th>
-                                            <th style="text-align: center" class="thead1">Month</th>
-                                            <th style="text-align: center" class="thead1">Site</th>
-                                            <th style="text-align: center" class="thead1">Sum Of Total Invoice Amount(Cash)</th>
-                                            <th style="text-align: center" class="thead1">Sum Of GST</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="4" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-                                            <td class="tableAmount">
-                                                <label id="lblM_InvoiceAmount"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lblM_GST"></label>
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-
-                                <table id="tblInvoiceDailyReport" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align: center" class="thead1">#</th>
-                                            <th style="text-align: center" class="thead1">Date</th>
-                                            <th style="text-align: center" class="thead1">Site</th>
-                                            <th style="text-align: center" class="thead1">Vendor</th>
-                                            <th style="text-align: center" class="thead1">File</th>
-                                            <th style="text-align: center" class="thead1">Invoice Amount</th>
-                                            <th style="text-align: center" class="thead1">GST</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="5" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-                                            <td class="tableAmount">
-                                                <label id="lbl_InvoiceAmount"></label>
-                                            </td>
-                                            <td class="tableAmount">
-                                                <label id="lbl_GST"></label>
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
+                                <div id="tbl_Month" class="tbl_Months">
+                                    <table id="tblInvoiceMonthlyReport" class="tableMonthly table table-striped table-hover table-bordered table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Year</th>
+                                                <th style="text-align: center" class="thead1">Month</th>
+                                                <th style="text-align: center" class="thead1">Site</th>
+                                                <th style="text-align: center" class="thead1">Sum Of Total Invoice Amount(Cash)</th>
+                                                <th style="text-align: center" class="thead1">Sum Of GST</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="4" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                                <td class="tableAmount">
+                                                    <label id="lblM_InvoiceAmount"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lblM_GST"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <div id="tbl_Daily" class="tbl_Dailys">
+                                    <table id="tblInvoiceDailyReport" class="tableDaily table table-striped table-hover table-bordered table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center" class="thead1">#</th>
+                                                <th style="text-align: center" class="thead1">Date</th>
+                                                <th style="text-align: center" class="thead1">Site</th>
+                                                <th style="text-align: center" class="thead1">Vendor</th>
+                                                <th style="text-align: center" class="thead1">File</th>
+                                                <th style="text-align: center" class="thead1">Invoice Amount</th>
+                                                <th style="text-align: center" class="thead1">GST</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="5" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_InvoiceAmount"></label>
+                                                </td>
+                                                <td class="tableAmount">
+                                                    <label id="lbl_GST"></label>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
                             </div>
                         </div>
-                    </div>
                 </div>
             </div>
-        </section>
+    </div>
+    </section>
     </div>
 
     <script type="text/javascript">
+        var count = 0;
         const tblInvoiceMonthlyReportBody = $('#tblInvoiceMonthlyReport tbody');
         const tblInvoiceMonthlyReport = $("#tblInvoiceMonthlyReport");
 
@@ -216,14 +230,78 @@
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
+                $("#btnExport").click(function () {
+                    if (confirm("Are you sure you want to download this report?")) {
+                        let table = "";
+                        let isChecked = $("#chkToggle").is(':checked');
+                        if (isChecked)
+                            table = document.getElementsByClassName("tableMonthly");
+                        else
+                            table = document.getElementsByClassName("tableDaily");
+                        if (count > 0) {
+                            TableToExcel.convert(table[0], {
+                                name: isChecked ? `CashInvoiceMonthlyReport.xlsx` : `CashInvoiceDailyReport.xlsx`,
+                                sheet: {
+                                    name: 'Cash Invoice Report'
+                                }
+                            });
+                        }
+                        else {
+                            alert("NO RECORDS FOUND!")
+                        }
+                    }
+                    else {
+                        return false;
+                    }
+                });
             });
-            $('a').on('click', function (e) {
+            $('#aid').on('click', function (e) {
                 debugger;
                 e.preventDefault();
                 var downloadLink = $(this).attr('href');
-                window.location.href ='~/FileUpload/'+ downloadLink; // Trigger the download
+                window.location.href = '~/FileUpload/' + downloadLink; // Trigger the download
             });
         });
+
+        function printContent() {
+            if (confirm("Are you sure you want to download this report?")) {
+                let table = "";
+                var customHeading = "";
+                var siteName = "";
+                if ($('#ddlSite option:selected').text() != "Select an option")
+                    siteName = $('#ddlSite option:selected').text();
+                let isChecked = $("#chkToggle").is(':checked');
+                if (isChecked) {
+                    table = document.getElementsByClassName("tbl_Months")[0];
+                    customHeading = siteName + ' Cash Invoice Monthly Report';
+                }
+                else {
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    customHeading = siteName + ' Cash Invoice Daily Report';
+                }
+                if (count > 0) {
+                    var style = "<style>";
+                    style = style + "table {width: 100%;font: 17px Calibri;}";
+                    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+                    style = style + "padding: 2px 3px;text-align: center;}";
+                    style = style + "table, th {color: black}";
+                    style = style + "</style>";
+                    var win = window.open('', '', 'height=700,width=700');
+                    win.document.write(style); //  add the style.
+                    win.document.write(table.innerHTML);
+                    win.document.close();
+                    win.document.title = customHeading;
+                    win.print();
+                    win.close();
+                }
+                else {
+                    alert("NO RECORDS FOUND!");
+                }
+            }
+            else {
+                return false;
+            }
+        }
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
@@ -257,6 +335,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.SumOfAmountPaidByDrawer = parseFloat(GlbReport.SumOfAmountPaidByDrawer) + parseFloat(item.SumOfAmountPaidByDrawer);
                                         GlbReport.SumOfInvoiceGSTAmount = parseFloat(GlbReport.SumOfInvoiceGSTAmount) + parseFloat(item.SumOfInvoiceGSTAmount);
@@ -275,6 +354,7 @@
                                     $("#lblM_GST").text(GlbReport.SumOfInvoiceGSTAmount.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
@@ -302,6 +382,7 @@
                                 var data = response.d;
                                 data = $.parseJSON(data);
                                 if (data.length > 0) {
+                                    count = data.length;
                                     $.each(data, function (index, item) {
                                         GlbReport.AmountPaidByDrawer = parseFloat(GlbReport.AmountPaidByDrawer) + parseFloat(item.AmountPaidByDrawer);
                                         GlbReport.InvoiceGSTAmount = parseFloat(GlbReport.InvoiceGSTAmount) + parseFloat(item.InvoiceGSTAmount);
@@ -310,7 +391,7 @@
                                             '<td style="text-align:center">' + item.StrReceiptDate + '</td>' +
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td style="text-align:center">' + item.VendorName + '</td>' +
-                                            '<td style="text-align:center"><a href="../../FileUpload/' + item.SaleLink +'" target="_blank">' + item.InvoiceFileName + '</a></td>' +
+                                            '<td style="text-align:center"><a id="aid" href="../../FileUpload/' + item.SaleLink + '" target="_blank">' + item.InvoiceFileName + '</a></td>' +
                                             '<td style="text-align:right">' + item.AmountPaidByDrawer + '</td>' +
                                             '<td style="text-align:right">' + item.InvoiceGSTAmount + '</td>' +
                                             '</tr>';
@@ -321,6 +402,7 @@
                                     $("#lbl_GST").text(GlbReport.InvoiceGSTAmount.toFixed(2));
                                 }
                                 else {
+                                    count = 0;
                                     reset();
                                     var row = '<tr>' +
                                         '<td colspan="7" class="text-center"> NO RECORDS FOUND </td>' +
