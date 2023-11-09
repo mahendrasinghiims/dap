@@ -265,6 +265,7 @@ namespace IMS.EOD
                 txtGiftCerti.Text = result.GiftCertificateUSDollar.ToString();
                 txtTotCashPaid.Text = result.GrandTotalCashPaid.ToString();
                 txtCashPaid.Text = result.TotalInternalCashPaid.ToString();
+                txtusdreceived.Text = result.USDReceived.ToString();
                 var lstInternal = result.EODFileModelList.Where(cc => cc.SaleType == "Purchase/invoice").Select(cc => cc).ToList();
                 foreach (var item in lstInternal)
                 {
@@ -354,6 +355,7 @@ namespace IMS.EOD
                 txtCashPaid.Text = result.TotalInternalCashPaid.ToString();
                 txtDifference.Text = result.Difference.ToString();
                 txtCashOnHand.Text = result.CashOnHand.ToString();
+                txtusdreceived.Text = result.USDReceived.ToString();
                 var lstInternal = result.EODFileModelList.Where(cc => cc.SaleType == "Purchase/invoice").Select(cc => cc).ToList();
                 foreach (var item in lstInternal)
                 {
@@ -399,7 +401,7 @@ namespace IMS.EOD
                 EODFileModel eodFileModel = new EODFileModel();
                 decimal cashRecieved, grandTotalCashPaid, availableCashToDepositInBank, actualBankDeposit, cashPayOutFromTill, cashLottoPayOutFromTill = 0M;
                 decimal totalPayout, cashPaidToStorePurchase, cashPaidToEmployee, cashPaidToManagement, cashShortAddedChange,
-                    giftCertificateUSDollar, totalInternalCashPaid, ToSafeDrop, CashInHand, Difference, cashPaidFromSafe = 0M;
+                    giftCertificateUSDollar, totalInternalCashPaid, ToSafeDrop, CashInHand, Difference, cashPaidFromSafe = 0M,USDReceived=0M;
                 if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
                 {
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
@@ -444,7 +446,7 @@ namespace IMS.EOD
                     decimal.TryParse(txtSafeDrop.Text.Trim(), out ToSafeDrop);
                     decimal.TryParse(txtCashInHand.Text.Trim(), out CashInHand);
                     decimal.TryParse(txtDifference.Text.Trim(), out Difference);
-
+                    decimal.TryParse(txtusdreceived.Text.Trim(), out USDReceived);
                     DateTime.TryParse(txtDate.Text.Trim(), out initiateDate);
                     model.EODCashpayoutId = _CashPayoutId;
                     model.CompId = _CompanyId;
@@ -532,6 +534,8 @@ namespace IMS.EOD
                     model.CarWash = Convert.ToDecimal(txtCarWash.Text);
                     model.CashReceivedRentOther = Convert.ToDecimal(txtCashReceivedRent.Text);
                     model.PaymentTypeId = Convert.ToInt32(ddlpaymenttype.SelectedValue);
+                    model.USDReceived = USDReceived;
+
                     var msgCode = new CashPayOutProvider().SaveUpdateCashPayout(model);
                     _lstCashPayoutDetail = new List<CashPayoutDetailModel>();
                     _lstCashPayoutInvoice = new List<EODFileModel>();
@@ -753,7 +757,7 @@ namespace IMS.EOD
             if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
             {
                 //txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
-                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text))).ToString();
+                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text)+Convert.ToDouble(txtusdreceived.Text))).ToString();
             }
             else
             {
@@ -1307,6 +1311,24 @@ namespace IMS.EOD
             }
         }
 
+        protected void txtDrop_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (txtCashReceived.Text != "" && txtSafeDrop.Text != "")
+                {
+                    txtCashOnHand.Text = (Convert.ToDecimal(txtCashReceived.Text) - Convert.ToDecimal(txtSafeDrop.Text)).ToString();
+                }
+            }
+            catch (Exception ex)
+            {
 
+                throw;
+            }
+        }        
+        protected   void txtusdreceived_TextChanged(object sender, EventArgs e)
+        {
+            TotCashpaid();
+        }
     }
 }

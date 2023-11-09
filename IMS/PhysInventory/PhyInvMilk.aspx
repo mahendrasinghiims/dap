@@ -32,7 +32,7 @@
                 });
                 $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn12.toFixed(3));
             });
-            $('.txtReturnQuantity').on('change', function (evt) {                
+            $('.txtReturnQuantity').on('change', function (evt) {
                 var Ftotal = 0.00;
                 $('.txtReturnQuantity').each(function () {
                     Ftotal = Number($(this).val()) + Ftotal;
@@ -41,14 +41,47 @@
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
             function calculateTotal() {
-                var sumOfColumn12 = 0, Ftotal = 0, sumOfColumn5 = 0;
+                var sumOfColumn12 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0, sumOfColumn8 = 0, sumOfColumn10 = 0, Ftotal = 0, sumOfColumn5 = 0;
                 $('table tr').each(function () {
                     var value = parseFloat($(this).find('td:eq(12)').text());
                     if (!isNaN(value)) {
                         sumOfColumn12 += value;
-                    }                    
+                    }
+                    var value = parseFloat($(this).find('td:eq(2)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn2 += value;
+                    }
+                    var value = parseFloat($(this).find('td:eq(3)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn3 += value;
+                    }
+                    var value = parseFloat($(this).find('td:eq(4)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn4 += value;
+                    }
+                    var value = parseFloat($(this).find('td:eq(6)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn6 += value;
+                    }
+                    var value = parseFloat($(this).find('td:eq(8)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn8 += value;
+                    }
+                    var value = parseFloat($(this).find('td:eq(10)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn10 += value;
+                    }
                 });
                 $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn12.toFixed(3));
+
+                $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+                $('.lblPurchasedQuantity').val(sumOfColumn3.toFixed(3));
+                $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+                $('.lblExternalStockTransfer').val(sumOfColumn6.toFixed(3));
+                $('.lblExternalstockReceived').val(sumOfColumn8.toFixed(3));
+                $('.lblBalanceQuantity').val(sumOfColumn10.toFixed(3));
+
+
                 $('.txtVolume').each(function () {
                     Ftotal = Number($(this).val()) + Ftotal;
                 });
@@ -63,13 +96,7 @@
     </script>
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
-    <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
-    </asp:ScriptManager>--%>
     <div class="content-wrapper" style="min-height: 560px;">
-        <%-- <div class="box-header with-border">
-            <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
-        </div>--%>
         <section class="content-header">
             <h1>
                 <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
@@ -122,12 +149,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <%--<div class="col-md-4">
-            <asp:Label ID="Label2" runat="server" Text="Site : "></asp:Label>
-            <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
-            </div>--%>
                             </div>
-
                             <div class="col-md-12">
                                 <div class="col-md-4">
                                     <div class="input-group">
@@ -177,17 +199,25 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblLastDayInventory" CssClass="lblLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblTLastDayInventory" runat="server" CssClass="lblLastDayInventory" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Addition">
                                         <ItemTemplate>
                                             <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblTPurchasedQuantity" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
-
                                     <asp:TemplateField HeaderText="Sold Quantity">
                                         <ItemTemplate>
                                             <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("SoldQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblTSoldQuantity" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Expired & Damage">
                                         <ItemTemplate>
@@ -197,22 +227,28 @@
                                             <asp:TextBox ID="lblTReturnQty" runat="server" CssClass="txtFReturnQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="External Stock Transfer">
+                                    <asp:TemplateField HeaderText="External Stock Transfer">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalStockTransfer" CssClass="lblExternalStockTransfer" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockTransfered") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblExternalStockTransfer" runat="server" CssClass="lblExternalStockTransfer" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transfered To">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalStockTransferSIte" CssClass="lblExternalStockTransferSite" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockTransferedSite") %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="External Stock Received">
+                                    <asp:TemplateField HeaderText="External Stock Received">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalstockReceived" CssClass="lblExternalstockReceived" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockReceived") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblTExternalstockReceived" runat="server" CssClass="lblExternalstockReceived" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="Received From">
+                                    <asp:TemplateField HeaderText="Received From">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalstockReceivedSite" CssClass="lblExternalstockReceivedSite" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockReceivedSite") %>'></asp:Label>
                                         </ItemTemplate>
@@ -222,17 +258,18 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblTBalanceQuantity" runat="server" CssClass="lblBalanceQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Quantity">
                                         <ItemTemplate>
                                             <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
-                                            <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                         </ItemTemplate>
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-
                                     <asp:TemplateField HeaderText="Difference Quantity">
                                         <ItemTemplate>
                                             <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>

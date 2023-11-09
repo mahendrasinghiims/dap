@@ -57,8 +57,8 @@ namespace IMS.EOD
         }
         private void DisableEnable()
         {
-            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
-            if (dtCon.Rows[0][0].ToString() != "0")
+            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
+            if (dtCon.Rows[0][0].ToString() != "0" && dtCon!=null)
             {
                 if (Session["mRoleID"].ToString() != "8")
                 {

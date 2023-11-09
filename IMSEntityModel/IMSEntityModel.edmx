@@ -354,13 +354,6 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.FormulaMaster' does not have 
           <Property Name="FormName" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6013: The table/view 'RetailERPDb_Park.dbo.M_SalaryInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="M_SalaryInfo">
-          <Property Name="ID" Type="int" />
-          <Property Name="SalaryType" Type="varchar" MaxLength="50" />
-          <Property Name="SalaryDay" Type="int" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.MasterControl' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="MasterControl">
           <Key>
@@ -1532,6 +1525,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_EODBankDropDetailC' does 
           <Property Name="CashReceivedRentOther" Type="decimal" Precision="18" Scale="2" />
           <Property Name="CarWash" Type="decimal" Precision="18" Scale="2" />
           <Property Name="PaymentTypeId" Type="int" />
+          <Property Name="USDReceived" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="tbl_EODCashPayoutdetail">
           <Key>
@@ -4730,7 +4724,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
         </Function>
         <Function Name="sp_GetTimesheetReport" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
-          <Parameter Name="CompanyId" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyId" Type="int" Mode="In" />
           <Parameter Name="EmployeeId" Type="varchar" Mode="In" />
           <Parameter Name="FromDate" Type="datetime" Mode="In" />
           <Parameter Name="ToDate" Type="datetime" Mode="In" />
@@ -8650,7 +8644,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           </FunctionImport>
           <FunctionImport Name="sp_GetTimesheetReport" ReturnType="Collection(RetailERPModel.sp_GetTimesheetReport_Result)">
             <Parameter Name="SiteCode" Mode="In" Type="String" />
-            <Parameter Name="CompanyId" Mode="In" Type="String" />
+            <Parameter Name="CompanyId" Mode="In" Type="Int32" />
             <Parameter Name="EmployeeId" Mode="In" Type="String" />
             <Parameter Name="FromDate" Mode="In" Type="DateTime" />
             <Parameter Name="ToDate" Mode="In" Type="DateTime" />
@@ -14550,6 +14544,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <NavigationProperty Name="Tbl_EODCashPayoutManagement" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutManagement" />
           <NavigationProperty Name="tbl_EODFile" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODFile" />
           <NavigationProperty Name="Tbl_EODCashReceivedEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashReceivedEmployee" />
+          <Property Name="USDReceived" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <Association Name="FK_tbl_EODCashPayoutdetail_tbl_EODCashOut">
           <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
@@ -19856,6 +19851,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_EODCashOut">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_EODCashOut">
               <MappingFragment StoreEntitySet="tbl_EODCashOut">
+                <ScalarProperty Name="USDReceived" ColumnName="USDReceived" />
                 <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
                 <ScalarProperty Name="CarWash" ColumnName="CarWash" />
                 <ScalarProperty Name="CashReceivedRentOther" ColumnName="CashReceivedRentOther" />

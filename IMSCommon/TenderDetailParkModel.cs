@@ -145,6 +145,7 @@ namespace IMSCommon
         public decimal SumOfDifferenceSettlements { get; set; }
         public decimal SumOfDifferenceEFTNotifications { get; set; }
         public decimal SumOfGrandTotalGSTPaid { get; set; }
-        public int YearNumber { get; set; }
+
+
     }
 }

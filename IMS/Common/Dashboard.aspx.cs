@@ -17,8 +17,7 @@ namespace IMS.Common
         DataTable srch;
         DateTime _StartDate, _EndDate;
         private static DateTime _sessionEntryDate;
-        private static string _StrSessionEntryDate;
-        private static string _siteId = "";
+        private static string _StrSessionEntryDate;        
         private int _MorningFuelSurvey = 0;
         private int _EveningFuelSurvey = 0;
         decimal ConsolidateId = 0M;
@@ -81,7 +80,7 @@ namespace IMS.Common
                     {
                         ddlSite.Enabled = true;
                     }
-                    _siteId = ddlSite.SelectedValue.ToString();
+                    ddlSite.SelectedValue.ToString();
                     BindMonthlyFuelGrid();
                     BindWeeklySale();
                     BinSaleCount();
@@ -91,7 +90,7 @@ namespace IMS.Common
                         DateTime date = DateTime.Now.Date;
                         var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
                         var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-                        var result = new CommonProvider().GetSSVREODFileList(firstDayOfMonth, lastDayOfMonth, _siteId).OrderByDescending(cc => cc.EODFileId).Take(31);
+                        var result = new CommonProvider().GetSSVREODFileList(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString()).OrderByDescending(cc => cc.EODFileId).Take(31);
                         gvDEAlert.DataSource = result;
                         gvDEAlert.DataBind();
                         dvDEOLastSalesEntry.Style["display"] = "inline-block";
@@ -365,9 +364,8 @@ namespace IMS.Common
         {
             DateTime date = DateTime.Now.Date;
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
-            var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-            _siteId = Session["SId"].ToString();
-            List<InvoiceModel> lstInvoice = new InvoiceProvider().GetInvoicesForAuditor(firstDayOfMonth, lastDayOfMonth, _siteId);
+            var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);            
+            List<InvoiceModel> lstInvoice = new InvoiceProvider().GetInvoicesForAuditor(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString());
             grdMonthlyInvoices.DataSource = lstInvoice;
             grdMonthlyInvoices.DataBind();
 
@@ -437,12 +435,12 @@ namespace IMS.Common
             DateTime date = DateTime.Now.Date;
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
             var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-            var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Fuel, _siteId);
-            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, _siteId);
-            var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Lotto, _siteId);
-            var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Milk, _siteId);
-            var OtherList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Other, _siteId);
-            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, _siteId);
+            var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Fuel, Session["SId"].ToString());
+            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
+            var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Lotto, Session["SId"].ToString());
+            var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Milk, Session["SId"].ToString());
+            var OtherList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Other, Session["SId"].ToString());
+            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, Session["SId"].ToString());
             TotFuel = fuelList.Sum(cc => cc.TotalAmount);
             TotTobacco = TobaccoList.Sum(cc => cc.TotalAmount);
             TotMilk = MilkList.Sum(cc => cc.TotalAmount);
@@ -482,11 +480,11 @@ namespace IMS.Common
             DateTime date = DateTime.Now.Date;
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
             var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-            var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Fuel, _siteId);
-            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, _siteId);
-            var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Lotto, _siteId);
-            var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Milk, _siteId);
-            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, _siteId);
+            var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Fuel, Session["SId"].ToString());
+            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
+            var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Lotto, Session["SId"].ToString());
+            var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Milk, Session["SId"].ToString());
+            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, Session["SId"].ToString());
             decimal fuelAmount, tobaccoAmount, lottoAmount, milkAmount, tenderAmount = 0M;
             fuelAmount = fuelList.Sum(cc => cc.TotalAmount);
             tobaccoAmount = TobaccoList.Sum(cc => cc.TotalAmount);
@@ -524,11 +522,11 @@ namespace IMS.Common
             DateTime date = DateTime.Now.Date;
             DateTime Firstday = date.AddDays(-(int)date.DayOfWeek);
             DateTime Endaday = Firstday.AddDays(6);
-            var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Fuel, _siteId);
-            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Tobacco, _siteId);
-            var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Lotto, _siteId);
-            var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Milk, _siteId);
-            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Tender, _siteId);
+            var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Fuel, Session["SId"].ToString());
+            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
+            var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Lotto, Session["SId"].ToString());
+            var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Milk, Session["SId"].ToString());
+            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(Firstday, Endaday, ItemCategoryEnum.Tender, Session["SId"].ToString());
             decimal fuelAmount, tobaccoAmount, lottoAmount, milkAmount, tenderAmount = 0M;
             fuelAmount = fuelList.Sum(cc => cc.TotalAmount);
             tobaccoAmount = TobaccoList.Sum(cc => cc.TotalAmount);
@@ -564,7 +562,7 @@ namespace IMS.Common
             string morningSurveyLinkD, morningSurveyLinkG, eveningSurveyLinkD, eveningSurveyLinkG = string.Empty;
             decimal morningOurFuelPriceMD = 0M, morningOurFuelPriceMG = 0M, EveningOurFuelPriceED = 0M, eveningOurFuelPriceEG = 0M, morningCompetitorFulePriceMD = 0M;
             decimal morningCompetitorFulePriceMG = 0M, eveningCompetitorFulePriceEG = 0M, eveningCompetitorFulePriceED = 0M;
-            var fuelSurveyResult = new CommonProvider().GetFuelSurveyByDay(_sessionEntryDate.Date, _siteId);
+            var fuelSurveyResult = new CommonProvider().GetFuelSurveyByDay(_sessionEntryDate.Date, Session["SId"].ToString());
             morningOurFuelPriceMD = fuelSurveyResult.Where(cc => cc.SurveyShift == "Morning" && cc.SaleType == "Diesel").Select(cc => cc.OurPrice).FirstOrDefault();
             morningOurFuelPriceMG = fuelSurveyResult.Where(cc => cc.SurveyShift == "Morning" && cc.SaleType == "Gas").Select(cc => cc.OurPrice).FirstOrDefault();
 
@@ -634,7 +632,7 @@ namespace IMS.Common
             DateTime date = DateTime.Now.Date;
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
             var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-            List<ConsolidateModel> result = new CommonProvider().GetEODsAmountByMonth(firstDayOfMonth, lastDayOfMonth, _siteId);
+            List<ConsolidateModel> result = new CommonProvider().GetEODsAmountByMonth(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString());
 
             gvEodsAmount.DataSource = result;
             gvEodsAmount.DataBind();
@@ -689,14 +687,13 @@ namespace IMS.Common
         {
             DateTime date = DateTime.Now.Date;
             DateTime firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
-            DateTime lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-            _siteId = ddlSite.SelectedValue.ToString();
-            List<SalesDocVoucherModel> fuelResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, _siteId, ItemCategoryEnum.Fuel);
-            List<SalesDocVoucherModel> milkResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, _siteId, ItemCategoryEnum.Milk);
-            List<SalesDocVoucherModel> lottoResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, _siteId, ItemCategoryEnum.Lotto);
-            List<SalesDocVoucherModel> tobaccoResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, _siteId, ItemCategoryEnum.Tobacco);
-            List<SalesDocVoucherModel> tenderResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, _siteId, ItemCategoryEnum.Tender);
-            List<SalesDocVoucherModel> otherResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, _siteId, ItemCategoryEnum.Other);
+            DateTime lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);            
+            List<SalesDocVoucherModel> fuelResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Fuel);
+            List<SalesDocVoucherModel> milkResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Milk);
+            List<SalesDocVoucherModel> lottoResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Lotto);
+            List<SalesDocVoucherModel> tobaccoResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Tobacco);
+            List<SalesDocVoucherModel> tenderResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Tender);
+            List<SalesDocVoucherModel> otherResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Other);
             lblFuelCount.Text = "( " + fuelResult.Count.ToString() + " )";
             lblTobaccoCount.Text = "( " + tobaccoResult.Count.ToString() + " )";
             lblLottoCount.Text = "( " + lottoResult.Count.ToString() + " )";
@@ -1064,7 +1061,7 @@ namespace IMS.Common
         {
             //weekly();
             //curSale();
-            _siteId = ddlSite.SelectedValue.ToString();
+            
             BindMonthlyFuelGrid();
             BindWeeklySale();
             //BindEodAmountsGrid();
@@ -1072,7 +1069,7 @@ namespace IMS.Common
             DateTime date = DateTime.Now.Date;
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
             var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-            var result = new CommonProvider().GetSSVREODFileList(firstDayOfMonth, lastDayOfMonth, _siteId).OrderByDescending(cc => cc.EODFileId).Take(31);
+            var result = new CommonProvider().GetSSVREODFileList(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString()).OrderByDescending(cc => cc.EODFileId).Take(31);
             gvDEAlert.DataSource = result;
             gvDEAlert.DataBind();
             Session["SId"] = ddlSite.SelectedValue.ToString();

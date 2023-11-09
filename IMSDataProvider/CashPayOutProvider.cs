@@ -214,6 +214,7 @@ namespace IMSDataProvider
                         tblEODCashOut.CashOnHand = cashPayoutModel.CashOnHand;
                         tblEODCashOut.CashReceivedRentOther = cashPayoutModel.CashReceivedRentOther;
                         tblEODCashOut.CarWash = cashPayoutModel.CarWash;
+                        tblEODCashOut.USDReceived = cashPayoutModel.USDReceived;
                         if (cashPayoutModel.EODCashpayoutId == 0)
                         {
                             tblEODCashOut.InitiateBy = cashPayoutModel.InitiateBy;
@@ -445,6 +446,7 @@ namespace IMSDataProvider
                             CarWash = cc.CarWash ?? 0M,
                             IsApproved = cc.IsApproved,
                             PaymentTypeId = cc.PaymentTypeId ?? 0,
+                            USDReceived = cc.USDReceived ?? 0,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {
                                 EODCashpayoutDetailId = ii.EODCashpayoutDetailID,
@@ -489,8 +491,8 @@ namespace IMSDataProvider
                                 EmployeeCode = ee.EmployeeCode,
                                 CashPaidAmount = ee.EmployeeAmount,
                                 CreatedBy = ee.CreatedBy,
-                                PaymentTypeId = ee.PaymentTypeId??0,
-                                PaymentType=ee.PaymentType,
+                                PaymentTypeId = ee.PaymentTypeId ?? 0,
+                                PaymentType = ee.PaymentType,
                             }).ToList(),
                             CashPayoutManagementEmployeeList = cc.Tbl_EODCashPayoutManagement.Select(mm => new CashPayoutDetailModel
                             {
@@ -731,6 +733,7 @@ namespace IMSDataProvider
                             CarWash = cc.CarWash ?? 0M,
                             IsApproved = cc.IsApproved,
                             CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
+                            USDReceived = cc.USDReceived ?? 0,
                             CashPayoutModelList = cc.tbl_EODCashPayoutdetail.Select(ii => new CashPayoutDetailModel
                             {
                                 EODCashpayoutDetailId = ii.EODCashpayoutDetailID,

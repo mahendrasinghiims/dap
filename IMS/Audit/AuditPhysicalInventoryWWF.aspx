@@ -44,15 +44,36 @@
             });
         });
         function calculateTotal() {
-            var sumOfColumn8 = 0, Ftotal = 0, sumOfColumn5 = 0;
-            var sumOfColumn8 = 0;
+            var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0, Ftotal = 0, sumOfColumn5 = 0;
             $('table tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(8)').text());
                 if (!isNaN(value)) {
                     sumOfColumn8 += value;
                 }
+
+                var value = parseFloat($(this).find('td:eq(2)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn2 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(3)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn3 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(4)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn4 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(6)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn6 += value;
+                }
             });
             $('.lblFTobaccoDifferenceQuantity').val(sumOfColumn8.toFixed(3));
+
+            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            $('.lblPurchasedQuantity').val(sumOfColumn3.toFixed(3));
+            $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+            $('.lblBalanceQuantity').val(sumOfColumn6.toFixed(3));
 
             $('.txtVolume').each(function () {
                 Ftotal = Number($(this).val()) + Ftotal;

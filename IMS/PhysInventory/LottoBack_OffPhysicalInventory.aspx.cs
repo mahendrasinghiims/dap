@@ -107,10 +107,13 @@ namespace IMS.PhysInventory
                     TextBox txtTReturnQty = (TextBox)gvFuel.FooterRow.FindControl("lblTReturnQty");
                     if (dtCon.Rows[0][0].ToString() != "0")
                     {
-                        foreach (GridViewRow rw in gvFuel.Rows)
+                        if (Session["mRoleID"].ToString() != "8")
                         {
-                            ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
-                            ((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
+                            foreach (GridViewRow rw in gvFuel.Rows)
+                            {
+                                ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
+                            }
                         }
                     }
                     txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
@@ -213,10 +216,10 @@ namespace IMS.PhysInventory
                             Pk_ItemId = pk_ItemId,
                             Quantity = soldQty,
                             DifferenceQuantity = diffenceQty,
-                            //ReturnQuantity = ReturnQuantity,
+                            ReturnQuantity = ReturnQuantity,
                             //Quantity = soldQty * itemCompoundQuantity,
                             //DifferenceQuantity = diffenceQty * itemCompoundQuantity,
-                            ReturnQuantity = ReturnQuantity * itemCompoundQuantity,
+                            //ReturnQuantity = ReturnQuantity * itemCompoundQuantity,
                         });
                     }
                     else

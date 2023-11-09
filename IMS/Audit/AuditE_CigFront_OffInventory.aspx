@@ -45,14 +45,35 @@
         });
         function CalculateDiff() {
             var FtotalDifferenceQty = 0; var Ftotal = 0; var totalReturn = 0;
-            var sumOfColumn8 = 0;
+            var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0;
             $('table tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(8)').text());
                 if (!isNaN(value)) {
                     sumOfColumn8 += value;
                 }
+                var value = parseFloat($(this).find('td:eq(2)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn2 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(3)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn3 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(4)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn4 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(6)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn6 += value;
+                }
             });
             $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+
+            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            $('.lblTransSoldQuantity').val(sumOfColumn3.toFixed(3));
+            $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+            $('.txtBalanceQuantity').val(sumOfColumn6.toFixed(3));
 
             $('.txtVolume').each(function () {
                 Ftotal = Number($(this).val()) + Ftotal;
@@ -169,16 +190,25 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblLastDayInventory" CssClass="lblLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFLastDayInventory" runat="server" CssClass="lblLastDayInventory" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transferred Quantity(Packs)">
                                         <ItemTemplate>
-                                            <asp:Label ID="lblTransferredQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
+                                            <asp:Label ID="lblTransferredQuantity" CssClass="lblTransSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFTransferredQuantity" runat="server" CssClass="lblTransSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Sold Quantity(Packs)">
                                         <ItemTemplate>
                                             <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("SoldQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Return Quantity (Packs)">
                                         <ItemTemplate>
@@ -190,13 +220,15 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Balance Quantity(Packs)">
                                         <ItemTemplate>
-                                            <asp:Label ID="lblBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
+                                            <asp:Label ID="lblBalanceQuantity" CssClass="txtBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblTBalanceQuantity" runat="server" CssClass="txtBalanceQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Quantity(Packs)">
                                         <ItemTemplate>
                                             <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Enabled='<%# Eval("IsEditEnabled") %>' Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
-                                            <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                         </ItemTemplate>
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
@@ -210,6 +242,7 @@
                                             <asp:TextBox ID="lblFVolumeDiff" runat="server" CssClass="txtFVolumeDiff" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
+
                                 </Columns>
                             </asp:GridView>
                             <div class="col-md-12">

@@ -254,6 +254,7 @@ namespace IMS.Audit
                 txtGiftCerti.Text = result.GiftCertificateUSDollar.ToString();
                 txtTotCashPaid.Text = result.GrandTotalCashPaid.ToString();
                 txtCashPaid.Text = result.TotalInternalCashPaid.ToString();
+                txtusdreceived.Text = result.USDReceived.ToString();
                 var lstInternal = result.EODFileModelList.Where(cc => cc.SaleType == "Purchase/invoice").Select(cc => cc).ToList();
                 foreach (var item in lstInternal)
                 {
@@ -345,6 +346,7 @@ namespace IMS.Audit
                 txtGiftCerti.Text = result.GiftCertificateUSDollar.ToString();
                 txtTotCashPaid.Text = result.GrandTotalCashPaid.ToString();
                 txtCashPaid.Text = result.TotalInternalCashPaid.ToString();
+                txtusdreceived.Text = result.USDReceived.ToString();
                 var lstInternal = result.EODFileModelList.Where(cc => cc.SaleType == "Purchase/invoice").Select(cc => cc).ToList();
                 foreach (var item in lstInternal)
                 {
@@ -536,7 +538,7 @@ namespace IMS.Audit
             if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
             {
                 //txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
-                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text))).ToString();
+                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text) + Convert.ToDouble(txtusdreceived.Text))).ToString();
             }
             else
             {
@@ -806,6 +808,10 @@ namespace IMS.Audit
                 TotPayOut();
                 TotCashpaid();
                 FillDiff();
+            }
+            if (txtCashReceived.Text != "" && txtSafeDrop.Text != "")
+            {
+                txtCashOnHand.Text = (Convert.ToDecimal(txtCashReceived.Text) - Convert.ToDecimal(txtSafeDrop.Text)).ToString();
             }
         }
 
@@ -1554,6 +1560,25 @@ namespace IMS.Audit
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
             }
+        }       
+        protected void txtSafeDrop_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (txtCashReceived.Text != "" && txtSafeDrop.Text != "")
+                {
+                    txtCashOnHand.Text = (Convert.ToDecimal(txtCashReceived.Text) - Convert.ToDecimal(txtSafeDrop.Text)).ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
+        protected void txtusdreceived_TextChanged(object sender, EventArgs e)
+        {
+            TotCashpaid();
         }
     }
 }

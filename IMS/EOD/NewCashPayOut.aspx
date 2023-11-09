@@ -58,7 +58,8 @@
                                 </div>
                                 <%--<div class="box-body">--%>
                                 <div class="col-md-12"><span class="input-group-addon" style="text-align: left">Cash Payment</span></div>
-                                <br /><br />
+                                <br />
+                                <br />
                                 <div class="box-body">
                                     <div class="col-md-5">
                                         <div class="input-group">
@@ -163,7 +164,7 @@
                                     <div class="col-md-4">
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Payment Type</i></span>
-                                            <asp:DropDownList ID="ddlCashReceivedType" runat="server" CssClass="select2 form-control custom-select">                                                
+                                            <asp:DropDownList ID="ddlCashReceivedType" runat="server" CssClass="select2 form-control custom-select">
                                             </asp:DropDownList>
                                         </div>
                                     </div>
@@ -222,7 +223,7 @@
                                                 <asp:FilteredTextBoxExtender ID="fte5" runat="server" TargetControlID="txtCashPaidToMgt" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                             </div>
                                             <div class="input-group">
-                                                <span class="input-group-addon"><i>Gift Certificate/US dollar</i></span>
+                                                <span class="input-group-addon"><i>Gift Certificate</i></span>
                                                 <asp:TextBox ID="txtGiftCerti" runat="server" class="form-control" Style="text-align: right;" AutoPostBack="True"
                                                     OnTextChanged="txtGiftCerti_TextChanged"></asp:TextBox>
                                                 <asp:FilteredTextBoxExtender ID="fte7" runat="server" TargetControlID="txtGiftCerti" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
@@ -252,6 +253,12 @@
                                                     <asp:FilteredTextBoxExtender ID="fteTotCPGross" runat="server" TargetControlID="txtTotCPGross" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i>USD Received</i></span>
+                                            <asp:TextBox ID="txtusdreceived" runat="server" class="form-control" Style="text-align: right;" AutoPostBack="True"
+                                                OnTextChanged="txtusdreceived_TextChanged" Text="0"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender4" runat="server" TargetControlID="txtusdreceived" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -299,14 +306,14 @@
                                             <div style="margin: 2px 2px 2px 2px">
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i><b>(A)Cash Sale</b></i></span>
-                                                    <asp:TextBox ID="txtCashReceived" runat="server" class="form-control" Style="text-align: right; font-weight: bold;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtCashReceived" runat="server" OnTextChanged="txtCashReceived_TextChanged" AutoPostBack="True" class="form-control" Style="text-align: right; font-weight: bold;" Text="0"></asp:TextBox>
                                                     <asp:FilteredTextBoxExtender ID="fte8" runat="server" TargetControlID="txtEmpCashReceived" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                                 </div>
                                             </div>
                                             <div style="margin: 2px 2px 2px 2px">
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i><b>(B)To Safe Drop</b></i></span>
-                                                    <asp:TextBox ID="txtSafeDrop" runat="server" class="form-control" Style="text-align: right; font-weight: bold;"></asp:TextBox>
+                                                    <asp:TextBox ID="txtSafeDrop" runat="server" OnTextChanged="txtDrop_TextChanged" AutoPostBack="True" class="form-control" Style="text-align: right; font-weight: bold;" Text="0"></asp:TextBox>
                                                     <asp:FilteredTextBoxExtender ID="ftetxtSafeDrop" runat="server" TargetControlID="txtSafeDrop" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                                 </div>
                                             </div>
@@ -355,10 +362,15 @@
                                         <div class="input-group">
                                             <span class="input-group-addon" style="font-size: large;"><i><b>Available Cash To Deposit In Bank(G)</b></i></span>
                                             <asp:TextBox ID="txtTotAvailDepositeBank" runat="server" class="form-control" Style="text-align: right; font-weight: bold; font-size: large;" OnTextChanged="txtTotAvailDepositeBank_TextChanged" ReadOnly="true"></asp:TextBox>
-                                            <asp:FilteredTextBoxExtender ID="fteTotAvailDBank" runat="server" TargetControlID="txtTotAvailDepositeBank" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
 
                                         </div>
-                                        <div class="col-md-12">G = ((Cash sale + Cash received) –(total internal Payout))</div>
+                                        <div class="col-md-12">
+                                            G =((Cash Sale + Cash Received) –(Total Internal Payout + USD Received))
+
+
+
+
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- /.box-header -->

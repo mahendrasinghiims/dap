@@ -46,14 +46,36 @@
             });
         });
         function CalculateDiff() {
-            var sumOfColumn8 = 0; var Ftotal = 0; var totalReturn = 0;
+            var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0; var Ftotal = 0; var totalReturn = 0;
             $('table tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(8)').text());
                 if (!isNaN(value)) {
                     sumOfColumn8 += value;
                 }
+
+                var value = parseFloat($(this).find('td:eq(2)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn2 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(3)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn3 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(4)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn4 += value;
+                }
+                var value = parseFloat($(this).find('td:eq(6)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn6 += value;
+                }
             });
             $('.lblFDifferenceQuantity').val(sumOfColumn8.toFixed(3));
+
+            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            $('.lblActivatedLotteryInventory').val(sumOfColumn3.toFixed(3));
+            $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+            $('.lblBalanceQuantity').val(sumOfColumn6.toFixed(3));
 
             $('.txtVolume').each(function () {
                 Ftotal = Number($(this).val()) + Ftotal;
@@ -153,23 +175,34 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblLastDayInventory" CssClass="lblLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemPhysicalQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
-
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFLastDayInventory" runat="server" CssClass="lblLastDayInventory" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Activated Lottery Quantity">
                                         <ItemTemplate>
                                             <asp:Label ID="lblActivatedLotteryInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ActivatedLotteryQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFActivatedLotteryInventory" runat="server" CssClass="lblActivatedLotteryInventory" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Addition(Purchased Qty)" Visible="false">
                                         <ItemTemplate>
                                             <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFPurchasedQuantity" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
 
                                     <asp:TemplateField HeaderText="Transferred Quantity">
                                         <ItemTemplate>
                                             <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Return Quantity">
                                         <ItemTemplate>
@@ -183,16 +216,19 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFBalanceQuantity" runat="server" CssClass="lblBalanceQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Quantity">
                                         <ItemTemplate>
                                             <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
-                                            <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                         </ItemTemplate>
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
+
                                     <asp:TemplateField HeaderText="Difference Quantity">
                                         <ItemTemplate>
                                             <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
@@ -200,6 +236,16 @@
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFTotalDiff" runat="server" CssClass="lblFDifferenceQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Hidden Fields" Visible="false">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblCompoundValue" runat="server" Text='<%# Eval("UOMCompoundValue") %>'></asp:Label>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Hidden Fields" Visible="false">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblUOMId" runat="server" Text='<%# Eval("UOMId") %>'></asp:Label>
+                                        </ItemTemplate>
                                     </asp:TemplateField>
 
                                 </Columns>

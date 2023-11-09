@@ -108,5 +108,6 @@ namespace IMSCommon
         public decimal? SumOfCashReceivedRentOther { get; set; }
         public decimal? SumOfCarWash { get; set; }
         public int PaymentTypeId { get; set; }
+        public decimal USDReceived { get; set; }
     }
 }

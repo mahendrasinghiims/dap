@@ -886,10 +886,11 @@ namespace IMSDataProvider
                         foreach (var stockTransferDetailModel in stockTransferModel.InternalStockTransferDetailModelList)
                         {
                             stockTransferVoucherDetail = new tbl_InternalStockTransferDetail();
-                            //stockTransferVoucherDetail.StockTransferVoucher = stockTransferVoucher;
+                            stockTransferVoucherDetail.tbl_InternalStockTransfer = stockTransferVoucher;
                             stockTransferVoucherDetail.Pk_ItemID = stockTransferDetailModel.Pk_ItemId;
                             stockTransferVoucherDetail.ItemQuantity = stockTransferDetailModel.ItemQuantity;
                             db.tbl_InternalStockTransferDetail.AddObject(stockTransferVoucherDetail);
+                            db.SaveChanges();
 
                             for (int i = 0; i < 2; i++)
                             {

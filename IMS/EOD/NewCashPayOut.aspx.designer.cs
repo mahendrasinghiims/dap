@@ -321,6 +321,24 @@ namespace IMS.EOD
         protected global::AjaxControlToolkit.FilteredTextBoxExtender fteTotCPGross;
 
         /// <summary>
+        /// txtusdreceived control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtusdreceived;
+
+        /// <summary>
+        /// FilteredTextBoxExtender4 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender4;
+
+        /// <summary>
         /// txtCashPayOutTill control.
         /// </summary>
         /// <remarks>
@@ -553,15 +571,6 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTotAvailDepositeBank;
-
-        /// <summary>
-        /// fteTotAvailDBank control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::AjaxControlToolkit.FilteredTextBoxExtender fteTotAvailDBank;
 
         /// <summary>
         /// Panel1 control.

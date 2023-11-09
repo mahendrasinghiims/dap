@@ -12090,7 +12090,7 @@ namespace IMSEntityModel
         /// <param name="employeeId">No Metadata Documentation available.</param>
         /// <param name="fromDate">No Metadata Documentation available.</param>
         /// <param name="toDate">No Metadata Documentation available.</param>
-        public ObjectResult<sp_GetTimesheetReport_Result> sp_GetTimesheetReport(global::System.String siteCode, global::System.String companyId, global::System.String employeeId, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
+        public ObjectResult<sp_GetTimesheetReport_Result> sp_GetTimesheetReport(global::System.String siteCode, Nullable<global::System.Int32> companyId, global::System.String employeeId, Nullable<global::System.DateTime> fromDate, Nullable<global::System.DateTime> toDate)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -12103,13 +12103,13 @@ namespace IMSEntityModel
             }
     
             ObjectParameter companyIdParameter;
-            if (companyId != null)
+            if (companyId.HasValue)
             {
                 companyIdParameter = new ObjectParameter("CompanyId", companyId);
             }
             else
             {
-                companyIdParameter = new ObjectParameter("CompanyId", typeof(global::System.String));
+                companyIdParameter = new ObjectParameter("CompanyId", typeof(global::System.Int32));
             }
     
             ObjectParameter employeeIdParameter;
@@ -41344,6 +41344,30 @@ namespace IMSEntityModel
         private Nullable<global::System.Int32> _PaymentTypeId;
         partial void OnPaymentTypeIdChanging(Nullable<global::System.Int32> value);
         partial void OnPaymentTypeIdChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> USDReceived
+        {
+            get
+            {
+                return _USDReceived;
+            }
+            set
+            {
+                OnUSDReceivedChanging(value);
+                ReportPropertyChanging("USDReceived");
+                _USDReceived = StructuralObject.SetValidValue(value, "USDReceived");
+                ReportPropertyChanged("USDReceived");
+                OnUSDReceivedChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _USDReceived;
+        partial void OnUSDReceivedChanging(Nullable<global::System.Decimal> value);
+        partial void OnUSDReceivedChanged();
 
         #endregion
 
