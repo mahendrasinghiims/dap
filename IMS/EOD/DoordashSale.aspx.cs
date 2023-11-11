@@ -22,6 +22,19 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
+                if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
+                {
+                    string param1Value = Request.QueryString["dt"];
+                    string param2Value = Request.QueryString["sid"];
+                    Session["DEODt"] = Convert.ToDateTime(param1Value).ToString("yyyy-MM-dd");
+                    Session["SId"] = param2Value;
+                    FillDoordashSaleList();
+                    bool shouldHideButton = true; // Replace with your condition
+
+                    // Hide the button based on the condition
+                    btnSubmit.Visible = !shouldHideButton;
+
+                }
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 FillDoordashSaleList();
                 if (Session["DEODt"] != null)

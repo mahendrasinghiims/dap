@@ -431,45 +431,7 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<SummaryReportModel>(); }
         }
 
-        #region [Get Car Wash Report]
-        /// <summary>
-        /// Data Provider - Get Car Wash Report
-        /// </summary>
-        /// <param name="toDate"></param>
-        /// <param name="fromDate"></param>
-        /// <param name="month"></param>
-        /// <returns></returns>
-        public List<CarWashModel> GetCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
-        {
-            try
-            {
-                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
-                {
-                    var Month = Convert.ToDateTime(DateTime.Now).Month;
-                    List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
-                    var result = db.tbl_CarWash.Select(cc => new
-                    {
-                        SiteCode = cc.SiteCode,
-                        Date = cc.Date,
-                        Total = cc.Total,
-                        GSTCollected = cc.GSTCollected
-                    }).ToList();
-                    lstCarWashModel = result.AsEnumerable().Where(e => (e.SiteCode == siteCode || siteCode == "") &&
-                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
-                    ).Select(x => new CarWashModel()
-                    {
-                        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
-                        TotalCarWashSale = Convert.ToString(x.Total),
-                        GSTCollected = Convert.ToString(x.GSTCollected)
-                    }).ToList();
-                    return lstCarWashModel;
-                }
 
-            }
-            catch (Exception ex)
-            { string errorMsg = ex.Message; return new List<CarWashModel>(); }
-        }
-        #endregion
 
         #region [Get CStoreSale Report]
         /// <summary>
@@ -483,28 +445,18 @@ namespace IMSDataProvider
         {
             try
             {
-
+                List<CStoreReportModel> lstResult = new List<CStoreReportModel>();
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
                     // This code will send CStore Monthly Report
                     if (reportType == ReportTypeEnum.CStoreMonthlyReport)
-                        return ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstResult = ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode, "", fromDate, toDate);
 
 
                     // This code will send CStore Daily Report
-                    return db.TenderDetails.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
-                                    .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
-                                    (fromDate == null || cc.SaleDocDate >= fromDate))
-                                    .Select(cc => new CStoreReportModel()
-                                    {
-                                        SaleDocDate = cc.SaleDocDate,
-                                        CStoreDate = cc.SaleDocDate.ToString("yyyy-MMM-dd"),
-                                        TotalCStoreSale = cc.CStoreSale.ToString(),
-                                        GSTCollected = cc.GSTCollected.ToString(),
-                                        PSTCollected = cc.PSTCollected.ToString()
-                                    })
-                                    .OrderBy(cc => cc.SaleDocDate)
-                                    .ToList();
+                    if (reportType == ReportTypeEnum.CStoreDailyReport)
+                        lstResult = ExecuteCommonReportProcedure<CStoreReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return lstResult;
                 }
             }
             catch (Exception ex)
@@ -815,25 +767,17 @@ namespace IMSDataProvider
         {
             try
             {
+                List<TenderDetailParkModel> lstResult = new List<TenderDetailParkModel>();
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
                     // This code will send Fuel Mothly Report
                     if (reportType == ReportTypeEnum.FuelMonthlyReport)
-                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstResult= ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send Fuel Daily Report
-                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
-                                                   .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
-                                                   (fromDate == null || cc.SaleDocDate >= fromDate))
-                                                   .Select(cc => new TenderDetailParkModel()
-                                                   {
-                                                       StrSessionDate = cc.StrSessionDate,
-                                                       TotalFuelSale = cc.TotalFuelSale ?? 0M,
-                                                       TotalVolume = cc.TotalFuelVolume ?? 0M,
-                                                       FuelCommission = cc.FuelCommission ?? 0M,
-                                                       GSTFuelCommision = cc.GstReceivedOnFuelCommission ?? 0M,
-                                                   })
-                                                   .ToList();
+                    if (reportType == ReportTypeEnum.FuelDailyReport)
+                        lstResult = ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+                    return lstResult;
                 }
             }
             catch (Exception ex)
@@ -853,36 +797,15 @@ namespace IMSDataProvider
         {
             try
             {
-
+                List<CarWashModel> lstResult = new List<CarWashModel>();
                 // This code will send Fuel Mothly Report
                 if (reportType == ReportTypeEnum.CarWashMonthlyReport)
-                    return ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode, "", fromDate, toDate);
+                    lstResult = ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode, "", fromDate, toDate);
 
                 // This code will send Fuel Daily Report
-                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
-                {
-                    var Month = Convert.ToDateTime(DateTime.Now).Month;
-                    List<CarWashModel> lstCarWashModel = new List<CarWashModel>();
-                    var result = db.tbl_CarWash.Select(cc => new
-                    {
-                        SiteCode = cc.SiteCode,
-                        Date = cc.Date,
-                        Total = cc.Total,
-                        GSTCollected = cc.GSTCollected
-                    }).ToList();
-                    lstCarWashModel = result.AsEnumerable().Where(e => (e.SiteCode == siteCode || siteCode == "") &&
-                    ((e.Date >= fromDate && e.Date <= toDate) || (fromDate == null && toDate == null))
-                    ).Select(x => new CarWashModel()
-                    {
-                        TransactionDate = x.Date,
-                        SiteCode = x.SiteCode,
-                        CarWashDate = x.Date?.ToString("yyyy-MMM-dd"),
-                        TotalCarWashSale = Convert.ToString(x.Total),
-                        GSTCollected = Convert.ToString(x.GSTCollected)
-                    }).OrderBy(cc => cc.TransactionDate).ToList();
-                    return lstCarWashModel;
-                }
-
+                if (reportType == ReportTypeEnum.CarWashDailyReport)
+                    lstResult = ExecuteCommonReportProcedure<CarWashModel>(reportType, siteCode, "", fromDate, toDate);
+                return lstResult;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CarWashModel>(); }
@@ -901,21 +824,6 @@ namespace IMSDataProvider
         {
             try
             {
-
-                if (reportType == ReportTypeEnum.Mothly)
-                {
-                    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
-                    {
-                        return db.sp_RentReport((int)reportType, siteCode, fromDate, toDate)
-                                                .Select(cc => new RentReportModel
-                                                {
-                                                    MonthName = cc.MonthName,
-                                                    SumTotalDailyRent = cc.SumTotalDailyRent ?? 0M,
-                                                    SumGrandTotalGSTPaid = cc.SumGrandTotalGSTPaid ?? 0M
-                                                }).ToList();
-                    }
-                }
-
                 var sqlparams = new SqlParameter[]{
                           new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
                           new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
@@ -924,7 +832,6 @@ namespace IMSDataProvider
               };
                 var _proc = @"sp_RentReport @spTypeId,@SiteCode,@FromDate,@ToDate";
                 var result = ExecuteSQLQueryToList<RentReportModel>(_proc, sqlparams);
-                result.ForEach(cc => cc.StrTransactionDate = cc.TransactionDate.ToString("yyyy-MM-dd"));
                 return result;
             }
             catch (Exception ex)
@@ -1044,29 +951,19 @@ namespace IMSDataProvider
         {
             try
             {
+                List<TenderDetailModel> lstResult = new List<TenderDetailModel>();
                 try
                 {
                     using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                     {
                         // This code will send PST Mothly Report
                         if (reportType == ReportTypeEnum.PSTMonthlyReport)
-                            return ExecuteCommonReportProcedure<TenderDetailModel>(reportType, siteCode, "", fromDate, toDate);
+                            lstResult= ExecuteCommonReportProcedure<TenderDetailModel>(reportType, siteCode, "", fromDate, toDate);
 
                         // This code will send PST Daily Report
-                        var result = from tender in db.TenderDetails.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
-                                                       .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
-                                                       (fromDate == null || cc.SaleDocDate >= fromDate))
-
-                                     join site in db.tbl_Site
-                                     on tender.SiteCode equals site.SiteCode
-                                     select new TenderDetailModel()
-                                     {
-                                         PSTCollected = tender.PSTCollected ?? 0M,
-                                         StrDate = tender.SaleDocDate.ToString("dd-MMM-yyyy"),
-                                         SiteName = site.SiteName,
-                                     };
-
-                        return result.OrderByDescending(cc => cc.SaleDocDate).ToList();
+                        if (reportType == ReportTypeEnum.PSTDailyReport)
+                            lstResult = ExecuteCommonReportProcedure<TenderDetailModel>(reportType, siteCode, "", fromDate, toDate);
+                        return lstResult;
                     }
                 }
                 catch (Exception ex)
