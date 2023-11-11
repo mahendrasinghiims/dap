@@ -108,8 +108,7 @@
                             <div class="col-md-12">
 
                                 <div class="row mb-3">
-                                    <br />
-                                    <div class="row mb-3 col-sm-4">
+                                    <br /><div class="row mb-3 col-sm-4">
                                         <label for="Company" title="Company" style="padding: 5px"
                                             class="col-sm-2 col-form-label col-form-label-sm">
                                             Company</label>
@@ -124,6 +123,7 @@
                                             <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
                                         </div>
                                     </div>
+
                                     <div class="row mb-3 col-sm-4">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
@@ -320,9 +320,11 @@
             showHideTables();
 
             getCurrentMonthDateRange();
-            getCompanyList();
-            let compId = $('#ddlCompany').val() || 0;
-            getSiteList(compId);
+            getCompantList();
+            getSiteList();
+            $('#ddlCompany').change(function () {
+                getSiteByCompany();
+            });
             bindMonths();
             toggle_Report();
             $('#ddlMonth').change(function () {
@@ -336,10 +338,6 @@
                 $("#to_Datepicker").val(lastDateString);
                 bindTable();
             });
-            $('#ddlCompany').change(function () {
-                getSiteList($('#ddlCompany').val() || 0);
-            });
-
             $("#btnExport").click(function () {
                 if (confirm("Are you sure you want to download this report?")) {
                     let table = "";
@@ -641,14 +639,11 @@
             };
         }
 
-        function getSiteList(companyId) {
-            var dataToSend = {
-                companyId: companyId
-            };
+        function getSiteList() {
             $.ajax({
                 type: 'POST',
-                url: 'GSTReport.aspx/GetSiteByCompanyId',
-                data: JSON.stringify(dataToSend),
+                url: 'CashSettlement.aspx/GetSite',
+                data: {},
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 async: true,
@@ -668,7 +663,6 @@
                 }
             });
         }
-
         function populateDropdown(data) {
             const dropdown = $('#ddlSite');
             dropdown.empty();
@@ -732,10 +726,10 @@
             }
         }
 
-        function getCompanyList() {
+        function getCompantList() {
             $.ajax({
                 type: 'POST',
-                url: 'GSTReport.aspx/GetPayrollCompany',
+                url: 'GSTReport.aspx/GetCompanyForDropdown',
                 data: {},
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
@@ -760,13 +754,55 @@
             const dropdown = $('#ddlCompany');
             dropdown.empty();
             dropdown.append($('<option>', {
-                value: '0',
+                value: '',
                 text: 'Select an option'
             }));
             $.each(data, function (index, item) {
                 dropdown.append($('<option>', {
                     value: item.PayrollCompanyId,
                     text: item.PayrollCompanyName
+                }));
+            });
+        }
+
+        function getSiteByCompany() {
+            var dataToSend = {
+                companyName: $('#ddlCompany option:selected').text() || ""
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'GSTReport.aspx/GetSiteByCompanyNameForDropdown',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateSiteDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateSiteDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
                 }));
             });
         }

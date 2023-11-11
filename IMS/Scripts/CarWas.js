@@ -134,10 +134,22 @@ function totalCarWashSale() {
     $("#txt_TotalCarWashSale").val(totalCarWashSale.toFixed(2));
 }
 function getRecord() {
-    var dataToSend = {
-        sitecode: sessionSiteCode,
-        date: $("#txtDate").val()
-    };
+    var dt = getParameterByName("dt")||"";
+    var sid = getParameterByName("sid")||"";
+    var dataToSend = {}
+    if (dt == "" && sid == "") {
+        dataToSend = {
+            sitecode: sessionSiteCode,
+            date: $("#txtDate").val()
+        }
+    }
+    else {
+        $('#btnSubmit').hide();
+        dataToSend = {
+            sitecode: sid,
+            date: dt
+        }
+    }
     $.ajax({
         type: 'POST',
         url: 'Carwash.aspx/GetCarWashRecord',
@@ -193,4 +205,13 @@ function getRecord() {
             console.log('Error:', error);
         }
     });
+}
+function getParameterByName(name, url) {
+    if (!url) url = window.location.href;
+    name = name.replace(/[\[\]]/g, "\\$&");
+    var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+        results = regex.exec(url);
+    if (!results) return null;
+    if (!results[2]) return '';
+    return decodeURIComponent(results[2].replace(/\+/g, " "));
 }

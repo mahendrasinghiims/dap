@@ -5,6 +5,7 @@ namespace IMSCommon
     public class TenderDetailParkModel
     {
         public decimal ParkTenderID { get; set; }
+        public string SiteName { get; set; }
         public string TenderDocNo { get; set; }
         public string StrSessionDate { get; set; }
         public DateTime SaleDocDate { get; set; }
@@ -90,22 +91,9 @@ namespace IMSCommon
         public decimal TotalSettlementfromPDI { get; set; }
         public decimal TotalFuelVolumeLiters { get; set; }
         public decimal JournieFuelMerchReimbursement { get; set; }
-
         public decimal TotalGstpaidonRentable { get; set; }
         public string Remark { get; set; }
         public decimal PSTFuelCommision { get; set; }
-        //public decimal SkipUberDoordashAdjustments { get; set; }
-        //public decimal GstReceivedOnFuelCommission { get; set; }
-        //public decimal DoordashCstoreSaleandGstRefund { get; set; }
-        //public decimal UberCstoreSaleandGstRefund { get; set; }
-        //public decimal TotalSettlementfromPDI { get; set; }
-        //public decimal TotalFuelVolumeLiters { get; set; }
-        //public decimal JournieFuelMerchReimbursement { get; set; }
-        //public decimal GrandTotalGSTPaid { get; set; }
-        //public decimal TotalGstPaidOnRentableSales { get; set; }
-        //public decimal CarWashRent { get; set; }
-        //public decimal TotalNonCashTransaction { get; set; }
-
         public int MonthNumber { get; set; }
         public string MonthName { get; set; }
         public decimal SumOfTotalFuelSale { get; set; }
