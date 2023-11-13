@@ -24,6 +24,13 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
+                if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
+                {
+                    string param1Value = Request.QueryString["dt"];
+                    string param2Value = Request.QueryString["sid"];
+                    Session["DEODt"] = param1Value;
+                    Session["SId"] = param2Value;
+                }
                 if (Session["DEODt"] != null)
                 {
                     DisableEnable();

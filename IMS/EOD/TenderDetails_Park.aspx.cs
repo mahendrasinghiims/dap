@@ -33,6 +33,39 @@ namespace IMS.EOD
             {
                 if (Session["mRoleID"] != null)
                 {
+                    if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
+                    {
+                        string param1Value = Request.QueryString["dt"];
+                        string param2Value = Request.QueryString["sid"];
+                        txtDate.Text = param1Value;// Convert.ToDateTime(param1Value).ToString("yyyy-MM-dd");
+                        Session["SId"] = param2Value;
+                        if (!string.IsNullOrEmpty(txtDate.Text))
+                        {
+                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
+                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                            decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
+                            if (tenderId > 0M)
+                            {
+                                BindMerchandisandFuelSaleAmount();
+                                //GetSalesData();
+                                GetTenderDetails();
+                                filltenderFor();
+                                //btnCalculate.Text = "Update";
+                            }
+                            else
+                            {
+                                BindMerchandisandFuelSaleAmount();
+                                //GetSalesData();
+                                filltenderFor();
+                            }
+                        }
+                        bool shouldHideButton = true; // Replace with your condition
+
+                        // Hide the button based on the condition
+                        btnSubmit.Visible = !shouldHideButton;
+
+                    }
+                   
                     if (Request.QueryString["VId"] == null)
                     {
                         string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";

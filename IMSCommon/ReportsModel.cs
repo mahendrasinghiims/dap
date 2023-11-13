@@ -14,8 +14,8 @@ namespace IMSCommon
         public string SiteCode { get; set; }
         public string SiteName { get; set; }
         public string CarWashDate { get; set; }
-        public string TotalCarWashSale { get; set; }
-        public string GSTCollected { get; set; }
+        public decimal TotalCarWashSale { get; set; }
+        public decimal GSTCollected { get; set; }
         public DateTime? TransactionDate { get; set; }
         public int MonthNumber { get; set; }
         public string MonthName { get; set; }
@@ -30,11 +30,12 @@ namespace IMSCommon
         public int YearNumber { get; set; }
         public string MonthName { get; set; }
         public string SiteName { get; set; }
+        public string SiteCode { get; set; }
         public string CStoreDate { get; set; }
         public DateTime SaleDocDate { get; set; }
-        public string TotalCStoreSale { get; set; }
-        public string GSTCollected { get; set; }
-        public string PSTCollected { get; set; }
+        public decimal TotalCStoreSale { get; set; }
+        public decimal GSTCollected { get; set; }
+        public decimal PSTCollected { get; set; }
         public decimal SumOfTotalCStoreSale { get; set; }
         public decimal SumOfGSTCollected { get; set; }
         public decimal SumOfPSTCollected { get; set; }
@@ -65,6 +66,8 @@ namespace IMSCommon
         public string MonthName { get; set; }
         public decimal SumTotalDailyRent { get; set; }
         public decimal SumGrandTotalGSTPaid { get; set; }
+        public string SiteName { get; set; }
+        public string SiteCode { get; set; }
 
         public DateTime TransactionDate { get; set; }
         public string StrTransactionDate { get; set; }
@@ -76,6 +79,8 @@ namespace IMSCommon
         public int YearNumber { get; set; }
         public int MonthNumber { get; set; }
         public string MonthName { get; set; }
+        public string SiteCode { get; set; }
+        public decimal InvoiceID { get; set; }
         public string StrReceiptDate { get; set; }
         public decimal SumOfAmountPaidByDrawer { get; set; }
         public decimal SumOfInvoiceGSTAmount { get; set; }
@@ -85,6 +90,7 @@ namespace IMSCommon
         public string VendorName { get; set; }
         public string InvoiceFileName { get; set; }
         public string SaleLink { get; set; }
+        public decimal InvoiceTotalAmount { get; set; }
     }
 
     public class GSTReportModel
@@ -149,10 +155,16 @@ namespace IMSCommon
         GSTPayableMonthlyReport = 23,
         GSTPayableQuaterlyReport = 24,
         DepartmentSalesMonthlyReport = 25,
-        DepartmentSalesDailyReport = 26
+        DepartmentSalesDailyReport = 26,
+        FuelDailyReport = 27,
+        CarWashDailyReport =28,
+        CStoreDailyReport = 29,
+        PSTDailyReport = 30,
     }
     public class SkipSaleReportModel
     {
+        public DateTime TransactionDate { get; set; }
+        public string SiteCode { get; set; }
         public int YearNumber { get; set; }
         public string SiteName { get; set; }
         public string StrDate { get; set; }
@@ -173,6 +185,7 @@ namespace IMSCommon
     {
         public int YearNumber { get; set; }
         public string SiteName { get; set; }
+        public string SiteCode { get; set; }
         public string StrDate { get; set; }
         public decimal SumOfUberSalefromReconcillation { get; set; }
         public decimal SumOfUberSaleFromPortal { get; set; }
@@ -191,6 +204,7 @@ namespace IMSCommon
     {
         public int YearNumber { get; set; }
         public string SiteName { get; set; }
+        public string SiteCode { get; set; }
         public string StrDate { get; set; }
         public decimal SumOfDoordashSalefromReconcillation { get; set; }
         public decimal SumOfDoordashSaleFromPortal { get; set; }
@@ -384,6 +398,7 @@ namespace IMSCommon
         public decimal SumOfDifferenceOfCategory { get; set; }
         public decimal SumOfTax { get; set; }
         public decimal Tax { get; set; }
+        public string SiteCode { get; set; }
     }
     public class PayrollCompanyModel
     {

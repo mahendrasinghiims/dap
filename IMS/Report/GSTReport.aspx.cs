@@ -35,33 +35,39 @@ namespace IMS.Report
             return jsonData;
         }
         #endregion
-        #region [Web Method - Get Payroll Company]
+        #region [Web Method - Get Payroll Companies For Dropdown]
         /// <summary>
-        /// Get Payroll Company
+        /// Get Company For Dropdown
         /// </summary>
+        /// <param name="isMonthly"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="companyName"></param>
+        /// <param name="year"></param>
+        /// <param name="month"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetPayrollCompany()
+        public static string GetCompanyForDropdown()
         {
-            List<CommonModel> lstPayrollCompany = new CommonProvider().GetPayrollCompany();
+            List<PayrollCompanyModel> result = report.GetCompanyForDropdown();
             JavaScriptSerializer serializer = new JavaScriptSerializer();
-            string jsonData = serializer.Serialize(lstPayrollCompany);
+            string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
         #endregion
-        #region [Web Method - Get Site By Payroll Company]
+
+        #region [Get Site By CompanyName For Dropdown]
         /// <summary>
-        /// Get Site By Payroll CompanyId
+        /// Get Site By CompanyName For Dropdown
         /// </summary>
-        /// <param name="companyId"></param>
+        /// <param name="companyName"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetSiteByCompanyId(int companyId)
+        public static string GetSiteByCompanyNameForDropdown(string companyName = "")
         {
-            List<SiteCommonModel> lstPayrollCompany = report.GetSiteByCompanyId(companyId);
+            List<SiteCommonModel> result = report.GetSiteByCompanyNameForDropdown(companyName);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
-            string jsonData = serializer.Serialize(lstPayrollCompany);
+            string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }

@@ -447,7 +447,7 @@
                                         GlbReport.DiffSettlement = parseFloat(GlbReport.DiffSettlement || 0) + parseFloat(item.DiffSettlement);
                                         var row = '<tr>' +
                                             '<td style="text-align: center;">' + (index + 1) + '</td>' +
-                                            '<td style="text-align: center;">' + item.StrDate + '</td>' +
+                                            '<td style="text-align: center;"><a id="aid" href="../EOD/DoordashSale.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrDate + '</a></td>' +
 
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.DoordashSalefromReconcillation).toFixed(2) + '</td>' +
@@ -604,6 +604,87 @@
                 tblDoordashMonthlyReport.hide();
                 tblDoordashDailyReport.show();
             }
+        }
+
+        function getCompantList() {
+            $.ajax({
+                type: 'POST',
+                url: 'DoordashSale.aspx/GetCompanyForDropdown',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateCompanyDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateCompanyDropdown(data) {
+            const dropdown = $('#ddlCompany');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.PayrollCompanyId,
+                    text: item.PayrollCompanyName
+                }));
+            });
+        }
+
+        function getSiteByCompany() {
+            var dataToSend = {
+                companyName: $('#ddlCompany option:selected').text() || ""
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'DoordashSale.aspx/GetSiteByCompanyNameForDropdown',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateSiteDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateSiteDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
         }
     </script>
 </asp:Content>

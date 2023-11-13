@@ -5,7 +5,6 @@ namespace IMSCommon.Interfaces
 {
     public interface IReport
     {
-        List<CarWashModel> GetCarWashReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<TenderDetailParkModel> GetFuelReport(string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
 
         /// <summary>

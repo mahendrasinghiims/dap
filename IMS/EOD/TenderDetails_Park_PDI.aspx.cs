@@ -31,6 +31,26 @@ namespace IMS.EOD
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
             if (!IsPostBack)
             {
+                if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
+                {
+                    string param1Value = Request.QueryString["dt"];
+                    string param2Value = Request.QueryString["sid"];
+                    txtDate.Text = param1Value;//Convert.ToDateTime(param1Value).ToString("yyyy-MM-dd");
+                    Session["SId"] = param2Value;
+                    if (!string.IsNullOrEmpty(txtDate.Text))
+                        ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
+                    decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
+
+                    if (tenderId > 0M)
+                    {
+                        GetTenderDetails();
+                    }
+                    bool shouldHideButton = true; // Replace with your condition
+
+                    // Hide the button based on the condition
+                    btnSubmit.Visible = !shouldHideButton;
+
+                }
                 if (Session["mRoleID"] != null)
                 {
                     if (Request.QueryString["VId"] == null)

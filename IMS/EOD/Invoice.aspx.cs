@@ -64,6 +64,18 @@ namespace IMS.EOD
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
             if (!IsPostBack)
             {
+                if (Request.QueryString["EODDt"] != null && Request.QueryString["SId"] != null)
+                {
+                    string param1Value = Request.QueryString["EODDt"];
+                    string param2Value = Request.QueryString["sid"];
+                    Session["EODDt"] = param1Value;
+                    Session["SId"] = param2Value;
+                    bool shouldHideButton = true; // Replace with your condition
+
+                    // Hide the button based on the condition
+                    btnUpdate.Visible = !shouldHideButton;
+
+                }
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 if (Session["mRoleID"] != null)
                 {
