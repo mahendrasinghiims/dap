@@ -75,7 +75,7 @@ namespace IMS.PhysInventory
                     BindEODfile();
                 }
                 else { Response.Redirect("../default.aspx"); }
-                
+
             }
         }
         public void BindEODfile()
@@ -107,6 +107,9 @@ namespace IMS.PhysInventory
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFValueSold = (TextBox)gvFuel.FooterRow.FindControl("lblFValueSold");
+                    TextBox txtSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTSoldQuantity");
+                    TextBox lblTLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblTLastDayInventory");
+                    TextBox lblTTransferredQuantity= (TextBox)gvFuel.FooterRow.FindControl("lblTTransferredQuantity");
                     if (dtCon.Rows[0][0].ToString() != "0")
                     {
                         if (Session["mRoleID"].ToString() != "8")
@@ -115,10 +118,14 @@ namespace IMS.PhysInventory
                             {
                                 ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
                                 ((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
+                                Label lblIdSoldQuantity = ((Label)rw.FindControl("lblIdSoldQuantity"));
                             }
                         }
                     }
                     txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
+                    txtSoldQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString();
+                    lblTLastDayInventory.Text= voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemPhysicalQuantityForDayBefore).ToString();
+                    lblTTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

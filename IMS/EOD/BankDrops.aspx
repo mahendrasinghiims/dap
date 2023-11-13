@@ -2,6 +2,11 @@
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <style type="text/css">
+        .griddisplay {
+          pointer-events: none;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
@@ -9,9 +14,9 @@
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
-    <asp:UpdatePanel ID="pnl" runat="server">
-        <ContentTemplate>
-            <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
+    <%--<asp:UpdatePanel ID="pnl" runat="server">
+        <ContentTemplate>--%>
+            <div class="content-wrapper" style="min-height: 560px;"  id="form" runat="server">
                 <section class="content-header">
                     <h1>
                         <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
@@ -201,55 +206,6 @@
                                             </Columns>
                                         </asp:GridView>
                                     </div>
-                                    <%-- <div class="col-md-12"><span>Master Card :</span></div>
-                    <div class="col-md-12">
-                    <asp:GridView ID="gvMasterCard" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" ShowFooter="true">
-                    <HeaderStyle BackColor="#DEB886" />
-                    <Columns>
-                    <asp:TemplateField HeaderText="Particular">
-                    <ItemTemplate>
-                    <asp:Label ID="lblParticular" runat="server" Text='<%# Eval("Particular") %>'></asp:Label>
-                    </ItemTemplate>
-                    <FooterTemplate>
-                    <asp:TextBox ID="txtParticular" runat="server" class="form-control"></asp:TextBox>
-                    </FooterTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Amount">
-                    <ItemTemplate>
-                    <asp:Label ID="lblMCAmt" runat="server" Text='<%# Eval("Amount") %>'></asp:Label>
-                    </ItemTemplate>
-                    <FooterTemplate>
-                    <asp:TextBox ID="txtMCAmt" runat="server" class="form-control"></asp:TextBox>
-                    </FooterTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Status">
-                    <ItemTemplate>
-                    <asp:Label ID="lblMCTotal" runat="server" ></asp:Label>
-                    </ItemTemplate>
-                    <FooterTemplate>
-                    <asp:Button ID="btnMCAdd" runat="server" Text="Add"></asp:Button>
-                    </FooterTemplate>
-                    </asp:TemplateField>
-                    </Columns>
-                    </asp:GridView>
-                    </div>--%>
-
-                                    <%--<div class="col-md-12">
-                    <div class="col-md-6">
-                    <div class="input-group">
-                                    <span class="input-group-addon"><i>Cash Paid to third parties/ employee</i></span>
-                                    <asp:TextBox ID="txtCashPaidToEmp" runat="server" class="form-control" 
-                                        style="text-align:right;"></asp:TextBox>
-                                    <asp:FilteredTextBoxExtender ID="fte4" runat="server" TargetControlID="txtCashPaidToEmp" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
-                                </div>
-                    </div>
-                    <div class="col-md-6">
-                    <div class="input-group">
-                    <span class="input-group-addon"><i>To third parties/ employee</i></span>
-                    <asp:DropDownList ID="ddlThirdPartyEmp" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
-                    </div>
-                    </div>
-                    </div>--%>
                                     <div class="col-md-12">
                                         <asp:GridView ID="gvInternalPayment" runat="server" AutoGenerateColumns="false" CssClass="table" GridLines="Both"
                                             ShowHeader="true" HeaderStyle-HorizontalAlign="Center">
@@ -309,32 +265,7 @@
                             </div>
                         </div>
 
-                        <%--     <div class="col-md-6">         
-             <div class="box-body table-responsive no-padding">
-                                    <asp:GridView ID="gvUpload" runat="server" AutoGenerateColumns="false" class="table table-hover">
-                                        <Columns>
-                                        <asp:TemplateField HeaderText="SNo.">
-                                        <ItemTemplate>
-                                        <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
-                                        </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="File Name">
-                                        <ItemTemplate>
-                                        <a id="fulink" href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
-                                        <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label></a>
-                                        <asp:HiddenField ID="hfUpload" runat="server" Value='<%# Eval("SaleLink") %>'></asp:HiddenField>
-                                        </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField>
-                       <ItemTemplate>
-                            <asp:LinkButton ID="lnkRemove" runat="server" OnClientClick = "return confirm('Do you want to delete?')" Text = "Delete" OnClick = "DeleteCustomer" CommandName='<%# Eval("SaleLink")%>'>
-                            </asp:LinkButton>
-                       </ItemTemplate>
-                     </asp:TemplateField>
-                                        </Columns>
-                                        </asp:GridView>
-                                </div>
-            </div>--%>
+                        
                     </div>
                                     <div class="col-md-12">
                                         <div class="box-footer">
@@ -353,8 +284,8 @@
                     </div>
                 </section>
             </div>
-        </ContentTemplate>
-    </asp:UpdatePanel>
+       <%-- </ContentTemplate>
+    </asp:UpdatePanel>--%>
     <script>
         $(function () {
             //Initialize Select2 Elements

@@ -71,9 +71,9 @@
             });
             $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
 
-            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
-            $('.lblTrannQuantity').val(sumOfColumn3.toFixed(3));
-            $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+            //$('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            //$('.lblTransferredQuantity').val(sumOfColumn3.toFixed(3));
+            //$('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
             $('.lblBalanceQuantity').val(sumOfColumn6.toFixed(3));
 
             $('.txtVolume').each(function () {
@@ -189,10 +189,10 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transferred Quantity">
                                         <ItemTemplate>
-                                            <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
+                                            <asp:Label ID="lblTransferredQuantity" CssClass="lblTransferredQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblTTrannQuantity" runat="server" CssClass="lblTrannQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="lblTTransferredQuantity" runat="server" CssClass="lblTransferredQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Sold Quantity">

@@ -113,6 +113,9 @@ namespace IMS.Audit
                 {
                     TextBox txtFVolume = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFVolume");
                     TextBox lblFTobaccoDifferenceQuantity = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFTobaccoDifferenceQuantity");
+                    TextBox lblFTransferredQuantity = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFTransferredQuantity");
+                    TextBox lblFTobaccoLastDayInventory = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFTobaccoLastDayInventory");
+                    //TextBox lblFTransferredQuantity = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFTransferredQuantity");
                     foreach (GridViewRow rw in gvFrontendTobaccoInventory.Rows)
                     {
                         TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
@@ -120,6 +123,11 @@ namespace IMS.Audit
                         Label lblTobaccoDifferenceQuantity = (Label)rw.FindControl("lblTobaccoDifferenceQuantity");
                         lblFTobaccoDifferenceQuantity.Text = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Sum(cc => cc.ItemDifferenceQuantityForDayBefore).ToString();
                     }
+                    TextBox lblFSoldQuantity = (TextBox)gvFrontendTobaccoInventory.FooterRow.FindControl("lblFSoldQuantity");
+                    lblFSoldQuantity.Text = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString();
+                    lblFTransferredQuantity.Text = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
+                    lblFTobaccoLastDayInventory.Text = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
+
                 }
                 if (voucherRecord.FrontOfficePhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

@@ -174,6 +174,7 @@ namespace IMS.EOD
                 {
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
+                    BindInvoiceDropdown();
                 }
                 else
                 {
@@ -288,6 +289,7 @@ namespace IMS.EOD
                 {
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Cheque No , Cheque Date and Cheque Amount...!');", true);
                 }
+                BindInvoiceDropdown();
             }
             else
             {

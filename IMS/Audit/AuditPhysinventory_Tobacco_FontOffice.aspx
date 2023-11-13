@@ -60,9 +60,9 @@
                         sumOfColumn6 += value;
                     }
                 });
-                $('.lblTobaccoLastDayInventory').val(sumOfColumn2.toFixed(3));
-                $('.lblTransferredQuantity').val(sumOfColumn3.toFixed(3));
-                $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+                //$('.lblTobaccoLastDayInventory').val(sumOfColumn2.toFixed(3));
+                //$('.lblTransferredQuantity').val(sumOfColumn3.toFixed(3));
+                //$('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
                 $('.lblBalanceQuantity').val(sumOfColumn6.toFixed(3));
 
                 var FtotalDifferenceQty = 0; var Ftotal = 0; var totalReturn = 0;

@@ -441,6 +441,13 @@ namespace IMS.EOD
         {
             //if (ViewState["maketable"] != null)
             //{
+            DataTable dt = new DataTable();
+            dt = Data_Access.Query.ShowResult.FetchDataTable("EXEC Get_CheckUSDReceive '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtDate.Text) + "'");
+            if(dt.Rows.Count==0)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please save usd receive before consolidate');", true);
+                return;
+            }
             ConsolidateModel consolidateModel = new ConsolidateModel();
 
             if (txtDate.Text.Trim() != "")
@@ -694,27 +701,6 @@ namespace IMS.EOD
                 {
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please save attendance before consolidate');", true);
                 }
-                //sql = "";
-                //sql = "INSERT INTO [tbl_ConsolidateFile]([CompId],[SiteId],[SaleDocId],[SaleDate],[EODReconsolidation],[FuelSale],[TobaccoSale],[LottoSale],[MilkSale],[WWFSale],[GiftSale],[PhoneSale],[PurchaseSale],[BankSale],[MiscSale],[VendorPayout],[LottoPayout],[CashPaid],[CashReceipt],[AvailBankDrop],[ActualBankDrop],[InitiateBy],[InitiateDate],[InitiateComment],[App1],[App2],[App3],[App4],[App5],[Status],[StorePurchasePO],[ThirdPartyEmpPO],[MgtPO]) VALUES('" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + txtDate.Text.Trim() + "','" + EODRecon + "','" + FuelS + "','" + TobaccoS + "','" + LottoS + "','" + MilkS + "','" + WWF + "','" + GiftC + "','" + PhoneC + "','" + Purchases + "','" + BankD + "','" + MiscS + "','" + VPO + "','" + LPO + "','" + CP + "','" + CR + "','" + ABD + "','" + ActBD + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss") + "','','2','3','4','0','0','2','" + SPO + "','" + TPPO + "','" + MPO + "')";
-                //cmd = new SqlCommand(sql, contran);
-                //cmd.Transaction = tran;
-                //cmd.ExecuteNonQuery();
-
-                //sql = "";
-                //sql = "UPDATE [tbl_EODCashOut] SET [Status]='2' WHERE [SaleDocDate]='" + txtDate.Text + "' AND [InitiateBy]='" + Session["EId"].ToString() + "'";
-                //cmd = new SqlCommand(sql, contran);
-                //cmd.Transaction = tran;
-                //cmd.ExecuteNonQuery();
-
-                //sql = "";
-                //sql = "UPDATE [tbl_EODBankDrop] SET [Status]='2' WHERE [SaleDocDate]='" + txtDate.Text + "' AND [InitiateBy]='" + Session["EId"].ToString() + "'";
-                //cmd = new SqlCommand(sql, contran);
-                //cmd.Transaction = tran;
-                //cmd.ExecuteNonQuery();
-
-                //tran.Commit();
-                //contran.Close();
-                //ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Successfully forwarded to next level.');", true);
 
             }
             else
