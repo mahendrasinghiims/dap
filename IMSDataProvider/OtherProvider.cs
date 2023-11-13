@@ -68,7 +68,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == (int)ItemCategoryEnum.Other)
+                List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == (int)ItemCategoryEnum.Other && cc.IsDeleted== false)
                     .Select(cc => new ItemModel
                     {
                         Item = cc.Item,

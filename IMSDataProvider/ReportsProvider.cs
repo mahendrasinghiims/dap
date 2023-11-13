@@ -345,7 +345,7 @@ namespace IMSDataProvider
 
 
                         //reportRow.VoucherType = ledgerTransaction.Tbl_VoucherType.VoucherTypeName;
-                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId).Select(cc => cc.Item).FirstOrDefault();
+                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId && cc.IsDeleted== false).Select(cc => cc.Item).FirstOrDefault();
                         lstResultCashBookReportModel.Add(reportRow);
                     }
                     reportRow = new CashBookReportModel();

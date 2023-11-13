@@ -43,7 +43,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.ItemCategoryID == itemCategoryId)
+                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.ItemCategoryID == itemCategoryId && cc.IsDeleted== false)
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -290,8 +290,8 @@ namespace IMSDataProvider
                         OutwardQuantity = cc.OutwardQuantity,
                     }).ToList();
                 decimal stockInHand = itemList.Sum(cc => cc.InwardQuantity) - itemList.Sum(cc => cc.OutwardQuantity);
-                string uomName = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId).Select(cc => cc.tbl_UOMMaster.UOMName).FirstOrDefault();
-                decimal uomCompoundValue = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId).Select(cc => cc.tbl_UOMMaster.UOMCompoundValue ?? 0M).FirstOrDefault();
+                string uomName = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId && cc.IsDeleted == false).Select(cc => cc.tbl_UOMMaster.UOMName).FirstOrDefault();
+                decimal uomCompoundValue = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId && cc.IsDeleted == false).Select(cc => cc.tbl_UOMMaster.UOMCompoundValue ?? 0M).FirstOrDefault();
                 if (uomCompoundValue > 0M)
                 {
                     stockInHand = stockInHand / uomCompoundValue;
@@ -316,7 +316,7 @@ namespace IMSDataProvider
                         OutwardQuantity = cc.OutwardQuantity,
                     }).ToList();
                 decimal stockInHand = itemList.Sum(cc => cc.InwardQuantity) - itemList.Sum(cc => cc.OutwardQuantity);
-                string uomName = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId).Select(cc => cc.tbl_UOMMaster.UOMName).FirstOrDefault();
+                string uomName = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId && cc.IsDeleted == false).Select(cc => cc.tbl_UOMMaster.UOMName).FirstOrDefault();
                 string concStockwidUOM = stockInHand.ToString() + " ( " + uomName + " )";
                 return stockInHand;
             }
@@ -644,7 +644,7 @@ namespace IMSDataProvider
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0)
-                                         && (cc.SubCategoryID == subcategoryId || subcategoryId == 0) && cc.ParentItem == 0).ToList()
+                                         && (cc.SubCategoryID == subcategoryId || subcategoryId == 0) && cc.ParentItem == 0 && cc.IsDeleted== false).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -830,7 +830,7 @@ namespace IMSDataProvider
                         //else
                         //    item.ItemQuantity = 0;
                         if (uomName != null)
-                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + uomName + ")";
+                            item.StrStockInHand = item.ItemQuantity/ item.UOMCompoundValue + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + uomName + ")";
                         else
                             item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + parentUOMName + ")";
                     }
@@ -935,7 +935,7 @@ namespace IMSDataProvider
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0)
-                                         && (cc.SubCategoryID == subcategoryId || subcategoryId == 0)).ToList()
+                                         && (cc.SubCategoryID == subcategoryId || subcategoryId == 0) && cc.IsDeleted == false).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
