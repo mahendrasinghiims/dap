@@ -50,30 +50,35 @@ namespace IMS.EOD
                     // Hide the button based on the condition
                     btnSubmit.Visible = !shouldHideButton;
 
-                }
-                if (Session["mRoleID"] != null)
-                {
-                    if (Request.QueryString["VId"] == null)
-                    {
-                        string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
-                        txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);
-                        if (Session["DEODt"] != null)
-                            txtDate.Text = Session["DEODt"].ToString();
-                        else
-                            txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                        if (!string.IsNullOrEmpty(txtDate.Text))
-                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
-                        decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
-
-                        if (tenderId > 0M)
-                        {
-                            GetTenderDetails();                            
-                        }
-                    }
                     BindEODfile();
                     FillFueldata();
                 }
-                else { Response.Redirect("../default.aspx"); }
+                else
+                {
+                    if (Session["mRoleID"] != null)
+                    {
+                        if (Request.QueryString["VId"] == null)
+                        {
+                            string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
+                            txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);
+                            if (Session["DEODt"] != null)
+                                txtDate.Text = Session["DEODt"].ToString();
+                            else
+                                txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                            if (!string.IsNullOrEmpty(txtDate.Text))
+                                ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
+                            decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
+
+                            if (tenderId > 0M)
+                            {
+                                GetTenderDetails();
+                            }
+                        }
+                        BindEODfile();
+                        FillFueldata();
+                    }
+                    else { Response.Redirect("../default.aspx"); }
+                }
             }
         }
         private void FillFueldata()
