@@ -35,9 +35,12 @@ namespace IMS.EOD
                 {
                     if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
                     {
+                        Session["DEODt"] = "";
+                        Session["SId"] = "";
                         string param1Value = Request.QueryString["dt"];
                         string param2Value = Request.QueryString["sid"];
                         txtDate.Text = param1Value;// Convert.ToDateTime(param1Value).ToString("yyyy-MM-dd");
+                        Session["DEODt"] = param1Value;
                         Session["SId"] = param2Value;
                         if (!string.IsNullOrEmpty(txtDate.Text))
                         {
@@ -59,45 +62,48 @@ namespace IMS.EOD
                                 filltenderFor();
                             }
                         }
+
+                        BindEODfile();
                         bool shouldHideButton = true; // Replace with your condition
 
                         // Hide the button based on the condition
                         btnSubmit.Visible = !shouldHideButton;
 
                     }
-                   
-                    if (Request.QueryString["VId"] == null)
+                    else
                     {
-                        string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
-                        txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);
-                        if (Session["DEODt"] != null)
-                            txtDate.Text = Session["DEODt"].ToString();
-                        else
-                            txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                        if (!string.IsNullOrEmpty(txtDate.Text))
+                        if (Request.QueryString["VId"] == null)
                         {
-                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
-                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
-                            decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
-                            if (tenderId > 0M)
-                            {
-                                BindMerchandisandFuelSaleAmount();
-                                //GetSalesData();
-                                GetTenderDetails();
-                                filltenderFor();
-                                //btnCalculate.Text = "Update";
-                            }
+                            string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
+                            txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);
+                            if (Session["DEODt"] != null)
+                                txtDate.Text = Session["DEODt"].ToString();
                             else
+                                txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                            if (!string.IsNullOrEmpty(txtDate.Text))
                             {
-                                BindMerchandisandFuelSaleAmount();
-                                //GetSalesData();
-                                filltenderFor();
+                                SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
+                                ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                                decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
+                                if (tenderId > 0M)
+                                {
+                                    BindMerchandisandFuelSaleAmount();
+                                    //GetSalesData();
+                                    GetTenderDetails();
+                                    filltenderFor();
+                                    //btnCalculate.Text = "Update";
+                                }
+                                else
+                                {
+                                    BindMerchandisandFuelSaleAmount();
+                                    //GetSalesData();
+                                    filltenderFor();
+                                }
                             }
+                            BindEODfile();
+
                         }
-                        BindEODfile();
-
                     }
-
                 }
                 else { Response.Redirect("../default.aspx"); }
                 DisableEnable();

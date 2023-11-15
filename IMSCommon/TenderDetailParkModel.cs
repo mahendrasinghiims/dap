@@ -135,5 +135,8 @@ namespace IMSCommon
         public decimal SumOfGrandTotalGSTPaid { get; set; }
 
 
+        public decimal SkipRentGstVal { get; set; }
+        public decimal SkipCstoreSaleandGstRefundVal { get; set; }
+        public decimal TotalPOSVal { get; set; }
     }
 }

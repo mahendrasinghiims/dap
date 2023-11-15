@@ -115,31 +115,40 @@
 
                                 <div class="row mb-3">
                                     <br />
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Company" title="Company" style="padding: 5px"
+                                            class="col-sm-2 col-form-label col-form-label-sm">
+                                            Company</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlCompany">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlMonth"></select>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-1">
+                                    <div class="row mb-3 col-sm-4">
                                         <div class="col-sm-10">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
                                         </div>
@@ -153,6 +162,7 @@
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Month</th>
+                                                <th class="thead1">Site Name</th>
 
                                                 <th class="thead1">Sum Of Item Sale POS</th>
                                                 <th class="thead1">Sum Of GST Collected</th>
@@ -191,7 +201,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="2" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="3" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MItemSalePos"></label>
@@ -281,6 +291,7 @@
                                         <thead>
                                             <tr>
                                                 <th class="thead1">#</th>
+                                                <th class="thead1">Site Name</th>
                                                 <th class="thead1">Date</th>
 
                                                 <th class="thead1">Item Sale POS</th>
@@ -320,7 +331,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="2" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="3" class="tb_ColFoot"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_ItemSalePos"></label>
@@ -492,6 +503,10 @@
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
+            getCompantList();
+            $('#ddlCompany').change(function () {
+                getSiteByCompany();
+            });
             toggle_Report();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
@@ -639,6 +654,7 @@
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
+                                            '<td>' + item.SiteName + '</td>' +
 
                                             '<td class="tableAmount">' + parseFloat(item.SumOfItemSalePos).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfGSTCollected).toFixed(2) + '</td>' +
@@ -710,7 +726,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="28" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="29" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCarWashDetailedMonthlyReportBody.append(row);
                                 }
@@ -771,7 +787,8 @@
 
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td>' + item.StrDate + '</td>' +
+                                            '<td>' + item.SiteName + '</td>' +
+                                            '<td><a id="aid" href="../EOD/Carwash.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrDate + '</a></td>' +
 
                                             '<td class="tableAmount">' + parseFloat(item.ItemSalePos).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.GSTCollected).toFixed(2) + '</td>' +
@@ -1077,6 +1094,87 @@
                 tblCarWashDetailedMonthlyReport.hide();
                 tblCarWashDetailedDailyReport.show();
             }
+        }
+
+        function getCompantList() {
+            $.ajax({
+                type: 'POST',
+                url: 'RPT_CarWash.aspx/GetCompanyForDropdown',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateCompanyDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateCompanyDropdown(data) {
+            const dropdown = $('#ddlCompany');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.PayrollCompanyId,
+                    text: item.PayrollCompanyName
+                }));
+            });
+        }
+
+        function getSiteByCompany() {
+            var dataToSend = {
+                companyName: $('#ddlCompany option:selected').text() || ""
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'RPT_CarWash.aspx/GetSiteByCompanyNameForDropdown',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateSiteDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateSiteDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
         }
     </script>
 </asp:Content>

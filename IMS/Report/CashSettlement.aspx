@@ -107,31 +107,40 @@
 
                                 <div class="row mb-3">
                                     <br />
-                                    <div class="row mb-3 col-sm-3">
-                                        <label for="Site" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Company" title="Company" style="padding: 5px"
+                                            class="col-sm-2 col-form-label col-form-label-sm">
+                                            Company</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlCompany">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
+                                        <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlMonth"></select>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-3">
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-1">
+                                    <div class="row mb-3 col-sm-4">
                                         <div class="col-sm-10">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
                                         </div>
@@ -145,6 +154,7 @@
                                                 <tr>
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Month</th>
+                                                    <th class="thead1">Site</th>
                                                     <th class="thead1">Payment By</th>
                                                     <th class="thead1">Sum Of Cash Recieved</th>
                                                     <th class="thead1">Sum Of Available Cash To Deposit In Bank</th>
@@ -174,7 +184,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_MCashRecieved"></label>
@@ -252,6 +262,7 @@
                                                 <tr>
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Date</th>
+                                                    <th class="thead1">Site</th>
                                                     <th class="thead1">Payment By</th>
                                                     <th class="thead1">Cash Recieved</th>
                                                     <th class="thead1">Available Cash To Deposit In Bank</th>
@@ -281,7 +292,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_CashRecieved"></label>
@@ -421,6 +432,10 @@
             getCurrentMonthDateRange();
             getSiteList();
             bindMonths();
+            getCompantList();
+            $('#ddlCompany').change(function () {
+                getSiteByCompany();
+            });
             toggle_Report();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
@@ -556,6 +571,7 @@
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
+                                            '<td>' + item.SiteName + '</td>' +
                                             '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
                                             '<td class="tableAmount CashRecieved">' + parseFloat(item.SumOfCashRecieved).toFixed(2) + '</td>' +
                                             '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.SumOfAvailableCashToDepositInBank).toFixed(2) + '</td>' +
@@ -607,7 +623,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="25" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="26" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCashSettlementMonthlyReportBody.append(row);
                                 }
@@ -656,7 +672,8 @@
                                         GlbReport.CarWash = parseFloat(GlbReport.CarWash) + parseFloat(item.CarWash);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td>' + item.StrTransactionDocDate + '</td>' +
+                                            '<td><a id="aid" href="../EOD/NewCashPayOut.aspx?dt=' + item.StrTransactionDocDate + '&sid=' + item.SiteId + '&id=' + item.EODCashpayoutId + '&loginid=' + item.InitiateBy+'" target="_blank">' + item.StrTransactionDocDate + '</a></td>' +
+                                            '<td>' + item.SiteName + '</td>' +
                                             '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
                                             '<td class="tableAmount CashRecieved">' + parseFloat(item.CashRecieved).toFixed(2) + '</td>' +
                                             '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.AvailableCashToDepositInBank).toFixed(2) + '</td>' +
@@ -707,7 +724,7 @@
                                 else {
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="25" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="26" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCashSettlementDailyReportBody.append(row);
                                 }
@@ -901,6 +918,86 @@
                 tblCashSettlementMonthlyReport.hide();
                 tblCashSettlementDailyReport.show();
             }
+        }
+        function getCompantList() {
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetCompanyForDropdown',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateCompanyDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateCompanyDropdown(data) {
+            const dropdown = $('#ddlCompany');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.PayrollCompanyId,
+                    text: item.PayrollCompanyName
+                }));
+            });
+        }
+
+        function getSiteByCompany() {
+            var dataToSend = {
+                companyName: $('#ddlCompany option:selected').text() || ""
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'CashSettlement.aspx/GetSiteByCompanyNameForDropdown',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateSiteDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateSiteDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
         }
     </script>
 </asp:Content>
