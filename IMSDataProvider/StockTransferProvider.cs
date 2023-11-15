@@ -806,9 +806,9 @@ namespace IMSDataProvider
                         //else
                         //    item.ItemQuantity = 0;
                         if (uomName != null)
-                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + (item.ItemQuantity * item.UOMCompoundValue).ToString("0.00") + "(" + uomName + ")";
+                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )";// + "= " + (item.ItemQuantity * item.UOMCompoundValue).ToString("0.00") + "(" + uomName + ")";
                         else
-                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + (item.ItemQuantity * item.UOMCompoundValue).ToString("0.00") + "(" + parentUOMName + ")";
+                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )";// + "= " + (item.ItemQuantity * item.UOMCompoundValue).ToString("0.00") + "(" + parentUOMName + ")";
                     }
                     else
                     {
@@ -830,9 +830,9 @@ namespace IMSDataProvider
                         //else
                         //    item.ItemQuantity = 0;
                         if (uomName != null)
-                            item.StrStockInHand = item.ItemQuantity/ item.UOMCompoundValue + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + uomName + ")";
+                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )";// + "= " + stockInHand + "(" + uomName + ")";
                         else
-                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + parentUOMName + ")";
+                            item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )";// + "= " + stockInHand + "(" + parentUOMName + ")";
                     }
 
                 }
@@ -1080,9 +1080,9 @@ namespace IMSDataProvider
                         item.ItemQuantity = BalanceQuantity;// stockInHand;
                     }
                     if (uomName != null)
-                        item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + uomName + ")";
+                        item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )";// + "= " + stockInHand + "(" + uomName + ")";
                     else
-                        item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )" + "= " + stockInHand + "(" + parentUOMName + ")";
+                        item.StrStockInHand = item.ItemQuantity + "( " + parentUOMName + " )";// + "= " + stockInHand + "(" + parentUOMName + ")";
                 }
                 return result;
             }
