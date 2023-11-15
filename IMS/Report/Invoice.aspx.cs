@@ -18,9 +18,6 @@ namespace IMS.Report
         {
             if (!IsPostBack)
             {
-                Query.FillDDNon(ddlCompany, "SELECT PayrollCompanyId,PayrollCompanyName  FROM tbl_PayrollCompany", "PayrollCompanyName", "PayrollCompanyId");
-                ddlCompany.Items.Insert(0, new ListItem("---Select---", "0"));
-
                 Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
                 ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
                 if (Session["SId"] != null)
@@ -101,13 +98,6 @@ namespace IMS.Report
                 GridView1.DataSource = GridView1.EmptyDataText;
                 GridView1.DataBind();
             }
-        }
-
-        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            var selectedVal = ddlCompany.SelectedValue;
-            Query.FillDDNon(ddlSite, "EXEC usp_GetSiteByCompanyID '" + selectedVal + "'", "SiteName", "SiteCode");
-
         }
     }
 }

@@ -106,8 +106,6 @@ namespace IMS.PhysInventory
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFTransferredQuantity");
                     TextBox lblFLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFLastDayInventory");
-                    TextBox lblFTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFTransferredQuantity");
-                    
                     if (dtCon.Rows[0][0].ToString() != "0")
                     {
                         if (Session["mRoleID"].ToString() != "8")
@@ -118,12 +116,10 @@ namespace IMS.PhysInventory
                                 ((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
                             }
                         }
-                        txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
-                        txtFTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
-                        lblFLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
-                        lblFTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
-                        
                     }
+                    txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
+                    txtFTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
+                    lblFLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

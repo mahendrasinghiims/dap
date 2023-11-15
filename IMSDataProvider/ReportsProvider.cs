@@ -345,7 +345,7 @@ namespace IMSDataProvider
 
 
                         //reportRow.VoucherType = ledgerTransaction.Tbl_VoucherType.VoucherTypeName;
-                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId).Select(cc => cc.Item).FirstOrDefault();
+                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId && cc.IsDeleted== false).Select(cc => cc.Item).FirstOrDefault();
                         lstResultCashBookReportModel.Add(reportRow);
                     }
                     reportRow = new CashBookReportModel();
@@ -536,15 +536,46 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<CashPayoutModel> lstResult = new List<CashPayoutModel>();
+
                     // This code will send Cash Settlement Mothly Report
                     if (reportType == ReportTypeEnum.CashSettlementMonthlyReport)
-                        lstResult = ExecuteCommonReportProcedure<CashPayoutModel>(reportType, siteCode, "", fromDate, toDate);
+                        return ExecuteCommonReportProcedure<CashPayoutModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send Cash Settlement Daily Report
-                    if (reportType == ReportTypeEnum.CashSettlementDailyReport)
-                        lstResult = ExecuteCommonReportProcedure<CashPayoutModel>(reportType, siteCode, "", fromDate, toDate);
-                    return lstResult;
+                    return db.tbl_EODCashOut.Where(cc => cc.SiteId == siteCode || siteCode == "").AsEnumerable()
+                                    .Where(cc => (toDate == null || cc.TransactionDocDate <= toDate) &&
+                                    (fromDate == null || cc.TransactionDocDate >= fromDate))
+                                    .Select(cc => new CashPayoutModel()
+                                    {
+
+                                        TransactionDocDate = cc.TransactionDocDate,
+                                        StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
+                                        PaymentBy = cc.PaymentBy,
+                                        CashRecieved = cc.CashRecieved,
+                                        AvailableCashToDepositInBank = cc.AvailableCashToDepositInBank ?? 0M,
+                                        ActualBankDeposit = cc.ActualBankDeposit ?? 0M,
+                                        CashPayOutFromTill = cc.CashPayOutFromTill ?? 0M,
+                                        CashPayoutFromDrawer = cc.CashPayoutFromDrawer ?? 0M,
+                                        CashLottoPayOutFromTill = cc.CashLottoPayOutFromTill ?? 0M,
+                                        TotalPayout = cc.TotalPayout ?? 0M,
+                                        CashPaidToStorePurchase = cc.CashPaidToStorePurchase ?? 0M,
+                                        CashPaidToEmployee = cc.CashPaidToEmployee ?? 0M,
+                                        CashPaidToManagement = cc.CashPaidToManagement ?? 0M,
+                                        CashShortAddedChange = cc.CashShortAddedChange ?? 0M,
+                                        TotalInternalCashPaid = cc.TotalInternalCashPaid ?? 0M,
+                                        CashPaidToEmmployeeName = cc.CashPaidToEmmployeeName,
+                                        CashPaidToManagementName = cc.CashPaidToManagementName,
+                                        GiftCertificateUSDollar = cc.GiftCertificateUSDollar ?? 0M,
+                                        GrandTotalCashPaid = cc.GrandTotalCashPaid ?? 0M,
+                                        ToSafeDrop = cc.ToSafeDrop ?? 0M,
+                                        CashInHand = cc.CashInHand ?? 0M,
+                                        Difference = cc.Difference ?? 0M,
+                                        CashOnHand = cc.CashOnHand ?? 0M,
+                                        CashReceivedRentOther = cc.CashReceivedRentOther ?? 0M,
+                                        CarWash = cc.CarWash ?? 0M
+                                    })
+                                    .OrderBy(cc => cc.TransactionDocDate)
+                                    .ToList();
                 }
             }
             catch (Exception ex)
@@ -605,17 +636,44 @@ namespace IMSDataProvider
         {
             try
             {
-                List<CarsWashModel> lstCarWash = new List<CarsWashModel>();
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
                     // This code will send CarWash Detailed Mothly Report
                     if (reportType == ReportTypeEnum.CarWashDetailedMonthlyReport)
                         return ExecuteCommonReportProcedure<CarsWashModel>(reportType, siteCode, "", fromDate, toDate);
 
-                    // This code will send CarWash Detailed Daily Report
-                    if (reportType == ReportTypeEnum.CarWashDetailedDailyReport)
-                        return ExecuteCommonReportProcedure<CarsWashModel>(reportType, siteCode, "", fromDate, toDate);
-
+                    List<CarsWashModel> lstCarWash = db.sp_DetailedCarWashReport(siteCode, fromDate, toDate)
+                                .Select(cc => new CarsWashModel
+                                {
+                                    StrDate = cc.Date?.ToString("yyyy-MM-dd"),
+                                    ItemSalePos = cc.ItemSalePos ?? 0M,
+                                    GSTCollected = cc.GSTCollected ?? 0M,
+                                    TotalSalePos = cc.TotalSalePos ?? 0M,
+                                    TotalPos = cc.TotalPos ?? 0M,
+                                    TapWashPayment = cc.TapWashPayment ?? 0M,
+                                    CanadianCash = cc.CanadianCash ?? 0M,
+                                    Diff = cc.Diff ?? 0M,
+                                    AutomativeProdOther = cc.AutomativeProdOther ?? 0M,
+                                    GSTOnAutomative = cc.GSTOnAutomative ?? 0M,
+                                    TapWash = cc.TapWash ?? 0M,
+                                    OneMinCarWash = cc.OneMinCarWash ?? 0M,
+                                    GSTOnOneMinCarWash = cc.GSTOnOneMinCarWash ?? 0M,
+                                    Total = cc.Total ?? 0M,
+                                    SaleDiff = cc.SaleDiff ?? 0M,
+                                    DummyCoinSold = cc.DummyCoinSold ?? 0M,
+                                    CarWashMoneyCoins = cc.CarWashMoneyCoins ?? 0M,
+                                    DummyCoins = cc.DummyCoins ?? 0M,
+                                    TotalCoins = cc.TotalCoins ?? 0M,
+                                    CashDiff = cc.CashDiff ?? 0M,
+                                    SiteName = cc.SiteName,
+                                    AccupumpTapWash = cc.AccupumpTapWash ?? 0M,
+                                    AccupumpCashIncomeIncludeDummy = cc.AccupumpCashIncomeIncludeDummy ?? 0M,
+                                    DiffCashAccuVSActual = cc.DiffCashAccuVSActual ?? 0M,
+                                    CarwasRentPDI = cc.CarwasRentPDI ?? 0M,
+                                    CarwashRentCalculation = cc.CarwashRentCalculation ?? 0M,
+                                    CarwashDiffLast = cc.CarwashDiffLast ?? 0M,
+                                    TotalCarWashSale = cc.TotalCarWashSale ?? 0M
+                                }).ToList();
                     return lstCarWash;
                 }
 
@@ -638,19 +696,33 @@ namespace IMSDataProvider
         {
             try
             {
-                List<FuelCommissionReportModel> lstReport = new List<FuelCommissionReportModel>();
-                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+
+                if (reportType == ReportTypeEnum.Mothly)
                 {
-                    // This code will send FC Detailed Mothly Report
-                    if (reportType == ReportTypeEnum.FCMonthlyReport)
-                        lstReport= ExecuteCommonReportProcedure<FuelCommissionReportModel>(reportType, siteCode, "", fromDate, toDate);
-
-                    // This code will send FC Detailed Daily Report
-                    if (reportType == ReportTypeEnum.FCDailyReport)
-                        lstReport= ExecuteCommonReportProcedure<FuelCommissionReportModel>(reportType, siteCode, "", fromDate, toDate);
-
-                    return lstReport;
+                    using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                    {
+                        return db.sp_FuelCommissionReport((int)reportType, siteCode, fromDate, toDate)
+                                                .Select(cc => new FuelCommissionReportModel
+                                                {
+                                                    MonthName = cc.MonthName,
+                                                    SumOfTotalFuelSale = cc.SumTotalFuelSale ?? 0M,
+                                                    SumOfTotalFuelVolume = cc.SumTotalFuelVolume ?? 0M,
+                                                    SumOfTotalFuelCommission = cc.SumTotalFuelCommission ?? 0M,
+                                                    SumOfGSTReceivedOnFC = cc.SumTotalGstReceivedOnFuelCommission ?? 0M
+                                                }).ToList();
+                    }
                 }
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+              };
+                var _proc = @"sp_FuelCommissionReport @spTypeId,@SiteCode,@FromDate,@ToDate";
+                var result = ExecuteSQLQueryToList<FuelCommissionReportModel>(_proc, sqlparams);
+                result.ForEach(cc => cc.StrTransactionDate = cc.TransactionDate.ToString("yyyy-MM-dd"));
+                return result;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<FuelCommissionReportModel>(); }
@@ -700,7 +772,7 @@ namespace IMSDataProvider
                 {
                     // This code will send Fuel Mothly Report
                     if (reportType == ReportTypeEnum.FuelMonthlyReport)
-                        lstResult = ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstResult= ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send Fuel Daily Report
                     if (reportType == ReportTypeEnum.FuelDailyReport)
@@ -781,15 +853,57 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<TenderDetailParkModel> lstResult = new List<TenderDetailParkModel>();
                     // This code will send Electronic Settlement Mothly Report
                     if (reportType == ReportTypeEnum.ElectronicSettlementReport)
-                        lstResult= ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+                        return ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send Electronic Settlement Daily Report
-                    if (reportType == ReportTypeEnum.ElectronicSettlementDailyReport)
-                        lstResult= ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
-                    return lstResult;
+                    return db.TenderDetailsParks.Where(cc => cc.SiteCode == siteCode || siteCode == "").AsEnumerable()
+                                  .Where(cc => (toDate == null || cc.SaleDocDate <= toDate) &&
+                                  (fromDate == null || cc.SaleDocDate >= fromDate))
+                                  .Select(cc => new TenderDetailParkModel()
+                                  {
+                                      StrSessionDate = cc.StrSessionDate,
+                                      SiteCode = cc.SiteCode,
+                                      TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                                      TotalVolume = cc.TotalFuelVolume ?? 0M,
+                                      FuelCommission = cc.FuelCommission ?? 0M,
+                                      GSTFuelCommision = cc.GstReceivedOnFuelCommission ?? 0M,
+
+                                      TotalNonCashTransaction = cc.TotalNonCashTransaction ?? 0M,
+                                      GiftCardSale = cc.GiftCardSale ?? 0M,
+                                      RentableSaleGMRent = cc.RentableSaleGMRent ?? 0M,
+                                      CigaretteSale = cc.CigaretteSale ?? 0M,
+                                      CarWashRent = cc.CarWashRent ?? 0M,
+                                      TotalGstPaidOnRentableSales = cc.TotalGstPaidOnRentableSales ?? 0M,
+                                      SkipRent = cc.SkipRent ?? 0M,
+                                      SkipRentGST = cc.SkipRentGST ?? 0M,
+                                      UberEatsRent = cc.UberEatsRent ?? 0M,
+                                      UberEatsGst = cc.UberEatsGst ?? 0M,
+                                      DoordashRent = cc.DoordashRent ?? 0M,
+                                      DoordashRentGst = cc.DoordashRentGst ?? 0M,
+                                      SkipUberDoordashAdjustments = cc.SkipUberDoordashAdjustments ?? 0M,
+                                      SkipCstoreSaleandGstRefund = cc.SkipCstoreSaleandGstRefund ?? 0M,
+                                      DoordashCstoreSaleandGstRefund = cc.DoordashCstoreSaleandGstRefund ?? 0M,
+                                      UberCstoreSaleandGstRefund = cc.UberCstoreSaleandGstRefund ?? 0M,
+                                      OtherCharges = cc.OtherCharges ?? 0M,
+                                      OtherCredits = cc.OtherCredits ?? 0M,
+                                      TotalSettlementfromPDI = cc.TotalSettlementfromPDI ?? 0M,
+                                      EFTNotification = cc.EFTNotification ?? 0M,
+                                      FuelSale = cc.FuelSale ?? 0M,
+                                      TotalPOS = cc.TotalPOS ?? 0M,
+                                      TotalFuelVolumeLiters = cc.TotalFuelVolumeLiters ?? 0M,
+                                      JournieFuelMerchReimbursement = cc.JournieFuelMerchReimbursement ?? 0M,
+                                      DifferencePOS = cc.DifferencePOS ?? 0M,
+                                      TotalDailyRent = cc.TotalDailyRent ?? 0M,
+                                      TotalDailyCharges = cc.TotalDailyCharges ?? 0M,
+                                      TotalDailyCredits = cc.TotalDailyCredits ?? 0M,
+                                      Settlements = cc.Settlements ?? 0M,
+                                      DifferenceSettlements = cc.DifferenceSettlements ?? 0M,
+                                      DifferenceEFTNotifications = cc.DifferenceEFTNotifications ?? 0M,
+                                      GrandTotalGSTPaid = cc.GrandTotalGSTPaid ?? 0M
+                                  })
+                                  .ToList();
                 }
             }
             catch (Exception ex)
@@ -844,7 +958,7 @@ namespace IMSDataProvider
                     {
                         // This code will send PST Mothly Report
                         if (reportType == ReportTypeEnum.PSTMonthlyReport)
-                            lstResult = ExecuteCommonReportProcedure<TenderDetailModel>(reportType, siteCode, "", fromDate, toDate);
+                            lstResult= ExecuteCommonReportProcedure<TenderDetailModel>(reportType, siteCode, "", fromDate, toDate);
 
                         // This code will send PST Daily Report
                         if (reportType == ReportTypeEnum.PSTDailyReport)

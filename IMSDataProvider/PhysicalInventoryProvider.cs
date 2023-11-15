@@ -631,7 +631,7 @@ namespace IMSDataProvider
             {
                 List<PhysicalInventoryModel> lstphysicalInventoryModels = new List<PhysicalInventoryModel>();
                 PhysicalInventoryModel rowRecord = new PhysicalInventoryModel();
-                List<ItemModel> lstItems = db.tbl_Item.Where(cc => cc.ItemCategoryID == itemCategoryId).
+                List<ItemModel> lstItems = db.tbl_Item.Where(cc => cc.ItemCategoryID == itemCategoryId && cc.IsDeleted== false).
                     Select(cc => new ItemModel
                     {
                         Pk_ItemId = cc.Pk_ItemId,
@@ -691,7 +691,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0))
+                List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0 && cc.IsDeleted== false))
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,

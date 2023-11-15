@@ -44,7 +44,7 @@ namespace IMS.EOD
         {
             if (Session["EODDt"] != null)
             {
-                sql = "EXEC [dbo].[Usp_GetReturnInvoiceFileReturnInvoice] '"+Session["SId"].ToString()+"'";
+                sql = "EXEC [dbo].[Usp_GetReturnInvoiceFileReturnInvoice] '" + Session["SId"].ToString() + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 ddlInvoiceList.Items.Clear();
                 if (dt.Rows.Count > 0)
@@ -91,31 +91,7 @@ namespace IMS.EOD
         }
         private void UploadFile()
         {
-            //string filePath = null;
-            //string file = "";
-            //string fileName = null;
-            //if (fuInv.PostedFile != null)
-            //{
-            //    if (fuInv.PostedFile.FileName != "" && fuInv.PostedFile.FileName != null)
-            //    {
-            //        string imgType = fuInv.PostedFile.ContentType;
-            //        string imgName = fuInv.PostedFile.FileName.ToString();
-            //        if (imgName != "" && fuInv.PostedFile.FileName != null)
-            //        {
-            //            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-            //            {
-            //                fileName = fuInv.PostedFile.FileName.ToString().Substring(fuInv.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-            //                file = DateTime.Now.ToString("yyMMddhhmmss") + "_Return_Invoices" + Path.GetExtension(fileName);
-            //                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-            //                if (File.Exists(filePath))
-            //                    File.Delete(filePath);
-            //                fuInv.PostedFile.SaveAs(filePath);
 
-            //            }
-
-            //        }
-            //    }
-            //}
             int rowcount = 0;
             foreach (GridViewRow item in gvReturnInventory.Rows)
             {
@@ -142,7 +118,7 @@ namespace IMS.EOD
                     rowcount++;
                     if (ReturnSettleQty > 0)
                     {
-                        Query.ShowResult.DMLanguage("INSERT INTO Tbl_ReturnInventory(PhysicalInventoryDetailID,InvoiceFile,InvoiceNo,InvoiceDate,InvoiceGST,InvoiceAmount,TotalInvoiceAmount,CreatedDate,EODFileID,ReturnSettleQty,Pk_ItemId,SiteCode,PhysicalInventoryDocDate,App1,App2,InitiateBy,IsApproved,AuditStatus) VALUES('" + item.Cells[10].Text + "','" + ddlInvoiceList.SelectedItem + "','" + txtInvNo.Text + "','" + txtInvDate.Text + "','" + txtInvGSTAmt.Text + "','" + txtInvAmt.Text + "','" + txtTotalInvAmount.Text + "','" + System.DateTime.Now.ToString("yyyy-MM-dd") + "','" + ddlInvoiceList.SelectedValue + "','" + ReturnSettleQty + "','" + lblItem.Text + "','" + Session["SId"].ToString() + "','" + item.Cells[9].Text + "','EMP00005','EMP000030','"+ Session["EId"].ToString()+ "',0,0)");
+                        Query.ShowResult.DMLanguage("INSERT INTO Tbl_ReturnInventory(PhysicalInventoryDetailID,InvoiceFile,InvoiceNo,InvoiceDate,InvoiceGST,InvoiceAmount,TotalInvoiceAmount,CreatedDate,EODFileID,ReturnSettleQty,Pk_ItemId,SiteCode,PhysicalInventoryDocDate,App1,App2,InitiateBy,IsApproved,AuditStatus) VALUES('" + item.Cells[10].Text + "','" + ddlInvoiceList.SelectedItem + "','" + txtInvNo.Text + "','" + txtInvDate.Text + "','" + txtInvGSTAmt.Text + "','" + txtInvAmt.Text + "','" + txtTotalInvAmount.Text + "','" + System.DateTime.Now.ToString("yyyy-MM-dd") + "','" + ddlInvoiceList.SelectedValue + "','" + ReturnSettleQty + "','" + lblItem.Text + "','" + Session["SId"].ToString() + "','" + item.Cells[9].Text + "','EMP00005','EMP000030','" + Session["EId"].ToString() + "',0,0)");
                     }
                 }
             }
@@ -161,8 +137,28 @@ namespace IMS.EOD
         }
         protected void btnInvAttach_Click(object sender, EventArgs e)
         {
-            UploadFile();
-            fillDrop();
+            int row = 0;
+            foreach (GridViewRow item in gvReturnInventory.Rows)
+            {
+                CheckBox chk = (CheckBox)item.FindControl("chk");
+                if (chk.Checked == true)
+                {
+                    TextBox txtReturnSettleQty = (TextBox)item.FindControl("txtReturnSettleQty");
+                    if (String.IsNullOrEmpty(txtReturnSettleQty.Text))
+                    {
+                        row++;
+                    }
+                }
+            }
+            if (row == 0)
+            {
+                UploadFile();
+                fillDrop();
+            }
+            else
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('please enter settle qty !');", true);                
+            }
         }
         protected void txtInvAmt_TextChanged(object sender, EventArgs e)
         {
@@ -180,7 +176,7 @@ namespace IMS.EOD
             try
             {
                 DataTable dt = new DataTable();
-                sql = "EXEC [dbo].[usp_GetInvoiceFileListByEOD] '" + ddlInvoiceList.SelectedValue + "','"+Session["SId"].ToString()+"'";
+                sql = "EXEC [dbo].[usp_GetInvoiceFileListByEOD] '" + ddlInvoiceList.SelectedValue + "','" + Session["SId"].ToString() + "'";
                 dt = Query.ShowResult.FetchDataTable(sql);
                 if (dt.Rows.Count > 0 && dt != null)
                 {

@@ -14,13 +14,6 @@
                     <div class="box-body">
                         <div class="col-md-12">
                             <div class="col-md-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Company</span>
-                                    <asp:DropDownList ID="ddlCompany" AutoPostBack="true" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged" runat="server" class="form-control">
-                                    </asp:DropDownList>
-                                    </div>
-                                </div>
-                            <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i><b>Site</b></i></span>
                                     <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>

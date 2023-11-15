@@ -93,7 +93,7 @@ namespace IMS.EOD
                     fillDrop();
                     //if (dt.Rows.Count > 0)
                     //{
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!'); window.location='" + Request.ApplicationPath + "../EOD/ShortagClaimedList.aspx';", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!'); window.location='" + Request.ApplicationPath + "/EOD/ShortagClaimedList.aspx';", true);
                     //}
                 }
                 else
@@ -184,7 +184,7 @@ namespace IMS.EOD
                     sql = "EXEC [dbo].[usp_InsertInvoiceShortageSettlement] " + pk_InvoiceDetailID.Value + "," + txtPaidClaimAmt.Text + ",'" + txtClaimInvoiceNo.Text + "','" + Convert.ToDateTime(txtClaimInvoiceDate.Text).ToString("yyyy-MM-dd") + "'," + ddlStatus.SelectedValue + "," + PK_InvoiceId.Value + ",'" + ddlInvoice.SelectedValue + "'," + ShortageSettlementID + ",'" + Session["SId"].ToString() + "','" + Session["EId"].ToString() + "','" + txtClaimNo.Text + "','" + Convert.ToDateTime(txtClaimDate.Text).ToString("yyyy-MM-dd") + "','" + ViewState["InvoiceDetailID"].ToString() + "','Delete'";
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     fillDrop();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record delete successfully!'); window.location='" + Request.ApplicationPath + "../EOD/ShortagClaimedList.aspx';", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record delete successfully!'); window.location='" + Request.ApplicationPath + "/EOD/ShortagClaimedList.aspx';", true);
                 }
                else
                 { ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Please select row!');", true); }

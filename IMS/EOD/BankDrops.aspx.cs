@@ -654,8 +654,8 @@ namespace IMS.EOD
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Record deleted successfully');", true);
                         return;
                     }
-                    else
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Oops, something went worng');", true);
+                    //else
+                    //    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Oops, something went worng');", true);
                 }
             }
         }

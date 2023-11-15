@@ -109,23 +109,14 @@
 
                                 <div class="row mb-3">
                                     <br />
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="Company" title="Company" style="padding: 5px"
-                                            class="col-sm-2 col-form-label col-form-label-sm">
-                                            Company</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlCompany">
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
+                                    <div class="row mb-3 col-sm-3">
                                         <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
                                         </div>
                                     </div>
 
-                                    <div class="row mb-3 col-sm-4">
+                                    <div class="row mb-3 col-sm-3">
                                         <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" id="ddlMonth"></select>
@@ -133,7 +124,7 @@
                                     </div>
 
 
-                                    <div class="row mb-3 col-sm-4">
+                                    <div class="row mb-3 col-sm-3">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
@@ -141,13 +132,13 @@
                                     </div>
 
 
-                                    <div class="row mb-3 col-sm-4">
+                                    <div class="row mb-3 col-sm-3">
                                         <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-4">
+                                    <div class="row mb-3 col-sm-1">
                                         <div class="col-sm-10">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
                                         </div>
@@ -161,7 +152,6 @@
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Month</th>
-                                                <th class="thead1">Site</th>
                                                 <th class="thead1">Sum Of Total Fuel Volume</th>
                                                 <th class="thead1">Sum Of Total Fuel Sale</th>
                                                 <th class="thead1">Sum Of Total Fuel Commission</th>
@@ -172,7 +162,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount">
                                                     <label id="lbl_SumOfTotalFuelVolume"></label>
@@ -197,7 +187,6 @@
                                             <tr>
                                                 <th class="thead1">#</th>
                                                 <th class="thead1">Date</th>
-                                                <th class="thead1">Site</th>
                                                 <th class="thead1">Total Fuel Volume</th>
                                                 <th class="thead1">Total Fuel Sale</th>
                                                 <th class="thead1">Total Fuel Commission</th>
@@ -208,7 +197,7 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
-                                                <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                <td colspan="2"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                 <td class="tableAmount">
                                                     <label id="lbl_TotalFuelVolumeSum"></label>
@@ -278,10 +267,6 @@
 
             getCurrentMonthDateRange();
             getSiteList();
-            getCompantList();
-            $('#ddlCompany').change(function () {
-                getSiteByCompany();
-            });
             bindMonths();
             toggle_Report();
             $('#ddlMonth').change(function () {
@@ -363,9 +348,8 @@
         function formatDate(date) {
             var year = date.getFullYear();
             var month = String(date.getMonth() + 1).padStart(2, '0');
-            var monthAbbreviation = new Intl.DateTimeFormat('en', { month: 'short' }).format(date);
             var day = String(date.getDate()).padStart(2, '0');
-            return `${day}-${monthAbbreviation}-${year}`;
+            return `${year}-${month}-${day}`;
         }
 
         function bindTable() {
@@ -407,7 +391,6 @@
                                     var row = '<tr>' +
                                         '<td>' + (index + 1) + '</td>' +
                                         '<td>' + item.MonthName + '</td>' +
-                                        '<td>' + item.SiteName + '</td>' +
                                         '<td class="tableAmount TotalVolume PaymentBy">' + item.SumOfTotalFuelVolume + '</td>' +
                                         '<td class="tableAmount CashPaidToEmmployeeName">' + parseFloat(item.SumOfTotalFuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.SumOfTotalFuelCommission).toFixed(2) + '</td>' +
@@ -425,7 +408,7 @@
                                 count = 0;
                                 reset();
                                 var row = '<tr>' +
-                                    '<td colspan="7" class="text-center"> NO RECORDS FOUND </td>' +
+                                    '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
                                 tblFuelCommissionMontlyReportBody.append(row);
                             }
@@ -458,8 +441,7 @@
                                     GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
                                     var row = '<tr>' +
                                         '<td>' + (index + 1) + '</td>' +
-                                        '<td><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
-                                        '<td>' + item.SiteName + '</td>' +
+                                        '<td>' + item.StrTransactionDate + '</td>' +
                                         '<td class="tableAmount">' + item.TotalFuelVolume.toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</td>' +
@@ -477,7 +459,7 @@
                                 count = 0;
                                 reset();
                                 var row = '<tr>' +
-                                    '<td colspan="7" class="text-center"> NO RECORDS FOUND </td>' +
+                                    '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                     '</tr>';
                                 tblFuelCommissionDailyReportBody.append(row);
                             }
@@ -615,86 +597,6 @@
             }
         }
 
-        function getCompantList() {
-            $.ajax({
-                type: 'POST',
-                url: 'FuelCommissionReport.aspx/GetCompanyForDropdown',
-                data: {},
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            populateCompanyDropdown(data);
-                        }
-                        else {
-                        }
-                    }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
-                }
-            });
-        }
-        function populateCompanyDropdown(data) {
-            const dropdown = $('#ddlCompany');
-            dropdown.empty();
-            dropdown.append($('<option>', {
-                value: '',
-                text: 'Select an option'
-            }));
-            $.each(data, function (index, item) {
-                dropdown.append($('<option>', {
-                    value: item.PayrollCompanyId,
-                    text: item.PayrollCompanyName
-                }));
-            });
-        }
-
-        function getSiteByCompany() {
-            var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
-            };
-            $.ajax({
-                type: 'POST',
-                url: 'FuelCommissionReport.aspx/GetSiteByCompanyNameForDropdown',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            populateSiteDropdown(data);
-                        }
-                        else {
-                        }
-                    }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
-                }
-            });
-        }
-        function populateSiteDropdown(data) {
-            const dropdown = $('#ddlSite');
-            dropdown.empty();
-            dropdown.append($('<option>', {
-                value: '',
-                text: 'Select an option'
-            }));
-            $.each(data, function (index, item) {
-                dropdown.append($('<option>', {
-                    value: item.SiteId,
-                    text: item.SiteName
-                }));
-            });
-        }
     </script>
 </asp:Content>
 

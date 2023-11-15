@@ -320,14 +320,14 @@
                                             <div style="margin: 2px 2px 2px 2px">
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i><b>(C)Cash On Hand </b></span>
-                                                    <asp:TextBox ID="txtCashOnHand" OnTextChanged="txtCashOnHand_TextChanged" AutoPostBack="True" runat="server" class="form-control" Style="text-align: right; font-weight: bold;" Text="0"></asp:TextBox>
-                                                    <asp:FilteredTextBoxExtender ID="filtertxtCashOnHand" runat="server" TargetControlID="txtCashOnHand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                                    <asp:TextBox ID="txtCashOnHand" OnTextChanged="txtCashOnHand_TextChanged" AutoPostBack="True" runat="server" class="form-control" Style="text-align: right; font-weight: bold;" Text="0" ReadOnly="true"></asp:TextBox>
+                                                    <%--<asp:FilteredTextBoxExtender ID="filtertxtCashOnHand" runat="server" TargetControlID="txtCashOnHand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
                                                 </div>
                                             </div>
                                             <div style="margin: 2px 2px 2px 2px">
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i><b>(D)Cash Received Rent And Other</b></span>
-                                                    <asp:TextBox ID="txtCashReceivedRent" OnTextChanged="txtCashReceivedRent_TextChanged" AutoPostBack="True" runat="server" class="form-control" Style="text-align: right; font-weight: bold;" Text="0"></asp:TextBox>
+                                                    <asp:TextBox ID="txtCashReceivedRent" OnTextChanged="txtCashReceivedRent_TextChanged" AutoPostBack="True" runat="server" class="form-control" Style="text-align: right; font-weight: bold;" Text="0" ReadOnly="true"></asp:TextBox>
                                                     <asp:FilteredTextBoxExtender ID="filtertxtCashReceivedRent" runat="server" TargetControlID="txtCashReceivedRent" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                                 </div>
                                             </div>
