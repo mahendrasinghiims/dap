@@ -196,7 +196,7 @@ namespace IMSDataProvider
                         List<ItemModel> physicalInventoryItemList = new List<ItemModel>();
                         itemModel1.SubCategory = itemSubCategory.SubCategory;
                         itemModel1.SubCategoryId = itemSubCategory.SubCategoryId;
-                        var itemList = db.tbl_Item.Where(pp => pp.SubCategoryID == itemSubCategory.SubCategoryId).ToList();
+                        var itemList = db.tbl_Item.Where(pp => pp.SubCategoryID == itemSubCategory.SubCategoryId && pp.IsDeleted==false).ToList();
                         foreach (var item in itemList)
                         {
                             ItemModel itemModel = new ItemModel();
@@ -313,7 +313,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                var itemList = db.tbl_Item.Where(ii => ii.ItemCategoryID == (int)ItemCategoryEnum.Tobacco).ToList();
+                var itemList = db.tbl_Item.Where(ii => ii.ItemCategoryID == (int)ItemCategoryEnum.Tobacco && ii.IsDeleted==false).ToList();
                 List<StockTransferModel> finalList = new List<StockTransferModel>();
                 foreach (var item in itemList)
                 {

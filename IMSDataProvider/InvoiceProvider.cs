@@ -237,7 +237,7 @@ namespace IMSDataProvider
 
                             /**************** Inward Entry in Item Inventory  ****************/
                             /*****************************************************************/
-                            var ParentItem = db.tbl_Item.Where(cc => cc.Pk_ItemId == invoiceDtl.Pk_ItemId).ToList();
+                            var ParentItem = db.tbl_Item.Where(cc => cc.Pk_ItemId == invoiceDtl.Pk_ItemId && cc.IsDeleted== false).ToList();
                             int Parent = 0;
                             if (ParentItem.Count > 0)
                             {

@@ -117,7 +117,7 @@ namespace IMS.EOD
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
                     PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
-                    ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));
+                    ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));                  
                     ddlCashreceived.Items.Insert(0, new ListItem("---Select---", "0"));
 
                     DataTable dt=ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
@@ -1167,6 +1167,7 @@ namespace IMS.EOD
                 TotPayOut();
                 TotCashpaid();
                 FillDiff();
+                txtDrop_TextChanged(null,null);
             }
         }
         protected void btnAddEmployee_Click(object sender, EventArgs e)

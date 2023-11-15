@@ -123,7 +123,7 @@ namespace IMSDataProvider
             {
                 List<ItemModel> itemList = new List<ItemModel>();
                 List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == (int)ItemCategoryEnum.Lotto
-                                                          && cc.SubCategoryID != 20 && cc.ParentItem == 0).ToList()
+                                                          && cc.SubCategoryID != 20 && cc.ParentItem == 0 && cc.IsDeleted== false).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -461,7 +461,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                var itemList = db.tbl_Item.Where(ii => ii.ItemCategoryID == (int)ItemCategoryEnum.Lotto).ToList();
+                var itemList = db.tbl_Item.Where(ii => ii.ItemCategoryID == (int)ItemCategoryEnum.Lotto && ii.IsDeleted== false).ToList();
                 List<StockTransferModel> finalList = new List<StockTransferModel>();
                 foreach (var item in itemList)
                 {

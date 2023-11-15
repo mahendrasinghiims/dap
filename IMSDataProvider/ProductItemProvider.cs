@@ -26,7 +26,7 @@ namespace IMSDataProvider
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
                     string itemCode = string.Empty;
-                    decimal generateItemCode = db.tbl_Item.Where(cc => cc.ItemCategoryID == itemCategoryId).Count();
+                    decimal generateItemCode = db.tbl_Item.Where(cc => cc.ItemCategoryID == itemCategoryId && cc.IsDeleted== false).Count();
                     if (generateItemCode == 0) itemCode = $"{str}1";
                     else itemCode = str + (++generateItemCode);
                     return itemCode;
@@ -94,7 +94,7 @@ namespace IMSDataProvider
                     PriceMaster priceMaster = new PriceMaster();
                     if (productitem.Pk_ItemId > 0)
                     {
-                        product = db.tbl_Item.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).FirstOrDefault();
+                        product = db.tbl_Item.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId && cc.IsDeleted== false).FirstOrDefault();
                         var PMaster = db.PriceMasters.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).ToList();
                         foreach (var salesDocDtl in PMaster)
                         {
@@ -173,7 +173,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                decimal pk_ItemId = db.tbl_Item.Where(cc => cc.Item == itemName).Select(cc => cc.Pk_ItemId).FirstOrDefault();
+                decimal pk_ItemId = db.tbl_Item.Where(cc => cc.Item == itemName && cc.IsDeleted== false).Select(cc => cc.Pk_ItemId).FirstOrDefault();
                 return pk_ItemId;
             }
         }
@@ -435,7 +435,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                string unitOfMeasurement = db.tbl_Item.Where(cc => cc.Pk_ItemId == pk_ItemId)
+                string unitOfMeasurement = db.tbl_Item.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.IsDeleted== false)
                     .Select(cc => cc.tbl_UOMMaster.UOMName).FirstOrDefault();
                 return unitOfMeasurement;
             }
@@ -453,8 +453,8 @@ namespace IMSDataProvider
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 int uomId = 0;
-                uomId = db.tbl_Item.Where(cc => cc.Pk_ItemId == pk_ItemId).Select(cc => cc.UOMID ?? 0).FirstOrDefault();
-                List<UOMModel> result = db.tbl_Item.Where(cc => cc.Pk_ItemId == pk_ItemId)
+                uomId = db.tbl_Item.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.IsDeleted== false).Select(cc => cc.UOMID ?? 0).FirstOrDefault();
+                List<UOMModel> result = db.tbl_Item.Where(cc => cc.Pk_ItemId == pk_ItemId && cc.IsDeleted== false)
                     .Select(cc => new UOMModel
                     {
                         UOMId = cc.UOMID ?? 0,
@@ -482,7 +482,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == categoryId).Select(cc => new ItemModel
+                List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == categoryId && cc.IsDeleted== false).Select(cc => new ItemModel
                 {
                     Brand = cc.Brand,
                 }).ToList();
@@ -501,7 +501,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                ItemModel result = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId)
+                ItemModel result = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId && cc.IsDeleted== false)
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -545,7 +545,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0))
+                List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0 && cc.IsDeleted== false))
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -675,7 +675,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0)).ToList()
+                List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0 && cc.IsDeleted== false)).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
