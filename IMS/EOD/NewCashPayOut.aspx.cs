@@ -99,11 +99,35 @@ namespace IMS.EOD
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 if (Session["mRoleID"] != null)
                 {
+<<<<<<< .mine
                     btnSubmit.Visible = true;
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                     PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString()+"'  ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
 
+
+
+
+
+
+
+
+=======
+                    if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
+                    {
+                        string param1Value = Request.QueryString["dt"];
+                        string param2Value = Request.QueryString["sid"];
+                        Session["SId"] = param2Value;
+                        string param3Value = Request.QueryString["id"];
+                        string param4Value = Request.QueryString["loginid"];//InitiateBy
+                        Session["EId"] = param4Value;
+                        _sessionEntryDate =Convert.ToDateTime(param1Value);
+                        _CashPayoutId = Convert.ToDecimal(param3Value);
+                        if (_CashPayoutId > 0)
+                            PopulateRecordForStatus();
+>>>>>>> .theirs
+
+<<<<<<< .mine
                     PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                     ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
@@ -127,6 +151,7 @@ namespace IMS.EOD
                     txtDocNo.Text = new CashPayOutProvider().GenerateDocumentNoBySiteId(str);
                     if (Request.QueryString["VId"] == null)
                     {
+<<<<<<< .mine
                         gvbind();
                         BindblankInvoiceGrid();
                         if (Session["EODDt"]!=null)
@@ -148,6 +173,77 @@ namespace IMS.EOD
                         {
                             ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter entry date...!');", true); return;
                         }
+
+
+=======
+                        gvbind();
+                        BindblankInvoiceGrid();
+                        if (Session["EODDt"]!=null)
+                        {
+                            txtDate.Text = Session["EODDt"].ToString();// DateTime.Now.ToString("dd-MMM-yyyy"); txtActualBankDeposite
+                            txtDocDate.Text = Session["EODDt"].ToString();
+                        }
+                        else
+                        {
+                            txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                            txtDocDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                        }
+                        txtInit.ReadOnly = false;
+                        if (Session["EId"] != null)
+                            _loginId = Session["EId"].ToString();
+                        if (Session["EODDt"].ToString() != string.Empty)
+                            DateTime.TryParse(Session["EODDt"].ToString(), out _sessionEntryDate);
+                        else
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter entry date...!');", true); return;
+                        }
+=======
+
+>>>>>>> .theirs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> .theirs
                         if (Session["SId"] != null)
                             _SiteId = Session["SId"].ToString();
                         if (Session["VId"] != null)
