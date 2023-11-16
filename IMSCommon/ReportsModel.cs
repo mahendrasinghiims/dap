@@ -45,7 +45,10 @@ namespace IMSCommon
     public class FuelCommissionReportModel
     {
         public int MonthNumber { get; set; }
+        public int YearNumber { get; set; }
         public string MonthName { get; set; }
+        public string SiteName { get; set; }
+        public string SiteCode { get; set; }
         public decimal SumOfTotalFuelVolume { get; set; }
         public decimal SumOfTotalFuelSale { get; set; }
         public decimal SumOfTotalFuelCommission { get; set; }
@@ -160,6 +163,11 @@ namespace IMSCommon
         CarWashDailyReport =28,
         CStoreDailyReport = 29,
         PSTDailyReport = 30,
+        CarWashDetailedDailyReport = 31,
+        CashSettlementDailyReport = 32,
+        ElectronicSettlementDailyReport = 33,
+        FCMonthlyReport=34,
+        FCDailyReport=35
     }
     public class SkipSaleReportModel
     {
