@@ -133,8 +133,11 @@ namespace IMSCommon
         public decimal SumOfDifferenceSettlements { get; set; }
         public decimal SumOfDifferenceEFTNotifications { get; set; }
         public decimal SumOfGrandTotalGSTPaid { get; set; }
+
+
         public decimal SkipRentGstVal { get; set; }
         public decimal SkipCstoreSaleandGstRefundVal { get; set; }
         public decimal TotalPOSVal { get; set; }
+        public int YearNumber { get; set; }
     }
 }
