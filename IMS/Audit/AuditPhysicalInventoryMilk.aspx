@@ -94,7 +94,6 @@
             });
             $('.txtFReturnQuantity').val(sumOfColumn5.toFixed(3));
         }
-        });
     </script>
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>

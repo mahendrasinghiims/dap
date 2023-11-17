@@ -70,6 +70,7 @@ namespace IMS.EOD
                             BindReturnInvoices();
                             BindFuelInvoices();
                             BindOtherInvoices();
+                            BindDeoEntryData();
                         }
 
                     }
@@ -221,6 +222,18 @@ namespace IMS.EOD
                 //hdnTenderId.Value = model.ConsolidateFileId.ToString();
             }
         }
+        void BindDeoEntryData()
+        {
+            sql = "";
+            sql = "EXEC [dbo].[usp_GetDeoEntryStatus] '" + Session["SId"].ToString() + "','" + txtDate.Text + "'";
+            DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                gvSaleEntry.DataSource = dt;
+                gvSaleEntry.DataBind();
+
+            }
+        }
         private void DisableEnable()
         {
             DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
@@ -270,6 +283,12 @@ namespace IMS.EOD
                         { invoiceStatus = true; }
                     }
                     foreach (GridViewRow row in gvOtherinvoice.Rows)
+                    {
+                        string status = row.Cells[3].Text;
+                        if (status.Contains("Pending"))
+                        { invoiceStatus = true; }
+                    }
+                    foreach (GridViewRow row in gvSaleEntry.Rows)
                     {
                         string status = row.Cells[3].Text;
                         if (status.Contains("Pending"))
