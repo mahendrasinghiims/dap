@@ -159,7 +159,10 @@
                                                     <th class="thead1">Sum Of Cash Recieved</th>
                                                     <th class="thead1">Sum Of Available Cash To Deposit In Bank</th>
                                                     <th class="thead1">Sum Of Actual Bank Deposit</th>
-                                                    <th class="thead1">Sum Of Cash Payout From Till</th>
+                                                   <th class="thead1">Sum Of Safe Drop</th>
+                                                    <th class="thead1">Sum Of Cash In Hand</th>
+                                                    <th class="thead1">Sum Of Difference</th>
+                                                     <th class="thead1">Sum Of Cash Payout From Till</th>
                                                     <th class="thead1">Sum Of Cash Payout From Drawer</th>
                                                     <th class="thead1">Sum Of Cash Lotto Payout From Till</th>
                                                     <th class="thead1">Sum Of Total Payout</th>
@@ -172,9 +175,6 @@
                                                     <th class="thead1">Sum Of Cash Paid To Management Name</th>
                                                     <th class="thead1">Sum Of Gift Certificate($)</th>
                                                     <th class="thead1">Sum Of Grand Total Cash Paid</th>
-                                                    <th class="thead1">Sum Of Safe Drop</th>
-                                                    <th class="thead1">Sum Of Cash In Hand</th>
-                                                    <th class="thead1">Sum Of Difference</th>
                                                     <th class="thead1">Sum Of Cash On Hand</th>
                                                     <th class="thead1">Sum Of Other</th>
                                                     <th class="thead1">Sum Of Car Wash</th>
@@ -194,6 +194,15 @@
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MActualBankDeposit"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MToSafeDrop"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCashInHand"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MDifference"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MCashPayOutFromTill"></label>
@@ -235,15 +244,6 @@
                                                         <label id="lbl_MGrandTotalCashPaid"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_MToSafeDrop"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MCashInHand"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MDifference"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
                                                         <label id="lbl_MCashOnHand"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -267,6 +267,9 @@
                                                     <th class="thead1">Cash Recieved</th>
                                                     <th class="thead1">Available Cash To Deposit In Bank</th>
                                                     <th class="thead1">Actual Bank Deposit</th>
+                                                    <th class="thead1">Safe Drop</th>
+                                                    <th class="thead1">Cash In Hand</th>
+                                                    <th class="thead1">Difference</th>
                                                     <th class="thead1">Cash Payout From Till</th>
                                                     <th class="thead1">Cash Payout From Drawer</th>
                                                     <th class="thead1">Cash Lotto Payout From Till</th>
@@ -280,9 +283,6 @@
                                                     <th class="thead1">Cash Paid To Management Name</th>
                                                     <th class="thead1">Gift Certificate($)</th>
                                                     <th class="thead1">Grand Total Cash Paid</th>
-                                                    <th class="thead1">Safe Drop</th>
-                                                    <th class="thead1">Cash In Hand</th>
-                                                    <th class="thead1">Difference</th>
                                                     <th class="thead1">Cash On Hand</th>
                                                     <th class="thead1">Other</th>
                                                     <th class="thead1">Car Wash</th>
@@ -302,6 +302,15 @@
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_ActualBankDeposit"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_ToSafeDrop"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CashInHand"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_Difference"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_CashPayOutFromTill"></label>
@@ -341,15 +350,6 @@
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_GrandTotalCashPaid"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_ToSafeDrop"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_CashInHand"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_Difference"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_CashOnHand"></label>
@@ -576,6 +576,9 @@
                                             '<td class="tableAmount CashRecieved">' + parseFloat(item.SumOfCashRecieved).toFixed(2) + '</td>' +
                                             '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.SumOfAvailableCashToDepositInBank).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.SumOfActualBankDeposit).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount ToSafeDrop">' + parseFloat(item.SumOfToSafeDrop).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashInHand">' + parseFloat(item.SumOfCashInHand).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount Difference">' + parseFloat(item.SumOfDifference).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.SumOfCashPayOutFromTill).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.SumOfCashPayoutFromDrawer).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.SumOfCashLottoPayOutFromTill).toFixed(2) + '</td>' +
@@ -589,9 +592,6 @@
                                             '<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
                                             '<td class="tableAmount GiftCertificateUSDollar">' + parseFloat(item.SumOfGiftCertificateUSDollar).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.GrandTotalCashPaid).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount ToSafeDrop">' + parseFloat(item.SumOfToSafeDrop).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashInHand">' + parseFloat(item.SumOfCashInHand).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount Difference">' + parseFloat(item.SumOfDifference).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashOnHand">' + parseFloat(item.SumOfCashOnHand).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashReceivedRentOther">' + parseFloat(item.SumOfCashReceivedRentOther).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CarWash">' + parseFloat(item.SumOfCarWash).toFixed(2) + '</td>' +
@@ -678,6 +678,9 @@
                                             '<td class="tableAmount CashRecieved">' + parseFloat(item.CashRecieved).toFixed(2) + '</td>' +
                                             '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.AvailableCashToDepositInBank).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.ActualBankDeposit).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount ToSafeDrop">' + parseFloat(item.ToSafeDrop).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CashInHand">' + parseFloat(item.CashInHand).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount Difference">' + parseFloat(item.Difference).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.CashPayOutFromTill).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.CashPayoutFromDrawer).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.CashLottoPayOutFromTill).toFixed(2) + '</td>' +
@@ -691,9 +694,6 @@
                                             '<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
                                             '<td class="tableAmount GiftCertificateUSDollar">' + parseFloat(item.GiftCertificateUSDollar).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.GrandTotalCashPaid).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount ToSafeDrop">' + parseFloat(item.ToSafeDrop).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashInHand">' + parseFloat(item.CashInHand).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount Difference">' + parseFloat(item.Difference).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashOnHand">' + parseFloat(item.CashOnHand).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashReceivedRentOther">' + parseFloat(item.CashReceivedRentOther).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CarWash">' + parseFloat(item.CarWash).toFixed(2) + '</td>' +
