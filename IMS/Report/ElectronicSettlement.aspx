@@ -95,7 +95,7 @@
                                 <div class="col-sm-1">
                                     <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
-                                 <div class="col-sm-8" style="float: right">
+                                <div class="col-sm-8" style="float: right">
                                     <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
                                     <span style="width: 5px; float: right">&nbsp; </span>
                                     <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
@@ -156,21 +156,27 @@
                                                     <th class="thead1">Year</th>
                                                     <th class="thead1">Month</th>
                                                     <th class="thead1">Site</th>
+                                                    <th class="thead1">Sum Of Fuel Sale</th>
+                                                    <th class="thead1">Sum Of Total POS</th>
+                                                    <th class="thead1">Sum Of Total Fuel Volume Liters</th>
+                                                    <th class="thead1">Sum Of Journie Fuel Merch Reimbursement</th>
                                                     <th class="thead1">Sum Of Total Fuel Volume</th>
                                                     <th class="thead1">Sum Of Total Fuel Sale</th>
                                                     <th class="thead1">Sum Of Total Non Cash Transaction</th>
                                                     <th class="thead1">Sum Of GiftCard Sale</th>
-                                                    <th class="thead1">Sum Of Rentable Sale GM Rent</th>
-                                                    <th class="thead1">Sum Of Cigarette Sale</th>
-                                                    <th class="thead1">Sum Of CarWash Rent</th>
-                                                    <th class="thead1">Sum Of Total Gst Paid On Rentable Sales</th>
+                                                    <th class="thead1">Sum Of Difference POS</th>
                                                     <th class="thead1">Sum Of Skip Rent</th>
                                                     <th class="thead1">Sum Of Skip Rent GST</th>
-                                                    <th class="thead1">Sum Of Uber Eats Rent</th>
-                                                    <th class="thead1">Sum Of Uber Eats GST</th>
                                                     <th class="thead1">Sum Of Doordash Rent</th>
                                                     <th class="thead1">Sum Of Doordash Rent Gst</th>
+                                                    <th class="thead1">Sum Of Uber Eats Rent</th>
+                                                    <th class="thead1">Sum Of Uber Eats GST</th>
                                                     <th class="thead1">Sum Of Skip Uber Doordash Adjustments</th>
+                                                    <th class="thead1">Sum Of CarWash Rent</th>
+                                                    <th class="thead1">Sum Of Rentable Sale GM Rent</th>
+                                                    <th class="thead1">Sum Of Cigarette Sale</th>
+                                                    <th class="thead1">Sum Of Total Gst Paid On Rentable Sales</th>
+                                                    <th class="thead1">Sum Of Grand Total GST Paid</th>
                                                     <th class="thead1">Sum Of Fuel Commission</th>
                                                     <th class="thead1">Sum Of Gst Received On Fuel Commission</th>
                                                     <th class="thead1">Sum Of Skip Cstore Sale & Gst Refund</th>
@@ -180,18 +186,12 @@
                                                     <th class="thead1">Sum Of Other Credits</th>
                                                     <th class="thead1">Sum Of Total Settlement from PDI</th>
                                                     <th class="thead1">Sum Of EFT Notification</th>
-                                                    <th class="thead1">Sum Of Fuel Sale</th>
-                                                    <th class="thead1">Sum Of Total POS</th>
-                                                    <th class="thead1">Sum Of Total Fuel Volume Liters</th>
-                                                    <th class="thead1">Sum Of Journie Fuel Merch Reimbursement</th>
-                                                    <th class="thead1">Sum Of Difference POS</th>
                                                     <th class="thead1">Sum Of Total Daily Rent</th>
                                                     <th class="thead1">Sum Of Total Daily Charges</th>
                                                     <th class="thead1">Sum Of Total Daily Credits</th>
                                                     <th class="thead1">Sum Of Settlements</th>
                                                     <th class="thead1">Sum Of Difference Settlements</th>
                                                     <th class="thead1">Sum Of Difference EFT Notifications</th>
-                                                    <th class="thead1">Sum Of Grand Total GST Paid</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -199,6 +199,18 @@
                                             <tfoot>
                                                 <tr>
                                                     <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MFuelSale"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MTotalPOS"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MTotalFuelVolumeLiters"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MJournieFuelMerchReimbursement"></label>
+                                                    </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MTotalVolume"></label>
                                                     </td>
@@ -212,16 +224,7 @@
                                                         <label id="lbl_MGiftCardSale"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_MRentableSaleGMRent"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MCigaretteSale"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MCarWashRent"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MTotalGstPaidOnRentableSales"></label>
+                                                        <label id="lbl_MDifferencePOS"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MSkipRent"></label>
@@ -230,19 +233,34 @@
                                                         <label id="lbl_MSkipRentGST"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_MUberEatsRent"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MUberEatsGst"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
                                                         <label id="lbl_MDoordashRent"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MDoordashRentGst"></label>
                                                     </td>
                                                     <td class="tableAmount">
+                                                        <label id="lbl_MUberEatsRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MUberEatsGst"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
                                                         <label id="lbl_MSkipUberDoordashAdjustments"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCarWashRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MRentableSaleGMRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MCigaretteSale"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MTotalGstPaidOnRentableSales"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_MGrandTotalGSTPaid"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MFuelCommission"></label>
@@ -272,21 +290,6 @@
                                                         <label id="lbl_MEFTNotification"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_MFuelSale"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MTotalPOS"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MTotalFuelVolumeLiters"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MJournieFuelMerchReimbursement"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MDifferencePOS"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
                                                         <label id="lbl_MTotalDailyRent"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -304,9 +307,6 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_MDifferenceEFTNotifications"></label>
                                                     </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_MGrandTotalGSTPaid"></label>
-                                                    </td>
                                                 </tr>
                                             </tfoot>
                                         </table>
@@ -318,21 +318,27 @@
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Date</th>
                                                     <th class="thead1">Site</th>
+                                                    <th class="thead1">Fuel Sale</th>
+                                                    <th class="thead1">Total POS</th>
+                                                    <th class="thead1">Total Fuel Volume Liters</th>
+                                                    <th class="thead1">Journie Fuel Merch Reimbursement</th>
                                                     <th class="thead1">Total Fuel Volume</th>
                                                     <th class="thead1">Total Fuel Sale</th>
                                                     <th class="thead1">Total Non Cash Transaction</th>
                                                     <th class="thead1">GiftCard Sale</th>
-                                                    <th class="thead1">Rentable Sale GM Rent</th>
-                                                    <th class="thead1">Cigarette Sale</th>
-                                                    <th class="thead1">CarWash Rent</th>
-                                                    <th class="thead1">Total Gst Paid On Rentable Sales</th>
+                                                    <th class="thead1">Difference POS</th>
                                                     <th class="thead1">Skip Rent</th>
                                                     <th class="thead1">Skip Rent GST</th>
-                                                    <th class="thead1">Uber Eats Rent</th>
-                                                    <th class="thead1">Uber Eats GST</th>
                                                     <th class="thead1">Doordash Rent</th>
                                                     <th class="thead1">Doordash Rent Gst</th>
+                                                    <th class="thead1">Uber Eats Rent</th>
+                                                    <th class="thead1">Uber Eats GST</th>
                                                     <th class="thead1">Skip Uber Doordash Adjustments</th>
+                                                    <th class="thead1">CarWash Rent</th>
+                                                    <th class="thead1">Rentable Sale GM Rent</th>
+                                                    <th class="thead1">Cigarette Sale</th>
+                                                    <th class="thead1">Total Gst Paid On Rentable Sales</th>
+                                                    <th class="thead1">Grand Total GST Paid</th>
                                                     <th class="thead1">Fuel Commission</th>
                                                     <th class="thead1">Gst Received On Fuel Commission</th>
                                                     <th class="thead1">Skip Cstore Sale & Gst Refund</th>
@@ -342,18 +348,12 @@
                                                     <th class="thead1">Other Credits</th>
                                                     <th class="thead1">Total Settlement from PDI</th>
                                                     <th class="thead1">EFT Notification</th>
-                                                    <th class="thead1">Fuel Sale</th>
-                                                    <th class="thead1">Total POS</th>
-                                                    <th class="thead1">Total Fuel Volume Liters</th>
-                                                    <th class="thead1">Journie Fuel Merch Reimbursement</th>
-                                                    <th class="thead1">Difference POS</th>
                                                     <th class="thead1">Total Daily Rent</th>
                                                     <th class="thead1">Total Daily Charges</th>
                                                     <th class="thead1">Total Daily Credits</th>
                                                     <th class="thead1">Settlements</th>
                                                     <th class="thead1">Difference Settlements</th>
                                                     <th class="thead1">Difference EFT Notifications</th>
-                                                    <th class="thead1">Grand Total GST Paid</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -361,6 +361,18 @@
                                             <tfoot>
                                                 <tr>
                                                     <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_FuelSale"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalPOS"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalFuelVolumeLiters"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_JournieFuelMerchReimbursement"></label>
+                                                    </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_TotalVolume"></label>
                                                     </td>
@@ -374,16 +386,7 @@
                                                         <label id="lbl_GiftCardSale"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_RentableSaleGMRent"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_CigaretteSale"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_CarWashRent"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_TotalGstPaidOnRentableSales"></label>
+                                                        <label id="lbl_DifferencePOS"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_SkipRent"></label>
@@ -392,19 +395,34 @@
                                                         <label id="lbl_SkipRentGST"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_UberEatsRent"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_UberEatsGst"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
                                                         <label id="lbl_DoordashRent"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_DoordashRentGst"></label>
                                                     </td>
                                                     <td class="tableAmount">
+                                                        <label id="lbl_UberEatsRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_UberEatsGst"></label>
+                                                    </td>
+                                                   <td class="tableAmount">
                                                         <label id="lbl_SkipUberDoordashAdjustments"></label>
+                                                    </td>
+                                                      <td class="tableAmount">
+                                                        <label id="lbl_CarWashRent"></label>
+                                                    </td>
+                                                   <td class="tableAmount">
+                                                        <label id="lbl_RentableSaleGMRent"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_CigaretteSale"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_TotalGstPaidOnRentableSales"></label>
+                                                    </td>
+                                                    <td class="tableAmount">
+                                                        <label id="lbl_GrandTotalGSTPaid"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_FuelCommission"></label>
@@ -434,21 +452,6 @@
                                                         <label id="lbl_EFTNotification"></label>
                                                     </td>
                                                     <td class="tableAmount">
-                                                        <label id="lbl_FuelSale"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_TotalPOS"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_TotalFuelVolumeLiters"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_JournieFuelMerchReimbursement"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_DifferencePOS"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
                                                         <label id="lbl_TotalDailyRent"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -465,9 +468,6 @@
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_DifferenceEFTNotifications"></label>
-                                                    </td>
-                                                    <td class="tableAmount">
-                                                        <label id="lbl_GrandTotalGSTPaid"></label>
                                                     </td>
                                                 </tr>
                                             </tfoot>
@@ -737,21 +737,27 @@
                                             '<td>' + item.YearNumber + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
                                             '<td>' + item.SiteName + '</td>' +
+                                            '<td class="tableAmount FuelSale">' + parseFloat(item.SumOfFuelSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalPOS">' + parseFloat(item.SumOfTotalPOS).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalFuelVolumeLiters">' + parseFloat(item.SumOfTotalFuelVolumeLiters).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount JournieFuelMerchReimbursement">' + parseFloat(item.SumOfJournieFuelMerchReimbursement).toFixed(2) + '</td>' +
                                             '<td class="TotalVolume tableAmount">' + parseFloat(item.SumOfTotalFuelVolume).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalFuelSale">' + parseFloat(item.SumOfTotalFuelSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalNonCashTransaction">' + parseFloat(item.SumOfTotalNonCashTransaction).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GiftCardSale">' + parseFloat(item.SumOfGiftCardSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount RentableSaleGMRent">' + parseFloat(item.SumOfRentableSaleGMRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CigaretteSale">' + parseFloat(item.SumOfCigaretteSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CarWashRent">' + parseFloat(item.SumOfCarWashRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount TotalGstPaidOnRentableSales">' + parseFloat(item.SumOfTotalGstPaidOnRentableSales).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount DifferencePOS">' + parseFloat(item.SumOfDifferencePOS).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRent">' + parseFloat(item.SumOfSkipRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRentGST">' + parseFloat(item.SumOfSkipRentGST).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount UberEatsRent">' + parseFloat(item.SumOfUberEatsRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount UberEatsGst">' + parseFloat(item.SumOfUberEatsGst).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashRent">' + parseFloat(item.SumOfDoordashRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashRentGst">' + parseFloat(item.SumOfDoordashRentGst).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount UberEatsRent">' + parseFloat(item.SumOfUberEatsRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount UberEatsGst">' + parseFloat(item.SumOfUberEatsGst).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipUberDoordashAdjustments">' + parseFloat(item.SumOfSkipUberDoordashAdjustments).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CarWashRent">' + parseFloat(item.SumOfCarWashRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount RentableSaleGMRent">' + parseFloat(item.SumOfRentableSaleGMRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CigaretteSale">' + parseFloat(item.SumOfCigaretteSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalGstPaidOnRentableSales">' + parseFloat(item.SumOfTotalGstPaidOnRentableSales).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount GrandTotalGSTPaid">' + parseFloat(item.SumOfGrandTotalGSTPaid).toFixed(2) + '</td>' +
                                             '<td class="tableAmount FuelCommission">' + parseFloat(item.SumOfFuelCommission).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GSTFuelCommision">' + parseFloat(item.SumOfGstReceivedOnFuelCommission).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipCstoreSaleandGstRefund">' + parseFloat(item.SumOfSkipCstoreSaleandGstRefund).toFixed(2) + '</td>' +
@@ -761,18 +767,12 @@
                                             '<td class="tableAmount OtherCredits">' + parseFloat(item.SumOfOtherCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalSettlementfromPDI">' + parseFloat(item.SumOfTotalSettlementfromPDI).toFixed(2) + '</td>' +
                                             '<td class="tableAmount EFTNotification">' + parseFloat(item.SumOfEFTNotification).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount FuelSale">' + parseFloat(item.SumOfFuelSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount TotalPOS">' + parseFloat(item.SumOfTotalPOS).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount TotalFuelVolumeLiters">' + parseFloat(item.SumOfTotalFuelVolumeLiters).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount JournieFuelMerchReimbursement">' + parseFloat(item.SumOfJournieFuelMerchReimbursement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferencePOS">' + parseFloat(item.SumOfDifferencePOS).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyRent">' + parseFloat(item.SumOfTotalDailyRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.SumOfTotalDailyCharges).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.SumOfTotalDailyCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount Settlements">' + parseFloat(item.SumOfSettlements).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DifferenceSettlements">' + parseFloat(item.SumOfDifferenceSettlements).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DifferenceEFTNotifications">' + parseFloat(item.SumOfDifferenceEFTNotifications).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount GrandTotalGSTPaid">' + parseFloat(item.SumOfGrandTotalGSTPaid).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblElectronicSettlementMonthlyReportBody.append(row);
                                     });
@@ -859,7 +859,7 @@
                                         GlbReport.CarWashRent = parseFloat(GlbReport.CarWashRent) + parseFloat(item.CarWashRent);
                                         GlbReport.TotalGstPaidOnRentableSales = parseFloat(GlbReport.TotalGstPaidOnRentableSales) + parseFloat(item.TotalGstPaidOnRentableSales);
                                         GlbReport.SkipRent = parseFloat(GlbReport.SkipRent) + parseFloat(item.SkipRent);
-                                        GlbReport.SkipRentGST = parseFloat(GlbReport.SkipRentGST) + parseFloat(item.SkipRentGST);
+                                        GlbReport.SkipRentGST = parseFloat(GlbReport.SkipRentGST) + parseFloat(item.SkipRentGstVal);
                                         GlbReport.UberEatsRent = parseFloat(GlbReport.UberEatsRent) + parseFloat(item.UberEatsRent);
                                         GlbReport.UberEatsGst = parseFloat(GlbReport.UberEatsGst) + parseFloat(item.UberEatsGst);
                                         GlbReport.DoordashRent = parseFloat(GlbReport.DoordashRent) + parseFloat(item.DoordashRent);
@@ -867,7 +867,7 @@
                                         GlbReport.SkipUberDoordashAdjustments = parseFloat(GlbReport.SkipUberDoordashAdjustments) + parseFloat(item.SkipUberDoordashAdjustments);
                                         GlbReport.FuelCommission = parseFloat(GlbReport.FuelCommission) + parseFloat(item.FuelCommission);
                                         GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
-                                        GlbReport.SkipCstoreSaleandGstRefund = parseFloat(GlbReport.SkipCstoreSaleandGstRefund) + parseFloat(item.SkipCstoreSaleandGstRefund);
+                                        GlbReport.SkipCstoreSaleandGstRefund = parseFloat(GlbReport.SkipCstoreSaleandGstRefund) + parseFloat(item.SkipCstoreSaleandGstRefundVal);
                                         GlbReport.DoordashCstoreSaleandGstRefund = parseFloat(GlbReport.DoordashCstoreSaleandGstRefund) + parseFloat(item.DoordashCstoreSaleandGstRefund);
                                         GlbReport.UberCstoreSaleandGstRefund = parseFloat(GlbReport.UberCstoreSaleandGstRefund) + parseFloat(item.UberCstoreSaleandGstRefund);
                                         GlbReport.OtherCharges = parseFloat(GlbReport.OtherCharges) + parseFloat(item.OtherCharges);
@@ -875,7 +875,7 @@
                                         GlbReport.TotalSettlementfromPDI = parseFloat(GlbReport.TotalSettlementfromPDI) + parseFloat(item.TotalSettlementfromPDI);
                                         GlbReport.EFTNotification = parseFloat(GlbReport.EFTNotification) + parseFloat(item.EFTNotification);
                                         GlbReport.FuelSale = parseFloat(GlbReport.FuelSale) + parseFloat(item.FuelSale);
-                                        GlbReport.TotalPOS = parseFloat(GlbReport.TotalPOS) + parseFloat(item.TotalPOS);
+                                        GlbReport.TotalPOS = parseFloat(GlbReport.TotalPOS) + parseFloat(item.TotalPOSVal);
                                         GlbReport.TotalFuelVolumeLiters = parseFloat(GlbReport.TotalFuelVolumeLiters) + parseFloat(item.TotalFuelVolumeLiters);
                                         GlbReport.JournieFuelMerchReimbursement = parseFloat(GlbReport.JournieFuelMerchReimbursement) + parseFloat(item.JournieFuelMerchReimbursement);
                                         GlbReport.DifferencePOS = parseFloat(GlbReport.DifferencePOS) + parseFloat(item.DifferencePOS);
@@ -891,42 +891,42 @@
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrSessionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrSessionDate + '</a></td>' +
                                             '<td>' + item.SiteName + '</td>' +
-                                            '<td class="TotalVolume tableAmount">' + parseFloat(item.TotalVolume).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount FuelSale">' + parseFloat(item.FuelSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalPOS">' + parseFloat(item.TotalPOSVal).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalFuelVolumeLiters">' + parseFloat(item.TotalFuelVolumeLiters).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount JournieFuelMerchReimbursement">' + parseFloat(item.JournieFuelMerchReimbursement).toFixed(2) + '</td>' +
+                                           '<td class="TotalVolume tableAmount">' + parseFloat(item.TotalVolume).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalFuelSale">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalNonCashTransaction">' + parseFloat(item.TotalNonCashTransaction).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GiftCardSale">' + parseFloat(item.GiftCardSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount RentableSaleGMRent">' + parseFloat(item.RentableSaleGMRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CigaretteSale">' + parseFloat(item.CigaretteSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CarWashRent">' + parseFloat(item.CarWashRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount TotalGstPaidOnRentableSales">' + parseFloat(item.TotalGstPaidOnRentableSales).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount DifferencePOS">' + parseFloat(item.DifferencePOS).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRent">' + parseFloat(item.SkipRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount SkipRentGST">' + parseFloat(item.SkipRentGST).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount UberEatsRent">' + parseFloat(item.UberEatsRent).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount UberEatsGst">' + parseFloat(item.UberEatsGst).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount SkipRentGST">' + parseFloat(item.SkipRentGstVal).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashRent">' + parseFloat(item.DoordashRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashRentGst">' + parseFloat(item.DoordashRentGst).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount UberEatsRent">' + parseFloat(item.UberEatsRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount UberEatsGst">' + parseFloat(item.UberEatsGst).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipUberDoordashAdjustments">' + parseFloat(item.SkipUberDoordashAdjustments).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CarWashRent">' + parseFloat(item.CarWashRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount RentableSaleGMRent">' + parseFloat(item.RentableSaleGMRent).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount CigaretteSale">' + parseFloat(item.CigaretteSale).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount TotalGstPaidOnRentableSales">' + parseFloat(item.TotalGstPaidOnRentableSales).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount GrandTotalGSTPaid">' + parseFloat(item.GrandTotalGSTPaid).toFixed(2) + '</td>' +
                                             '<td class="tableAmount FuelCommission">' + parseFloat(item.FuelCommission).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GSTFuelCommision">' + parseFloat(item.GSTFuelCommision).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount SkipCstoreSaleandGstRefund">' + parseFloat(item.SkipCstoreSaleandGstRefund).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount SkipCstoreSaleandGstRefund">' + parseFloat(item.SkipCstoreSaleandGstRefundVal).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashCstoreSaleandGstRefund">' + parseFloat(item.DoordashCstoreSaleandGstRefund).toFixed(2) + '</td>' +
                                             '<td class="tableAmount UberCstoreSaleandGstRefund">' + parseFloat(item.UberCstoreSaleandGstRefund).toFixed(2) + '</td>' +
                                             '<td class="tableAmount OtherCharges">' + parseFloat(item.OtherCharges).toFixed(2) + '</td>' +
                                             '<td class="tableAmount OtherCredits">' + parseFloat(item.OtherCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalSettlementfromPDI">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</td>' +
                                             '<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount FuelSale">' + parseFloat(item.FuelSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount TotalPOS">' + parseFloat(item.TotalPOS).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount TotalFuelVolumeLiters">' + parseFloat(item.TotalFuelVolumeLiters).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount JournieFuelMerchReimbursement">' + parseFloat(item.JournieFuelMerchReimbursement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferencePOS">' + parseFloat(item.DifferencePOS).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyRent">' + parseFloat(item.TotalDailyRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.TotalDailyCharges).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.TotalDailyCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount Settlements">' + parseFloat(item.Settlements).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DifferenceSettlements">' + parseFloat(item.DifferenceSettlements).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DifferenceEFTNotifications">' + parseFloat(item.DifferenceEFTNotifications).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount GrandTotalGSTPaid">' + parseFloat(item.GrandTotalGSTPaid).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblElectronicSettlementDailyReportBody.append(row);
                                     });

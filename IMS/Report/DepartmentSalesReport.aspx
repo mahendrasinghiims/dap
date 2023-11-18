@@ -157,7 +157,7 @@
                                                 <th class="thead1">Sum Of Gift Card Sale</th>
                                                 <th class="thead1">Sum Of Activation Fee</th>
                                                 <th class="thead1">Sum Of Other Sale</th>
-                                                <th class="thead1">Sum Of e-Ciggrette Sales</th>
+                                                <th class="thead1">Sum Of Ciggrette Sales</th>
                                                 <th class="thead1">Sum Of Total Of Categories Sale</th>
                                                 <th class="thead1">Sum Of Difference Of Category</th>
                                             </tr>
@@ -225,7 +225,7 @@
                                                 <th class="thead1">Gift Card Sale</th>
                                                 <th class="thead1">Activation Fee</th>
                                                 <th class="thead1">Other Sale</th>
-                                                <th class="thead1">e-Ciggrette Sales</th>
+                                                <th class="thead1">Ciggrette Sales</th>
                                                 <th class="thead1">Total Of Categories Sale</th>
                                                 <th class="thead1">Difference</th>
                                             </tr>

@@ -167,7 +167,9 @@ namespace IMSCommon
         CashSettlementDailyReport = 32,
         ElectronicSettlementDailyReport = 33,
         FCMonthlyReport=34,
-        FCDailyReport=35
+        FCDailyReport=35,
+        EmpPayMonthlyReport=37,
+        EmpPayDailyReport = 38,
     }
     public class SkipSaleReportModel
     {
@@ -461,5 +463,20 @@ namespace IMSCommon
         public decimal GST { get; set; }
         public decimal Quantity { get; set; }
         public decimal Total { get; set; }
+    }
+
+    public class EmployeePaymentReportModel
+    {
+        public string SiteCode { get; set; }
+        public string StrTransactionDocDate { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public int YearNumber { get; set; }
+        public string SiteName { get; set; }
+        public string PaymentBy { get; set; }
+        public string PaymentType { get; set; }
+        public string CashPaidToEmmployeeName { get; set; }
+        public decimal SumOfCashPaidToEmployee { get; set; }
+        public decimal CashPaidToEmployee { get; set; }
     }
 }
