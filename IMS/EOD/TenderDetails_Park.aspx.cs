@@ -222,7 +222,8 @@ namespace IMS.EOD
                 tenderDetailModel.OtherSale = Convert.ToDecimal(txtOthersale.Text);
                 msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Tender Details saved successfully.');", true);
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter All Fields...!');", true);
                 Response.Redirect("~/EOD/TenderDetails_Park.aspx");
 
             }
