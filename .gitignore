@@ -12,7 +12,7 @@
 *.dll.mdb
 *.dll
 *.pubxml
-*.pdb
+**/*.pdb
 *.suo
 *.lastbuildstate
 # tarballs for coverity and R CMD build
