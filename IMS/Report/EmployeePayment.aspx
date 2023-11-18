@@ -110,9 +110,18 @@
                                 <div class="row mb-3">
                                     <br />
                                     <div class="row mb-3 col-sm-4">
+                                        <label for="Company" title="Company" style="padding: 5px"
+                                            class="col-sm-2 col-form-label col-form-label-sm">
+                                            Company</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlCompany">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
                                         <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
                                         <div class="col-sm-10">
-                                            <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
+                                            <select class="form-control" id="ddlSite"></select>
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-4">
@@ -152,6 +161,7 @@
                                             <thead>
                                                 <tr>
                                                     <th class="thead1">#</th>
+                                                    <th class="thead1">Year</th>
                                                     <th class="thead1">Month</th>
                                                     <th class="thead1">Site</th>
                                                     <th class="thead1">Payment By</th>
@@ -163,7 +173,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="5"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="6"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_MCashPaidToEmployee"></label>
@@ -180,6 +190,7 @@
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Date</th>
                                                     <th class="thead1">Payment By</th>
+                                                    <th class="thead1">Payment Type</th>
                                                     <th class="thead1">Cash Paid To Employee Name</th>
                                                     <th class="thead1">Cash Paid To Employee</th>
                                                 </tr>
@@ -188,7 +199,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="5"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_CashPaidToEmployee"></label>
@@ -223,7 +234,20 @@
             reset();
             showHideTables();
             getCurrentMonthDateRange();
+            getCompantList();
             getSiteList();
+            $('#ddlCompany').change(function () {
+                getSiteByCompany();
+                if ($('#ddlCompany').val() > 0) {
+                    getEmployee();
+                }
+            });
+            $('#ddlSite').change(function () {
+                if ($('#ddlSite').val() !== '') {
+                    getEmployee();
+                    bindTable();
+                }
+            });
             getEmployee();
             bindMonths();
             toggle_Report();
@@ -313,7 +337,7 @@
             let isChecked = $("#chkToggle").is(':checked');
             reset();
             var siteId = $("#ddlSite").val() || "";
-            var empId = $("#ddlEmployee").val() || "";
+            var empId = $("#ddlEmployee option:selected").text() == "Select an option" ? "" : $("#ddlEmployee option:selected").text();
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
             var dataToSend = {
@@ -343,6 +367,7 @@
                                         GlbReport.SumOfCashPaidToEmployee = parseFloat(GlbReport.SumOfCashPaidToEmployee) + parseFloat(item.SumOfCashPaidToEmployee);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
+                                            '<td>' + item.YearNumber + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
                                             '<td>' + item.SiteName + '</td>' +
                                             '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
@@ -357,7 +382,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="7" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCashSettlementMonthlyReportBody.append(row);
                                 }
@@ -387,8 +412,9 @@
                                         GlbReport.CashPaidToEmployee = parseFloat(GlbReport.CashPaidToEmployee) + parseFloat(item.CashPaidToEmployee);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td>' + item.StrTransactionDocDate + '</td>' +
+                                            '<td><a id="aid" href="../EOD/NewCashPayOut.aspx?dt=' + item.StrTransactionDocDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDocDate + '</a></td>' +
                                             '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
+                                            '<td class="TotalVolume PaymentBy">' + item.PaymentType + '</td>' +
                                             '<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +
                                             '<td class="tableAmount CashPaidToEmployee">' + parseFloat(item.CashPaidToEmployee).toFixed(2) + '</td>' +
                                             '</tr>';
@@ -400,7 +426,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="5" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="6" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCashSettlementDailyReportBody.append(row);
                                 }
@@ -496,11 +522,16 @@
                 }
             });
         }
+
         function getEmployee() {
+            var dataToSend = {
+                companyName: $('#ddlCompany option:selected').val() || 0,
+                siteCode: $("#ddlSite").val() || "",
+            };
             $.ajax({
                 type: 'POST',
-                url: 'EmployeePayment.aspx/GetEmployeeDropdown',
-                data: {},
+                url: 'EmployeePayment.aspx/GetEmployeeForDropdown',
+                data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 async: true,
@@ -527,6 +558,37 @@
                 }
             });
         }
+        //function getEmployee() {
+        //    $.ajax({
+        //        type: 'POST',
+        //        url: 'EmployeePayment.aspx/GetEmployeeDropdown',
+        //        data: {},
+        //        contentType: 'application/json; charset=utf-8',
+        //        dataType: 'json',
+        //        async: true,
+        //        success: function (response) {
+        //            if (response != null && response.d != null) {
+        //                var data = response.d;
+        //                data = $.parseJSON(data);
+        //                const ddlEmp = $('#ddlEmployee');
+        //                $('#ddlEmployee').empty();
+        //                ddlEmp.append($('<option>', {
+        //                    value: '',
+        //                    text: 'Select an option'
+        //                }));
+        //                $.each(data, function (index, item) {
+        //                    ddlEmp.append($('<option>', {
+        //                        value: item.EmpId,
+        //                        text: item.EmpName
+        //                    }));
+        //                });
+        //            }
+        //        },
+        //        error: function (error) {
+        //            console.log('Error:', error);
+        //        }
+        //    });
+        //}
         function toggle_Report() {
 
             tblCashSettlementDailyReportBody.empty();
@@ -550,5 +612,85 @@
             }
         }
 
+        function getCompantList() {
+            $.ajax({
+                type: 'POST',
+                url: 'EmployeePayment.aspx/GetCompanyForDropdown',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateCompanyDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateCompanyDropdown(data) {
+            const dropdown = $('#ddlCompany');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.PayrollCompanyId,
+                    text: item.PayrollCompanyName
+                }));
+            });
+        }
+
+        function getSiteByCompany() {
+            var dataToSend = {
+                companyName: $('#ddlCompany option:selected').text() || ""
+            };
+            $.ajax({
+                type: 'POST',
+                url: 'EmployeePayment.aspx/GetSiteByCompanyNameForDropdown',
+                data: JSON.stringify(dataToSend),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateSiteDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateSiteDropdown(data) {
+            const dropdown = $('#ddlSite');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.SiteId,
+                    text: item.SiteName
+                }));
+            });
+        }
     </script>
 </asp:Content>

@@ -345,7 +345,7 @@ namespace IMSDataProvider
 
 
                         //reportRow.VoucherType = ledgerTransaction.Tbl_VoucherType.VoucherTypeName;
-                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId && cc.IsDeleted== false).Select(cc => cc.Item).FirstOrDefault();
+                        reportRow.Particulars = db.tbl_Item.Where(cc => cc.Pk_ItemId == inventoryTransaction.Pk_ItemId && cc.IsDeleted == false).Select(cc => cc.Item).FirstOrDefault();
                         lstResultCashBookReportModel.Add(reportRow);
                     }
                     reportRow = new CashBookReportModel();
@@ -561,34 +561,23 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<CashPayoutModel> GetEmployeePaymentReport(ReportTypeEnum reportType, string siteCode = "", string empId = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<EmployeePaymentReportModel> GetEmployeePaymentReport(ReportTypeEnum reportType, string siteCode = "", string empId = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
-            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            try
             {
-                try
-                {
-                    // This code will send Employee Payment Mothly Report
-                    if (reportType == ReportTypeEnum.EmployeePaymentMonthlyReport)
-                        return ExecuteCommonReportProcedure<CashPayoutModel>(reportType, siteCode, empId, fromDate, toDate);
-                    // This code will send Employee Payment Daily Report
-                    List<CashPayoutModel> lstEmpCashOut = db.sp_Report(1, siteCode, empId, fromDate, toDate)
-                                .Select(cc => new CashPayoutModel
-                                {
-                                    TransactionDocDate = cc.TransactionDocDate,
-                                    StrTransactionDocDate = cc.TransactionDocDate.ToString("yyyy-MM-dd"),
-                                    PaymentBy = cc.PaymentBy,
-                                    CashPaidToEmmployeeName = cc.EmpName,
-                                    CashPaidToEmployee = cc.CashPaidToEmployee ?? 0M,
-                                    SiteName = cc.SiteId
-                                })
-                                .OrderBy(cc => cc.TransactionDocDate)
-                                .ToList();
-                    return lstEmpCashOut;
-                }
-                catch (Exception ex)
-                {
-                    return new List<CashPayoutModel>();
-                }
+                List<EmployeePaymentReportModel> lstResult = new List<EmployeePaymentReportModel>();
+                // This code will send Employee Payment Mothly Report
+                if (reportType == ReportTypeEnum.EmpPayMonthlyReport)
+                    lstResult = ExecuteCommonReportProcedure<EmployeePaymentReportModel>(reportType, siteCode, empId, fromDate, toDate);
+                // This code will send Employee Payment Daily Report
+                if (reportType == ReportTypeEnum.EmpPayDailyReport)
+                    lstResult = ExecuteCommonReportProcedure<EmployeePaymentReportModel>(reportType, siteCode, empId, fromDate, toDate);
+
+                return lstResult;
+            }
+            catch (Exception ex)
+            {
+                return new List<EmployeePaymentReportModel>();
             }
 
         }
@@ -643,11 +632,11 @@ namespace IMSDataProvider
                 {
                     // This code will send FC Detailed Mothly Report
                     if (reportType == ReportTypeEnum.FCMonthlyReport)
-                        lstReport= ExecuteCommonReportProcedure<FuelCommissionReportModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstReport = ExecuteCommonReportProcedure<FuelCommissionReportModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send FC Detailed Daily Report
                     if (reportType == ReportTypeEnum.FCDailyReport)
-                        lstReport= ExecuteCommonReportProcedure<FuelCommissionReportModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstReport = ExecuteCommonReportProcedure<FuelCommissionReportModel>(reportType, siteCode, "", fromDate, toDate);
 
                     return lstReport;
                 }
@@ -784,11 +773,11 @@ namespace IMSDataProvider
                     List<TenderDetailParkModel> lstResult = new List<TenderDetailParkModel>();
                     // This code will send Electronic Settlement Mothly Report
                     if (reportType == ReportTypeEnum.ElectronicSettlementReport)
-                        lstResult= ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstResult = ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
 
                     // This code will send Electronic Settlement Daily Report
                     if (reportType == ReportTypeEnum.ElectronicSettlementDailyReport)
-                        lstResult= ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
+                        lstResult = ExecuteCommonReportProcedure<TenderDetailParkModel>(reportType, siteCode, "", fromDate, toDate);
                     return lstResult;
                 }
             }

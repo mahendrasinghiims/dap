@@ -23,6 +23,10 @@
                     <div class="box-header with-border" style="padding-left: 5%">
                         <h3 class="box-title">Car Wash</h3>
                     </div>
+                    
+                                <div class="col-md-2" style="padding: 0%; float:right">
+                                    <a id="aid" href="../Report/RPT_CarWash.aspx" target="_blank" class="btn btn-primary btn-block">View Report</a>
+                                </div>
                     <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                         <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                             <ItemTemplate>
