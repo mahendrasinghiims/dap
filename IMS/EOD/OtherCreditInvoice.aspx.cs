@@ -99,9 +99,9 @@ namespace IMS.EOD
                     BindIVendors();
                     BindInvoiceDropdown();
 
-                    PayrollQuery.FillDDNon(ddlCheckedBy, "EXEC usp_GetEmployeeApp'" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtReceiptDate.Text) + "'", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlCheckedBy, "EXEC usp_GetEmployeeApp'" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "'", "EmpName", "EmpId");
                     ddlCheckedBy.Items.Insert(0, new ListItem("---Select---", "0"));
-                    PayrollQuery.FillDDNon(ddlVerifiedBy, "EXEC usp_GetEmployeeApp'" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtReceiptDate.Text) + "'", "EmpName", "EmpId");
+                    PayrollQuery.FillDDNon(ddlVerifiedBy, "EXEC usp_GetEmployeeApp'" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "'", "EmpName", "EmpId");
                     ddlVerifiedBy.Items.Insert(0, new ListItem("---Select---", "0"));
                     if (Request.QueryString["VId"] != null)
                     {
@@ -421,16 +421,16 @@ namespace IMS.EOD
                 model.InvoiceAmount = invoiceAmount;
                 model.InvoiceTotalAmount = totalInvoiceAmount;
                 model.InvoiceGstAmount = invoiceGSTAmount;
-                model.InitiateBy = _EmployeeId;
+                model.InitiateBy = Session["EId"].ToString(); 
                 model.EODFileID = ddlInvoices.SelectedValue;
                 model.CreatedBy = Convert.ToInt32(Session["SNo"].ToString());
                 if (Request.QueryString["VId"] != null)
                 {
-                    model.SessionEntryDate = sessionDateByQueryString;
+                    model.SessionEntryDate = Convert.ToDateTime(txtReceiptDate.Text);
                 }
                 else
                 {
-                    model.SessionEntryDate = sessionEntryDate;
+                    model.SessionEntryDate = Convert.ToDateTime(txtReceiptDate.Text);
                 }
                 if (Request.QueryString["date"] != null) { model.SessionEntryDate = Convert.ToDateTime(Request.QueryString["date"]); }
 

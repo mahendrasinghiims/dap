@@ -224,7 +224,7 @@ namespace IMS.EOD
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Tender Details saved successfully.');", true);
                 //ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter All Fields...!');", true);
-                Response.Redirect("~/EOD/TenderDetails_Park.aspx");
+                //Response.Redirect("~/EOD/TenderDetails_Park.aspx");
 
             }
             catch (Exception ex)

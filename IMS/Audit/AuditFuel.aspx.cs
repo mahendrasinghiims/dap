@@ -80,7 +80,7 @@ namespace IMS.Audit
                         gvbind();
                     }
 
-                    DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] WHERE [SaleType]='Fuel' AND [SaleDocId] IS NULL AND [InitDate]='" + datepicker.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
+                    DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] WHERE [SaleType]='Fuel' AND [InitDate]='" + datepicker.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
                     if (srch != null)
                     {
                         gvUpload.DataSource = srch;
