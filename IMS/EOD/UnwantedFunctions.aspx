@@ -37,127 +37,163 @@
                         </asp:Panel>
                         <div class="box-body">
                             <div class="col-md-12">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b16" runat="server" style="color: red; font-size: 14px">*</b> Entry Date</span>
                                         <asp:TextBox ID="txtEntryDate" Text="0" runat="server" class="form-control" ReadOnly="true" ></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-4">                                    
+                                <div class="col-md-3">                                    
                                 </div>
-                                <div class="col-md-4">                                  
+                                <div class="col-md-3">                                  
                                 </div>
                             </div>
                             <div class="col-md-12">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Undo</span>
 
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">No Of Items</span>
                                         <asp:TextBox ID="txtUndoNoOfItems" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="fte3" runat="server" TargetControlID="txtUndoNoOfItems" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789"></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Amount</span>
                                         <asp:TextBox ID="txtUndoAmount" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" TargetControlID="txtUndoAmount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Remark</span>
+                                        <asp:TextBox ID="txtUndoRemark"  runat="server" class="form-control" ></asp:TextBox>
+                                        
+                                    </div>
+                                </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b1" runat="server" style="color: red; font-size: 14px">*</b> Void</span>
 
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">No Of Items</span>
                                         <asp:TextBox ID="txtvoidNoOfItems" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender2" runat="server" TargetControlID="txtvoidNoOfItems" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789"></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Amount</span>
                                         <asp:TextBox ID="txtVoidAmount" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender6" runat="server" TargetControlID="txtVoidAmount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Remark</span>
+                                        <asp:TextBox ID="txtVoidRemark"  runat="server" class="form-control" ></asp:TextBox>
+                                        
+                                    </div>
+                                </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon"><b id="b5" runat="server" style="color: red; font-size: 14px">*</b> Clear </span>
 
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">No Of Items</span>
                                         <asp:TextBox ID="txtClearNoOfItems" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender3" runat="server" TargetControlID="txtClearNoOfItems" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789"></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Amount</span>
                                         <asp:TextBox ID="txtClearAmount" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender7" runat="server" TargetControlID="txtClearAmount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Remark</span>
+                                        <asp:TextBox ID="txtClearRemark"  runat="server" class="form-control" ></asp:TextBox>
+                                        
+                                    </div>
+                                </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon"> Negative </span>
 
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">No Of Items</span>
                                         <asp:TextBox ID="txtNegativeNoOfItems" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender4" runat="server" TargetControlID="txtNegativeNoOfItems" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789"></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Amount</span>
                                         <asp:TextBox ID="txtNegativeAmount" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender8" runat="server" TargetControlID="txtNegativeAmount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                            </div><div class="clearfix">&nbsp;</div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Remark</span>
+                                        <asp:TextBox ID="txtNegativeRemark"  runat="server" class="form-control" ></asp:TextBox>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix">&nbsp;</div>
                             <div class="col-md-12">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Delete</span>
 
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">No Of Items</span>
                                         <asp:TextBox ID="txtDeleteNoOfItems" Text="0" runat="server" class="form-control" ></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender5" runat="server" TargetControlID="txtDeleteNoOfItems" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789"></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">Amount</span>
                                         <asp:TextBox ID="txtDeletAmount" Text="0" runat="server" class="form-control"></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender9" runat="server" TargetControlID="txtDeletAmount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Remark</span>
+                                        <asp:TextBox ID="txtDeleteRemark"  runat="server" class="form-control" ></asp:TextBox>
+                                        
                                     </div>
                                 </div>
                             </div>

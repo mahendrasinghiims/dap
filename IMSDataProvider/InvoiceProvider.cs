@@ -505,8 +505,7 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.InitiateBy == loginId
-                    && cc.StrReceiptDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
+                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc =>cc.StrReceiptDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new InvoiceModel
                         {
                             InvoiceId = cc.InvoiceID,
