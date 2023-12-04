@@ -72,8 +72,8 @@
             });
             $('.lblFDifferenceQuantity').val(sumOfColumn8.toFixed(3));
 
-            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
-            $('.lblActivatedLotteryInventory').val(sumOfColumn3.toFixed(3));
+            //$('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            //$('.lblActivatedLotteryInventory').val(sumOfColumn3.toFixed(3));
             $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
             $('.lblBalanceQuantity').val(sumOfColumn6.toFixed(3));
 

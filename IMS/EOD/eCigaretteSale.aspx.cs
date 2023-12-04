@@ -220,11 +220,11 @@ namespace IMS.EOD
                 btnUpdate.Style["display"] = "none";
             }
         }
-        private void BindBrandDropdown(List<string> lstBrandNames)
-        {
-            ddlBrand.DataSource = lstBrandNames;
-            ddlBrand.DataBind();
-        }
+        //private void BindBrandDropdown(List<string> lstBrandNames)
+        //{
+        //    ddlBrand.DataSource = lstBrandNames;
+        //    ddlBrand.DataBind();
+        //}
 
         public void BindEODfile()
         {
@@ -257,9 +257,9 @@ namespace IMS.EOD
                 var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.ECigarette, Session["SId"].ToString());
                 Pk_SalesDocId = voucherRecord.SalesDocId;
 
-                List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).Distinct().ToList();
-                lstBrandName.Insert(0, "--Select--");
-                BindBrandDropdown(lstBrandName);
+                //List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).Distinct().ToList();
+                //lstBrandName.Insert(0, "--Select--");
+                ////BindBrandDropdown(lstBrandName);
                 gvTobacco.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTobacco.DataBind();
@@ -581,6 +581,16 @@ namespace IMS.EOD
             CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
         }
 
+        protected void ddlBrand_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DateTime dt = new DateTime();
+            if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
+            int subSubCategoryId = 0;
+            int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
+            BindTobaccoGrid(dt, 0, subSubCategoryId);
+
+        }
+        
         protected void ddlSubSubCat_SelectedIndexChanged(object sender, EventArgs e)
         {
             DateTime dt = new DateTime();

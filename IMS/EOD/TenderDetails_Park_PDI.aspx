@@ -3,61 +3,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <%-- <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
-    <script type="text/javascript">
-        function calculation() {
-            var screenTotal = 0;
-            var salesandtaxTotal = 0;
-            var tenderTotal = 0;
-            var cstoresale = 0, differenceSale = 0, shortage = 0;
-
-            $(".ttl").each(function () {
-                screenTotal += parseFloat(this.value);
-                //$("#ContentPlaceHolder1_txtTotAllCat").val(screenTotal);
-                $('#<%=txtTotAllCat.ClientID %>').val(screenTotal);
-                cstoresale = $("#ContentPlaceHolder1_txtCStoreSale").val();
-                if (cstoresale > 0) {
-                    var otherSale = (cstoresale - screenTotal).toFixed(3);
-                    $("#ContentPlaceHolder1_TextOtherSale").val(otherSale);
-                }
-                if (cstoresale > 0 && screenTotal > 0) {
-                    differenceSale = (cstoresale - screenTotal).toFixed(3);
-                    $("#ContentPlaceHolder1_txtDifference").val(differenceSale);
-                }
-            });
-
-            $(".ttl1").each(function () {
-                salesandtaxTotal += parseFloat(this.value);
-                $("#ContentPlaceHolder1_txtSalesTaxTotal").val(salesandtaxTotal);
-                //shortage = Math.abs(salesandtaxTotal - tenderTotal);
-                shortage = (tenderTotal - salesandtaxTotal).toFixed(2);
-                $("#ContentPlaceHolder1_txtOverShort").val(shortage);
-            });
-            $(".ttltender").each(function () {
-                tenderTotal += parseFloat(this.value);
-                $("#ContentPlaceHolder1_txttotalTender").val(tenderTotal);
-                shortage = (tenderTotal - salesandtaxTotal).toFixed(2);
-                $("#ContentPlaceHolder1_txtOverShort").val(shortage);
-            });
-        };
-        $(document).ready(function () {
-            calculation();
-            $('.ttl').on('change', function (evt) {
-                calculation();
-            });
-            $('.ttl1').on('change', function (evt) {
-                calculation();
-            });
-            $('.ttl2').on('change', function (evt) {
-                calculation();
-            });
-            $('.ttltender').on('change', function (evt) {
-                calculation();
-            });
-
-        });
-    </script>--%>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">    
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
     <div class="content-wrapper">

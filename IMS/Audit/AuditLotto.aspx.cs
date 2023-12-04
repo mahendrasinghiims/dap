@@ -160,7 +160,10 @@ namespace IMS.Audit
             }
 
         }
-
+        protected void txtTotalLotto_TextChanged(object sender, EventArgs e)
+        {
+            CalculationOnlineLotto();
+        }
         #region [Bind Lotto Grid]
         /// <summary>
         /// Bind Lotto Grid
@@ -226,7 +229,13 @@ namespace IMS.Audit
                 txtShiftPayout.Text = model.ShiftDiffPayout.ToString("0.00");
                 txtTotalSold.Text = model.TotalSold.ToString("0.00");
                 txtTotalPayout.Text = model.TotalPayout.ToString("0.00");
+                txtTotalLotto.Text = model.TotalLottoSold.ToString("0.00");
+                txtScratchWin.Text = model.ScratchWinQty.ToString("0.00");
+                HfOnlineLottoSaleID.Value = model.OnlineLottoSaleId.ToString();
+                CalculationOnlineLotto();
             }
+            else
+            { GetCashPayoutFromTill(Convert.ToDateTime(txtDate.Text)); }
         }
         void BindSalesDocVoucherDetais()
         {
@@ -355,7 +364,7 @@ namespace IMS.Audit
             {
                 decimal onlineLottoSold = 0M, onlineLottoPayout = 0M, backOfficeSold = 0M,
                 backOfficePayout = 0M, cancelledSold = 0M, cancelledPayout = 0M, totalSold = 0M, totalPayout = 0M,
-                shiftDiffSold = 0M, shiftDiffPayout = 0M;
+                shiftDiffSold = 0M, shiftDiffPayout = 0M, TotalLottoSold = 0M, ScratchWinQty = 0M;
                 string txtFValueSold = ((TextBox)gvTLotto.FooterRow.FindControl("lblFSoldAmt")).Text;
                 decimal totalValue = 0;
                 decimal.TryParse(txtFValueSold, out totalValue);
@@ -377,6 +386,8 @@ namespace IMS.Audit
                 decimal.TryParse(txtTotalPayout.Text, out totalPayout);
                 decimal.TryParse(txtShiftDiff.Text, out shiftDiffSold);
                 decimal.TryParse(txtShiftPayout.Text, out shiftDiffPayout);
+                decimal.TryParse(txtTotalLotto.Text, out TotalLottoSold);
+                decimal.TryParse(txtScratchWin.Text, out ScratchWinQty);
                 salesDocVoucherModel.OnlineLottoSold = onlineLottoSold;
                 salesDocVoucherModel.OnlineLottoPayout = onlineLottoPayout;
                 salesDocVoucherModel.BackOfficeSold = backOfficeSold;
@@ -387,7 +398,8 @@ namespace IMS.Audit
                 salesDocVoucherModel.TotalPayout = totalPayout;
                 salesDocVoucherModel.ShiftDiffSold = shiftDiffSold;
                 salesDocVoucherModel.ShiftDiffPayout = shiftDiffPayout;
-                
+                salesDocVoucherModel.TotalLottoSold = TotalLottoSold;
+                salesDocVoucherModel.ScratchWinQty = ScratchWinQty;
                 foreach (GridViewRow rw in gvTLotto.Rows)
                 {
                     decimal pk_ItemId = 0;
@@ -695,21 +707,27 @@ namespace IMS.Audit
         private void CalculationOnlineLotto()
         {
             decimal totalSold = 0M, totalPayOut = 0M, shiftDiff = 0M, shiftdiffPayout = 0M, lottoReportSale = 0M,
-                lottoReportPayout = 0M, cancelledSold = 0, cancelledPayout = 0M, backOfficeSold = 0M, backOfficePayout = 0M;
+                lottoReportPayout = 0M, cancelledSold = 0, cancelledPayout = 0M, backOfficeSold = 0M, backOfficePayout = 0M, ScratchWinQty = 0M, TotalSoldQty = 0M;
             decimal.TryParse(txtLottoReport.Text, out lottoReportSale);
             decimal.TryParse(txtLottoReportPayout.Text, out lottoReportPayout);
             decimal.TryParse(txtBackOffice.Text, out backOfficeSold);
             decimal.TryParse(txtBackOfficePayout.Text, out backOfficePayout);
             decimal.TryParse(txtCancelled.Text, out cancelledSold);
             decimal.TryParse(txtCancelledPayout.Text, out cancelledPayout);
+            decimal.TryParse(txtTotalLotto.Text, out TotalSoldQty);
             totalSold = lottoReportSale - cancelledSold;
             totalPayOut = lottoReportPayout - cancelledPayout;
             shiftDiff = backOfficeSold - lottoReportSale;
             shiftdiffPayout = backOfficePayout - lottoReportPayout;
+            //shiftdiffPayout = lottoReportPayout- backOfficePayout;
+            ScratchWinQty = TotalSoldQty - backOfficeSold;
             txtTotalSold.Text = totalSold.ToString("0.00");
             txtTotalPayout.Text = totalPayOut.ToString("0.00");
             txtShiftDiff.Text = shiftDiff.ToString("0.00");
             txtShiftPayout.Text = shiftdiffPayout.ToString("0.00");
+            txtScratchWin.Text = ScratchWinQty.ToString("0.00");
+
+
         }
         private void UpdateSalesStatus()
         {

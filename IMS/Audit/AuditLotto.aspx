@@ -131,7 +131,11 @@
                                 <asp:Label ID="lblBrand" runat="server" Text="Brand : "></asp:Label>
                                 <asp:DropDownList ID="ddlBrand" runat="server" class="select2 form-control custom-select"></asp:DropDownList>
                             </div>
-
+                             <div class="col-md-3">
+                                <asp:Label ID="lblTotalLotto" runat="server" Text="Total Lotto Sold : "></asp:Label>
+                                <asp:TextBox ID="txtTotalLotto" runat="server" class="form-control pull-right" OnTextChanged="txtTotalLotto_TextChanged" AutoPostBack="true" BackColor="Yellow"></asp:TextBox>
+                                <asp:FilteredTextBoxExtender ID="flttxtTotalLotto" runat="server" TargetControlID="txtTotalLotto" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                            </div>
                             <asp:GridView ID="gvTLotto" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
                                 <Columns>
                                     <asp:TemplateField HeaderText="SNo">
@@ -246,53 +250,70 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Lotto Report
+                                    <asp:RequiredFieldValidator ID="rflottoreport" runat="server" ControlToValidate="txtLottoReport" Display="Dynamic" ErrorMessage="*" ForeColor="Red"></asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="rftxtLottoReportPayout" runat="server" ControlToValidate="txtLottoReportPayout" Display="Dynamic" ErrorMessage="*" ForeColor="Red"></asp:RequiredFieldValidator>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtLottoReport" runat="server" CssClass="form-control" OnTextChanged="txtLottoReport_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                        <asp:TextBox ID="txtLottoReport" runat="server" CssClass="form-control" OnTextChanged="txtLottoReport_TextChanged" AutoPostBack="true">0.00</asp:TextBox>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtLottoReportPayout" runat="server" CssClass="form-control" OnTextChanged="txtLottoReportPayout_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                        <asp:TextBox ID="txtLottoReportPayout" runat="server" CssClass="form-control" OnTextChanged="txtLottoReportPayout_TextChanged" AutoPostBack="true">0.00</asp:TextBox>
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Back Office
+                                    <asp:RequiredFieldValidator ID="rftxtBackOffice" runat="server" ControlToValidate="txtBackOffice" Display="Dynamic" ErrorMessage="*" ForeColor="Red"></asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="rftxtBackOfficePayout" runat="server" ControlToValidate="txtBackOfficePayout" Display="Dynamic" ErrorMessage="*" ForeColor="Red"></asp:RequiredFieldValidator>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtBackOffice" runat="server" CssClass="form-control" OnTextChanged="txtBackOffice_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                        <asp:TextBox ID="txtBackOffice" runat="server" CssClass="form-control" OnTextChanged="txtBackOffice_TextChanged" AutoPostBack="true">0.00</asp:TextBox>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtBackOfficePayout" runat="server" CssClass="form-control" OnTextChanged="txtBackOfficePayout_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                        <asp:TextBox ID="txtBackOfficePayout" runat="server" CssClass="form-control" OnTextChanged="txtBackOfficePayout_TextChanged" AutoPostBack="true">0.00</asp:TextBox>
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Cancelled
+                                    <asp:RequiredFieldValidator ID="rftxtCancelled" runat="server" ControlToValidate="txtCancelled" Display="Dynamic" ErrorMessage="*" ForeColor="Red"></asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="rftxtCancelledPayout" runat="server" ControlToValidate="txtCancelledPayout" Display="Dynamic" ErrorMessage="*" ForeColor="Red"></asp:RequiredFieldValidator>
+
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtCancelled" runat="server" CssClass="form-control" OnTextChanged="txtCancelled_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                        <asp:TextBox ID="txtCancelled" runat="server" CssClass="form-control" OnTextChanged="txtCancelled_TextChanged" AutoPostBack="true">0.00</asp:TextBox>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtCancelledPayout" runat="server" CssClass="form-control" OnTextChanged="txtCancelledPayout_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                        <asp:TextBox ID="txtCancelledPayout" runat="server" CssClass="form-control" OnTextChanged="txtCancelledPayout_TextChanged" AutoPostBack="true">0.00</asp:TextBox>
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Total Sold
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtTotalSold" runat="server" CssClass="form-control" Style="background-color: LawnGreen; font-size: 16px; color: black; font-weight: 700"></asp:TextBox>
+                                                        <asp:TextBox ID="txtTotalSold" runat="server" CssClass="form-control" Style="background-color: LawnGreen; font-size: 16px; color: black; font-weight: 700" Enabled="False">0.00</asp:TextBox>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtTotalPayout" runat="server" CssClass="form-control" Style="background-color: LawnGreen; font-size: 16px; color: black; font-weight: 700"></asp:TextBox>
+                                                        <asp:TextBox ID="txtTotalPayout" runat="server" CssClass="form-control" Style="background-color: LawnGreen; font-size: 16px; color: black; font-weight: 700" Enabled="False">0.00</asp:TextBox>
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Shift Diff.
+                                    <asp:HiddenField ID="HfOnlineLottoSaleID" runat="server" />
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtShiftDiff" runat="server" CssClass="form-control" Style="background-color: red; font-size: 16px; color: black; font-weight: 700"></asp:TextBox>
+                                                        <asp:TextBox ID="txtShiftDiff" runat="server" CssClass="form-control" Style="background-color: red; font-size: 16px; color: black; font-weight: 700" Enabled="False">0.00</asp:TextBox>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtShiftPayout" runat="server" CssClass="form-control" Style="background-color: red; font-size: 16px; color: black; font-weight: 700"></asp:TextBox>
+                                                        <asp:TextBox ID="txtShiftPayout" runat="server" CssClass="form-control" Style="background-color: red; font-size: 16px; color: black; font-weight: 700" Enabled="False">0.00</asp:TextBox>
                                                     </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Scratch & Win.
+                                    <asp:HiddenField ID="HiddenField1" runat="server" />
+                                                    </td>
+                                                    <td>
+                                                        <asp:TextBox ID="txtScratchWin" runat="server" CssClass="form-control" Style="background-color: red; font-size: 16px; color: black; font-weight: 700" Enabled="False">0.00</asp:TextBox>
+                                                    </td>
+                                                    <td></td>
                                                 </tr>
                                             </tbody>
                                         </table>

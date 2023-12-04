@@ -216,12 +216,16 @@ namespace IMS.Audit
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFValueSold = (TextBox)gvFuel.FooterRow.FindControl("lblFValueSold");
+                    TextBox lblFLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFLastDayInventory");
+                    TextBox lblFActivatedLotteryInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFActivatedLotteryInventory");
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
                         TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
                         txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
                     }
+                    lblFLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemPhysicalQuantityForDayBefore).ToString();
+                    lblFActivatedLotteryInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ActivatedLotteryQuantity).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

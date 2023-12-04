@@ -150,6 +150,33 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.DropDownList ddlBrand;
 
         /// <summary>
+        /// lblTotalLotto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTotalLotto;
+
+        /// <summary>
+        /// txtTotalLotto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotalLotto;
+
+        /// <summary>
+        /// flttxtTotalLotto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::AjaxControlToolkit.FilteredTextBoxExtender flttxtTotalLotto;
+
+        /// <summary>
         /// gvTLotto control.
         /// </summary>
         /// <remarks>
@@ -213,6 +240,24 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.GridView gvConversation;
 
         /// <summary>
+        /// rflottoreport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rflottoreport;
+
+        /// <summary>
+        /// rftxtLottoReportPayout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rftxtLottoReportPayout;
+
+        /// <summary>
         /// txtLottoReport control.
         /// </summary>
         /// <remarks>
@@ -231,6 +276,24 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.TextBox txtLottoReportPayout;
 
         /// <summary>
+        /// rftxtBackOffice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rftxtBackOffice;
+
+        /// <summary>
+        /// rftxtBackOfficePayout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rftxtBackOfficePayout;
+
+        /// <summary>
         /// txtBackOffice control.
         /// </summary>
         /// <remarks>
@@ -247,6 +310,24 @@ namespace IMS.Audit
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtBackOfficePayout;
+
+        /// <summary>
+        /// rftxtCancelled control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rftxtCancelled;
+
+        /// <summary>
+        /// rftxtCancelledPayout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rftxtCancelledPayout;
 
         /// <summary>
         /// txtCancelled control.
@@ -285,6 +366,15 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.TextBox txtTotalPayout;
 
         /// <summary>
+        /// HfOnlineLottoSaleID control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField HfOnlineLottoSaleID;
+
+        /// <summary>
         /// txtShiftDiff control.
         /// </summary>
         /// <remarks>
@@ -301,6 +391,24 @@ namespace IMS.Audit
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtShiftPayout;
+
+        /// <summary>
+        /// HiddenField1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField HiddenField1;
+
+        /// <summary>
+        /// txtScratchWin control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtScratchWin;
 
         /// <summary>
         /// gvUpload control.

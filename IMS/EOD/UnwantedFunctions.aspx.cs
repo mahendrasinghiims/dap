@@ -43,8 +43,15 @@ namespace IMS.EOD
                 {
                     Response.Redirect("../Default.aspx");
                 }
-                
+                BindEODfile();
             }
+        }
+        public void BindEODfile()
+        {
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+            dlImg.DataSource = result1;
+            dlImg.DataBind();
         }
         private void Filldata()
         {

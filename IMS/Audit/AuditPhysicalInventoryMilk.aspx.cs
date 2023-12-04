@@ -60,7 +60,7 @@ namespace IMS.Audit
                         if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
                         ddlCategoryId.SelectedValue = ((int)ItemCategoryEnum.Milk).ToString();
                         BindSubCategory();
-                        BindMilkGrid(dt, (int)ItemCategoryEnum.Milk, 0, 0);                      
+                        BindMilkGrid(dt, (int)ItemCategoryEnum.Milk, 0, 0);
                         FillConversation();
                         BindEODfile();
                         fillForwardTo();
@@ -364,15 +364,15 @@ namespace IMS.Audit
                     //decimal.TryParse(lblDifferenceQuantity.Text, out diffenceQty);
                     decimal.TryParse(lblBalanceQuantity.Text, out balanceQty);
                     diffenceQty = soldQty - balanceQty;
-                    if (soldQty > 0)
+                    //if (soldQty > 0)
+                    //{
+                    physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
                     {
-                        physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
-                        {
-                            Pk_ItemId = pk_ItemId,
-                            Quantity = soldQty,
-                            DifferenceQuantity = diffenceQty,
-                        });
-                    }
+                        Pk_ItemId = pk_ItemId,
+                        Quantity = soldQty,
+                        DifferenceQuantity = diffenceQty,
+                    });
+                    //}
                 }
 
                 /**************************** Saving To New Physical Inventory Table ****************************************/
@@ -520,7 +520,7 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-                if(IsApproved)
+                if (IsApproved)
                 {
                     btnSubmit.Visible = false;
                     btnApproved.Visible = false;

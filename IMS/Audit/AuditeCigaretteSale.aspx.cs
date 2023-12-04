@@ -159,11 +159,11 @@ namespace IMS.Audit
 
 
         }
-        private void BindBrandDropdown(List<string> lstBrandNames)
-        {
-            ddlBrand.DataSource = lstBrandNames;
-            ddlBrand.DataBind();
-        }
+        //private void BindBrandDropdown(List<string> lstBrandNames)
+        //{
+        //    ddlBrand.DataSource = lstBrandNames;
+        //    ddlBrand.DataBind();
+        //}
 
         public void BindEODfile()
         {
@@ -194,9 +194,9 @@ namespace IMS.Audit
                 var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.ECigarette, Session["SId"].ToString());
                 Pk_SalesDocId = voucherRecord.SalesDocId;
 
-                List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).Distinct().ToList();
-                lstBrandName.Insert(0, "--Select--");
-                BindBrandDropdown(lstBrandName);
+                //List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).Distinct().ToList();
+                //lstBrandName.Insert(0, "--Select--");
+                //BindBrandDropdown(lstBrandName);
                 gvTobacco.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTobacco.DataBind();

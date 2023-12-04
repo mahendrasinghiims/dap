@@ -26,7 +26,7 @@ namespace IMS.EOD
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                 if (!IsPostBack)
                 {
-                    if (Session["EODDt"] != null)
+                    if (Session["EODDt"] != null || Session["DEODt"] != null)
                     {
                         Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                         BindGridview();
@@ -42,7 +42,7 @@ namespace IMS.EOD
         }
         private void fillDrop()
         {
-            if (Session["EODDt"] != null)
+            if (Session["EODDt"] != null || Session["DEODt"] != null)
             {
                 sql = "EXEC [dbo].[Usp_GetReturnInvoiceFileReturnInvoice] '" + Session["SId"].ToString() + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);

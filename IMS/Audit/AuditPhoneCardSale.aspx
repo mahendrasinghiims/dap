@@ -194,6 +194,18 @@
                                 </asp:GridView>
                             </div>
                             <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <asp:Label ID="Label1" runat="server" Text="Total Phone Card"></asp:Label>
+                                    <asp:TextBox ID="txtPhoneCard" runat="server" class="form-control" ReadOnly="true" Style="width: 200px"></asp:TextBox>
+
+                                </div>
+                                  <div class="col-md-4">
+                                    <asp:Label ID="Label3" runat="server" Text="Total Gift Card"></asp:Label>
+                                    <asp:TextBox ID="txtGiftCard" runat="server" class="form-control" ReadOnly="true"  Style="width: 200px"></asp:TextBox>
+
+                                </div>
+                            </div>
+                            <div class="col-md-12">
                                 <div class="col-md-6">
                                     <div id="dvApp" runat="server">
                                         <div>
