@@ -141,7 +141,7 @@ namespace IMS.EOD
                             txtApp3.Text = DataReader["App3Comment"].ToString();
                             DataReader.Close();
                         }
-                        DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType] IN('WWF','Phone Card','Gift Card') AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
+                        DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType] IN('WWF') AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
                                                                                                                                                                                                                           //DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] where [SaleDocId]='" + Request.QueryString["VId"].ToString() + "'");
                         if (srch != null)
                         {
@@ -295,7 +295,7 @@ namespace IMS.EOD
                     {
                         HiddenField hfUpload = (HiddenField)rw2.FindControl("hfUpload");
                         sql = "";
-                        sql = "UPDATE [tbl_EODFile] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + txtDate.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='Fuel'";
+                        sql = "UPDATE [tbl_EODFile] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + txtDate.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='WWF'";
                         cmd = new SqlCommand(sql, contran);
                         cmd.Transaction = tran;
                         cmd.ExecuteNonQuery();

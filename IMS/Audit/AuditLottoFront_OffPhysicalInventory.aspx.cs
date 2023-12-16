@@ -115,7 +115,7 @@ namespace IMS.Audit
                     TextBox txtSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTSoldQuantity");
                     TextBox lblTTrannQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTTrannQuantity");
                     TextBox lblTLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblTLastDayInventory");
-                    TextBox lblTTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTTransferredQuantity");
+                    //TextBox lblTTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTTransferredQuantity");
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
@@ -125,7 +125,7 @@ namespace IMS.Audit
                     txtSoldQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString();
                     lblTTrannQuantity.Text= voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
                     lblTLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemPhysicalQuantityForDayBefore).ToString();
-                    lblTTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
+                    //lblTTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

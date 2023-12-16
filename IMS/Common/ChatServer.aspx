@@ -112,7 +112,7 @@
             $("#ContentPlaceHolder1_hfName").val(data1);
             $.ajax({
                 type: "POST",
-                url: '/ChatServer.aspx/GetEmpList',
+                url: '/Park/Common/ChatServer.aspx/GetEmpList',
                 data: '{"name":"' + data1 + '","currname":"' + currName + '"}',
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
@@ -184,7 +184,7 @@
             var _txtMsg = $("#ContentPlaceHolder1_txtMsg").val();
             $.ajax({
                 type: "POST",
-                url: '/ChatServer.aspx/SetEmpList',
+                url: '/Park/Common/ChatServer.aspx/SetEmpList',
                 data: '{"name":"' + _hfName + '","currMsg":"' + _txtMsg + '","currStatus":"' + data1 + '"}',
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",

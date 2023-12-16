@@ -87,6 +87,15 @@ namespace IMS.EOD
         protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender1;
 
         /// <summary>
+        /// txtUndoRemark control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtUndoRemark;
+
+        /// <summary>
         /// b1 control.
         /// </summary>
         /// <remarks>
@@ -130,6 +139,15 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender6;
+
+        /// <summary>
+        /// txtVoidRemark control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtVoidRemark;
 
         /// <summary>
         /// b5 control.
@@ -177,6 +195,15 @@ namespace IMS.EOD
         protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender7;
 
         /// <summary>
+        /// txtClearRemark control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClearRemark;
+
+        /// <summary>
         /// txtNegativeNoOfItems control.
         /// </summary>
         /// <remarks>
@@ -213,6 +240,15 @@ namespace IMS.EOD
         protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender8;
 
         /// <summary>
+        /// txtNegativeRemark control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtNegativeRemark;
+
+        /// <summary>
         /// txtDeleteNoOfItems control.
         /// </summary>
         /// <remarks>
@@ -247,6 +283,15 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.FilteredTextBoxExtender FilteredTextBoxExtender9;
+
+        /// <summary>
+        /// txtDeleteRemark control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtDeleteRemark;
 
         /// <summary>
         /// btnSubmit control.

@@ -80,7 +80,7 @@ namespace IMS.Audit
                         gvbind();
                     }
 
-                    DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] WHERE [SaleType]='Fuel' AND [SaleDocId] IS NULL AND [InitDate]='" + datepicker.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
+                    DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] WHERE [SaleType]='Fuel' AND [InitDate]='" + datepicker.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
                     if (srch != null)
                     {
                         gvUpload.DataSource = srch;
@@ -258,7 +258,12 @@ namespace IMS.Audit
         {
             string saleType = "Fuel";
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text), Session["SId"].ToString());
-            dlImg.DataSource = result;
+
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(datepicker.Text), Session["SId"].ToString());
+            List<EODFileModel> combinedResult = result1.Concat(result).ToList();
+
+            dlImg.DataSource = combinedResult;
             dlImg.DataBind();
         }
         public void BindUploadedEODfile()

@@ -30,12 +30,28 @@ namespace IMS.EOD
                         txtEntryDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                     Filldata();
                 }
+                else if (Session["EODDt"] != null)
+                {
+                    Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+                    if (Session["EODDt"] != null)
+                        txtEntryDate.Text = Session["EODDt"].ToString();
+                    else
+                        txtEntryDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                    Filldata();
+                }
                 else
                 {
                     Response.Redirect("../Default.aspx");
                 }
-                
+                BindEODfile();
             }
+        }
+        public void BindEODfile()
+        {
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtEntryDate.Text), Session["SId"].ToString());
+            dlImg.DataSource = result1;
+            dlImg.DataBind();
         }
         private void Filldata()
         {
@@ -54,6 +70,12 @@ namespace IMS.EOD
                 txtNegativeAmount.Text = dt.Rows[0]["NegativeAmount"].ToString();
                 txtDeleteNoOfItems.Text = dt.Rows[0]["DeleteNoOfitems"].ToString();
                 txtDeletAmount.Text = dt.Rows[0]["DeleteAmount"].ToString();
+
+                txtUndoRemark.Text = dt.Rows[0]["UndoRemark"].ToString();
+                txtVoidRemark.Text = dt.Rows[0]["VoidRemark"].ToString();
+                txtNegativeRemark.Text = dt.Rows[0]["NegativeRemark"].ToString();
+                txtClearRemark.Text = dt.Rows[0]["ClearRemark"].ToString();
+                txtDeleteRemark.Text = dt.Rows[0]["DeleteRemark"].ToString();
             }
         }
 
@@ -64,7 +86,7 @@ namespace IMS.EOD
                 if (txtUndoNoOfItems.Text != "" && txtUndoAmount.Text != "" && txtvoidNoOfItems.Text != "" && txtVoidAmount.Text != "" && txtNegativeNoOfItems.Text != "" && txtNegativeAmount.Text != "" && txtClearNoOfItems.Text != "" && txtClearAmount.Text != "" && txtDeleteNoOfItems.Text != "" && txtDeletAmount.Text != "")
                 {
                     string sql = "";
-                    sql = "EXEC [dbo].[usp_insertUnwantedFunction] '"+txtEntryDate.Text+"','" + Session["SId"].ToString() + "','Undo'," + txtUndoNoOfItems.Text + "," + txtUndoAmount.Text + ",'Void'," + txtvoidNoOfItems.Text + "," + txtVoidAmount.Text + ",'Clear','" + txtClearNoOfItems.Text + "','" + txtClearAmount.Text + "','Negative','" +txtNegativeNoOfItems.Text+ "','"+txtNegativeAmount.Text+ "','Delete','" + txtDeleteNoOfItems.Text + "','" + txtDeletAmount.Text + "'";
+                    sql = "EXEC [dbo].[usp_insertUnwantedFunction] '"+txtEntryDate.Text+"','" + Session["SId"].ToString() + "','Undo'," + txtUndoNoOfItems.Text + "," + txtUndoAmount.Text + ",'Void'," + txtvoidNoOfItems.Text + "," + txtVoidAmount.Text + ",'Clear','" + txtClearNoOfItems.Text + "','" + txtClearAmount.Text + "','Negative','" +txtNegativeNoOfItems.Text+ "','"+txtNegativeAmount.Text+ "','Delete','" + txtDeleteNoOfItems.Text + "','" + txtDeletAmount.Text + "','Remark','"+txtUndoRemark.Text+"','"+txtVoidRemark.Text+"','"+txtClearRemark.Text+"','"+txtNegativeRemark.Text+"','"+txtDeleteRemark.Text+"'";
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
                 }

@@ -48,8 +48,8 @@ namespace IMS
                 {
                     Session["VId"] = dt.Rows[0]["CompId"].ToString();
                     Session["VName"] = dt.Rows[0]["BrandName"].ToString();
-                    Session["SId"] = dt.Rows[0]["SiteCode"].ToString();
-                    Session["SNm"] = dt.Rows[0]["SiteName"].ToString();
+                    Session["SId"] = ddlSite.SelectedValue;
+                    Session["SNm"] = ddlSite.SelectedItem;
                     Session["EId"] = dt.Rows[0]["EmpId"].ToString();
                     Session["stype"] = ddlrole.SelectedValue;
                     Response.Redirect("Common/ChatServer.aspx?rs=1");

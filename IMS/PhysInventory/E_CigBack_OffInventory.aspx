@@ -240,11 +240,6 @@
                                             <asp:TextBox ID="lblFtransferdQty" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="Transfered To">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblExternalStockTransferSIte" CssClass="lblExternalStockTransferSite" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockTransferedSite") %>'></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
                                     <asp:TemplateField HeaderText="External Stock Transfer">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalStockTransfer" CssClass="lblExternalStockTransfer" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockTransfered") %>'></asp:Label>
@@ -253,6 +248,11 @@
                                             <asp:TextBox ID="lblFExternalStockTransfer" runat="server" CssClass="lblExternalStockTransfer" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
+                                     <asp:TemplateField HeaderText="Transfered To">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblExternalStockTransferSIte" CssClass="lblExternalStockTransferSite" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockTransferedSite") %>'></asp:Label>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>                                    
                                      <asp:TemplateField HeaderText="External Stock Received">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalstockReceived" CssClass="lblExternalstockReceived" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockReceived") %>'></asp:Label>

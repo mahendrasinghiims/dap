@@ -25,14 +25,14 @@
                     $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
                     $(currow.find('td:eq(12)').html(differenceQty));
 
-                    var sumOfColumn8 = 0;
+                    var sumOfColumn12 = 0;
                     $('table tr').each(function () {
                         var value = parseFloat($(this).find('td:eq(12)').text());
                         if (!isNaN(value)) {
-                            sumOfColumn8 += value;
+                            sumOfColumn12 += value;
                         }
                     });
-                    $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+                    $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
 
                 });
                 $('.txtReturnQuantity').on('change', function (evt) {
@@ -52,7 +52,7 @@
             $('table tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(12)').text());
                 if (!isNaN(value)) {
-                    sumOfColumn8 += value;
+                    sumOfColumn12 += value;
                 }
                 var value = parseFloat($(this).find('td:eq(2)').text());
                 if (!isNaN(value)) {
@@ -81,7 +81,7 @@
                     sumOfColumn10 += value;
                 }
             });
-            $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+            $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
 
             $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
             $('.lblPurchasedQuantity').val(sumOfColumn3.toFixed(3));

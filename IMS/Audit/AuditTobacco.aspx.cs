@@ -58,7 +58,7 @@ namespace IMS.Audit
                 if (Session["mRoleID"] != null)
                 {
                     BindSubCategory();
-                    BindSubSubCategory();
+                    //BindSubSubCategory();
                     //if (Request.QueryString["VId"] == null)
                     //{
                     if (Session["mRoleID"].ToString().Trim() == "1")
@@ -138,6 +138,7 @@ namespace IMS.Audit
             {
                 TextBox txtFVolume = (TextBox)gvTobacco.FooterRow.FindControl("lblFVolume");
                 TextBox txtFValueSold = (TextBox)gvTobacco.FooterRow.FindControl("lblFValueSold");
+                TextBox lblFStockInhand = (TextBox)gvTobacco.FooterRow.FindControl("lblFStockInhand");
                 foreach (GridViewRow rw in gvTobacco.Rows)
                 {
                     TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
@@ -145,6 +146,7 @@ namespace IMS.Audit
                     txtFVolume.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
                     txtFValueSold.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount).ToString();
                 }
+                
             }
             if (Session["mRoleID"].ToString() == "1")
             {
@@ -161,11 +163,11 @@ namespace IMS.Audit
                 }
             }
         }
-        private void BindBrandDropdown(List<string> lstBrandNames)
-        {
-            ddlBrand.DataSource = lstBrandNames;
-            ddlBrand.DataBind();
-        }
+        //private void BindBrandDropdown(List<string> lstBrandNames)
+        //{
+        //    ddlBrand.DataSource = lstBrandNames;
+        //    ddlBrand.DataBind();
+        //}
 
         public void BindEODfile()
         {
@@ -200,13 +202,13 @@ namespace IMS.Audit
                 //lstBrandName.Insert(0, "--Select--");
                 //BindBrandDropdown(lstBrandName);
                 gvTobacco.DataSource = voucherRecord.SaleVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
-                                                        && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
+                                                        && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTobacco.DataBind();
                 GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 Pk_SalesDocId = voucherRecord.SaleDocId;
                 TextBox txtFStockInhand = (TextBox)gvTobacco.FooterRow.FindControl("lblFStockInhand");
                 TextBox txtFBalanceStock = (TextBox)gvTobacco.FooterRow.FindControl("lblFBalanceStock");
-                txtFStockInhand.Text = voucherRecord.SaleVoucherItemList.Sum(cc => cc.StockInHand).ToString();
+                txtFStockInhand.Text = voucherRecord.SaleVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
                 // txtFBalanceStock.Text = voucherRecord.SaleVoucherItemList.Sum(cc => cc.BalanceQuantity).ToString();
                 if (voucherRecord.SaleVoucherItemList.Count > 0)
                 {
@@ -240,18 +242,18 @@ namespace IMS.Audit
             });
             CommonFunctions.BindDropDownGeneric(lstSubCategory, "ItemSubCategoryId", "ItemSubCategoryName", ddlSubCat);
         }
-        private void BindSubSubCategory()
-        {
-            int subCategoryId = 0;
-            int.TryParse(ddlSubCat.SelectedValue, out subCategoryId);
-            List<ItemCategoryModel> lstSubSubCategory = new SubSubCategoryProvider().GetSubSubCategoryForGrid().Where(cc => cc.ItemSubCategoryId == subCategoryId).ToList();
-            lstSubSubCategory.Insert(0, new ItemCategoryModel
-            {
-                SubSubCategoryId = 0,
-                SubSubCategoryName = "--Select--"
-            });
-            CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
-        }
+        //private void BindSubSubCategory()
+        //{
+        //    int subCategoryId = 0;
+        //    int.TryParse(ddlSubCat.SelectedValue, out subCategoryId);
+        //    List<ItemCategoryModel> lstSubSubCategory = new SubSubCategoryProvider().GetSubSubCategoryForGrid().Where(cc => cc.ItemSubCategoryId == subCategoryId).ToList();
+        //    lstSubSubCategory.Insert(0, new ItemCategoryModel
+        //    {
+        //        SubSubCategoryId = 0,
+        //        SubSubCategoryName = "--Select--"
+        //    });
+        //    CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
+        //}
         private void GenerateDocNo()
         {
             txtDocNo.Text = new SubCategoryWiseSaleProvider().GenerateVoucherNoByItemCategory
@@ -348,7 +350,7 @@ namespace IMS.Audit
                     {
                         HiddenField hfUpload = (HiddenField)rw2.FindControl("hfUpload");
                         sql = "";
-                        sql = "UPDATE [tbl_EODFile] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + txtDate.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='Fuel'";
+                        sql = "UPDATE [tbl_EODFile] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + txtDate.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='Tobacco'";
                         cmd = new SqlCommand(sql, contran);
                         cmd.Transaction = tran;
                         cmd.ExecuteNonQuery();
@@ -408,7 +410,7 @@ namespace IMS.Audit
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 flUploadImage.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODlink]([SaleDocId],[SaleDocDate],[SaleType],[SaleLink],[LinkName]) VALUES('" + txtDocNo.Text + "','" + txtDate.Text + "','Milk','" + file + "','" + imgName + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODlink]([SaleDocId],[SaleDocDate],[SaleType],[SaleLink],[LinkName]) VALUES('" + txtDocNo.Text + "','" + txtDate.Text + "','Tobacco','" + file + "','" + imgName + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODlink] WHERE [SaleDocId]='" + txtDocNo.Text + "'");
                                 if (srch != null)
                                 {
@@ -534,23 +536,23 @@ namespace IMS.Audit
             int subCategoryId = 0;
             int.TryParse(ddlSubCat.SelectedValue, out subCategoryId);
             BindTobaccoGrid(dt, subCategoryId);
-            List<ItemCategoryModel> lstSubSubCategory = new SubSubCategoryProvider().GetSubSubCategoryForGrid().Where(cc => cc.ItemSubCategoryId == subCategoryId).ToList();
-            lstSubSubCategory.Insert(0, new ItemCategoryModel
-            {
-                SubSubCategoryId = 0,
-                SubSubCategoryName = "--Select--"
-            });
-            CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
+            //List<ItemCategoryModel> lstSubSubCategory = new SubSubCategoryProvider().GetSubSubCategoryForGrid().Where(cc => cc.ItemSubCategoryId == subCategoryId).ToList();
+            //lstSubSubCategory.Insert(0, new ItemCategoryModel
+            //{
+            //    SubSubCategoryId = 0,
+            //    SubSubCategoryName = "--Select--"
+            //});
+            //CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
         }
 
-        protected void ddlSubSubCat_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            DateTime dt = new DateTime();
-            if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
-            int subSubCategoryId = 0;
-            int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
-            BindTobaccoGrid(dt, 0, subSubCategoryId);
-        }
+        //protected void ddlSubSubCat_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //    DateTime dt = new DateTime();
+        //    if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
+        //    int subSubCategoryId = 0;
+        //    int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
+        //    BindTobaccoGrid(dt, 0, subSubCategoryId);
+        //}
         private void UpdateSalesStatus()
         {
             string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();

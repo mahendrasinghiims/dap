@@ -264,7 +264,7 @@ namespace IMS.Audit
                 cmd = new SqlCommand(sql, contran);
                 cmd.Transaction = tran;
                 cmd.ExecuteNonQuery();
-                InsertConversation(77, "CRP", Session["EID"].ToString()); //Forward to management
+                InsertConversation(77, "ABD", Session["EID"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is approved.');", true);
                 btnApproved.Visible = false;

@@ -60,7 +60,7 @@ namespace IMS.Audit
                         if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
                         ddlCategoryId.SelectedValue = ((int)ItemCategoryEnum.Milk).ToString();
                         BindSubCategory();
-                        BindMilkGrid(dt, (int)ItemCategoryEnum.Milk, 0, 0);                      
+                        BindMilkGrid(dt, (int)ItemCategoryEnum.Milk, 0, 0);
                         FillConversation();
                         BindEODfile();
                         fillForwardTo();
@@ -120,12 +120,26 @@ namespace IMS.Audit
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFValueSold = (TextBox)gvFuel.FooterRow.FindControl("lblFValueSold");
+
+                    TextBox lblTLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblTLastDayInventory");
+                    TextBox lblTPurchasedQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTPurchasedQuantity");
+                    TextBox lblTSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTSoldQuantity");
+                    TextBox lblExternalStockTransfer = (TextBox)gvFuel.FooterRow.FindControl("lblExternalStockTransfer");
+                    TextBox lblTExternalstockReceived = (TextBox)gvFuel.FooterRow.FindControl("lblTExternalstockReceived");
+                    TextBox lblTBalanceQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTBalanceQuantity");
+                    
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
                         TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
                         txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
                     }
+                    lblTLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
+                    lblTPurchasedQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.PurchasedQuantity).ToString();
+                    lblTSoldQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString();
+                    lblExternalStockTransfer.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ExternalStockTransfered).ToString();
+                    lblTExternalstockReceived.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ExternalStockReceived).ToString();
+                    lblTBalanceQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.BalanceQuantity).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {
@@ -364,15 +378,15 @@ namespace IMS.Audit
                     //decimal.TryParse(lblDifferenceQuantity.Text, out diffenceQty);
                     decimal.TryParse(lblBalanceQuantity.Text, out balanceQty);
                     diffenceQty = soldQty - balanceQty;
-                    if (soldQty > 0)
+                    //if (soldQty > 0)
+                    //{
+                    physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
                     {
-                        physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
-                        {
-                            Pk_ItemId = pk_ItemId,
-                            Quantity = soldQty,
-                            DifferenceQuantity = diffenceQty,
-                        });
-                    }
+                        Pk_ItemId = pk_ItemId,
+                        Quantity = soldQty,
+                        DifferenceQuantity = diffenceQty,
+                    });
+                    //}
                 }
 
                 /**************************** Saving To New Physical Inventory Table ****************************************/
@@ -520,7 +534,7 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-                if(IsApproved)
+                if (IsApproved)
                 {
                     btnSubmit.Visible = false;
                     btnApproved.Visible = false;

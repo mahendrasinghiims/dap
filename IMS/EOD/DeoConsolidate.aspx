@@ -310,6 +310,34 @@
                                             </asp:GridView>
                                         </div>
                                     </div>
+                                     <div class="clear"></div>
+                                    <div class="input-group">
+                                        <div class="col-md-12" style="text-align: left;">
+                                            <span><b>Sales Entry Status</b></span>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <asp:GridView ID="gvSaleEntry" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="SNo">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblentrysno" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Form Name">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Date">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblAlertSite" runat="server" Text='<%# Eval("Date") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:BoundField HeaderText="Status" DataField="Status" />
+                                                </Columns>
+                                            </asp:GridView>
+                                        </div>
+                                    </div>
 
                                 </div>
 

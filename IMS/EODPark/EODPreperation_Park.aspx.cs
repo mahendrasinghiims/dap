@@ -1806,7 +1806,15 @@ namespace IMS.EOD.Park
                 string sql = "";
                 sql = "SELECT * FROM tbl_Invoice WHERE EODFileID='" + lblEodfile.Text + "' AND SiteId='" + Session["SId"].ToString() + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                /////////////----------------
+                sql = "SELECT * FROM Tbl_ReturnInventory WHERE EODFileID='" + lblEodfile.Text + "' AND SiteCode='" + Session["SId"].ToString() + "'";
+                DataTable dtReturnInvoice = Query.ShowResult.FetchDataTable(sql);
                 if (dt.Rows.Count > 0)
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('This Invoice Submitted,Please delete invoice frist.');", true);
+                    return;
+                }
+                else if (dtReturnInvoice.Rows.Count > 0)
                 {
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('This Invoice Submitted,Please delete invoice frist.');", true);
                     return;
@@ -1844,7 +1852,16 @@ namespace IMS.EOD.Park
                 string sql = "";
                 sql = "SELECT * FROM tbl_Invoice WHERE EODFileID='" + lblEodfile.Text + "' AND SiteId='" + Session["SId"].ToString() + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
+
+                sql = "SELECT * FROM Tbl_InvoiceShortageSettlement WHERE EODFileID='" + lblEodfile.Text + "' AND SiteCode='" + Session["SId"].ToString() + "'";
+                DataTable dtCreditInvoice = Query.ShowResult.FetchDataTable(sql);
+
                 if (dt.Rows.Count > 0)
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('This Invoice Submitted,Please delete invoice frist.');", true);
+                    return;
+                }
+                else if (dtCreditInvoice.Rows.Count > 0)
                 {
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('This Invoice Submitted,Please delete invoice frist.');", true);
                     return;

@@ -254,10 +254,16 @@ namespace IMS.Audit
             }
         }
         private void BindTransferredItemsGrid()
-        {
-            var result = new FrontOfficePhysicalInventoryProvider().GetTransferredItemsDetail(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-            gvStockTransferredItemDetails.DataSource = result;
-            gvStockTransferredItemDetails.DataBind();
+        {            
+            db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+            sql = "";
+            sql = "EXEC usp_GetitemTransferDetails '" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + Session["SId"].ToString() + "','4'";
+            DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                gvStockTransferredItemDetails.DataSource = ds.Tables[0];
+                gvStockTransferredItemDetails.DataBind();
+            }
         }
         protected void OnRowDataBound(object sender, GridViewRowEventArgs e)
         {

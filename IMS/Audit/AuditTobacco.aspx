@@ -131,16 +131,16 @@
                                     AutoPostBack="true" OnSelectedIndexChanged="ddlSubCat_SelectedIndexChanged">
                                 </asp:DropDownList>
                             </div>
-                            <div class="col-md-3">
+                            <%--<div class="col-md-3">
                                 <asp:Label ID="lblSubSubCat" runat="server" Text="Sub Sub Category : "></asp:Label>
                                 <asp:DropDownList ID="ddlSubSubCat" runat="server" class="select2 form-control custom-select"
                                     OnSelectedIndexChanged="ddlSubSubCat_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
-                            </div>
-                            <div class="col-md-3">
+                            </div>--%>
+                            <%--<div class="col-md-3">
                                 <asp:Label ID="lblBrand" runat="server" Text="Brand : "></asp:Label>
                                 <asp:DropDownList ID="ddlBrand" runat="server" class="select2 form-control custom-select"></asp:DropDownList>
-                            </div>
+                            </div>--%>
                             <asp:GridView ID="gvTobacco" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
                                 <Columns>
                                     <asp:TemplateField HeaderText="SNo">

@@ -209,19 +209,27 @@ namespace IMS.Audit
 
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId != 20)
-                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
+                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
+                var voucherRecordnew= voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId != 20)
+                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvFuel.DataBind();
                 GetCurrentStatusOfTransaction(voucherRecord.IsApproved);
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFValueSold = (TextBox)gvFuel.FooterRow.FindControl("lblFValueSold");
+                    TextBox lblFLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFLastDayInventory");
+                    TextBox lblFActivatedLotteryInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFActivatedLotteryInventory");
+                    TextBox lblFSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFSoldQuantity");
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
                         TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
                         txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
                     }
+                    lblFLastDayInventory.Text = voucherRecordnew.Sum(cc => cc.ItemPhysicalQuantityForDayBefore).ToString();
+                    lblFActivatedLotteryInventory.Text = voucherRecordnew.Sum(cc => cc.ActivatedLotteryQuantity).ToString();
+                    lblFSoldQuantity.Text = voucherRecordnew.Sum(cc => cc.TransferredQuantity).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

@@ -80,7 +80,7 @@ namespace IMS.PhysInventory
         public void BindEODfile()
         {
             string saleType = "Milk";
-            List<EODFileModel> result = new SalesDocProvider().GetEodPurchaseFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text),saleType, Session["SId"].ToString());
+            List<EODFileModel> result = new SalesDocProvider().GetEodPurchaseFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), saleType, Session["SId"].ToString());
             dlImg.DataSource = result;
             dlImg.DataBind();
         }
@@ -254,23 +254,23 @@ namespace IMS.PhysInventory
                     TextBox txtReturnQuantity = (TextBox)rw.FindControl("txtReturnQuantity");//txtReturnQuantity
                     if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
                     NetSale = "0";
-                    decimal soldAmount = 0, soldQty = 0, diffenceQty = 0M, balanceQty = 0M, ReturnQuantity=0,ExpiredQuantity = 0;
+                    decimal soldAmount = 0, soldQty = 0, diffenceQty = 0M, balanceQty = 0M, ReturnQuantity = 0, ExpiredQuantity = 0;
                     decimal.TryParse(txtVolume.Text, out soldQty);
                     //decimal.TryParse(lblDifferenceQuantity.Text, out diffenceQty);
                     decimal.TryParse(lblBalanceQuantity.Text, out balanceQty);
                     decimal.TryParse(txtReturnQuantity.Text, out ReturnQuantity);
                     diffenceQty = soldQty - balanceQty;
-                    if (soldQty > 0)
+                    //if (soldQty > 0)
+                    //{
+                    physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
                     {
-                        physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
-                        {
-                            Pk_ItemId = pk_ItemId,
-                            Quantity = soldQty,
-                            DifferenceQuantity = diffenceQty,
-                            ReturnQuantity= ReturnQuantity,
-                            ExpiredQuantity=ExpiredQuantity,
-                        });
-                    }
+                        Pk_ItemId = pk_ItemId,
+                        Quantity = soldQty,
+                        DifferenceQuantity = diffenceQty,
+                        ReturnQuantity = ReturnQuantity,
+                        ExpiredQuantity = ExpiredQuantity,
+                    });
+                    //}
                 }
 
                 /**************************** Saving To New Physical Inventory Table ****************************************/

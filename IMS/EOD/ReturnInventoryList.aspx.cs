@@ -26,7 +26,7 @@ namespace IMS.EOD
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                 if (!IsPostBack)
                 {
-                    if (Session["EODDt"] != null)
+                    if (Session["EODDt"] != null || Session["DEODt"] != null)
                     {
                         Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                         BindGridview();
@@ -36,13 +36,34 @@ namespace IMS.EOD
                     {
                         ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('please select the date from dashboard !');", true);
                     }
+                    DisableEnable();
                 }
             }
             else { Response.Redirect("../default.aspx"); }
         }
+        private void DisableEnable()
+        {
+            DateTime dt=new DateTime();
+            if (Session["EODDt"] != null)
+            {
+                dt = Convert.ToDateTime(Session["EODDt"]);
+            }
+            if (Session["DEODt"] != null)
+            {
+                dt = Convert.ToDateTime(Session["DEODt"]);
+            }
+            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + dt + "','" + Session["SId"].ToString() + "'");
+            if (dtCon.Rows[0][0].ToString() != "0")
+            {
+                if (Session["mRoleID"].ToString() != "8")
+                {
+                    form.Style["pointer-events"] = "none";
+                }
+            }
+        }
         private void fillDrop()
         {
-            if (Session["EODDt"] != null)
+            if (Session["EODDt"] != null || Session["DEODt"] != null)
             {
                 sql = "EXEC [dbo].[Usp_GetReturnInvoiceFileReturnInvoice] '" + Session["SId"].ToString() + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
@@ -157,7 +178,7 @@ namespace IMS.EOD
             }
             else
             {
-                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('please enter settle qty !');", true);                
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('please enter settle qty !');", true);
             }
         }
         protected void txtInvAmt_TextChanged(object sender, EventArgs e)

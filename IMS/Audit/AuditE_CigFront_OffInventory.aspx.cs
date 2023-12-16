@@ -112,6 +112,8 @@ namespace IMS.Audit
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFTransferredQuantity");
+                    TextBox lblFLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFLastDayInventory");
+                    
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         //TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
@@ -119,6 +121,7 @@ namespace IMS.Audit
                         txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
                     }
                     txtFTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
+                    lblFLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

@@ -159,13 +159,13 @@ namespace IMSDataProvider
                    //TotalOfTender = cc.TotalOfTender ?? 0M,
                    IsApproved = cc.IsApproved ?? false,
                    DEOComment = cc.DEOComment,
-                   InitiateBy = cc.InitiateBy,                   
+                   InitiateBy = cc.InitiateBy,
                    CigaretteSales = cc.CigaretteSales ?? 0M,
                    GSTCollected = cc.GSTCollected ?? 0M,
                    PSTCollected = cc.PSTCollected ?? 0M,
-                   MilkSale=cc.MilkSale??0M,
-                   WWFSale=cc.WWFSale??0M,
-                   OtherSale=cc.OtherSale??0M
+                   MilkSale = cc.MilkSale ?? 0M,
+                   WWFSale = cc.WWFSale ?? 0M,
+                   OtherSale = cc.OtherSale ?? 0M
                    // CarWash = cc.CarWash ?? 0M,
                }).FirstOrDefault();
                 return tenderDetail;
@@ -225,6 +225,8 @@ namespace IMSDataProvider
                     tenderDetail.Remark = tenderDetailMdel.Remark;
                     tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGstpaidonRentable;
                     tenderDetail.DifferencePOS = tenderDetailMdel.DiffPOS;
+                    tenderDetail.IsApproved = tenderDetailMdel.IsApproved;
+                    tenderDetail.IsReturned = tenderDetailMdel.IsReturned;
                     if (tenderDetailMdel.ParkTenderID == 0)
                     {
                         db.TenderDetailsParks.AddObject(tenderDetail);
@@ -243,11 +245,11 @@ namespace IMSDataProvider
                 return tenderId;
             }
         }
-        public decimal GetParkTenderIdByDate(string strSessionDate,string SiteCode)
+        public decimal GetParkTenderIdByDate(string strSessionDate, string SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                decimal tenderId = db.TenderDetailsParks.Where(cc => cc.StrSessionDate == strSessionDate && cc.SiteCode== SiteCode)
+                decimal tenderId = db.TenderDetailsParks.Where(cc => cc.StrSessionDate == strSessionDate && cc.SiteCode == SiteCode)
                     .Select(cc => cc.ParkTenderID).FirstOrDefault();
                 return tenderId;
             }
@@ -298,9 +300,10 @@ namespace IMSDataProvider
                    Settlements = cc.Settlements ?? 0M,
                    DifferenceSettlements = cc.DifferenceSettlements ?? 0M,
                    DifferenceEFTNotifications = cc.DifferenceEFTNotifications ?? 0M,
+                   IsApproved = cc.IsApproved ?? false,
                    SiteCode = cc.SiteCode,
                    GrandTotalGSTPaid = cc.GrandTotalGSTPaid ?? 0M,
-                   Remark = cc.Remark
+                   Remark = cc.Remark                   
                }).FirstOrDefault();
                 return tenderDetail;
             }

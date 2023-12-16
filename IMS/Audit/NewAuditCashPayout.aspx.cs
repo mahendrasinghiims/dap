@@ -476,7 +476,7 @@ namespace IMS.Audit
         {
             //txtPayOut.Text = (Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.000") +
             //    Convert.ToDouble(txtCashLottoPayoutTill.Text.Trim() != "" ? txtCashLottoPayoutTill.Text : "0.000")).ToString("0.000");
-            txtPayOut.Text = (Convert.ToDouble(txtCashPaidToSP.Text.Trim() != "" ? txtCashPaidToSP.Text : "0.000")
+            txtPayOut.Text = (Convert.ToDouble(txtCashPayOutTill.Text.Trim() != "" ? txtCashPayOutTill.Text : "0.000")
                              //+ Convert.ToDouble(txtGiftCerti.Text.Trim() != "" ? txtGiftCerti.Text : "0.000")
                              //+ Convert.ToDouble(txtCashShort.Text.Trim() != "" ? txtCashShort.Text : "0.000")
                              //+ Convert.ToDouble(txtCashPaidToEmp.Text.Trim() != "" ? txtCashPaidToEmp.Text : "0.000")
@@ -538,7 +538,7 @@ namespace IMS.Audit
             if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
             {
                 //txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
-                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text) + Convert.ToDouble(txtusdreceived.Text))).ToString();
+                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text) + CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text) + Convert.ToDouble(txtusdreceived.Text))).ToString();
             }
             else
             {

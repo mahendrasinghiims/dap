@@ -115,7 +115,7 @@
                                     <asp:Label ID="lblDate" runat="server" Text="Date : "></asp:Label>
 
                                     <div class="input-group date">
-                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                        <spans class="input-group-addon"><i class="fa fa-calendar"></i></spans>
                                         <asp:TextBox ID="txtDate" runat="server" class="form-control pull-right"
                                             ClientIDMode="Static" OnTextChanged="txtDate_TextChanged"></asp:TextBox>
 
@@ -124,7 +124,7 @@
                                 </div>
                                 <div class="col-md-4" style="pointer-events: none">
                                     <asp:Label ID="Label2" runat="server" Text="Site : "></asp:Label>
-                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
+                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control" ></asp:DropDownList>
                                 </div>
                             </div>
 
@@ -142,10 +142,10 @@
                                     OnSelectedIndexChanged="ddlSubSubCat_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
                             </div>
-                            <div class="col-md-3">
+                           <%-- <div class="col-md-3">
                                 <asp:Label ID="lblBrand" runat="server" Text="Brand : "></asp:Label>
-                                <asp:DropDownList ID="ddlBrand" runat="server" class="select2 form-control custom-select"></asp:DropDownList>
-                            </div>
+                                <asp:DropDownList ID="ddlBrand" runat="server" class="select2 form-control custom-select" AutoPostBack="True" OnSelectedIndexChanged="ddlBrand_SelectedIndexChanged"></asp:DropDownList>
+                            </div>--%>
 
 
                             <asp:GridView ID="gvTobacco" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">

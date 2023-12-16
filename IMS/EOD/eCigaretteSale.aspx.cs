@@ -148,7 +148,7 @@ namespace IMS.EOD
                             txtApp3.Text = DataReader["App3Comment"].ToString();
                             DataReader.Close();
                         }
-                        DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType]='Fuel' AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "' AND SIteId='" + Session["SId"].ToString() + "'");//='" + Request.QueryString["VId"].ToString() + "'");
+                        DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType]='eCig' AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "' AND SIteId='" + Session["SId"].ToString() + "'");//='" + Request.QueryString["VId"].ToString() + "'");
                         if (srch != null)
                         {
                             gvUpload.DataSource = srch;
@@ -220,11 +220,11 @@ namespace IMS.EOD
                 btnUpdate.Style["display"] = "none";
             }
         }
-        private void BindBrandDropdown(List<string> lstBrandNames)
-        {
-            ddlBrand.DataSource = lstBrandNames;
-            ddlBrand.DataBind();
-        }
+        //private void BindBrandDropdown(List<string> lstBrandNames)
+        //{
+        //    ddlBrand.DataSource = lstBrandNames;
+        //    ddlBrand.DataBind();
+        //}
 
         public void BindEODfile()
         {
@@ -237,7 +237,7 @@ namespace IMS.EOD
         }
         public void BindUploadedEODfile()
         {
-            string saleType = "Tobacco";
+            string saleType = "eCig";
             List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text));
             gvUpload.DataSource = result;
             gvUpload.DataBind();
@@ -257,9 +257,9 @@ namespace IMS.EOD
                 var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.ECigarette, Session["SId"].ToString());
                 Pk_SalesDocId = voucherRecord.SalesDocId;
 
-                List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).Distinct().ToList();
-                lstBrandName.Insert(0, "--Select--");
-                BindBrandDropdown(lstBrandName);
+                //List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).Distinct().ToList();
+                //lstBrandName.Insert(0, "--Select--");
+                ////BindBrandDropdown(lstBrandName);
                 gvTobacco.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTobacco.DataBind();
@@ -415,7 +415,7 @@ namespace IMS.EOD
                     {
                         HiddenField hfUpload = (HiddenField)rw2.FindControl("hfUpload");
                         sql = "";
-                        sql = "UPDATE [tbl_EODFile] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + txtDate.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='Fuel'";
+                        sql = "UPDATE [tbl_EODFile] SET [SaleDocId]='" + txtDocNo.Text + "',[SaleDocDate]='" + txtDate.Text + "' WHERE [SaleLink]='" + hfUpload.Value + "' AND [SaleType]='eCig'";
                         cmd = new SqlCommand(sql, contran);
                         cmd.Transaction = tran;
                         cmd.ExecuteNonQuery();
@@ -479,7 +479,7 @@ namespace IMS.EOD
                         string imgName = flUploadImage.PostedFile.FileName.ToString();
                         if (imgName != "" && flUploadImage.PostedFile.FileName != null)
                         {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
+                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
                             {
                                 fileName = flUploadImage.PostedFile.FileName.ToString().Substring(flUploadImage.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
 
@@ -488,7 +488,7 @@ namespace IMS.EOD
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 flUploadImage.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODlink]([SaleDocId],[SaleDocDate],[SaleType],[SaleLink],[LinkName]) VALUES('" + txtDocNo.Text + "','" + txtDate.Text + "','Milk','" + file + "','" + imgName + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODlink]([SaleDocId],[SaleDocDate],[SaleType],[SaleLink],[LinkName]) VALUES('" + txtDocNo.Text + "','" + txtDate.Text + "','eCig','" + file + "','" + imgName + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODlink] WHERE [SaleDocId]='" + txtDocNo.Text + "'");
                                 if (srch != null)
                                 {
@@ -581,6 +581,16 @@ namespace IMS.EOD
             CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
         }
 
+        protected void ddlBrand_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DateTime dt = new DateTime();
+            if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
+            int subSubCategoryId = 0;
+            int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
+            BindTobaccoGrid(dt, 0, subSubCategoryId);
+
+        }
+        
         protected void ddlSubSubCat_SelectedIndexChanged(object sender, EventArgs e)
         {
             DateTime dt = new DateTime();

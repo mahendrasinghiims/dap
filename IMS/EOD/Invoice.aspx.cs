@@ -662,6 +662,7 @@ namespace IMS.EOD
                 if (model != null)
                 {
                     if (model.Status == 1) { btnUpdate.Enabled = false; }
+                    else if (model.Status == 0) { btnUpdate.Enabled = true; }
                     txtInvDate.Text = model.InvoiceDate.ToString("dd-MMM-yyyy");
                     txtInvNo.Text = model.InvoiceNo;
                     txtReceiptNo.Text = model.ReceiptNo;

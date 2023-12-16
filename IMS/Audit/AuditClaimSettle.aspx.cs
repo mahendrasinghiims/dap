@@ -346,6 +346,7 @@ namespace IMS.Audit
                         {
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
+                            DisableControl();
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
                     }
