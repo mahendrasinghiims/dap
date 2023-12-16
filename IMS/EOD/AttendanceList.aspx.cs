@@ -182,6 +182,27 @@ namespace IMS.EOD
             //gvbind();
 
         }
+        protected void gvNewUser_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName.Equals("DeleteRow"))
+                {
+                    GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
+                    int RowIndex = oItem.RowIndex;
+                    GridViewRow row = gvNewUser.Rows[RowIndex];
+                    HiddenField hiddenField = (HiddenField)row.FindControl("hdnsno");
+                    string hiddenFieldValue = hiddenField.Value;
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_EmpDutyRosterDetail WHERE ID="+ hiddenFieldValue);
+                    txtDate_TextChanged(null, null);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Attendance is Delete Successfully.');", true);
+                }
+            }
+            catch (Exception ex)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
+            }
+        }
         protected void gvAtten_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             try
@@ -190,10 +211,12 @@ namespace IMS.EOD
                 {
                     GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
                     int RowIndex = oItem.RowIndex;
-                    int Id = Convert.ToInt32(gvAtten.Rows[RowIndex].Cells[0].Text);
-                    string itemName = gvAtten.Rows[RowIndex].Cells[2].Text;
-
-
+                    GridViewRow row = gvNewUser.Rows[RowIndex];
+                    HiddenField hiddenField = (HiddenField)row.FindControl("hdnsno");
+                    string hiddenFieldValue = hiddenField.Value;
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE sno=" + hiddenFieldValue);
+                    txtDate_TextChanged(null,null);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Attendance is Delete Successfully.');", true);
                 }
             }
             catch (Exception ex)
@@ -780,31 +803,34 @@ namespace IMS.EOD
             string[] strSp2 = txtOutTime.Text.Trim().Split(':', ' ');
             //string _hr = "", _min = "";
             int _hrs = 0, _mins = 0; string[] spTime;
-            if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "PM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "AM"))
+            if (strSp1.Length >= 3 && strSp2.Length >= 3)
             {
-                if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "PM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "AM"))
                 {
-                    _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
-                    _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 11) - Convert.ToInt32(strSp1[0]) : (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
-                }
-                else
-                {
-                    _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
-                    _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 12) - Convert.ToInt32(strSp1[0]) : Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
+                    if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                    {
+                        _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
+                        _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 11) - Convert.ToInt32(strSp1[0]) : (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
+                    }
+                    else
+                    {
+                        _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
+                        _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 12) - Convert.ToInt32(strSp1[0]) : Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
 
+                    }
                 }
-            }
-            else if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "AM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "PM"))
-            {
-                if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                else if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "AM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "PM"))
                 {
-                    _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
-                    _hrs = (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
-                }
-                else
-                {
-                    _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
-                    _hrs = Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
+                    if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                    {
+                        _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
+                        _hrs = (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
+                    }
+                    else
+                    {
+                        _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
+                        _hrs = Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
+                    }
                 }
             }
             txtHrs.Text = _hrs.ToString() + "." + _mins.ToString("00");
@@ -892,31 +918,34 @@ namespace IMS.EOD
             string[] strSp2 = txtOutTime.Text.Trim().Split(':', ' ');
             //string _hr = "", _min = "";
             int _hrs = 0, _mins = 0; string[] spTime;
-            if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "PM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "AM"))
+            if (strSp1.Length >= 3 && strSp2.Length >= 3)
             {
-                if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "PM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "AM"))
                 {
-                    _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
-                    _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 11) - Convert.ToInt32(strSp1[0]) : (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
-                }
-                else
-                {
-                    _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
-                    _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 12) - Convert.ToInt32(strSp1[0]) : Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
+                    if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                    {
+                        _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
+                        _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 11) - Convert.ToInt32(strSp1[0]) : (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
+                    }
+                    else
+                    {
+                        _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
+                        _hrs = Convert.ToInt32(strSp2[0]) != 12 ? (Convert.ToInt32(strSp2[0]) + 12) - Convert.ToInt32(strSp1[0]) : Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
 
+                    }
                 }
-            }
-            else if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "AM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "PM"))
-            {
-                if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                else if ((strSp1[2].ToString().Trim() == "AM" && strSp2[2].ToString().Trim() == "AM") || (strSp1[2].ToString().Trim() == "PM" && strSp2[2].ToString().Trim() == "PM"))
                 {
-                    _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
-                    _hrs = (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
-                }
-                else
-                {
-                    _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
-                    _hrs = Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
+                    if (Convert.ToInt32(strSp1[1]) > Convert.ToInt32(strSp2[1]))
+                    {
+                        _mins = (Convert.ToInt32(strSp2[1]) + 60) - Convert.ToInt32(strSp1[1]);
+                        _hrs = (Convert.ToInt32(strSp2[0]) - 1) - Convert.ToInt32(strSp1[0]);
+                    }
+                    else
+                    {
+                        _mins = Convert.ToInt32(strSp2[1]) - Convert.ToInt32(strSp1[1]);
+                        _hrs = Convert.ToInt32(strSp2[0]) - Convert.ToInt32(strSp1[0]);
+                    }
                 }
             }
             txtHrs.Text = _hrs.ToString() + "." + _mins.ToString("00");

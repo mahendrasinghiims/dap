@@ -216,7 +216,8 @@ namespace IMS.EOD
                 tenderDetailModel.Remark = txtInit.Text;
                 tenderDetailModel.TotalSettlementfromPDI = Convert.ToDecimal(txtTotalSettlement.Text);
                 tenderDetailModel.DifferenceSettlements = DiffSettlements;
-                
+                tenderDetailModel.IsApproved = false;
+                tenderDetailModel.IsReturned = false;
                 msgCode = new TenderProvider().SaveUpdateParkTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Electronic Settlement saved successfully.');", true);

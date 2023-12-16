@@ -376,6 +376,10 @@ namespace IMS.Audit
             txtInvGSTAmt.Enabled = false;
             txtTotalInvAmount.Enabled = false;
             ddlInvoiceList.Enabled = false;
+            foreach (GridViewRow fr in gvReturnInventory.Rows)
+            {
+                ((TextBox)fr.FindControl("txtReturnSettleQty")).ReadOnly=true;
+            }
         }        
         private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
@@ -393,6 +397,9 @@ namespace IMS.Audit
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
                             btnInvAttach.Visible = true;
+                            DisableControl();
+
+
                         }
                         else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnInvAttach.Visible = false; }
                     }

@@ -32,53 +32,29 @@ namespace IMS.Audit
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
             if (!IsPostBack)
             {
-                if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
+                if (Request.QueryString["Date"] != null && Request.QueryString["siteid"] != null)
                 {
-                    string param1Value = Request.QueryString["dt"];
-                    string param2Value = Request.QueryString["sid"];
+                    string param1Value = Request.QueryString["Date"];
+                    string param2Value = Request.QueryString["siteid"];
                     txtDate.Text = param1Value;//Convert.ToDateTime(param1Value).ToString("yyyy-MM-dd");
                     Session["SId"] = param2Value;
                     if (!string.IsNullOrEmpty(txtDate.Text))
-                        ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
+                        ViewState["_parkTenderDetailId"] = Request.QueryString["vid"];
                     decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
 
                     if (tenderId > 0M)
                     {
                         GetTenderDetails();
                     }
-                    bool shouldHideButton = true; // Replace with your condition
-
-                    // Hide the button based on the condition
-                    btnSubmit.Visible = !shouldHideButton;
-
                     BindEODfile();
                     FillFueldata();
+                    FillConversation();
+                    fillForwardTo();
                 }
                 else
                 {
-                    if (Session["mRoleID"] != null)
-                    {
-                        if (Request.QueryString["VId"] == null)
-                        {
-                            string str = "T" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
-                            txtDocNo.Text = new TenderProvider().GenerateDocumentNoBySiteId(str);
-                            if (Session["DEODt"] != null)
-                                txtDate.Text = Session["DEODt"].ToString();
-                            else
-                                txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                            if (!string.IsNullOrEmpty(txtDate.Text))
-                                ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
-                            decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
 
-                            if (tenderId > 0M)
-                            {
-                                GetTenderDetails();
-                            }
-                        }
-                        BindEODfile();
-                        FillFueldata();
-                    }
-                    else { Response.Redirect("../default.aspx"); }
+                    Response.Redirect("../default.aspx");
                 }
             }
         }
@@ -250,9 +226,10 @@ namespace IMS.Audit
         }
         void GetTenderDetails()
         {
-            ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
+            //ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailParkModel model = new TenderProvider().GetParkTenderDetailById(tenderId);
+            GetCurrentStatusOfTransaction(model.IsApproved);
             txtDate.Text = model.StrSessionDate;
             txtSettlements.Text = model.Settlements.ToString();
             txtTotalFuelVolumePDI.Text = model.TotalFuelVolume.ToString();
@@ -291,6 +268,7 @@ namespace IMS.Audit
             txtInit.Text = model.Remark;
             txtTotalPos.Text = model.TotalPOS.ToString();
             txtJournieFuel.Text = model.JournieFuelMerchReimbursement.ToString();
+            
         }
         protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)
         {
@@ -307,6 +285,168 @@ namespace IMS.Audit
         protected void txtSkipRentGst_TextChanged(object sender, EventArgs e)
         {
             txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
+        }
+        private void fillForwardTo()
+        {
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
+            if (dt.Rows.Count > 0)
+            {
+
+                ddlForwardTo.Items.Clear();
+                ddlForwardTo.DataSource = dt;
+                ddlForwardTo.DataTextField = "EmpName";
+                ddlForwardTo.DataValueField = "ForwardedTo";
+                ddlForwardTo.DataBind();
+                ddlForwardTo.Items.Insert(0, "<-Select->");
+            }
+        }
+        private void FillConversation()
+        {
+            try
+            {
+                sql = "";
+                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='AES' AND TransactionID=" + ViewState["_parkTenderDetailId"] + " ORDER BY Datetime DESC";
+                DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                if (dt.Rows.Count > 0)
+                {
+                    gvConversation.DataSource = dt;
+                    gvConversation.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
+        private void InsertConversation(int Status, string FlowType, string ForwardedBy)
+        {
+            try
+            {
+                sql = "";
+                //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
+                sql = "EXEC [dbo].[usp_InsertConversation]  " + ViewState["_parkTenderDetailId"] + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','AES'";
+                bool val = Query.ShowResult.DMLanguage(sql);
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+        protected void btnApproved_Click(object sender, EventArgs e)
+        {
+            string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
+            contran = new SqlConnection(cmg);
+            contran.Open();
+            SqlTransaction tran = contran.BeginTransaction("mytran");
+            try
+            {
+
+                if (Session["mRoleID"].ToString() == "3") // For Auditor Role
+                {
+                    sql = "update TenderDetailsPark set IsReturned=0, Status=3,IsApproved=1, ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  ParkTenderID=" + ViewState["_parkTenderDetailId"];
+                }
+                else if (Session["mRoleID"].ToString() == "4")// for Management Role
+                {
+                    sql = "update TenderDetailsPark set IsReturned=0, Status=3,IsApproved=1,ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  ParkTenderID=" + ViewState["_parkTenderDetailId"];
+                }
+                cmd = new SqlCommand(sql, contran);
+                cmd.Transaction = tran;
+                cmd.ExecuteNonQuery();
+                InsertConversation(77, "AES", Session["EId"].ToString()); //Forward to management
+                tran.Commit();
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('electronic settlement is approved.');", true);
+                btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
+                btnSubmit.Visible = false;
+
+            }
+            catch (Exception ex)
+            {
+
+                tran.Rollback();
+                contran.Close();
+            }
+        }
+        protected void btnForwardToManagement_Click(object sender, EventArgs e)
+        {
+            if (ddlForwardTo.SelectedIndex > 0 && txtInit.Text != "")
+            {
+                string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
+                contran = new SqlConnection(cmg);
+                contran.Open();
+                SqlTransaction tran = contran.BeginTransaction("mytran");
+                try
+                {
+
+                    sql = "update TenderDetailsPark set IsReturned=0, Status=2 where  ParkTenderID=" + ViewState["_parkTenderDetailId"];
+                    cmd = new SqlCommand(sql, contran);
+                    cmd.Transaction = tran;
+                    cmd.ExecuteNonQuery();
+                    InsertConversation(2, "AES", Session["EId"].ToString()); //Forward to management
+                    tran.Commit();
+                    ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('electronic settlement is forward to next level.');", true);
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                    btnSubmit.Visible = false;
+
+                }
+                catch (Exception ex)
+                {
+
+                    tran.Rollback();
+                    contran.Close();
+                }
+            }
+            else
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please select forward to and enter remark');", true);
+            }
+        }
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
+        {
+            try
+            {
+                sql = "";
+                sql = "EXEC usp_GetTransactionCurrentStatus " + ViewState["_parkTenderDetailId"] + ",'AES'";
+                DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                if (Session["mRoleID"].ToString() == "3" || Session["mRoleID"].ToString() == "4")
+                {
+                    if (dt.Rows.Count > 0)
+                    {
+                        if (Session["EId"].ToString() == dt.Rows[0]["ForwardedTo"].ToString())
+                        {
+                            btnApproved.Visible = true;
+                            btnForwardToManagement.Visible = true;
+                            btnSubmit.Visible = true;
+                        }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnSubmit.Visible = false; }
+                    }
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
+                }
+                else
+                {
+                    btnSubmit.Visible = true;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = true;
+                }
+                if (IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
         }
     }
 }

@@ -76,12 +76,12 @@
                     }
 
                 });
-                $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
-                $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
-                $('.lblPurchasedQuantity').val(sumOfColumn3.toFixed(3));
-                $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
-                $('.lblExternalStockTransfer').val(sumOfColumn5.toFixed(3));
-                $('.lblExternalstockReceived').val(sumOfColumn7.toFixed(3));
+               // $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
+                //$('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+                //$('.lblPurchasedQuantity').val(sumOfColumn3.toFixed(3));
+                //$('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+                //$('.lblExternalStockTransfer').val(sumOfColumn5.toFixed(3));
+                //$('.lblExternalstockReceived').val(sumOfColumn7.toFixed(3));
                 $('.lblBalanceQuantity').val(sumOfColumn10.toFixed(3));
 
                 $('.txtVolume').each(function () {

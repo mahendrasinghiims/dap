@@ -104,19 +104,19 @@
                                         <td>
                                             <asp:DropDownList ID="ddlFuel" CssClass="form-control" runat="server"></asp:DropDownList></td>
                                         <td>
-                                            <asp:TextBox ID="txtFuelGrossVolume" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtFuelGrossVolume" runat="server" class="form-control" Text="0"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtFuelGrossVolume" runat="server" TargetControlID="txtFuelGrossVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtNetVolume" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtNetVolume" runat="server" class="form-control" Text="0" AutoPostBack="True" OnTextChanged="txtNetVolume_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtNetVolume" runat="server" TargetControlID="txtNetVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtPrice_Rate" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txtPrice_Rate_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txtPrice_Rate" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txtPrice_Rate_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtPrice_Rate" runat="server" TargetControlID="txtPrice_Rate" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtAmount" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtAmount" runat="server" Text="0" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtAmount" runat="server" TargetControlID="txtAmount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -130,11 +130,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txtFreight_Rate" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txtFreight_Rate_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txtFreight_Rate" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txtFreight_Rate_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtFreight_Rate" runat="server" TargetControlID="txtFreight_Rate" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtFreight_Rate_Amount" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtFreight_Rate_Amount" Text="0" runat="server" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtFreight_Rate_Amount" runat="server" TargetControlID="txtFreight_Rate_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -148,11 +148,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txtSub_Total_Price" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
+                                            <asp:TextBox ID="txtSub_Total_Price" Text="0" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtSub_Total_Price" runat="server" TargetControlID="txtSub_Total_Price" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtSub_Total_PriceRate_Amount" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
+                                            <asp:TextBox ID="txtSub_Total_PriceRate_Amount" Text="0" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtSub_Total_PriceRate_Amount" runat="server" TargetControlID="txtSub_Total_PriceRate_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -166,11 +166,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txt_PROVINCIAL_FUEL_TAX" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txt_PROVINCIAL_FUEL_TAX_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txt_PROVINCIAL_FUEL_TAX" Text="0" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txt_PROVINCIAL_FUEL_TAX_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_PROVINCIAL_FUEL_TAX" runat="server" TargetControlID="txt_PROVINCIAL_FUEL_TAX" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txt_PROVINCIAL_FUEL_TAX_Amount" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txt_PROVINCIAL_FUEL_TAX_Amount" Text="0" runat="server" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_PROVINCIAL_FUEL_TAX_Amount" runat="server" TargetControlID="txt_PROVINCIAL_FUEL_TAX_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -184,11 +184,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txt_FEDERAL_EXCISE_TAX" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txt_FEDERAL_EXCISE_TAX_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txt_FEDERAL_EXCISE_TAX" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txt_FEDERAL_EXCISE_TAX_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_FEDERAL_EXCISE_TAX" runat="server" TargetControlID="txt_FEDERAL_EXCISE_TAX" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txt_FEDERAL_EXCISE_TAX_Amount" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txt_FEDERAL_EXCISE_TAX_Amount" Text="0" runat="server" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_FEDERAL_EXCISE_TAX_Amount" runat="server" TargetControlID="txt_FEDERAL_EXCISE_TAX_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -202,11 +202,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txt_CARBON_Tax" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txt_CARBON_Tax_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txt_CARBON_Tax" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txt_CARBON_Tax_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_CARBON_Tax" runat="server" TargetControlID="txt_CARBON_Tax" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txt_CARBON_Tax_Amount" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txt_CARBON_Tax_Amount" runat="server" Text="0" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_CARBON_Tax_Amount" runat="server" TargetControlID="txt_CARBON_Tax_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -220,11 +220,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txt_Sub_Total_Gst_Price" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
+                                            <asp:TextBox ID="txt_Sub_Total_Gst_Price" Text="0" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_Sub_Total_Gst_Price" runat="server" TargetControlID="txt_Sub_Total_Gst_Price" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txt_Sub_Total_Gst_Amount" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
+                                            <asp:TextBox ID="txt_Sub_Total_Gst_Amount" Text="0" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxt_Sub_Total_Gst_Amount" runat="server" TargetControlID="txt_Sub_Total_Gst_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -238,11 +238,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txtGST_HST_Price" runat="server" class="form-control" AutoPostBack="True" OnTextChanged="txtGST_HST_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txtGST_HST_Price" runat="server" Text="0" class="form-control" AutoPostBack="True" OnTextChanged="txtGST_HST_TextChanged"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtGST_HST_Price" runat="server" TargetControlID="txtGST_HST_Price" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtGST_HST_Amount" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtGST_HST_Amount" runat="server" Text="0" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtGST_HST_Amount" runat="server" TargetControlID="txtGST_HST_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -256,11 +256,11 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txtProduct_Total_Price" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
+                                            <asp:TextBox ID="txtProduct_Total_Price" runat="server" Text="0" class="form-control" ReadOnly="True"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtProduct_Total_Price" runat="server" TargetControlID="txtProduct_Total_Price" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                         <td>
-                                            <asp:TextBox ID="txtProduct_Total_Amount" runat="server" class="form-control" ReadOnly="True"></asp:TextBox>
+                                            <asp:TextBox ID="txtProduct_Total_Amount" runat="server" Text="0" class="form-control" ReadOnly="True"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtProduct_Total_Amount" runat="server" TargetControlID="txtProduct_Total_Amount" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -275,7 +275,7 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txtTotal_GST_HST" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtTotal_GST_HST" runat="server" Text="0" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtTotal_GST_HST" runat="server" TargetControlID="txtTotal_GST_HST" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>
@@ -290,7 +290,7 @@
                                         <td></td>
                                         <td></td>
                                         <td>
-                                            <asp:TextBox ID="txtInvoice_Total" runat="server" class="form-control"></asp:TextBox>
+                                            <asp:TextBox ID="txtInvoice_Total" Text="0" runat="server" class="form-control"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fltxtInvoice_Total" runat="server" TargetControlID="txtInvoice_Total" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </td>
                                     </tr>

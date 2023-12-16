@@ -105,12 +105,17 @@
                                                 <asp:TextBox ID="txtRemark" runat="server" Text='<%# Eval("Remark") %>'></asp:TextBox>
                                             </ItemTemplate>
                                         </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Action">
+                                            <ItemTemplate>
+                                                <asp:Button ID="btnSaleDel" runat="server" Text="X" class="btn-danger" CommandName="DeleteRow" CommandArgument='<%# Container.DataItemIndex %>' OnClientClick="return confirm('Are You Sure want to delete attendance?')" />
+                                            </ItemTemplate>                                           
+                                        </asp:TemplateField>
                                     </Columns>
                                 </asp:GridView>
                             </div>
                             <div class="col-md-12">
                                 <asp:GridView ID="gvNewUser" runat="server" AutoGenerateColumns="false"
-                                    CssClass="table table-bordered">
+                                    CssClass="table table-bordered" OnRowCommand="gvNewUser_RowCommand">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo">
                                             <ItemTemplate>
@@ -163,6 +168,11 @@
                                             <ItemTemplate>
                                                 <asp:TextBox ID="txtRemark" runat="server" Text='<%# Eval("Remark") %>'></asp:TextBox>
                                             </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Action">
+                                            <ItemTemplate>
+                                                <asp:Button ID="btnSaleDel" runat="server" Text="X" class="btn-danger" CommandName="DeleteRow" CommandArgument='<%# Container.DataItemIndex %>'  OnClientClick="return confirm('Are You Sure want to delete attendance?')"  />
+                                            </ItemTemplate>                                           
                                         </asp:TemplateField>
                                     </Columns>
                                 </asp:GridView>
@@ -256,6 +266,7 @@
                     });
                 });
             </script>
+    </div>
     </div>
     </div>
 </asp:Content>

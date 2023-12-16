@@ -2,18 +2,18 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">    
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
     <div class="content-wrapper">
         <ol class="breadcrumb">
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-            <li class="active"><a href="DEOAudit.aspx">Electronic Settlement</a></li>            
+            <li class="active"><a href="DEOAudit.aspx">Electronic Settlement</a></li>
         </ol>
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-primary">
-                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height:50px;width:100%;overflow:auto;">
+                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; width: 100%; overflow: auto;">
                         <asp:DataList ID="dlImg" runat="server" RepeatColumns="8" CellSpacing="2" RepeatLayout="Table" Height="20px" Width="100%">
                             <ItemTemplate>
                                 <table class="table">
@@ -69,7 +69,7 @@
                                                     <span>Total POS</span>
                                                 </td>
                                                 <td style="text-align: right;">
-                                                    <asp:TextBox ID="txtTotalPos" class="form-control ttl1"  runat="server"  Text="0.000"></asp:TextBox>
+                                                    <asp:TextBox ID="txtTotalPos" class="form-control ttl1" runat="server" Text="0.000"></asp:TextBox>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -230,7 +230,7 @@
                                                     <span class="input-group-addon"><i>Skip/Uber/Doordash Adjustments</i></span>
                                                     <asp:TextBox ID="txtSkipUberDoordashAdjustments" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
-                                                 <div class="input-group">
+                                                <div class="input-group">
                                                     <span class="input-group-addon"><i>Grand Total GST Paid</i></span>
                                                     <asp:TextBox ID="txtGrandTotalGSTPaid" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" ReadOnly="true"></asp:TextBox>
                                                 </div>
@@ -271,16 +271,16 @@
                                                     <asp:TextBox ID="txtTotalSettlement" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
                                                 <div class="input-group">
-                                                    <span class="input-group-addon"><i> EFT Notification </i></span>
+                                                    <span class="input-group-addon"><i>EFT Notification </i></span>
                                                     <asp:TextBox ID="txtEFTNotification" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                                 </div>
                                             </div>
                                         </div>
 
                                     </div>
-                                    <div class="col-md-4" style="margin-left: 1%;margin-top:20px;">
+                                    <div class="col-md-4" style="margin-left: 1%; margin-top: 20px;">
                                         <asp:Button ID="btnCalculate" runat="server" class="btn btn-primary" OnClick="btnCalculate_Click" Text="Calculate"></asp:Button>
-                                    </div>                                    
+                                    </div>
                                 </div>
                             </asp:Panel>
                             <div class="col-md-12">
@@ -298,8 +298,43 @@
                                 <br />
                             </div>
                             <div class="clearfix"></div>
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
+                                        <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="box-header with-border" style="color: #00C0EF">
+                                        <h3 class="box-title">Conversation On Fuel Sales</h3>
+                                    </div>
+                                    <div style="height: 150px; width: 100%; overflow: scroll;">
+                                        <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
+                                            class="table table-bordered" ShowHeader="true">
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="SNo">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblIconsno" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField HeaderText="Forwarded By" DataField="ForwardedBy" />
+                                                <asp:BoundField HeaderText="Forwarded To" DataField="ForwardedTo" />
+                                                <asp:BoundField HeaderText="Datetime" DataField="Datetime" />
+                                                <asp:BoundField HeaderText="Remarks" DataField="Remarks" />
+                                            </Columns>
+                                        </asp:GridView>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-md-4" style="margin-left: 1%">
-                                <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" OnClick="btnSubmit_Click" Text="Submit"></asp:Button>
+                                <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" OnClick="btnSubmit_Click" Text="Save And Update"></asp:Button>
+                                <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
+                                    Text="Approved" OnClick="btnApproved_Click"></asp:Button>&nbsp;&nbsp;                    
+                        
+                        <asp:Button ID="btnForwardToManagement" runat="server" class="btn btn-danger"
+                            Text="Forward" OnClick="btnForwardToManagement_Click"></asp:Button>
                             </div>
                             <div class="col-md-4">
                                 <asp:Label ID="lblMsg" runat="server"></asp:Label>

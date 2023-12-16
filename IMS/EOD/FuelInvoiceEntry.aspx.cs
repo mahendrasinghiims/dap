@@ -161,20 +161,30 @@ namespace IMS.EOD
         protected void txtPrice_Rate_TextChanged(object sender, EventArgs e)
         {
             txtAmount.Text = (Convert.ToDecimal(txtNetVolume.Text) * Convert.ToDecimal(txtPrice_Rate.Text)).ToString("0.00");
+            txtSub_Total_Price.Text = (Convert.ToDecimal(txtPrice_Rate.Text) + Convert.ToDecimal(txtFreight_Rate.Text)).ToString("0.00000");
+            txtSub_Total_PriceRate_Amount.Text = (Convert.ToDecimal(txtAmount.Text) + Convert.ToDecimal(txtFreight_Rate_Amount.Text)).ToString("0.00");
+            txt_Sub_Total_Gst_Amount.Text = (Convert.ToDecimal(txtSub_Total_PriceRate_Amount.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX_Amount.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX_Amount.Text) + Convert.ToDecimal(txt_CARBON_Tax_Amount.Text)).ToString("0.00");
+            txtProduct_Total_Amount.Text = (Convert.ToDecimal(txt_Sub_Total_Gst_Amount.Text) + Convert.ToDecimal(txtGST_HST_Amount.Text)).ToString("0.00");
         }
         protected void txtFreight_Rate_TextChanged(object sender, EventArgs e)
         {
             txtFreight_Rate_Amount.Text = (Convert.ToDecimal(txtNetVolume.Text) * Convert.ToDecimal(txtFreight_Rate.Text)).ToString("0.00");
             txtSub_Total_Price.Text = (Convert.ToDecimal(txtPrice_Rate.Text) + Convert.ToDecimal(txtFreight_Rate.Text)).ToString("0.00000");
             txtSub_Total_PriceRate_Amount.Text = (Convert.ToDecimal(txtAmount.Text) + Convert.ToDecimal(txtFreight_Rate_Amount.Text)).ToString("0.00");
+            txt_Sub_Total_Gst_Amount.Text = (Convert.ToDecimal(txtSub_Total_PriceRate_Amount.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX_Amount.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX_Amount.Text) + Convert.ToDecimal(txt_CARBON_Tax_Amount.Text)).ToString("0.00");
+            txtProduct_Total_Amount.Text = (Convert.ToDecimal(txt_Sub_Total_Gst_Amount.Text) + Convert.ToDecimal(txtGST_HST_Amount.Text)).ToString("0.00");
         }
         protected void txt_PROVINCIAL_FUEL_TAX_TextChanged(object sender, EventArgs e)
         {
             txt_PROVINCIAL_FUEL_TAX_Amount.Text = (Convert.ToDecimal(txtNetVolume.Text) * Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX.Text)).ToString("0.00");
+            txt_Sub_Total_Gst_Amount.Text = (Convert.ToDecimal(txtSub_Total_PriceRate_Amount.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX_Amount.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX_Amount.Text) + Convert.ToDecimal(txt_CARBON_Tax_Amount.Text)).ToString("0.00");
+            txtProduct_Total_Amount.Text = (Convert.ToDecimal(txt_Sub_Total_Gst_Amount.Text) + Convert.ToDecimal(txtGST_HST_Amount.Text)).ToString("0.00");
         }
         protected void txt_FEDERAL_EXCISE_TAX_TextChanged(object sender, EventArgs e)
         {
             txt_FEDERAL_EXCISE_TAX_Amount.Text = (Convert.ToDecimal(txtNetVolume.Text) * Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX.Text)).ToString("0.00");
+            txt_Sub_Total_Gst_Amount.Text = (Convert.ToDecimal(txtSub_Total_PriceRate_Amount.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX_Amount.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX_Amount.Text) + Convert.ToDecimal(txt_CARBON_Tax_Amount.Text)).ToString("0.00");
+            txtProduct_Total_Amount.Text = (Convert.ToDecimal(txt_Sub_Total_Gst_Amount.Text) + Convert.ToDecimal(txtGST_HST_Amount.Text)).ToString("0.00");
         }
         protected void txt_CARBON_Tax_TextChanged(object sender, EventArgs e)
         {
@@ -182,6 +192,7 @@ namespace IMS.EOD
 
             txt_Sub_Total_Gst_Amount.Text = (Convert.ToDecimal(txtSub_Total_PriceRate_Amount.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX_Amount.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX_Amount.Text) + Convert.ToDecimal(txt_CARBON_Tax_Amount.Text)).ToString("0.00");
             txt_Sub_Total_Gst_Price.Text = (Convert.ToDecimal(txtSub_Total_Price.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX.Text) + Convert.ToDecimal(txt_CARBON_Tax.Text)).ToString("0.00000");
+            txtProduct_Total_Amount.Text = (Convert.ToDecimal(txt_Sub_Total_Gst_Amount.Text) + Convert.ToDecimal(txtGST_HST_Amount.Text)).ToString("0.00");
         }
         protected void txtGST_HST_TextChanged(object sender, EventArgs e)
         {
@@ -214,7 +225,7 @@ namespace IMS.EOD
                         dt.Rows.Add(ddlFuel.SelectedValue, ddlFuel.SelectedItem, txtFuelGrossVolume.Text, txtNetVolume.Text, txtPrice_Rate.Text, txtAmount.Text, hf1.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblFreight.Text, 0, 0, txtFreight_Rate.Text, txtFreight_Rate_Amount.Text, hf2.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblSubTotalPrice.Text, 0, 0, txtSub_Total_Price.Text, txtSub_Total_PriceRate_Amount.Text, hf3.Value);
-                        dt.Rows.Add(ddlFuel.SelectedValue, lblPROVINCIALFUELTAX.Text, 0, 0, txtProduct_Total_Price.Text, txt_PROVINCIAL_FUEL_TAX_Amount.Text, hf4.Value);
+                        dt.Rows.Add(ddlFuel.SelectedValue, lblPROVINCIALFUELTAX.Text, 0, 0, txt_PROVINCIAL_FUEL_TAX.Text, txt_PROVINCIAL_FUEL_TAX_Amount.Text, hf4.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblFEDERALEXCISETAX.Text, 0, 0, txt_FEDERAL_EXCISE_TAX.Text, txt_FEDERAL_EXCISE_TAX_Amount.Text, hf5.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblCARBONTAX_LEVY.Text, 0, 0, txt_CARBON_Tax.Text, txt_CARBON_Tax_Amount.Text, hf6.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblSubTotalGST.Text, 0, 0, txt_Sub_Total_Gst_Price.Text, txt_Sub_Total_Gst_Amount.Text, hf7.Value);
@@ -230,7 +241,7 @@ namespace IMS.EOD
                         dt.Rows.Add(ddlFuel.SelectedValue, ddlFuel.SelectedItem, txtFuelGrossVolume.Text, txtNetVolume.Text, txtPrice_Rate.Text, txtAmount.Text, hf1.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblFreight.Text, 0, 0, txtFreight_Rate.Text, txtFreight_Rate_Amount.Text, hf2.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblSubTotalPrice.Text, 0, 0, txtSub_Total_Price.Text, txtSub_Total_PriceRate_Amount.Text, hf3.Value);
-                        dt.Rows.Add(ddlFuel.SelectedValue, lblPROVINCIALFUELTAX.Text, 0, 0, txtProduct_Total_Price.Text, txt_PROVINCIAL_FUEL_TAX_Amount.Text, hf4.Value);
+                        dt.Rows.Add(ddlFuel.SelectedValue, lblPROVINCIALFUELTAX.Text, 0, 0, txt_PROVINCIAL_FUEL_TAX.Text, txt_PROVINCIAL_FUEL_TAX_Amount.Text, hf4.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblFEDERALEXCISETAX.Text, 0, 0, txt_FEDERAL_EXCISE_TAX.Text, txt_FEDERAL_EXCISE_TAX_Amount.Text, hf5.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblCARBONTAX_LEVY.Text, 0, 0, txt_CARBON_Tax.Text, txt_CARBON_Tax_Amount.Text, hf6.Value);
                         dt.Rows.Add(ddlFuel.SelectedValue, lblSubTotalGST.Text, 0, 0, txt_Sub_Total_Gst_Price.Text, txt_Sub_Total_Gst_Amount.Text, hf7.Value);
@@ -392,6 +403,18 @@ namespace IMS.EOD
             catch (Exception ex)
             {
             }
+        }
+
+        protected void txtNetVolume_TextChanged(object sender, EventArgs e)
+        {
+            txtPrice_Rate_TextChanged(null,null);
+            txtFreight_Rate_TextChanged(null,null);
+            txt_PROVINCIAL_FUEL_TAX_TextChanged(null,null);
+            txt_FEDERAL_EXCISE_TAX_TextChanged(null,null);
+            txt_CARBON_Tax_TextChanged(null,null);
+            txtSub_Total_PriceRate_Amount.Text = (Convert.ToDecimal(txtAmount.Text) + Convert.ToDecimal(txtFreight_Rate_Amount.Text)).ToString("0.00");
+            txt_Sub_Total_Gst_Amount.Text = (Convert.ToDecimal(txtSub_Total_PriceRate_Amount.Text) + Convert.ToDecimal(txt_PROVINCIAL_FUEL_TAX_Amount.Text) + Convert.ToDecimal(txt_FEDERAL_EXCISE_TAX_Amount.Text) + Convert.ToDecimal(txt_CARBON_Tax_Amount.Text)).ToString("0.00");
+            txtProduct_Total_Amount.Text = (Convert.ToDecimal(txt_Sub_Total_Gst_Amount.Text) + Convert.ToDecimal(txtGST_HST_Amount.Text)).ToString("0.00");
         }
     }
 }

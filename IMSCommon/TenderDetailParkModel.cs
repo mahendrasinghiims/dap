@@ -139,5 +139,7 @@ namespace IMSCommon
         public decimal SkipCstoreSaleandGstRefundVal { get; set; }
         public decimal TotalPOSVal { get; set; }
         public int YearNumber { get; set; }
+        public bool IsApproved { get; set; }
+        public bool IsReturned { get; set; }
     }
 }

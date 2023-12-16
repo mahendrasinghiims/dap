@@ -258,7 +258,12 @@ namespace IMS.Audit
         {
             string saleType = "Fuel";
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text), Session["SId"].ToString());
-            dlImg.DataSource = result;
+
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(datepicker.Text), Session["SId"].ToString());
+            List<EODFileModel> combinedResult = result1.Concat(result).ToList();
+
+            dlImg.DataSource = combinedResult;
             dlImg.DataBind();
         }
         public void BindUploadedEODfile()

@@ -67,8 +67,7 @@ namespace IMS.Audit
                             Response.Redirect("~/Default.aspx");
                         if (Session["mRoleID"].ToString().Trim() == "1") 
 
-                        BindSubCategory();
-                        BindSubSubCategory();
+                       
                         //btnSubmit.Style["display"] = "inline-block";                            
                         lblMsg.Text = "";
                         if (Request.QueryString["Date"] != null)
@@ -107,7 +106,9 @@ namespace IMS.Audit
                         {
                             gvbind();
                         }
-                        BindUploadedEODfile();                       
+                        BindSubCategory();
+                        BindSubSubCategory();
+                        BindUploadedEODfile();                
                       
                         FillConversation();
                         fillForwardTo();

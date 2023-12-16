@@ -246,7 +246,7 @@ namespace IMS.EOD
                 lstBrandName.Insert(0, "--Select--");
                 BindBrandDropdown(lstBrandName);
                 gvTLotto.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
-                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).Take(10).ToList();
+                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvTLotto.DataBind();
                 Pk_SalesDocId = voucherRecord.SalesDocId;
                 TextBox txtFStockInhand = (TextBox)gvTLotto.FooterRow.FindControl("lblFStockInhand");

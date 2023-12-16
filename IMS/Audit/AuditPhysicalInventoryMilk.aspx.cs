@@ -120,12 +120,26 @@ namespace IMS.Audit
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFValueSold = (TextBox)gvFuel.FooterRow.FindControl("lblFValueSold");
+
+                    TextBox lblTLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblTLastDayInventory");
+                    TextBox lblTPurchasedQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTPurchasedQuantity");
+                    TextBox lblTSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTSoldQuantity");
+                    TextBox lblExternalStockTransfer = (TextBox)gvFuel.FooterRow.FindControl("lblExternalStockTransfer");
+                    TextBox lblTExternalstockReceived = (TextBox)gvFuel.FooterRow.FindControl("lblTExternalstockReceived");
+                    TextBox lblTBalanceQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTBalanceQuantity");
+                    
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
                         TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
                         txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
                     }
+                    lblTLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
+                    lblTPurchasedQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.PurchasedQuantity).ToString();
+                    lblTSoldQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString();
+                    lblExternalStockTransfer.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ExternalStockTransfered).ToString();
+                    lblTExternalstockReceived.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ExternalStockReceived).ToString();
+                    lblTBalanceQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.BalanceQuantity).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {
