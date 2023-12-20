@@ -446,7 +446,10 @@
 
                                     for (let k = 1; k <= noOfEmp; k++) {
                                         let empData = rowDate.filter(c => c.RowRank === k);
-                                        innerTableRow = innerTableRow + '<td style="width: 60px; min-width: 60px;max-width: 60px;">' + empData[0].Timings + '</td>' +
+                                        let shft = empData[0].ShiftName==null?"":"<b>("+ empData[0].ShiftName+")</b>";
+                                        let shiftwithtimings = shft + empData[0].Timings;
+                                        debugger;
+                                        innerTableRow = innerTableRow + '<td style="width: 60px; min-width: 60px;max-width: 60px;">' + shiftwithtimings + '</td>' +
                                             '<td style="width: 60px; min-width: 60px;max-width: 60px;"> ' + empData[0].StrHours + ' </td>';
                                     }
 

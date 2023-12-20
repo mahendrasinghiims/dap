@@ -90,5 +90,14 @@ namespace IMS.EOD
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
+        [WebMethod]
+        public static string GetGSTPayableForGrid()
+        {
+            List<GSTPayableModel> lstGSTReport = gSTPayable.GetGSTPayableForGrid();
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(lstGSTReport);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
     }
 }

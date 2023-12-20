@@ -24,7 +24,7 @@ $(document).ready(function () {
             if (quarter > 0) {
                 let companyName = $("#ddlCompany option:selected").text() || "";
                 let quarterVal = $("#quarterSelector option:selected").text() || "";
-                gstId= getGSTPayableId(companyName, 0, quarterVal);
+                gstId = getGSTPayableId(companyName, 0, quarterVal);
             }
             if (gstId > 0) {
                 getGSTPayableRecordByID();
@@ -56,7 +56,7 @@ $(document).ready(function () {
         $("#to_Datepicker").val(lastDateString);
         if (selectedMonth > 0) {
             let companyName = $("#ddlCompany option:selected").text() || "";
-            gstId = getGSTPayableId(companyName, selectedMonth,"");
+            gstId = getGSTPayableId(companyName, selectedMonth, "");
         }
         if (gstId > 0) {
             getGSTPayableRecordByID();
@@ -75,6 +75,7 @@ $(document).ready(function () {
     $('#gstFile').change(function () {
         uploadFile();
     });
+    bindTable();
 });
 function uploadFile() {
     var fileInput = document.getElementById("gstFile");
@@ -94,7 +95,7 @@ function uploadFile() {
                 var data = response.all[0].innerHTML;
                 if (data !== "")
                     //data = $.parseJSON(data);
-                fileName = data;
+                    fileName = data;
                 $('#hd_Filename').val(data);
             },
             error: function (error) {
@@ -381,7 +382,7 @@ function saveRecord() {
         IsQuaterly = true;
         QuarterName = $("#quarterSelector option:selected").text() || "";
     }
-    let ID = $('#hd_ID').val()||0;
+    let ID = $('#hd_ID').val() || 0;
     let CompanyName = $("#ddlCompany option:selected").text() || "";
     let MonthName = $("#ddlMonth option:selected").text() || "";
     let MonthNo = $("#ddlMonth").val() || "";
@@ -437,7 +438,7 @@ function saveRecord() {
     });
 }
 
-function getGSTPayableId(company_Name, selectedMonth,selectedQuarter) {
+function getGSTPayableId(company_Name, selectedMonth, selectedQuarter) {
     let isChecked = $("#chkToggle").is(':checked');
     reset();
     let companyName = company_Name;
@@ -490,7 +491,7 @@ function getGSTPayableRecordByID(gstId) {
             if (response != null && response.d != null) {
                 var data = response.d;
                 data = $.parseJSON(data);
-                if (data != null ) {
+                if (data != null) {
                     $('#btnSubmit').text('Update');
                     let isCheckedPenality = data.IsPenality;
                     $('#hd_ID').val(data.ID);
@@ -513,6 +514,56 @@ function getGSTPayableRecordByID(gstId) {
                 }
                 else {
                     reset();
+                }
+            }
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
+
+}
+function bindTable() {
+    $("#tbdGSTPayable").empty();
+    $.ajax({
+        type: 'POST',
+        url: 'GSTPayable.aspx/GetGSTPayableForGrid',
+        data: {},
+        contentType: 'application/json; charset=utf-8',
+        dataType: 'json',
+        async: true,
+        success: function (response) {
+            $("#tbdGSTPayable").empty();
+            if (response != null && response.d != null) {
+                var data = response.d;
+                data = $.parseJSON(data);
+                if (data.length > 0) {
+                    count = data.length;
+                    $.each(data, function (index, item) {
+                        var row = '<tr>' +
+                            '<td>' + (index + 1) + '</td>' +
+                            '<td>' + item.MonthName + '</td>' +
+                            '<td>' + item.CompanyName + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.TotalGSTPayable).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.TotalAmountPaid).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.TotalBalance).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + item.IsQuaterly + '</td>' +
+                            '<td class="tableAmount">' + item.QuarterName + '</td>' +
+                            '<td class="tableAmount">' + item.IsPenality + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.PenalityAmount).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + parseFloat(item.PenalityAmountPaid).toFixed(2) + '</td>' +
+                            '<td class="tableAmount">' + item.Remarks + '</td>' +
+                            '</tr>';
+                        $("#tbdGSTPayable").append(row);
+                    });
+                }
+                else {
+                    var row = '<tr>' +
+                        '<td colspan="12" class="text-center"> NO RECORDS FOUND </td>' +
+                        '</tr>';
+                    $("#tbdGSTPayable").append(row);
                 }
             }
         },

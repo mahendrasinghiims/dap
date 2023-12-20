@@ -3,7 +3,11 @@ using IMSCommon.Interfaces;
 using IMSDataProvider;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.Script.Serialization;
 using System.Web.Services;
@@ -94,5 +98,41 @@ namespace IMS.Report
             return jsonData;
         }
         #endregion
+
+
+        [System.Web.Services.WebMethod]
+        public static string GetCurrentAttend(string eid)
+        {
+            string[] _employeeId = eid.Split('-');
+            DataTable dt = new DataTable();
+            string CS = ConfigurationManager.ConnectionStrings["payrollPark"].ConnectionString;
+            using (SqlConnection con = new SqlConnection(CS))
+            {
+                //SqlCommand cmd = new SqlCommand("spGetAllEmployee", con);
+                //cmd.CommandType = CommandType.StoredProcedure;
+                con.Open();
+                StringBuilder strBuilder = new StringBuilder();
+                strBuilder.Append("SELECT [ShiftName],convert(varchar(15),[AttendanceDate],106) AS [AttendanceDate],[InTime],[OutTime],[TotHrs],remark FROM tbl_Attendance WHERE EmpId='" + _employeeId[0].ToString() + "' AND YEAR(AttendanceDate)='" + _employeeId[1].ToString() + "' AND MONTH(AttendanceDate)='" + _employeeId[2].ToString() + "' ORDER BY AttendanceDate DESC");
+                string sqlQuery = strBuilder.ToString();
+                using (SqlCommand command = new SqlCommand(sqlQuery, con))
+                {
+                    SqlDataAdapter da = new SqlDataAdapter(command);
+                    da.Fill(dt);
+                }
+            }
+            JavaScriptSerializer jsSerializer = new JavaScriptSerializer();
+            List<Dictionary<string, object>> parentRow = new List<Dictionary<string, object>>();
+            Dictionary<string, object> childRow;
+            foreach (DataRow row in dt.Rows)
+            {
+                childRow = new Dictionary<string, object>();
+                foreach (DataColumn col in dt.Columns)
+                {
+                    childRow.Add(col.ColumnName.Trim(), row[col].ToString().Trim());
+                }
+                parentRow.Add(childRow);
+            }
+            return jsSerializer.Serialize(parentRow);
+        }
     }
 }
