@@ -160,15 +160,15 @@ namespace IMSCommon
         DepartmentSalesMonthlyReport = 25,
         DepartmentSalesDailyReport = 26,
         FuelDailyReport = 27,
-        CarWashDailyReport =28,
+        CarWashDailyReport = 28,
         CStoreDailyReport = 29,
         PSTDailyReport = 30,
         CarWashDetailedDailyReport = 31,
         CashSettlementDailyReport = 32,
         ElectronicSettlementDailyReport = 33,
-        FCMonthlyReport=34,
-        FCDailyReport=35,
-        EmpPayMonthlyReport=37,
+        FCMonthlyReport = 34,
+        FCDailyReport = 35,
+        EmpPayMonthlyReport = 37,
         EmpPayDailyReport = 38,
     }
     public class SkipSaleReportModel
@@ -318,6 +318,7 @@ namespace IMSCommon
 
     public class TimesheetReportModel
     {
+        public string ShiftName { get; set; }
         public string CompanyName { get; set; }
         public string SiteCode { get; set; }
         public string SiteName { get; set; }
@@ -350,6 +351,7 @@ namespace IMSCommon
 
     public class TimesheetDetailReportModel
     {
+        public string ShiftName { get; set; }
         public string EmployeeId { get; set; }
         public string EmployeeName { get; set; }
         public DateTime Date { get; set; }
@@ -450,6 +452,7 @@ namespace IMSCommon
         public decimal CashPayment { get; set; }
         public decimal BalanceToBePay { get; set; }
         public string PayrollCompanyName { get; set; }
+        public string EmpId { get; set; }
     }
     public class PhoneCardGiftCardSaleReportModel
     {
@@ -478,5 +481,15 @@ namespace IMSCommon
         public string CashPaidToEmmployeeName { get; set; }
         public decimal SumOfCashPaidToEmployee { get; set; }
         public decimal CashPaidToEmployee { get; set; }
+    }
+    public class SiteHoursReportModel
+    {
+        public string SiteName { get; set; }
+        public string EmployeeName { get; set; }
+        public DateTime AttendanceDate { get; set; }
+        public string ShiftName { get; set; }
+        public int Hours { get; set; }
+        public string Remark { get; set; }
+        public int BusinessHours { get; set; }
     }
 }

@@ -185,6 +185,59 @@ namespace IMSDataProvider
             connection.Close();
             return lstGst;
         }
+
+        public List<GSTPayableModel> GetGSTPayableForGrid()
+        {
+            string connectionString = str;
+            SqlConnection connection = new SqlConnection(connectionString);
+            connection.Open();
+            GSTPayableModel model = new GSTPayableModel();
+            List<GSTPayableModel> lstGst = new List<GSTPayableModel>();
+            SqlCommand cmd = new SqlCommand("spInsertUpdateGSTPayable", connection);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ProcId", 6);
+            cmd.Parameters.AddWithValue("@ID", 0);
+            cmd.Parameters.AddWithValue("@CompanyName", "");
+            cmd.Parameters.AddWithValue("@MonthName", "");
+            cmd.Parameters.AddWithValue("@MonthNo", 0);
+            cmd.Parameters.AddWithValue("@TotalGSTPaid", 0M);
+            cmd.Parameters.AddWithValue("@TotalGSTReceived", 0M);
+            cmd.Parameters.AddWithValue("@TotalGSTPayable", 0M);
+            cmd.Parameters.AddWithValue("@TotalAmountPaid", 0M);
+            cmd.Parameters.AddWithValue("@TotalBalance", 0M);
+            cmd.Parameters.AddWithValue("@IsQuaterly", false);
+            cmd.Parameters.AddWithValue("@QuarterName", "");
+            cmd.Parameters.AddWithValue("@IsPenality", "");
+            cmd.Parameters.AddWithValue("@PenalityAmount", 0M);
+            cmd.Parameters.AddWithValue("@PenalityAmountPaid", 0M);
+            cmd.Parameters.AddWithValue("@FileName", "");
+            cmd.Parameters.AddWithValue("@Remarks", "");
+            cmd.Parameters.Add("@Message", SqlDbType.NVarChar, 255).Direction = ParameterDirection.Output;
+            SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                model.ID = Convert.ToDecimal(reader["ID"]);
+                model.CompanyName = reader["CompanyName"].ToString();
+                model.MonthName = reader["MonthName"].ToString();
+                model.MonthNo = Convert.ToInt32(reader["MonthNo"]);
+                model.TotalGSTPaid = Convert.ToDecimal(reader["TotalGSTPaid"]);
+                model.TotalGSTReceived = Convert.ToDecimal(reader["TotalGSTReceived"]);
+                model.TotalGSTPayable = Convert.ToDecimal(reader["TotalGSTPayable"]);
+                model.TotalAmountPaid = Convert.ToDecimal(reader["TotalAmountPaid"]);
+                model.TotalBalance = Convert.ToDecimal(reader["TotalBalance"]);
+                model.IsQuaterly = Convert.ToBoolean(reader["IsQuaterly"]);
+                model.QuarterName = Convert.ToString(reader["QuarterName"]);
+                model.IsPenality = Convert.ToBoolean(reader["IsPenality"]);
+                model.PenalityAmount = Convert.ToDecimal(reader["PenalityAmount"]);
+                model.PenalityAmountPaid = Convert.ToDecimal(reader["PenalityAmountPaid"]);
+                model.GSTFileName = Convert.ToString(reader["GSTFileName"]);
+                model.Remarks = Convert.ToString(reader["Remarks"]);
+                lstGst.Add(model);
+            }
+            connection.Close();
+            return lstGst;
+        }
+
     }
 
 }

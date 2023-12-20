@@ -43,14 +43,14 @@
             <div class="input-group">
                 <span class="input-group-addon">From</span>
                 <asp:TextBox ID="txtStartDate" runat="server" class="form-control pull-right" ClientIDMode="Static"
-                                     Height="35px"></asp:TextBox>
+                                     Height="35px" autocomplete="off"></asp:TextBox>
               </div>
             </div>
             <div class="col-md-4">
             <div class="input-group">
                 <span class="input-group-addon">To</span>
                 <asp:TextBox ID="txtEndDate" runat="server" class="form-control pull-right"
-                                    ClientIDMode="Static" Height="35px"></asp:TextBox>
+                                    ClientIDMode="Static" Height="35px" autocomplete="off"></asp:TextBox>
               </div>
             </div>
             <div class="col-md-4">

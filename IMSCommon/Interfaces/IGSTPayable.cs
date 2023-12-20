@@ -12,5 +12,6 @@ namespace IMSCommon.Interfaces
         decimal GetGSTPayableID(string companyName, int month = 0, string quarter = "");
         GSTPayableModel GetGSTPayableListById(decimal id);
         List<GSTPayableModel> GetGSTPayableReport(string company, string paramName, bool isMonthly);
+        List<GSTPayableModel> GetGSTPayableForGrid();
     }
 }

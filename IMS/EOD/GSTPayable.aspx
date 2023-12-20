@@ -25,14 +25,7 @@
         });
     </script>
     <style type="text/css">
-        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
-            border-radius: 20px;
-        }
-
-            .toggle.ios .toggle-handle {
-                border-radius: 20px;
-            }
-
+        
         table > thead:first-child > tr:first-child > th {
             border-top: 2px solid #000000 !important;
             border-top: 0px !important;
@@ -63,10 +56,6 @@
         .table-bordered1 tbody tr td,
         .table-bordered1 tfoot tr td {
             border: 2px solid #000000 !important;
-        }
-
-        .tableAmount {
-            text-align: right; /* Set the alignment to right */
         }
     </style>
 </asp:Content>
@@ -231,7 +220,31 @@
                                         </div>
                                  
                                 </div>
-                           
+                           <div  style="height: 100%;">
+                                    <table id="tblGSTPayable" class="table table-striped table-hover table-bordered table-bordered1 border-1 ">
+                                        <thead>
+                                            <tr>
+                                                <th class="thead1">#</th>
+                                                <th class="thead1">Month</th>
+                                                <th class="thead1">Company Name</th>
+                                                <th class="thead1">Total GST Paid</th>
+                                                <th class="thead1">Total GST Received</th>
+                                                <th class="thead1">Total GST Payable</th>
+                                                <th class="thead1">Total Amount Paid</th>
+                                                <th class="thead1">Total Balance</th>
+                                                <th class="thead1">IsQuaterly</th>
+                                                <th class="thead1">Quarter Name</th>
+                                                <th class="thead1">Is Penality</th>
+                                                <th class="thead1">Penality Amount</th>
+                                                <th class="thead1">Penality Amount Paid</th>
+                                                <th class="thead1">Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbdGSTPayable">
+                                        </tbody>
+
+                                    </table>
+                                </div>
                                 </div>
                             
                         </div>

@@ -205,5 +205,7 @@ namespace IMSCommon.Interfaces
         List<PhoneCardGiftCardSaleReportModel> GetPhoneCardGiftCardSaleReport(int reportType, int categorId = 0, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         string GetSiteNameByCode(string code);
         List<EODFileModel> GetEodFileLinksByDateSurveyShift(string saleType, DateTime dt, string SiteId);
+        TimesheetReportModel GetSiteHoursReport(string siteCode,
+                                int year = 0, int month = 0, string empId = "");
     }
 }

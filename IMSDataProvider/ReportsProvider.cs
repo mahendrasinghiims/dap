@@ -989,8 +989,7 @@ namespace IMSDataProvider
             {
                 if (month > 0)
                 {
-                    fromDate = new DateTime(year, month, 1);
-                    toDate = new DateTime(year, month, 31);
+                    
                 }
                 else
                 {
@@ -1150,6 +1149,7 @@ namespace IMSDataProvider
                                 var employeeTimeSheet = specificDateList.Where(cc => cc.RowRank == e).FirstOrDefault();
                                 if (employeeTimeSheet != null)
                                 {
+                                    timesheetDetail.ShiftName = employeeTimeSheet.ShiftName;
                                     timesheetDetail.Timings = employeeTimeSheet.Timings;
                                     timesheetDetail.Hours = employeeTimeSheet.Hours;
                                     workingHours = workingHours + employeeTimeSheet.Hours;
@@ -1343,6 +1343,108 @@ namespace IMSDataProvider
                     }).ToList();
                 return result;
             }
+        }
+        public TimesheetReportModel GetSiteHoursReport(string siteCode,
+                                int year = 0, int month = 0, string empId = "")
+        {
+            try
+            {
+
+                DateTime fromDate = new DateTime(year, month, 1);
+                int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
+                DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
+                int workingHours = 0;
+
+                var result = new TimesheetReportModel();
+                var timesheetEmployee = new TimesheetEmployeeModel();
+                var timesheetDetail = new TimesheetDetailReportModel();
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=empId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+
+                var _proc = @"sp_GetSiteHoursReport @SiteCode, @EmployeeId, @FromDate, @ToDate";
+                var queryResult = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
+                queryResult.ForEach(cc => cc.StrDate = cc.Date.ToString());
+
+
+                if (queryResult.Count > 0)
+                {
+                    Int64 maxRowRank = queryResult.Max(cc => cc.RowRank);
+                    int numberOfDaysInMonth = DateTime.DaysInMonth(queryResult[0].Date.Year, queryResult[0].Date.Month);
+                    // Get All Employees
+                    for (int i = 1; i <= maxRowRank; i++)
+                    {
+                        timesheetEmployee = new TimesheetEmployeeModel();
+
+                        timesheetEmployee.EmployeeName = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.EmployeeName).FirstOrDefault();
+                        timesheetEmployee.RowRank = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.RowRank).FirstOrDefault();
+                        result.NumOfDaysInMonth = numberOfDaysInMonth;
+                        result.EmployeeList.Add(timesheetEmployee);
+                    }
+
+                    for (int j = 1; j <= numberOfDaysInMonth; j++)
+                    {
+                        workingHours = 0;
+                        for (int e = 1; e <= maxRowRank; e++)
+                        {
+                            timesheetDetail = new TimesheetDetailReportModel();
+                            timesheetDetail.Date = new DateTime(year, month, j);
+                            timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
+                            timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
+                            timesheetDetail.BusinessHours = queryResult[0].BusinessHours;
+
+                            bool doBlankEntry = false;
+                            timesheetEmployee = new TimesheetEmployeeModel();
+                            var specificDateList = queryResult.Where(cc => cc.Date == timesheetDetail.Date).ToList();
+                            if (specificDateList.Count > 0)
+                            {
+                                var employeeTimeSheet = specificDateList.Where(cc => cc.RowRank == e).FirstOrDefault();
+                                if (employeeTimeSheet != null)
+                                {
+                                    timesheetDetail.ShiftName = employeeTimeSheet.ShiftName;
+                                    timesheetDetail.Timings = employeeTimeSheet.Timings;
+                                    timesheetDetail.Hours = employeeTimeSheet.Hours;
+                                    workingHours = workingHours + employeeTimeSheet.Hours;
+                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    timesheetDetail.SiteCode = employeeTimeSheet.SiteCode;
+                                    timesheetDetail.Remark = employeeTimeSheet.Remark;
+                                    timesheetDetail.CompanyName = employeeTimeSheet.CompanyName;
+                                    timesheetDetail.OpeningTime = employeeTimeSheet.OpeningTime;
+                                    timesheetDetail.ClosingTime = employeeTimeSheet.ClosingTime;
+                                    timesheetDetail.RowRank = e;
+                                    timesheetDetail.RowDateRank = j;
+                                }
+                                else doBlankEntry = true;
+                            }
+                            else doBlankEntry = true;
+
+                            if (doBlankEntry)
+                            {
+                                timesheetDetail.Timings = "Off";
+                                timesheetDetail.Hours = 0;
+                                timesheetDetail.HoursDifference = 0;
+                                timesheetDetail.StrHours = String.Empty;
+                                timesheetDetail.Remark = String.Empty;
+                                timesheetDetail.RowDateRank = j;
+                                timesheetDetail.RowRank = e;
+                                doBlankEntry = false;
+                            }
+                            if (workingHours > timesheetDetail.BusinessHours)
+                                timesheetDetail.HoursDifference = workingHours - timesheetDetail.BusinessHours;
+                            timesheetDetail.WorkingHours = workingHours;
+                            result.TimesheetDetail.Add(timesheetDetail);
+                        }
+                    }
+                }
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new TimesheetReportModel(); }
+
         }
 
     }

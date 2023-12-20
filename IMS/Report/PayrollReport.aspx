@@ -167,7 +167,7 @@
                                                 <th style="text-align: center" class="thead1">Stat Hours</th>
                                                 <th style="text-align: center" class="thead1">Payroll Amount</th>
                                                 <th style="text-align: center" class="thead1">Tax</th>
-                                                <th style="text-align: center" class="thead1">Amount To Be Paid</th>
+                                                <%--                                                <th style="text-align: center" class="thead1">Amount To Be Paid</th>--%>
                                                 <th style="text-align: center" class="thead1">Personal Loan</th>
                                                 <th style="text-align: center" class="thead1">Advance</th>
                                                 <th style="text-align: center" class="thead1">Difference</th>
@@ -188,8 +188,38 @@
                         </div>
                     </div>
                 </div>
+                <div id="dialog" class="modal" style="display: none;max-height: 600px;height: 600px;overflow-y: auto;">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+
+                            <!-- Modal Header -->
+                            <div class="modal-header">
+                                <h4 class="modal-title">Attendance Details</h4>
+                                <button type="button" id="btnDismiss" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+
+                            <!-- Modal Body -->
+                            <div class="modal-body">
+                                <table id="tbl_rpt" class="table scrolltable">
+                                    <thead>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Modal Footer -->
+                            <div class="modal-footer">
+                                <button type="button"  id="btnDismiss1" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
             </div>
+
         </section>
+
     </div>
 
     <script type="text/javascript">
@@ -213,6 +243,12 @@
                     getEmployee();
                 }
                 bindTable();
+            });
+            $("#btnDismiss").on("click", function () {
+                $("#dialog").hide();
+            });
+            $("#btnDismiss1").on("click", function () {
+                $("#dialog").hide();
             });
         });
         function bindYear() {
@@ -313,13 +349,13 @@
             var compId = $("#ddlSite").val();
             var yearVal = $('#yearDropdown').val() || 0;
             var monthVal = $("#ddlMonth").val();
-            var employeeId = $("#ddlEmployee").val()||"";
+            var employeeId = $("#ddlEmployee").val() || "";
             var dataToSend = {
                 payrollCompanyId: payrollCompId,
                 year: yearVal,
                 month: monthVal,
                 CompId: compId,
-                empId:employeeId
+                empId: employeeId
             };
 
             if (yearVal > 0 && monthVal > 0) {
@@ -344,7 +380,7 @@
                                         '<td style="text-align:center">' + item.StatementYear + '</td>' +
                                         '<td style="text-align:center">' + item.Months + '</td>' +
                                         '<td style="text-align:center">' + item.EmpName + '</td>' +
-                                        '<td style="text-align:center">' + item.MonthHours.toFixed(2) + '</td>' +
+                                        '<td style="text-align:center" id="lblMonthHrs">' + item.MonthHours.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.WageRate.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.Incentives.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.TotalAmount.toFixed(2) + '</td>' +
@@ -355,14 +391,16 @@
                                         '<td style="text-align:right">' + item.Stathrs.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.PayrollAmount.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.TaxAmount.toFixed(2) + '</td>' +
-                                        '<td style="text-align:right">' + item.AmountToBePaid.toFixed(2) + '</td>' +
+                                        //'<td style="text-align:right">' + item.AmountToBePaid.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.PersonalLoan.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.Advance.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.Difference.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.FinalAdjustment.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.CashRate.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.CashPayment.toFixed(2) + '</td>' +
-                                        '<td style="text-align:right">' + (item.BalanceToBePay||0).toFixed(2) + '</td>' +
+                                        '<td style="text-align:right">' + (item.BalanceToBePay || 0).toFixed(2) + '</td>' +
+
+                                        '<td style="text-align:right; display:none"><label>' + item.EmpId + '</label></td>' +
                                         '</tr>';
                                     tblReportBody.append(row);
                                 });
@@ -396,8 +434,8 @@
 
         function getEmployee() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').val()||0,
-                siteCode: $("#ddlSite").val()||"",
+                companyName: $('#ddlCompany option:selected').val() || 0,
+                siteCode: $("#ddlSite").val() || "",
             };
             $.ajax({
                 type: 'POST',
@@ -429,6 +467,45 @@
                 }
             });
         }
+        $(document).on("click", "[id*=lblMonthHrs]", function (ele) {
+            var row = $(this).closest("tr");
+            var eid = row.find("td:nth-child(24)").text();
 
+            // var eid = row.find("td").eq(23).eq(0).innerText;
+            var yr = $("#yearDropdown").val();
+            var mnt = $("#ddlMonth").val();
+            eid = eid + "-" + yr + "-" + mnt;
+            $.ajax({
+                type: "POST",
+                url: "PayrollReport.aspx/GetCurrentAttend",
+                data: '{eid: "' + eid + '" }',
+                contentType: "application/json; charset=utf-8",
+                dataType: "Json",
+                success: function (response) {
+                    debugger;
+                    $('#tbl_rpt thead').empty();
+                    $('#tbl_rpt tbody').empty();
+                    var data = JSON.parse(response.d);
+                    $('#tbl_rpt thead').append('<tr><th><label style="font-size:16px;">Shift</label></th><th><label style="font-size:16px;">Date</label></th><th><label style="font-size:16px;">In Time</label></th><th><label style="font-size:16px;">Out Time</label></th><th><label style="font-size:16px;">Total Hours</label></th><th><label style="font-size:16px;">Remark</label></th></tr>');
+                    row = "";
+                    row1 = "";
+                    var flag = 1;
+                    for (var key in data) {
+                        row1 = "<tr>";
+                        for (var k in data[key]) {
+                            row1 = row1 + '</td><td>' + data[key][k] + '</td>';
+                        }
+                        $('#tbl_rpt tbody').append(row1 + '</tr>');
+                    }
+                    $("#dialog").show();
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        });
     </script>
 </asp:Content>
