@@ -232,7 +232,8 @@ namespace IMS.EOD
         {
             decimal TotalDailyRentExcedingGST = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M;
             TotalDailyRentExcedingGST = Convert.ToDecimal(txtRentableSalesGMRent.Text) + Convert.ToDecimal(txtCigaretteGMRent.Text) + Convert.ToDecimal(txtCarWashRent.Text) + Convert.ToDecimal(txtSkipRent.Text) + Convert.ToDecimal(txtUberEatsRent.Text) + Convert.ToDecimal(txtDoordashRent.Text);
-            
+            txtTotalDailyRent.Text = TotalDailyRentExcedingGST.ToString();
+            txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
             TotalDailyCharges = Convert.ToDecimal(txtTotalFuelSalePDI.Text) + Convert.ToDecimal(txtSkipUberDoordashAdjustments.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtTotalDailyRent.Text) + Convert.ToDecimal(txtOtherCharges.Text);
             
             TotalDailyCredits = Convert.ToDecimal(txtTotalPos.Text) + Convert.ToDecimal(txtJournieFuel.Text) + Convert.ToDecimal(txtFuelCommission.Text) + Convert.ToDecimal(txtGSTReceivedOnFuelcommission.Text) + +Convert.ToDecimal(txtSkipCstoreSaleandGstRefund.Text) + Convert.ToDecimal(txtDoordashCstoresaleandGstRefund.Text) + Convert.ToDecimal(txUberCstoreSaleandGstRefund.Text) + Convert.ToDecimal(txtOtherCredits.Text);// + Convert.ToDecimal(txtGiftCardPDI.Text) + Convert.ToDecimal(txtFuelCommission.Text)   + Convert.ToDecimal(txtDoordashRent.Text) + Convert.ToDecimal(txtOtherCredits.Text);
@@ -240,13 +241,13 @@ namespace IMS.EOD
             txtDiffPOS.Text = ((Convert.ToDecimal(txtTotalNonCash.Text) - Convert.ToDecimal(txtTotalPos.Text))- Convert.ToDecimal(txtGiftCardPDI.Text)).ToString();
             txtTotalDailyCharges.Text = TotalDailyCharges.ToString();
 
-            txtTotalDailyRent.Text = TotalDailyRentExcedingGST.ToString();
+            
             
             txtTotalDailyCredits.Text = TotalDailyCredits.ToString();
             txtSettlements.Text = (TotalDailyCharges - TotalDailyCredits).ToString();
             txtDiffEFTNotification.Text = (Convert.ToDecimal(txtEFTNotification.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
             txtDiffSettlements.Text = (Convert.ToDecimal(txtSettlements.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
-            txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
+            
         }
         void GetTenderDetails()
         {

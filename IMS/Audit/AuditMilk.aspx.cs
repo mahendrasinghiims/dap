@@ -56,6 +56,7 @@ namespace IMS.Audit
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 if (Session["mRoleID"] != null)
                 {
+                    Pk_SalesDocId = Convert.ToDecimal(Request.QueryString["VId"]);
                     BindSubCategory();
                     BindSubSubCategory();
                     if (Session["mRoleID"].ToString().Trim() == "1")
@@ -109,7 +110,7 @@ namespace IMS.Audit
                     {
                         _flag = false;
                     }
-                    Pk_SalesDocId = Convert.ToDecimal(Request.QueryString["VId"]);
+                    
                     
                     FillConversation();
                     fillForwardTo();

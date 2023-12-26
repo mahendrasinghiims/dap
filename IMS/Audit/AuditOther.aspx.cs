@@ -561,7 +561,7 @@ namespace IMS.Audit
             try
             {
                 sql = "";
-                sql = "EXEC usp_GetTransactionCurrentStatus " + Pk_SalesDocId + ",'AFS'";
+                sql = "EXEC usp_GetTransactionCurrentStatus " + Pk_SalesDocId + ",'AOS'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (Session["mRoleID"].ToString() == "3" || Session["mRoleID"].ToString() == "4")
                 {
@@ -617,7 +617,7 @@ namespace IMS.Audit
                     cmd = new SqlCommand(sql, contran);
                     cmd.Transaction = tran;
                     cmd.ExecuteNonQuery();
-                    InsertConversation(2, "AFS", Session["mRoleID"].ToString()); //Forward to management
+                    InsertConversation(2, "AOS", Session["mRoleID"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('WWF is forward to next level.');", true);
                     btnApproved.Visible = false;

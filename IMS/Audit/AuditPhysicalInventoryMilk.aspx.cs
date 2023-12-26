@@ -500,7 +500,7 @@ namespace IMS.Audit
             try
             {
                 sql = "";
-                sql = "EXEC usp_GetTransactionCurrentStatus " + Pk_SalesDocId + ",'ATB'";
+                sql = "EXEC usp_GetTransactionCurrentStatus " + Pk_SalesDocId + ",'APIM'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (Session["mRoleID"].ToString() == "3" || Session["mRoleID"].ToString() == "4")
                 {
