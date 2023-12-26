@@ -338,8 +338,9 @@
         }
 
         function getSiteByCompany() {
+            debugger;
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',
@@ -373,7 +374,7 @@
             }));
             $.each(data, function (index, item) {
                 dropdown.append($('<option>', {
-                    value: item.SiteId,
+                    value: item.SiteId != null ? item.SiteId : item.SiteCode,
                     text: item.SiteName
                 }));
             });

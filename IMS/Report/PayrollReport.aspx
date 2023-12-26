@@ -338,12 +338,13 @@
             }));
             $.each(data, function (index, item) {
                 dropdown.append($('<option>', {
-                    value: item.SiteId,
+                    value: item.SiteId != null ? item.SiteId : item.SiteCode,
                     text: item.SiteName
                 }));
             });
         }
         function bindTable() {
+            debugger;
             tblReportBody.empty();
             let payrollCompId = $("#ddlCompany").val();
             var compId = $("#ddlSite").val();
@@ -357,7 +358,7 @@
                 CompId: compId,
                 empId: employeeId
             };
-
+            debugger;
             if (yearVal > 0 && monthVal > 0) {
                 $.ajax({
                     type: 'POST',
