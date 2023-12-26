@@ -170,6 +170,8 @@ namespace IMSCommon
         FCDailyReport = 35,
         EmpPayMonthlyReport = 37,
         EmpPayDailyReport = 38,
+        CashReceivedDailyReport = 39,
+        CashReceivedMonthlyReport = 40,
     }
     public class SkipSaleReportModel
     {
@@ -420,6 +422,7 @@ namespace IMSCommon
     public class SiteCommonModel
     {
         public string SiteId { get; set; }
+        public string SiteCode { get; set; }
         public string SiteName { get; set; }
     }
     public class EmployeeModelDropdown
@@ -491,5 +494,20 @@ namespace IMSCommon
         public int Hours { get; set; }
         public string Remark { get; set; }
         public int BusinessHours { get; set; }
+    }
+    public class CashReceivingReportModel
+    {
+        public string SiteName { get; set; }
+        public string StrDate { get; set; }
+        public string EmployeeName { get; set; }
+        public decimal EmployeeAmount { get; set; }
+        public string PaymentType { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public int YearNumber { get; set; }
+        public decimal SumOfEmployeeAmount { get; set; }
+        public string SiteId { get; set; }
+        public decimal EODCashpayoutId { get; set; }
+        public string InitiateBy { get; set; }
     }
 }

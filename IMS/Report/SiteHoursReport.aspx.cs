@@ -29,5 +29,14 @@ namespace IMS.Report
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
+        [WebMethod]
+        public static string GetEmployeeForDropdown(int companyName = 0, string siteCode = "")
+        {
+            List<EmployeeModelDropdown> result = report.GetEmployeeFromClockin(companyName, siteCode);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(result);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
     }
 }

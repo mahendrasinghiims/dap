@@ -200,12 +200,14 @@ namespace IMSCommon.Interfaces
         List<PayrollReportModel> GetPayrollReport(int payrollCompanyId, int year, int month, string CompId = "", string empId = "");
         List<PayrollCompanyModel> GetCompanyForDropdown();
         List<SiteCommonModel> GetSiteByCompanyNameForDropdown(string companyName = "");
-        List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId, string siteCode);
+        List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId=0, string siteCode="");
         List<SiteCommonModel> GetSiteByCompanyId(int companyId=0);
         List<PhoneCardGiftCardSaleReportModel> GetPhoneCardGiftCardSaleReport(int reportType, int categorId = 0, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         string GetSiteNameByCode(string code);
         List<EODFileModel> GetEodFileLinksByDateSurveyShift(string saleType, DateTime dt, string SiteId);
         TimesheetReportModel GetSiteHoursReport(string siteCode,
                                 int year = 0, int month = 0, string empId = "");
+        List<CashReceivingReportModel> GetCashReceivingReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+
     }
 }

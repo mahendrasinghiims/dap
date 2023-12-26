@@ -412,7 +412,7 @@
             };
             $.ajax({
                 type: 'POST',
-                url: 'TimesheetReport.aspx/GetEmployeeForDropdown',
+                url: 'SiteHoursReport.aspx/GetEmployeeForDropdown',
                 data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',

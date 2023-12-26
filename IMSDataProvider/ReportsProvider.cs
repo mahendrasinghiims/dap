@@ -1278,13 +1278,13 @@ namespace IMSDataProvider
                 }
             }
         }
-        public List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId, string siteCode)
+        public List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId=0, string siteCode="")
         {
             try
             {
                 var sqlparams = new SqlParameter[]{
                           new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
-                          new SqlParameter {ParameterName="@CompanyId",Value=companyId},
+                          new SqlParameter {ParameterName="@CompanyId",Value=companyId>0?companyId:0},
                           new SqlParameter {ParameterName="@ProcId",Value=2}
                     };
                 var _proc = @"sp_GetCommonData @ProcId,@CompanyId, @SiteCode";
@@ -1446,7 +1446,36 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new TimesheetReportModel(); }
 
         }
+        #region [Get Cash Received Monthly Report]
+        /// <summary>
+        /// Data Provider - Get Cash Received Monthly Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<CashReceivingReportModel> GetCashReceivingReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<CashReceivingReportModel>();
 
+                // This code will get Cash Received Monthly Report
+                if (reportType == ReportTypeEnum.CashReceivedMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<CashReceivingReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+
+                // This code will get Cash Received Daily Report
+                result = ExecuteCommonReportProcedure<CashReceivingReportModel>(ReportTypeEnum.CashReceivedDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CashReceivingReportModel>(); }
+        }
+        #endregion
     }
 }
 

@@ -67,14 +67,23 @@ namespace IMS.Report
         /// <param name="companyName"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetSiteByCompanyNameForDropdown(string companyName = "")
+        public static string GetSiteByCompanyNameForDropdown(int companyName)
         {
-            List<SiteCommonModel> result = report.GetSiteByCompanyNameForDropdown(companyName);
+            List<SiteCommonModel> result = report.GetSiteByCompanyId(companyName);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
+        //[WebMethod]
+        //public static string GetSiteByCompanyNameForDropdown(string companyName = "")
+        //{
+        //    List<SiteCommonModel> result = report.GetSiteByCompanyNameForDropdown(companyName);
+        //    JavaScriptSerializer serializer = new JavaScriptSerializer();
+        //    string jsonData = serializer.Serialize(result);
+        //    HttpContext.Current.Response.ContentType = "application/json";
+        //    return jsonData;
+        //}
         #endregion
 
         #region [Get Employee For Dropdown]
