@@ -34,5 +34,26 @@ namespace IMS.EOD
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
+        [WebMethod]
+        public static string SaveRecords(SmokeMarginModel model)
+        {
+            var abc = model.LstSmokeMarginModels;
+            var report =smokeMargin.SaveRecords(model);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            serializer.MaxJsonLength = 5000000; // Set to a larger value
+            string jsonData = serializer.Serialize(report);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        [WebMethod]
+        public static string GetRecordBySiteAndDate(DateTime transactionDate, string siteCode, int itemCategoryId)
+        {
+            List<SmokeMarginModel> report = smokeMargin.GetRecordBySiteAndDate(transactionDate, siteCode, itemCategoryId);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            serializer.MaxJsonLength = 5000000; // Set to a larger value
+            string jsonData = serializer.Serialize(report);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
     }
 }

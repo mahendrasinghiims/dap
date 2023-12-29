@@ -172,6 +172,8 @@ namespace IMSCommon
         EmpPayDailyReport = 38,
         CashReceivedDailyReport = 39,
         CashReceivedMonthlyReport = 40,
+        SmokeMarginDailyReport=41,
+        SmokeMarginMonthlyReport = 42,
     }
     public class SkipSaleReportModel
     {
@@ -509,5 +511,31 @@ namespace IMSCommon
         public string SiteId { get; set; }
         public decimal EODCashpayoutId { get; set; }
         public string InitiateBy { get; set; }
+    }
+
+   public class SmokeMarginReportModel
+    {
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string ItemCategoryName { get; set; }
+        public string Item { get; set; }
+        public int PackSize { get; set; }
+        public decimal BuyingPrice { get; set; }
+        public decimal MarkUp { get; set; }
+        public decimal SPOnePk { get; set; }
+        public decimal MarginOnePk { get; set; }
+        public decimal MarginOnePkDeal { get; set; }
+        public decimal SPOnePkDeal { get; set; }
+        public decimal SPTwoPk { get; set; }
+        public decimal MarginTwoPk { get; set; }
+        public decimal MarginTwoPkDeal { get; set; }
+        public decimal SPTwoPkDeal { get; set; }
+        public decimal RegularCarton { get; set; }
+        public decimal MarginRegularCarton { get; set; }
+        public decimal DiscountedCarton { get; set; }
+        public decimal MarginDiscountedCarton { get; set; }
+        public string SiteName { get; set; }
+        public string StrTransactionDate { get; set; }
     }
 }

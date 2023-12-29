@@ -19,11 +19,7 @@
         $(function () {
             //Initialize Select2 Elements
             $(".select2").select2();
-            $('#fm_Datepicker').datepicker({
-                autoclose: true,
-                format: 'dd-M-yyyy'
-            });
-            $('#to_Datepicker').datepicker({
+            $('#txtDate').datepicker({
                 autoclose: true,
                 format: 'dd-M-yyyy'
             });
@@ -135,7 +131,7 @@
                                             Date</label>
                                         <div class="col-sm-10">
                                             <input type="text" autocomplete="off"
-                                                class="form-control form-control-sm" id="to_Datepicker" />
+                                                class="form-control form-control-sm" id="txtDate" onchange="getRecord()" />
                                         </div>
                                     </div>
                                 </div>
@@ -182,4 +178,11 @@
             </div>
         </section>
     </div>
+    <script type="text/javascript">
+
+        var sessionSiteCode = '<%= Session["SId"] %>';
+        var sessionDate = '<%= Session["DEODt"] %>';
+        var empId = '<%= Session["EId"]%>'
+
+    </script>
 </asp:Content>

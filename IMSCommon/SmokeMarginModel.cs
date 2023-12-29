@@ -11,6 +11,8 @@ namespace IMSCommon
         List<SmokeMarginModel> lstSmokeMarginModels = new List<SmokeMarginModel>();
         public int Id { get; set; }
         public int ItemCategoryId { get; set; }
+        public string ItemCategoryName { get; set; }
+        public string Item { get; set; }
         public decimal Pk_ItemId { get; set; }
         public int PackSize { get; set; }
         public decimal BuyingPrice { get; set; }
@@ -30,6 +32,7 @@ namespace IMSCommon
         public string CreatedBy { get; set; }
         public string SiteCode { get; set; }
         public string UpdatedBy { get; set; }
+        public DateTime TransactionDate { get; set; }
         public List<SmokeMarginModel> LstSmokeMarginModels
         { get => lstSmokeMarginModels; set => lstSmokeMarginModels = value; }
     }
