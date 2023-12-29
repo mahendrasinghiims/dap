@@ -208,6 +208,7 @@ namespace IMSCommon.Interfaces
         TimesheetReportModel GetSiteHoursReport(string siteCode,
                                 int year = 0, int month = 0, string empId = "");
         List<CashReceivingReportModel> GetCashReceivingReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
+        List<SmokeMarginReportModel> GetSmokeMarginReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
 
     }
 }
