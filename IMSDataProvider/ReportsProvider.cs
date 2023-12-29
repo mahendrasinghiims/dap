@@ -1446,9 +1446,9 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new TimesheetReportModel(); }
 
         }
-        #region [Get Cash Received Monthly Report]
+        #region [Get Cash Received Report]
         /// <summary>
-        /// Data Provider - Get Cash Received Monthly Report
+        /// Data Provider - Get Cash Received Report
         /// </summary>
         /// <param name="reportType"></param>
         /// <param name="siteCode"></param>
@@ -1474,6 +1474,37 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<CashReceivingReportModel>(); }
+        }
+        #endregion
+
+        #region [Get Smoke Margin Report]
+        /// <summary>
+        /// Data Provider - Get Smoke Margin Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<SmokeMarginReportModel> GetSmokeMarginReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<SmokeMarginReportModel>();
+
+                // This code will get Smoke MArgin Monthly Report
+                if (reportType == ReportTypeEnum.SmokeMarginMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<SmokeMarginReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+
+                // This code will get Smoke MArgin Daily Report
+                result = ExecuteCommonReportProcedure<SmokeMarginReportModel>(ReportTypeEnum.SmokeMarginDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SmokeMarginReportModel>(); }
         }
         #endregion
     }
