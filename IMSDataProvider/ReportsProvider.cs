@@ -1507,6 +1507,101 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<SmokeMarginReportModel>(); }
         }
         #endregion
+
+        #region [Get Inventory Report]
+        /// <summary>
+        /// Data Provider - Get Inventory Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<InventoryReportModel>();
+
+                // This code will get Inventory Monthly Report
+                if (reportType == ReportTypeEnum.InventoryMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+                //Inventory Yearly Report
+                else if (reportType == ReportTypeEnum.InventoryYearlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+                else
+                // This code will get Inventory Daily Report
+                result = ExecuteCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<InventoryReportModel>(); }
+        }
+        #endregion
+      
+        #region [Get USD Receive Report]
+        /// <summary>
+        /// Data Provider -Get USD Receive Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<USDReceiveReportModel> GetUSDReceiveReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<USDReceiveReportModel>();
+                // This code will get USD Receive Monthly Report
+                if (reportType == ReportTypeEnum.USDMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<USDReceiveReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+                // This code will get USD Receive Daily Report
+                result = ExecuteCommonReportProcedure<USDReceiveReportModel>(ReportTypeEnum.USDDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<USDReceiveReportModel>(); }
+        }
+        #endregion
+       
+        #region [Get Loan Account Report]
+        /// <summary>
+        /// Data Provider -Get Loan Account Report
+        /// </summary>
+        /// <param name="reportType"></param>
+        /// <param name="siteCode"></param>
+        /// <param name="fromDate"></param>
+        /// <param name="toDate"></param>
+        /// <returns></returns>
+        public List<LoanAccountReportModel> GetLoanAccountReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<LoanAccountReportModel>();
+                // This code will get Loan Account Report Model
+                if (reportType == ReportTypeEnum.LoanAccountMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<LoanAccountReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+                // This code will get Loan Account Daily Report
+                result = ExecuteCommonReportProcedure<LoanAccountReportModel>(ReportTypeEnum.LoanAccountDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<LoanAccountReportModel>(); }
+        }
+        #endregion
     }
 }
 

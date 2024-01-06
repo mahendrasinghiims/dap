@@ -174,6 +174,13 @@ namespace IMSCommon
         CashReceivedMonthlyReport = 40,
         SmokeMarginDailyReport=41,
         SmokeMarginMonthlyReport = 42,
+        InventoryMonthlyReport=43,
+        InventoryYearlyReport=44,
+        InventoryDailyReport=45,
+        USDDailyReport=46,
+        USDMonthlyReport=47,
+        LoanAccountDailyReport=48,
+        LoanAccountMonthlyReport=49
     }
     public class SkipSaleReportModel
     {
@@ -538,4 +545,53 @@ namespace IMSCommon
         public string SiteName { get; set; }
         public string StrTransactionDate { get; set; }
     }
+
+    public class InventoryReportModel
+    {
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string ItemCategoryName { get; set; }
+        public string Item { get; set; }
+        public string SiteName { get; set; }
+        public string StrTransactionDate { get; set; }
+        public string StockPointName { get; set; }
+        public decimal Quantity { get; set; }
+        public decimal DifferenceQuantity { get; set; }
+        public decimal ReturnQuantity { get; set; }
+    }
+    public class USDReceiveReportModel
+    {
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string SiteName { get; set; }
+        public string StrTransactionDate { get; set; }
+        public decimal usdReceive { get; set; }
+        public decimal usdDeposit { get; set; }
+        public decimal Balance { get; set; }
+    }
+    public class LoanAccountReportModel
+    {
+        public string ConsultantName { get; set; }
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string SiteName { get; set; }
+        public string StrTransactionDate { get; set; }
+        public string StrPaymentDate { get; set; }
+        public decimal Charges { get; set; }
+        public decimal FinalCharges { get; set; }
+        public decimal ClientDiscount { get; set; }
+        public decimal PaymentAmount { get; set; }
+        public string ClientName { get; set; }
+        public string Education { get; set; }
+        public string IELTS { get; set; }
+        public string VisaType   { get; set; }
+        public string VisaScheme { get; set; }
+        public string PaidTo { get; set; }
+        public string MOP { get; set; }
+        public string PaymentRemark { get; set; }
+    }
+
 }
