@@ -1,0 +1,41 @@
+﻿using IMSCommon;
+using IMSCommon.Interfaces;
+using IMSDataProvider;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Script.Serialization;
+using System.Web.Services;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace IMS.Report
+{
+    public partial class InventoryReport : System.Web.UI.Page
+    {
+        static IReport report;
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            report = new ReportsProvider();
+        }
+        [WebMethod]
+        public static string GetInventoryReport(DateTime fromDate, DateTime toDate, int type)
+        {
+            var reportEnum = new ReportTypeEnum();
+            if (type == 1)
+                reportEnum = ReportTypeEnum.InventoryMonthlyReport;
+            else if (type == 2)
+                reportEnum = ReportTypeEnum.InventoryYearlyReport;
+            else
+                reportEnum = ReportTypeEnum.InventoryDailyReport;
+            List<InventoryReportModel> timesheetReport = report.GetInventoryReport(reportEnum, "", fromDate, toDate);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            serializer.MaxJsonLength = 5000000; // Set to a larger value
+            string jsonData = serializer.Serialize(timesheetReport);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+
+    }
+}

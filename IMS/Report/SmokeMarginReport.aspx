@@ -587,7 +587,7 @@
                                         GlbReport.MarginDiscountedCarton = parseFloat(GlbReport.MarginDiscountedCarton || 0) + parseFloat(item.MarginDiscountedCarton);
                                         var row = '<tr>' +
                                             '<td style="text-align: center;">' + (index + 1) + '</td>' +
-                                            '<td style="text-align: center;"><a id="aid" href="../EOD/NewCashPayOut.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteId + '&id=' + item.EODCashpayoutId + '&loginid=' + item.InitiateBy + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
+                                            '<td style="text-align: center;">' + item.StrTransactionDate + '</td>' +
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + item.PackSize + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.BuyingPrice).toFixed(2) + '</td>' +
