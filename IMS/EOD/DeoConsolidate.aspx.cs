@@ -382,7 +382,7 @@ namespace IMS.EOD
                 txtTotalGST.Text = dt.Rows[0]["TotalGstPaidOnRentableSales"].ToString();
                 txtFuelCommission.Text = dt.Rows[0]["FuelCommission"].ToString();
                 //txtGSTFuelCommission.Text = dt.Rows[0]["GSTFuelCommision"].ToString();
-                txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["SkipCStoreSaleAndGSTRefund"].ToString();
+                //txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["SkipCStoreSaleAndGSTRefund"].ToString();
                 //txTotalSettlement.Text = dt.Rows[0]["TotalSettlement"].ToString();
                 //txtEFTNotification.Text = dt.Rows[0]["EFTNotification"].ToString();
                 txtOtherCharges.Text = dt.Rows[0]["OtherCharges"].ToString();
@@ -398,7 +398,7 @@ namespace IMS.EOD
                 txtDoordashRentGst.Text = dt.Rows[0]["DoordashRentGst"].ToString();
                 txtSkipUber.Text = dt.Rows[0]["SkipUberDoordashAdjustments"].ToString();
                 //txtGSTFuelCommission.Text = dt.Rows[0]["GSTFuelCommission"].ToString();
-                txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["SkipCstoreSaleandGstRefund"].ToString();
+                txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["DoordashCstoreSaleandGstRefund"].ToString();
                 txtTotalSettlement.Text = dt.Rows[0]["TotalSettlementfromPDI"].ToString();
                 txtEFTNotification.Text = dt.Rows[0]["EFTNotification"].ToString();
                 txtGrandTotalGSTPaid.Text = dt.Rows[0]["GrandTotalGSTPaid"].ToString();

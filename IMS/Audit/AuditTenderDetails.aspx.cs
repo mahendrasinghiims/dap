@@ -157,7 +157,7 @@ namespace IMS.Audit
                 msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
                 string msg = ScreenMessage.GetScreenMessage(msgCode);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Tender Details saved successfully.');", true);
-                Response.Redirect("~/EOD/TenderDetails_Park.aspx");
+                Response.Redirect("~/Audit/AuditTenderDetails.aspx?vid=" + Request.QueryString["vid"] + "&Date=" + txtDate.Text + "&Siteid=" + Request.QueryString["Siteid"] + "");
 
             }
             catch (Exception ex)
