@@ -17,7 +17,7 @@ namespace IMS.Common
         DataTable srch;
         DateTime _StartDate, _EndDate;
         private static DateTime _sessionEntryDate;
-        private static string _StrSessionEntryDate;        
+        private static string _StrSessionEntryDate;
         private int _MorningFuelSurvey = 0;
         private int _EveningFuelSurvey = 0;
         decimal ConsolidateId = 0M;
@@ -131,7 +131,7 @@ namespace IMS.Common
                     }
                     //Bank Drops
                     sql = "";
-                    sql = "SELECT [SaleLink]  FROM [tbl_EODFile] WHERE [SaleType]='Bank Drops' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
+                    sql = "SELECT [SaleLink] FROM [tbl_EODFile] WHERE [SaleType]='Bank Drops' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
                     dsresign = db.ExecuteDataSet(CommandType.Text, sql);
                     if (dsresign != null)
                     {
@@ -194,11 +194,23 @@ namespace IMS.Common
                         if (Session["DEODt"] != null) { txtDEOEntryDate.Text = Session["DEODt"].ToString(); }
                         BindPendingInvoices();
                     }
+
                 }
                 else
                 {
                     Response.Redirect("../default.aspx");
                 }
+            }
+            sql = "";
+            sql = "SELECT GeneralComment  FROM [tbl_EODFile] WHERE [InitDate]='" + txtdate.Text + "' AND SiteId='" + Session["SId"].ToString() + "'";
+            DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
+            if (ds != null)
+            {
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    lblgcomment.Text = ds.Tables[0].Rows[0]["GeneralComment"].ToString();
+                }
+                ds.Dispose(); ds.Clear(); ds = null;
             }
         }
 
@@ -364,7 +376,7 @@ namespace IMS.Common
         {
             DateTime date = DateTime.Now.Date;
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
-            var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);            
+            var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
             List<InvoiceModel> lstInvoice = new InvoiceProvider().GetInvoicesForAuditor(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString());
             grdMonthlyInvoices.DataSource = lstInvoice;
             grdMonthlyInvoices.DataBind();
@@ -687,7 +699,7 @@ namespace IMS.Common
         {
             DateTime date = DateTime.Now.Date;
             DateTime firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
-            DateTime lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);            
+            DateTime lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
             List<SalesDocVoucherModel> fuelResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Fuel);
             List<SalesDocVoucherModel> milkResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Milk);
             List<SalesDocVoucherModel> lottoResult = new CommonProvider().GetSalesCountOnDashboard(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString(), ItemCategoryEnum.Lotto);
@@ -1061,7 +1073,7 @@ namespace IMS.Common
         {
             //weekly();
             //curSale();
-            
+
             BindMonthlyFuelGrid();
             BindWeeklySale();
             //BindEodAmountsGrid();

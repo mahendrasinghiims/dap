@@ -375,6 +375,24 @@ namespace IMS.EOD.Park
         protected global::System.Web.UI.WebControls.GridView gvPhysical;
 
         /// <summary>
+        /// lblcomment control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblcomment;
+
+        /// <summary>
+        /// txtGeneralComment control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGeneralComment;
+
+        /// <summary>
         /// cbRemarks control.
         /// </summary>
         /// <remarks>

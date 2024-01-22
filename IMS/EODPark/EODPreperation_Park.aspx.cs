@@ -25,7 +25,7 @@ namespace IMS.EOD.Park
                     rbclaim_SelectedIndexChanged(null, null);
                 }
                 else { Response.Redirect("../default.aspx"); }
-                DisableEnable();
+                //DisableEnable();
             }
         }
         private void DisableEnable()
@@ -1362,7 +1362,7 @@ namespace IMS.EOD.Park
                 }
             }
             //}
-            if (Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET Status='1',FuelSale='" + txtfuelAmt.Text.Trim() + "',CStore='" + txtTotalSaleAmt.Text.Trim() + "',CondAccept='" + _cbRemark + "',Struck='" + _cbStruck + "' WHERE SaleDocId IS NULL AND InitDate='" + txtDatePark.Text + "' AND InitBy='" + Session["EId"].ToString() + "'"))
+            if (Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET Status='1',FuelSale='" + txtfuelAmt.Text.Trim() + "',CStore='" + txtTotalSaleAmt.Text.Trim() + "',CondAccept='" + _cbRemark + "',Struck='" + _cbStruck + "',GeneralComment='"+txtGeneralComment.Text+"' WHERE SaleDocId IS NULL AND InitDate='" + txtDatePark.Text + "' AND InitBy='" + Session["EId"].ToString() + "'"))
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('File Saved.');", true);
             }

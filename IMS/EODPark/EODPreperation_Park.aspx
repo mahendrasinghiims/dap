@@ -69,7 +69,7 @@
                             <div class="box box-success">
                                 <div class="box-header with-border" style="color: #00A65A">
                                     <h3 class="box-title">
-                                        <b>Shift Report/Merchandise Sales/Day Sheet Report/End of day Report/Car Wash Report </b></h3>                                   
+                                        <b>Shift Report/Merchandise Sales/Day Sheet Report/End of day Report/Car Wash Report </b></h3>
                                     &nbsp;&nbsp;<asp:CheckBox ID="cbNoSaleEOD" runat="server" Text=" No Sale"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvSale" runat="server" AutoGenerateColumns="false" ShowFooter="true"
@@ -1017,6 +1017,15 @@
                                 </asp:GridView>
                             </div>
                         </div>
+                         <div class="col-md-12">
+                            <div class="col-md-2">
+                                 <asp:Label ID="lblcomment" runat="server" Text="General Comment"></asp:Label>
+                            </div>
+                            <div class="col-md-3">
+                               
+                                <asp:TextBox ID="txtGeneralComment" runat="server" Width="300px" Height="30px"></asp:TextBox>
+                            </div>
+                        </div>
                         <div class="col-md-12">
                             <hr />
                             <div class="form-group">
@@ -1024,6 +1033,7 @@
                                     CssClass="minimal" />
                             </div>
                         </div>
+                       
                         <div class="box-footer">
                             <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" Text="Save" OnClick="btnSubmit_Click"></asp:Button>
                             &nbsp;&nbsp;<asp:CheckBox ID="cbStuck" runat="server" Text="&nbsp;EOD Failure"
