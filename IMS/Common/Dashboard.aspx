@@ -72,7 +72,7 @@
                     <tr>
                         <td colspan="5">
                             <marquee>
-                                <asp:Label ID="lblgcomment" runat="server" Text=""></asp:Label></marquee>
+                                <asp:Label ID="lblgcomment" runat="server" Text="" Font-Bold="true" ForeColor="Red" Font-Size="Large"></asp:Label></marquee>
 
 
                         </td>

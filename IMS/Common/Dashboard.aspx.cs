@@ -146,6 +146,7 @@ namespace IMS.Common
                         dsresign.Dispose(); dsresign.Clear(); dsresign = null;
                     }
                     sql = "";
+                    
                     sql = "SELECT [SaleLink]  FROM [tbl_EODFile] WHERE [SaleType]='CashPayout' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
                     dsresign = db.ExecuteDataSet(CommandType.Text, sql);
                     if (dsresign != null)
@@ -201,17 +202,7 @@ namespace IMS.Common
                     Response.Redirect("../default.aspx");
                 }
             }
-            sql = "";
-            sql = "SELECT GeneralComment  FROM [tbl_EODFile] WHERE [InitDate]='" + txtdate.Text + "' AND SiteId='" + Session["SId"].ToString() + "'";
-            DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
-            if (ds != null)
-            {
-                if (ds.Tables[0].Rows.Count > 0)
-                {
-                    lblgcomment.Text = ds.Tables[0].Rows[0]["GeneralComment"].ToString();
-                }
-                ds.Dispose(); ds.Clear(); ds = null;
-            }
+            
         }
 
         void BindReturnedCashpayout()
@@ -1121,6 +1112,19 @@ namespace IMS.Common
                             }
                             //Session["EODDt"] = txtDEOEntryDate.Text;
                             Session["DEODt"] = txtDEOEntryDate.Text;
+                            sql = "";
+                            sql = "SELECT TOP(1) GeneralComment  FROM [tbl_EODFile] WHERE [InitDate]='" + txtDEOEntryDate.Text + "' AND SiteId='" + Session["SId"].ToString() + "'";
+                            DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
+                            if (ds != null)
+                            {
+                                if (ds.Tables[0].Rows.Count > 0)
+                                {
+                                    lblgcomment.Text = ds.Tables[0].Rows[0]["GeneralComment"].ToString();
+                                }
+                                else { lblgcomment.Text = ""; }
+                                ds.Dispose(); ds.Clear(); ds = null;
+                            }
+                            else { lblgcomment.Text = ""; }
                         }
                     }
                     else
@@ -1193,6 +1197,19 @@ namespace IMS.Common
                         {
                             txtdate.Text = "";
                         }
+                        sql = "";
+                        sql = "SELECT TOP(1) GeneralComment  FROM [tbl_EODFile] WHERE [InitDate]='" + txtdate.Text + "' AND SiteId='" + Session["SId"].ToString() + "'";
+                        DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
+                        if (ds != null)
+                        {
+                            if (ds.Tables[0].Rows.Count > 0)
+                            {
+                                lblgcomment.Text = ds.Tables[0].Rows[0]["GeneralComment"].ToString();
+                            }
+                            else { lblgcomment.Text = ""; }
+                            ds.Dispose(); ds.Clear(); ds = null;
+                        }
+                        else { lblgcomment.Text = ""; }
                     }
                     else
                     {
