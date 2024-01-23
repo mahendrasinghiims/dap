@@ -295,6 +295,7 @@ namespace IMSDataProvider
                     tbl_physicalInventory.App5Comment = physicalInventoryModel.App5Comment;
                     tbl_physicalInventory.PrintComment = physicalInventoryModel.PrintComment;
                     tbl_physicalInventory.ItemCategoryID = itemCategoryId;
+                    tbl_physicalInventory.InitiateComment = physicalInventoryModel.InitiateComment;
                     if (physicalInventoryModel.SaleDocId == 0)
                     {
                         tbl_physicalInventory.SaleDocDate = physicalInventoryModel.SaleDocDate;

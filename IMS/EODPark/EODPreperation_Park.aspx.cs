@@ -256,7 +256,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],GeneralComment) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "','"+txtGeneralComment.Text+"')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel Survey'");
                                 if (srch != null)
                                 {
@@ -1362,7 +1362,7 @@ namespace IMS.EOD.Park
                 }
             }
             //}
-            if (Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET Status='1',FuelSale='" + txtfuelAmt.Text.Trim() + "',CStore='" + txtTotalSaleAmt.Text.Trim() + "',CondAccept='" + _cbRemark + "',Struck='" + _cbStruck + "' WHERE SaleDocId IS NULL AND InitDate='" + txtDatePark.Text + "' AND InitBy='" + Session["EId"].ToString() + "'"))
+            if (Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET Status='1',FuelSale='" + txtfuelAmt.Text.Trim() + "',CStore='" + txtTotalSaleAmt.Text.Trim() + "',CondAccept='" + _cbRemark + "',Struck='" + _cbStruck + "',GeneralComment='"+txtGeneralComment.Text+"' WHERE SaleDocId IS NULL AND InitDate='" + txtDatePark.Text + "' AND InitBy='" + Session["EId"].ToString() + "'"))
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('File Saved.');", true);
             }

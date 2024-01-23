@@ -207,6 +207,7 @@ namespace IMS.Audit
         protected void btnCalculate_Click(object sender, EventArgs e)
         {
             decimal TotalDailyRentExcedingGST = 0M, TotalDailyCharges = 0M, TotalDailyCredits = 0M;
+            txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
             TotalDailyRentExcedingGST = Convert.ToDecimal(txtRentableSalesGMRent.Text) + Convert.ToDecimal(txtCigaretteGMRent.Text) + Convert.ToDecimal(txtCarWashRent.Text) + Convert.ToDecimal(txtSkipRent.Text) + Convert.ToDecimal(txtUberEatsRent.Text) + Convert.ToDecimal(txtDoordashRent.Text);
 
             TotalDailyCharges = Convert.ToDecimal(txtTotalFuelSalePDI.Text) + Convert.ToDecimal(txtSkipUberDoordashAdjustments.Text) + Convert.ToDecimal(txtGrandTotalGSTPaid.Text) + Convert.ToDecimal(txtTotalDailyRent.Text) + Convert.ToDecimal(txtOtherCharges.Text);
@@ -222,7 +223,7 @@ namespace IMS.Audit
             txtSettlements.Text = (TotalDailyCharges - TotalDailyCredits).ToString();
             txtDiffEFTNotification.Text = (Convert.ToDecimal(txtEFTNotification.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
             txtDiffSettlements.Text = (Convert.ToDecimal(txtSettlements.Text) - Convert.ToDecimal(txtTotalSettlement.Text)).ToString();
-            txtGrandTotalGSTPaid.Text = (Convert.ToDecimal(txtTotalGstpaidonRentable.Text) + Convert.ToDecimal(txtSkipRentGst.Text) + Convert.ToDecimal(txtUberEatsGst.Text) + Convert.ToDecimal(txtDoordashRentGst.Text)).ToString();
+            
         }
         void GetTenderDetails()
         {

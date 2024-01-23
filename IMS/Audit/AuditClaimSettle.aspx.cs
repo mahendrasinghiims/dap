@@ -35,7 +35,6 @@ namespace IMS.Audit
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 fillDrop();
                 FillDetail();
-                GetCurrentStatusOfTransaction();
                 FillConversation();
                 fillForwardTo();
             }
@@ -80,6 +79,7 @@ namespace IMS.Audit
                     DataTable dt = Query.ShowResult.FetchDataTable(sql);
                     if (dt.Rows.Count > 0)
                     {
+                        GetCurrentStatusOfTransaction(Convert.ToBoolean(dt.Rows[0]["IsApproved"].ToString()));
                         txtinvoiveNo.Text = dt.Rows[0]["InvoiceNo"].ToString();
                         txtClaimNo.Text = dt.Rows[0]["ClaimNo"].ToString();
                         txtClaimDate.Text = dt.Rows[0]["ClaimDate"].ToString();
@@ -331,7 +331,7 @@ namespace IMS.Audit
             ddlStatus.Enabled = false;
             ddlInvoice.Enabled = false;
         }
-        private void GetCurrentStatusOfTransaction()
+        private void GetCurrentStatusOfTransaction(bool IsApproved)
         {
             try
             {
@@ -346,19 +346,19 @@ namespace IMS.Audit
                         {
                             btnApproved.Visible = true;
                             btnForwardToManagement.Visible = true;
+                            btnSubmit.Visible = true;
                             DisableControl();
+
+
                         }
-                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; }
+                        else { btnApproved.Visible = false; btnForwardToManagement.Visible = false; btnSubmit.Visible = false; }
                     }
-                    //DisableControl();
-                    btnSubmit.Visible = true;
-                }
-                else if (Session["mRoleID"].ToString() == "1")
-                {
-                    //DisableControl();
-                    btnSubmit.Visible = true;
-                    btnApproved.Visible = false;
-                    btnForwardToManagement.Visible = true;
+                    else
+                    {
+                        btnSubmit.Visible = false;
+                        btnApproved.Visible = false;
+                        btnForwardToManagement.Visible = false;
+                    }
                 }
                 else
                 {
@@ -366,7 +366,12 @@ namespace IMS.Audit
                     btnApproved.Visible = false;
                     btnForwardToManagement.Visible = true;
                 }
-
+                if (IsApproved)
+                {
+                    btnSubmit.Visible = false;
+                    btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
+                }
             }
             catch (Exception ex)
             {

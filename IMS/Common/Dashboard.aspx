@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true"
     CodeBehind="Dashboard.aspx.cs" Inherits="IMS.Common.Dashboard" EnableEventValidation="false" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">    
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
@@ -68,6 +68,16 @@
                         </table>
                     </li>
                 </ol>
+                <table style="width:100%">
+                    <tr>
+                        <td colspan="5">
+                            <marquee>
+                                <asp:Label ID="lblgcomment" runat="server" Text=""></asp:Label></marquee>
+
+
+                        </td>
+                    </tr>
+                </table>
             </section>
         </div>
         <section class="content" style="min-height: 20px; padding: 5px;">
@@ -1066,8 +1076,8 @@
                                             </Columns>
                                         </asp:GridView>
                                     </div>
-                                      <div class="col-md-12" id="Div5" runat="server">                                        
-                                          <h4 class="box-title">DEO Return Invoice</h4>
+                                    <div class="col-md-12" id="Div5" runat="server">
+                                        <h4 class="box-title">DEO Return Invoice</h4>
                                         <asp:GridView ID="gvCreditInvoice" EmptyDataText="No record found." ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" BackColor="#ff9999">
                                             <Columns>
                                                 <asp:TemplateField HeaderText="SNo">
@@ -1096,7 +1106,7 @@
                                             </Columns>
                                         </asp:GridView>
                                     </div>
-                                   <%-- <div class="col-md-12" id="Div6" runat="server">
+                                    <%-- <div class="col-md-12" id="Div6" runat="server">
                                         <h4 class="box-title">Fuel Sale</h4>
                                         <asp:GridView ID="gvFuelSale" EmptyDataText="No record found." ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" BackColor="#ff9999">
                                             <Columns>
@@ -1416,7 +1426,7 @@
         <div class="modal fade" id="myModal">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header" style="text-align:center;">
+                    <div class="modal-header" style="text-align: center;">
                         <h4 class="modal-title">Audit Approval Status</h4>
                         <button type="button" class="close" data-dismiss="modal">×</button>
                     </div>

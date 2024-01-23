@@ -125,7 +125,7 @@
                                                         <asp:Label ID="lblChequeNo" runat="server" Text='<%# Eval("ChequeNo") %>'></asp:Label>
                                                     </ItemTemplate>
                                                     <FooterTemplate>
-                                                        <asp:TextBox ID="txtChequeNo" runat="server" class="form-control" MaxLength="6"></asp:TextBox>
+                                                        <asp:TextBox ID="txtChequeNo" runat="server" class="form-control" MaxLength="10"></asp:TextBox>
                                                         <asp:FilteredTextBoxExtender ID="ftechkNo" runat="server" TargetControlID="txtChequeNo" FilterType="Numbers"></asp:FilteredTextBoxExtender>
                                                     </FooterTemplate>
                                                 </asp:TemplateField>

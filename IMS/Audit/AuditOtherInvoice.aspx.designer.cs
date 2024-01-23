@@ -204,24 +204,6 @@ namespace IMS.Audit
         protected global::AjaxControlToolkit.FilteredTextBoxExtender fteToTInvAmt;
 
         /// <summary>
-        /// flUploadImage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.FileUpload flUploadImage;
-
-        /// <summary>
-        /// btnUpload control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnUpload;
-
-        /// <summary>
         /// dvApp control.
         /// </summary>
         /// <remarks>

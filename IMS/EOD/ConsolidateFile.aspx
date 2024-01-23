@@ -171,7 +171,7 @@
                                     <span><b>Attendance</b>&nbsp;&nbsp;(<asp:CheckBox ID="cb4" runat="server" Text="Status" />)</span>
                                 </div>
                                 <div class="col-md-12">
-                                    <asp:Panel ID="pCS4" runat="server" class="form-control" Style="height: 220px;">
+                                    <asp:Panel ID="pCS4" runat="server" class="form-control" Style="height: 220px; overflow:auto;">
                                         <asp:GridView ID="gvCS4" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
                                             <Columns>
                                                 <asp:TemplateField HeaderText="&nbsp;&nbsp;Employee Name" HeaderStyle-Width="300">

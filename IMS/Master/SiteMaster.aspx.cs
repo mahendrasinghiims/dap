@@ -13,6 +13,8 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.IO;
+using System.Globalization;
+
 namespace IMS.Master
 {
     public partial class SiteMaster : System.Web.UI.Page
@@ -66,7 +68,7 @@ namespace IMS.Master
             {
                 try
                 {
-                    Query.ShowResult.DMLanguage("EXEC usp_UpdateSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','"+txtPassword.Text+"','"+txtSiteSup1.Text+"','"+txtSiteCont1.Text+ "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "'");
+                    Query.ShowResult.DMLanguage("EXEC usp_UpdateSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm").Replace(".", ":") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm").Replace(".", ":") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "','" + txtSiteSup1.Text + "','" + txtSiteCont1.Text + "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "'");
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Site Details is Updated Successfully.');", true);
                     Fillgrid();
                 }

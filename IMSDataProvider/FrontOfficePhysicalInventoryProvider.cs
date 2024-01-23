@@ -173,6 +173,7 @@ namespace IMSDataProvider
                                                                                               ItemCategoryId = cc.ItemCategoryID,
                                                                                               CreatedDate = cc.CreatedDate,
                                                                                               CreatedBy = 1,
+                                                                                              InitiateComment=cc.InitiateComment,
                                                                                               IsApproved = cc.IsApproved ?? false,
                                                                                               FrontOfficePhysicalInventoryVoucherDetailModelList = cc.Tbl_FrontOfficePhysicalInventoryDetail
                                                                                               .Select(dd => new FrontOfficePhysicalInventoryDetailModel

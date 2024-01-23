@@ -147,10 +147,10 @@
                                     <br />
                                     <div class="col-md-12">
                                         <div class="col-md-6">
-                                            <div>
+                                            <%--<div>
                                                 <asp:FileUpload ID="flUploadImage" runat="server" class="form-control" Style="padding: 0px 0px 0px 0px;"></asp:FileUpload>
                                                 <asp:Button ID="btnUpload" runat="server" Text="Upload" OnClick="btnUpload_Click"></asp:Button>
-                                            </div>
+                                            </div>--%>
                                             <div id="dvApp" runat="server">
                                                 <div>
                                                     <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label><br />
