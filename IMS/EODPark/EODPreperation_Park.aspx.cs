@@ -25,7 +25,7 @@ namespace IMS.EOD.Park
                     rbclaim_SelectedIndexChanged(null, null);
                 }
                 else { Response.Redirect("../default.aspx"); }
-                //DisableEnable();
+                DisableEnable();
             }
         }
         private void DisableEnable()
@@ -256,7 +256,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],GeneralComment) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "','"+txtGeneralComment.Text+"')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel Survey'");
                                 if (srch != null)
                                 {
