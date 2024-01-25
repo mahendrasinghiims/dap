@@ -128,6 +128,7 @@ namespace IMS.Audit
                     lblFTransferredQuantity.Text = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
                     lblFTobaccoLastDayInventory.Text = voucherRecord.FrontOfficePhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
 
+
                 }
                 if (voucherRecord.FrontOfficePhysicalInventoryVoucherDetailModelList.Count > 0)
                 {
@@ -141,6 +142,7 @@ namespace IMS.Audit
 
                 }
                 gvbind();
+                txtInit.Text = voucherRecord.InitiateComment;
             }
             catch (Exception ex)
             {

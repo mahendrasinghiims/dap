@@ -281,8 +281,13 @@ namespace IMS.EOD
                             else
                             {
                                 PayrollQuery.ShowResult.DMLanguage("INSERT INTO [tbl_Attendance]([CmpId],[SiteId],[AttendanceDate],[EmpId],[ShiftId],[InTime],[OutTime],[TotHrs],[InitBy],[InitDate],[ShiftName],[ShiftTime],[THrs],[TMins],Remark,PayrollCompanyId) VALUES('" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + ")");
+                                if (Session["mRoleID"].ToString() == "8")
+                                {
+                                    PayrollQuery.ShowResult.DMLanguage("EXEC usp_InsertAttendanceAdjustmentBySadmin '" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + "");
+                                }
                                 _flag = true;
                             }
+                           
                             dtAtten.Dispose(); dtAtten.Clear(); dtAtten = null;
                         }
                         rw.Cells[0].BackColor = ColorTranslator.FromHtml("#3AC0F2");
@@ -340,6 +345,10 @@ namespace IMS.EOD
                             else
                             {
                                 PayrollQuery.ShowResult.DMLanguage("INSERT INTO [tbl_Attendance]([CmpId],[SiteId],[AttendanceDate],[EmpId],[ShiftId],[InTime],[OutTime],[TotHrs],[InitBy],[InitDate],[ShiftName],[ShiftTime],[THrs],[TMins],Remark,PayrollCompanyId) VALUES('" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + ")");
+                                if (Session["mRoleID"].ToString() == "8")
+                                {
+                                    PayrollQuery.ShowResult.DMLanguage("EXEC usp_InsertAttendanceAdjustmentBySadmin '" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + "");
+                                }
                                 _flag = true;
                             }
                             dtAtten.Dispose(); dtAtten.Clear(); dtAtten = null;
