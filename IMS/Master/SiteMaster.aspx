@@ -2,6 +2,18 @@
     CodeBehind="SiteMaster.aspx.cs" Inherits="IMS.Master.SiteMaster" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+        <script type="text/javascript">
+            function isNumberKey(evt) {
+                var charCode = (evt.which) ? evt.which : event.keyCode;
+
+                // Allow only numbers (0-9)
+                if (charCode < 48 || charCode > 57) {
+                    evt.preventDefault();
+                    return false;
+                }
+                return true;
+            }
+        </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="content-wrapper" style="min-height: 560px;">
@@ -261,6 +273,12 @@
                                         <span class="input-group-addon">Contact number </span>
                                         <asp:TextBox ID="txtSiteCont2" runat="server" class="form-control" MaxLength="12"></asp:TextBox>
                                         <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Site Working Hours</span>
+                                        <asp:TextBox ID="txtWorkingHours" runat="server" class="form-control" onkeypress="return isNumberKey(event)"></asp:TextBox>
                                     </div>
                                 </div>
                             </div>
