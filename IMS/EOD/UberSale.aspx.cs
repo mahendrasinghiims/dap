@@ -76,7 +76,6 @@ namespace IMS.EOD
                 txtTotalRefund.Text = dt.Rows[0]["TotalRefund"].ToString();
             }
         }
-
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
@@ -86,7 +85,7 @@ namespace IMS.EOD
                     if (Session["EId"] != null)
                     {
                         sql = "";
-                        sql = "EXEC [dbo].[usp_InsertUberSale] '" + Session["SId"].ToString() + "'," + txtUberSale.Text + "," + txtBottleDeposit.Text + "," + txtTotal.Text + "," + txtTotalRefund.Text + ",'" + txtDifference.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
+                        sql = "EXEC [dbo].[usp_InsertUberSale] '" + Session["SId"].ToString() + "'," + txtUberSale.Text + "," + txtBottleDeposit.Text + "," + txtTotal.Text + "," + txtTotalRefund.Text + ",'" + txtDifference.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "','" + Session["EId"].ToString() + "'";
                         DataTable dt = Query.ShowResult.FetchDataTable(sql);
                         FillUberSaleList();
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
@@ -105,7 +104,6 @@ namespace IMS.EOD
                 throw ex;
             }
         }
-
         protected void txtSkipSale_TextChanged(object sender, EventArgs e)
         {
             if (txtBottleDeposit.Text != "" || txtUberSale.Text != "")
@@ -124,7 +122,6 @@ namespace IMS.EOD
                 txtDifference.Text = (Convert.ToDecimal(txtTotalRefund.Text) - Convert.ToDecimal(txtTotal.Text)).ToString();
             }
         }
-
         protected void txtBottleDeposit_TextChanged(object sender, EventArgs e)
         {
             if (txtBottleDeposit.Text != "" || txtUberSale.Text != "")

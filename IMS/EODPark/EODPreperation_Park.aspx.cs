@@ -1397,6 +1397,7 @@ namespace IMS.EOD.Park
 
                     txtfuelAmt.Text = srch.Rows[0]["FuelSale"].ToString();
                     txtTotalSaleAmt.Text = srch.Rows[0]["CStore"].ToString();
+                    txtGeneralComment.Text = srch.Rows[0]["GeneralComment"].ToString();
                 }
                 else
                 {

@@ -75,7 +75,7 @@ namespace IMS.EOD
                     if (Session["EId"] != null)
                     {
                         sql = "";
-                        sql = "EXEC [dbo].[usp_Insert_Update_usd_receive] '" + Session["SId"].ToString() + "'," + txtusdreceive.Text + "," + txtusdDeposit.Text + "," + txtBalance.Text + "," + txtRemark.Text + ",'" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
+                        sql = "EXEC [dbo].[usp_Insert_Update_usd_receive] '" + Session["SId"].ToString() + "','" + txtusdreceive.Text + "','" + txtusdDeposit.Text + "','" + txtBalance.Text + "','" + txtRemark.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
                         DataTable dt = Query.ShowResult.FetchDataTable(sql);
                         FillUberSaleList();
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);

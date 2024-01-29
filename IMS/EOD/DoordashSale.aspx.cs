@@ -86,7 +86,7 @@ namespace IMS.EOD
                     if (Session["EId"] != null)
                     {
                         sql = "";
-                        sql = "EXEC [dbo].[usp_InsertDoordashSale] '" + Session["SId"].ToString() + "'," + txtDoordashSale.Text + "," + txtBottleDeposit.Text + "," + txtTotal.Text + "," + txtTotalRefund.Text + ",'" + txtDifference.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
+                        sql = "EXEC [dbo].[usp_InsertDoordashSale] '" + Session["SId"].ToString() + "'," + txtDoordashSale.Text + "," + txtBottleDeposit.Text + "," + txtTotal.Text + "," + txtTotalRefund.Text + ",'" + txtDifference.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "','" + Session["EId"].ToString() + "'";
                         DataTable dt = Query.ShowResult.FetchDataTable(sql);
                         FillDoordashSaleList();
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
