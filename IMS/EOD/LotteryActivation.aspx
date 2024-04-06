@@ -5,6 +5,27 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.lblActivatedQuantity').on('change', function (evt) {
+                var balanceQty = 0.00;
+                var Ftotal = 0.00;
+                $('.lblActivatedQuantity').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
+                });
+                $('.txtFVolume').val(Ftotal.toFixed(3));
+            });
+
+            $('.lblReturnQuantity').on('change', function (evt) {
+                var balanceQty = 0.00;
+                var Ftotal = 0.00;
+                $('.lblReturnQuantity').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
+                });
+                $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
+            });
+        });
+    </script>
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
     <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
@@ -77,7 +98,7 @@
                             </div>
                             <div class="clearfix">&nbsp; </div>
                             <div class="col-md-12">
-                                <asp:GridView ID="gvItems" runat="server" AutoGenerateColumns="false" class="table table-bordered table-striped">
+                                <asp:GridView ID="gvItems" runat="server" AutoGenerateColumns="false" class="table table-bordered table-striped" ShowFooter="true">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo">
                                             <ItemTemplate>
@@ -120,31 +141,46 @@
                                             <ItemTemplate>
                                                 <asp:Label ID="lblTodayActivated" runat="server" Text='<%# Eval("CurrentQty") %>'></asp:Label>
                                             </ItemTemplate>
+                                             <FooterTemplate>
+                                                <asp:TextBox ID="txtTodayActivated" runat="server" CssClass="txtTodayActivated" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Stock In Hand(non activated)" ItemStyle-Width="280">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblStockInHand" runat="server" Text='<%# Eval("ItemQuantity") %>'></asp:Label>
                                             </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="txtStockInHand" runat="server" CssClass="txtStockInHand" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Purchased Quantity" ItemStyle-Width="280">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblPurchasedQty" runat="server" Text='<%# Eval("PurchasedQuantity") %>'></asp:Label>
                                             </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="txtPurchasedQty" runat="server" CssClass="txtPurchasedQty" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Return Quantity(non activated)" ItemStyle-Width="280">
                                             <ItemTemplate>
-                                                <asp:TextBox ID="lblReturnQuantity" runat="server" class="form-control" Text='<%# Eval("ReturnQuantity") %>'></asp:TextBox>
+                                                <asp:TextBox ID="lblReturnQuantity" runat="server" CssClass="lblReturnQuantity" Text='<%# Eval("ReturnQuantity") %>'></asp:TextBox>
                                             </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="txtReturnQuantity" runat="server" CssClass="txtFReturnQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Converted Stock In Hand(non activated)" ItemStyle-Width="280">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblConvertedStockInHand" runat="server" Text='<%# Eval("StrStockInHand") %>'></asp:Label>
-                                            </ItemTemplate>
+                                            </ItemTemplate>                                            
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Quantity( to be activated in booklet)" ItemStyle-Width="280">
                                             <ItemTemplate>
-                                                <asp:TextBox ID="lblActivatedQuantity" runat="server" class="form-control" Text='<%# Eval("ActivatedTicketQuantity") %>'></asp:TextBox>
+                                                <asp:TextBox ID="lblActivatedQuantity" runat="server" CssClass="lblActivatedQuantity" Text='<%# Eval("ActivatedTicketQuantity") %>'></asp:TextBox>
                                             </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            </FooterTemplate>
                                         </asp:TemplateField>
                                     </Columns>
                                 </asp:GridView>

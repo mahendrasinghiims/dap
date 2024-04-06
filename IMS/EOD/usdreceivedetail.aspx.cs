@@ -23,13 +23,24 @@ namespace IMS.EOD
             if (!IsPostBack)
             {
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                FillUberSaleList();
+                if (Request.QueryString["dt"] != null)
+                {
+                    txtEntryDate.Text = Request.QueryString["dt"].ToString();
+                    FillUberSaleList();
+                    btnSubmit.Visible = false;
+                }
+                else
+                {
+                    if (Session["EODDt"] != null)
+                        txtEntryDate.Text = Session["EODDt"].ToString();
+                    else if (Session["DEODt"] != null)
+                        txtEntryDate.Text = Session["DEODt"].ToString();
+                    else
+                        txtEntryDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                    FillUberSaleList();
+                }
             }
-            if (Session["EODDt"] != null)
-                txtEntryDate.Text = Session["EODDt"].ToString();
-            else
-                txtEntryDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-            //BindEODfile();
+                    
         }
         public void BindEODfile()
         {
@@ -51,7 +62,7 @@ namespace IMS.EOD
         private void FillUberSaleList()
         {
             sql = "";
-            sql = "EXEC [dbo].[usp_getusdReceive] '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(Session["EODDt"].ToString()).ToString("yyyy-MM-dd") + "'";
+            sql = "EXEC [dbo].[usp_getusdReceive] '" + Session["SId"].ToString() + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {

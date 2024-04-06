@@ -24,17 +24,23 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
+                DateTime dt = System.DateTime.Now;
                 if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
                 {
                     string param1Value = Request.QueryString["dt"];
                     string param2Value = Request.QueryString["sid"];
-                    Session["DEODt"] = param1Value;
+                    dt = Convert.ToDateTime(param1Value);
                     Session["SId"] = param2Value;
                 }
-                if (Session["DEODt"] != null)
+                if (Session["DEODt"] != null|| Session["EODDt"]!=null)
                 {
-                    DisableEnable();
-                    BindEODfile();
+                    
+                    if (Session["DEODt"] != null)
+                        dt = Convert.ToDateTime(Session["DEODt"]);
+                    if (Session["EODDt"] != null)
+                        dt = Convert.ToDateTime(Session["EODDt"]);
+                    DisableEnable(dt);
+                    BindEODfile(dt);
                 }
                 else
                 {
@@ -42,16 +48,16 @@ namespace IMS.EOD
                 }
             }
         }
-        public void BindEODfile()
+        public void BindEODfile(DateTime date)
         {
             string saleType = "CarWash";
-            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, Convert.ToDateTime(Session["DEODt"]), Session["SId"].ToString());
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, date, Session["SId"].ToString());
             dlImg.DataSource = result1;
             dlImg.DataBind();
         }
-        private void DisableEnable()
+        private void DisableEnable(DateTime date)
         {
-            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + Session["DEODt"].ToString() + "','" + Session["SId"].ToString() + "'");
+            DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + date + "','" + Session["SId"].ToString() + "'");
             if (dtCon.Rows[0][0].ToString() != "0")
             {
                 if (Session["mRoleID"].ToString() != "8")
@@ -79,7 +85,7 @@ namespace IMS.EOD
                 + model.GSTOnOneMinCarWash + ","
                 + model.Total + ","
                 + model.SaleDiff + ","
-                + model.DummyCoins + ","
+                + model.DummyCoinSold + ","
                 + model.CarWashMoneyCoins + ","
                 + model.DummyCoins + ","
                 + model.TotalCoins + ","
@@ -96,8 +102,8 @@ namespace IMS.EOD
                 + model.InitiateBy + "','"
                 + DateTime.Now.ToString("yyyy-MM-dd") + "','"
                 + lst_App.App1 + "','"
-                + lst_App.App2 + "'"
-                //+ model.TotalCarWashSale + "'"
+                + lst_App.App2 + "','"
+                + model.Remark + "'"
                 ))
             {
                 if (model.Id == 0)

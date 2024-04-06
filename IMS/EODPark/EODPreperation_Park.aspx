@@ -324,6 +324,11 @@
                                                 <asp:Label ID="lblLotoFName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
+                                                <asp:DropDownList ID="ddlLSale" runat="server" CssClass="form-control">
+                                                    <asp:ListItem Text="Online Lotto Report" Value="Online Lotto Report"></asp:ListItem>
+                                                    <asp:ListItem Text="EOD" Value="EOD"></asp:ListItem>
+                                                    <asp:ListItem Text="Weekly Lotto Report" Value="Weekly Lotto Report"></asp:ListItem>                                                    
+                                                </asp:DropDownList>
                                             </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Physical File Name">
@@ -1017,13 +1022,13 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                         <div class="col-md-12">
+                        <div class="col-md-12">
                             <div class="col-md-2">
-                                 <asp:Label ID="lblcomment" runat="server" Text="General Comment"></asp:Label>
+                                <asp:Label ID="lblcomment" runat="server" Text="General Comment"></asp:Label>
                             </div>
                             <div class="col-md-3">
-                               
-                                <asp:TextBox ID="txtGeneralComment" runat="server" Width="300px" Height="30px"></asp:TextBox>
+
+                                <asp:TextBox ID="txtGeneralComment" runat="server" Width="600px" Height="30px" TextMode="MultiLine"></asp:TextBox>
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -1033,7 +1038,7 @@
                                     CssClass="minimal" />
                             </div>
                         </div>
-                       
+
                         <div class="box-footer">
                             <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary" Text="Save" OnClick="btnSubmit_Click"></asp:Button>
                             &nbsp;&nbsp;<asp:CheckBox ID="cbStuck" runat="server" Text="&nbsp;EOD Failure"

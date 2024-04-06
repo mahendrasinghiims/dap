@@ -411,7 +411,7 @@
                                         var row = '<tr>' +
                                             '<td style="text-align:center">' + (index + 1) + '</td>' +
                                             '<td style="text-align:center"><a id="aid" href="../EOD/Carwash.aspx?dt=' + item.CarWashDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.CarWashDate + '</a></td>' +
-                                            '<td style="text-align:center">' + siteName+ '</td>' +
+                                            '<td style="text-align:center">' + item.SiteName+ '</td>' +
                                             '<td style="text-align:right">' + item.TotalCarWashSale + '</td>' +
                                             '<td style="text-align:right">' + item.GSTCollected + '</td>' +
                                             '</tr>';

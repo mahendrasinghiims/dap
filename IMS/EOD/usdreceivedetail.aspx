@@ -71,8 +71,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Remark
-                                        </span>
+                                        <span class="input-group-addon"> <b id="b4" runat="server" style="color: red; font-size: 14px">*</b> Remark</span>
                                         <asp:TextBox ID="txtRemark" runat="server" class="form-control" TextMode="MultiLine"></asp:TextBox>
                                     </div>
                                 </div>

@@ -30,38 +30,38 @@ $(document).ready(function () {
 
 function resetFields() {
     $("#btnSubmit").val("Submit");
-    $("#txt_ItemSalePOS").val("");
-    $("#txt_GSTCollected").val("");
-    $("#txt_TotalSalePOS").val("");
+    $("#txt_ItemSalePOS").val("0");
+    $("#txt_GSTCollected").val("0");
+    $("#txt_TotalSalePOS").val("0");
 
-    $("#txt_TotalPOS").val("");
-    $("#txt_TapWashPayout").val("");
-    $("#txt_CanadianCash").val("");
-    $("#txt_DiffFromCarWashShiftWise").val("");
+    $("#txt_TotalPOS").val("0");
+    $("#txt_TapWashPayout").val("0");
+    $("#txt_CanadianCash").val("0");
+    $("#txt_DiffFromCarWashShiftWise").val("0");
 
-    $("#txt_AutomotiveProduct").val("");
-    $("#txt_GSTAutomotive").val("");
-    $("#txt_TapNWash").val("");
-    $("#txt_OneMinCarWash").val("");
-    $("#txt_OneMinGSTOnCarWash").val("");
-    $("#txt_TotalAutomotiveSection").val("");
-    $("#txt_Diff_AutoFromPOS").val("");
+    $("#txt_AutomotiveProduct").val("0");
+    $("#txt_GSTAutomotive").val("0");
+    $("#txt_TapNWash").val("0");
+    $("#txt_OneMinCarWash").val("0");
+    $("#txt_OneMinGSTOnCarWash").val("0");
+    $("#txt_TotalAutomotiveSection").val("0");
+    $("#txt_Diff_AutoFromPOS").val("0");
 
-    $("#txt_DummyCoinSold").val("");
-    $("#txt_CarWashMoneyCoins").val("");
-    $("#txt_DummyCoins").val("");
-    $("#txt_TotalCoins").val("");
-    $("#txt_PhyDiff").val("");
+    $("#txt_DummyCoinSold").val("0");
+    $("#txt_CarWashMoneyCoins").val("0");
+    $("#txt_DummyCoins").val("0");
+    $("#txt_TotalCoins").val("0");
+    $("#txt_PhyDiff").val("0");
     cashWashId_pk = 0;
 
-    $("#txt_AccupumpTapNWash").val("");
-    $("#txt_AccupumpCashIncome").val("");
-    $("#txt_AccuDifference").val("");
+    $("#txt_AccupumpTapNWash").val("0");
+    $("#txt_AccupumpCashIncome").val("0");
+    $("#txt_AccuDifference").val("0");
 
-    $("#txt_CarwashRent").val("");
-    $("#txt_CarWashRentCalculation").val("");
-    $("#txt_TotalCarWashSale").val("");
-    $("#txt_RentDiff").val("");
+    $("#txt_CarwashRent").val("0");
+    $("#txt_CarWashRentCalculation").val("0");
+    $("#txt_TotalCarWashSale").val("0");
+    $("#txt_RentDiff").val("0");
 }
 function totalSalesPOS() {
     var itemSalePOS = parseFloat($("#txt_ItemSalePOS").val()) || 0;
@@ -193,7 +193,7 @@ function getRecord() {
                 $("#txt_CarWashRentCalculation").val(data.CarwashRentCalculation.toFixed(2));
                 $("#txt_TotalCarWashSale").val(data.TotalCarWashSale.toFixed(2));
                 $("#txt_RentDiff").val(data.CarwashDiffLast.toFixed(2));
-
+                $("#txtRemark").val(data.Remark);
                 $("#btnSubmit").val("Update");
             }
             else {

@@ -10,6 +10,7 @@
         $(document).ready(function () {
             CalculateDiff();
             $('.txtVolume').on('change', function (evt) {
+                alert("1");
                 var balanceQty = 0.00;
                 var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
                 $('.txtVolume').each(function () {

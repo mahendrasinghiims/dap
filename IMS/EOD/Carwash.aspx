@@ -23,10 +23,10 @@
                     <div class="box-header with-border" style="padding-left: 5%">
                         <h3 class="box-title">Car Wash</h3>
                     </div>
-                    
-                                <div class="col-md-2" style="padding: 0%; float:right">
-                                    <a id="aid" href="../Report/RPT_CarWash.aspx" target="_blank" class="btn btn-primary btn-block">View Report</a>
-                                </div>
+
+                    <div class="col-md-2" style="padding: 0%; float: right">
+                        <a id="aid" href="../Report/RPT_CarWash.aspx" target="_blank" class="btn btn-primary btn-block">View Report</a>
+                    </div>
                     <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                         <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                             <ItemTemplate>
@@ -277,6 +277,15 @@
 
                                     </div>
                                 </div>
+                                <div class="col-md-12" >
+                                    <div class="col-md-2" >
+                                        <label class="col-sm-3 col-form-label">Remark</label>
+                                    </div>
+                                    <div class="col-md-6" >                                         
+                                        <textarea id="txtRemark" name="w3review" rows="4" cols="50" class="form-control form-control-sm"></textarea>
+                                    </div>
+                                    <div class="col-md-4" ></div>
+                                </div>
                                 <div class="col-md-2" style="padding: 0%">
                                     <input type="button" class="btn btn-primary btn-block" id="btnSubmit" value="Submit" />
                                 </div>
@@ -313,7 +322,45 @@
             </div>
             <script type="text/javascript">
                 var sessionSiteCode = '<%= Session["SId"] %>';
-                var sessionDate = '<%= Session["DEODt"] %>';
+                var sessionDate
+                if ('<%= Session["DEODt"] %>' != null && '<%= Session["DEODt"] %>' != '') {
+                    sessionDate = '<%= Session["DEODt"] %>';
+                }
+                if ('<%= Session["EODDt"] %>' != null && '<%= Session["EODDt"] %>' != '') {
+                    sessionDate = '<%= Session["EODDt"] %>';
+                }
+                if ('<%=Session["mRoleID"]%>' == "2") {
+                    $("#txt_ItemSalePOS").val("0").prop("disabled", true);
+                    $("#txt_GSTCollected").val("0").prop("disabled", true);
+                    $("#txt_TotalSalePOS").val("0").prop("disabled", true);
+                    $("#txt_TotalPOS").val("0").prop("disabled", true);
+                    $("#txt_TapWashPayout").val("0").prop("disabled", true);
+                    $("#txt_CanadianCash").val("0").prop("disabled", true);
+                    $("#txt_DiffFromCarWashShiftWise").val("0").prop("disabled", true);
+                    $("#txt_AutomotiveProduct").val("0").prop("disabled", true);
+                    $("#txt_GSTAutomotive").val("0").prop("disabled", true);
+                    $("#txt_TapNWash").val("0").prop("disabled", true);
+                    $("#txt_OneMinCarWash").val("0").prop("disabled", true);
+                    $("#txt_OneMinGSTOnCarWash").val("0").prop("disabled", true);
+                    $("#txt_TotalAutomotiveSection").val("0").prop("disabled", true);
+                    $("#txt_Diff_AutoFromPOS").val("0").prop("disabled", true);
+
+                    $("#txt_AccupumpTapNWash").val("0").prop("disabled", true);
+                    $("#txt_AccupumpCashIncome").val("0").prop("disabled", true);
+                    $("#txt_AccuDifference").val("0").prop("disabled", true);
+                    $("#txt_CarwashRent").val("0").prop("disabled", true);
+                    $("#txt_CarWashRentCalculation").val("0").prop("disabled", true);
+                    $("#txt_RentDiff").val("0").prop("disabled", true);
+                    $("#txt_TotalCarWashSale").val("0").prop("disabled", true);
+                }
+                if ('<%=Session["mRoleID"]%>' == "1") {
+                    $("#txt_DummyCoinSold").val("0").prop("disabled", true);
+                    $("#txt_CarWashMoneyCoins").val("0").prop("disabled", true);
+                    $("#txt_DummyCoins").val("0").prop("disabled", true);
+                    $("#txt_TotalCoins").val("0").prop("disabled", true);
+                    $("#txt_PhyDiff").val("0").prop("disabled", true);
+                }
+
                 var empId ='<%= Session["EId"]%>'
                 $(function () {
                     //Initialize Select2 Elements
@@ -352,6 +399,7 @@
                     var carwashRentCalculation = $("#txt_CarWashRentCalculation").val();
                     var carwashDiffLast = $("#txt_RentDiff").val();
                     var totalCarWashSale = $("#txt_TotalCarWashSale").val();
+                    var remark = $("#txtRemark").val();
                     var emp_Id = empId;
                     var dataToSend = {
                         model: {
@@ -385,7 +433,7 @@
                             CarwashDiffLast: carwashDiffLast || 0.00,
                             TotalCarWashSale: totalCarWashSale || 0.00,
                             SiteCode: sessionSiteCode,
-
+                            Remark: remark,
                             InitiateBy: emp_Id
                         }
                     };

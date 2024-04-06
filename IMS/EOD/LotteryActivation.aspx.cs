@@ -65,6 +65,16 @@ namespace IMS.EOD
             ItemList = new LottoryProvider().GetAllItemsForLottoActivation(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             List<ItemModel> lstItems = ItemList;
             CommonFunctions.BindGridViewGeneric(lstItems, gvItems);
+
+            //TextBox txtConvertedStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtConvertedStockInHand");
+            TextBox txtPurchasedQty = (TextBox)gvItems.FooterRow.FindControl("txtPurchasedQty");
+            TextBox txtStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtStockInHand");
+            TextBox txtTodayActivated = (TextBox)gvItems.FooterRow.FindControl("txtTodayActivated");
+            //txtConvertedStockInHand.Text = lstItems.Sum(cc => Convert.ToDecimal(cc.StrStockInHand)).ToString();
+            txtPurchasedQty.Text = lstItems.Sum(cc => cc.PurchasedQuantity).ToString();
+            txtStockInHand.Text = lstItems.Sum(cc => cc.ItemQuantity).ToString();
+            txtTodayActivated.Text = lstItems.Sum(cc => cc.CurrentQty).ToString();
+            
         }
 
         protected void btnActivate_Click(object sender, EventArgs e)

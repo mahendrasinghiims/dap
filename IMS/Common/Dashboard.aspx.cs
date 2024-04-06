@@ -25,11 +25,23 @@ namespace IMS.Common
 
         protected void Page_Load(object sender, EventArgs e)
         {
+
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
             //
+            //if ((Session["DEODt"] == null && Session["mRoleID"].ToString().Trim() == "1") || (Session["EODDt"] == null && Session["mRoleID"].ToString().Trim() == "2"))
+            //{
+            //    mpeChange.Show();
+            //}
+            //if (Session["DEODt"] != null && Session["mRoleID"].ToString().Trim() == "1")
+            //{
+            //    txtDEOEntryDate.Text = Convert.ToDateTime(Session["DEODt"]).ToString();
+            //}
+            //else if (Session["EODDt"] != null && Session["mRoleID"].ToString().Trim() == "2")
+            //{
+            //    txtdate.Text = Convert.ToDateTime(Session["EODDt"]).ToString("dd-MMM-yyyy");
+            //}
             if (!IsPostBack)
-            {
-
+            {               
                 if (Session["EId"] != null)
                 {
                     auditorPanel.Visible = false;
@@ -146,7 +158,7 @@ namespace IMS.Common
                         dsresign.Dispose(); dsresign.Clear(); dsresign = null;
                     }
                     sql = "";
-                    
+
                     sql = "SELECT [SaleLink]  FROM [tbl_EODFile] WHERE [SaleType]='CashPayout' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
                     dsresign = db.ExecuteDataSet(CommandType.Text, sql);
                     if (dsresign != null)
@@ -202,7 +214,7 @@ namespace IMS.Common
                     Response.Redirect("../default.aspx");
                 }
             }
-            
+
         }
 
         void BindReturnedCashpayout()
@@ -1129,8 +1141,10 @@ namespace IMS.Common
                     }
                     else
                     {
+                        Session["DEODt"] = null;
                         txtDEOEntryDate.Focus();
                         txtDEOEntryDate.BorderColor = System.Drawing.Color.Red;
+                        if (ViewState["date"] != null) { mpeChange.Show(); }
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('please select another date, selected date not consolidate by ssvr!...!');", true); return;
                     }
                 }
@@ -1141,6 +1155,7 @@ namespace IMS.Common
             }
             else
             {
+                Session["DEODt"] = null;
                 txtDEOEntryDate.Focus();
                 txtDEOEntryDate.BorderColor = System.Drawing.Color.Red;
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter entry date...!');", true); return;
@@ -1214,13 +1229,16 @@ namespace IMS.Common
                     else
                     {
                         txtdate.Text = "";
+                        Session["EODDt"] = null;
                         txtdate.Focus();
                         txtdate.BorderColor = System.Drawing.Color.Red;
+                        if (ViewState["date"] != null) { mpeChange.Show(); }
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Invalid Date Please change date...!');", true); return;
                     }
                 }
                 else
                 {
+                    Session["EODDt"] = null;
                     txtdate.Focus();
                     txtdate.BorderColor = System.Drawing.Color.Red;
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter entry date...!');", true); return;
@@ -1228,6 +1246,24 @@ namespace IMS.Common
 
             }
 
+        }
+        protected void txtEntDate_TextChanged(object sender, EventArgs e)
+        {
+            if (Session["mRoleID"].ToString().Trim() == "2")
+            {
+                Session["EODDt"] = txtEntDate.Text;
+                txtdate.Text = txtEntDate.Text;
+                txtdate_TextChanged(null, null);
+                mpeChange.Hide();
+            }
+            if (Session["mRoleID"].ToString().Trim() == "1")
+            {
+                Session["DEODt"] = txtEntDate.Text;
+                txtDEOEntryDate.Text = txtEntDate.Text;
+                txtDEOEntryDate_TextChanged(null, null);
+                mpeChange.Hide();
+            }
+            ViewState["date"] = "1";
         }
         void dbind()
         {

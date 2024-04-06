@@ -426,7 +426,7 @@
                                         GlbReport.Balance = parseFloat(GlbReport.Balance || 0) + parseFloat(item.Balance);
                                         var row = '<tr>' +
                                             '<td style="text-align: center;">' + (index + 1) + '</td>' +
-                                            '<td style="text-align: center;">' + item.StrTransactionDate + '</td>' +
+                                            '<td style="text-align:center"><a id="aid" href="../EOD/usdreceivedetail.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.usdReceive).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.usdDeposit).toFixed(2) + '</td>' +

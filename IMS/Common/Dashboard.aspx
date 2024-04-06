@@ -1,7 +1,57 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true"
     CodeBehind="Dashboard.aspx.cs" Inherits="IMS.Common.Dashboard" EnableEventValidation="false" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">    
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        .style1 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .style7 {
+            height: 35px;
+            color: #CEF3FF;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: Arial;
+            color: #CEF3FF;
+        }
+
+        .modelbackground {
+            background-color: #65656e75;
+            filter: alpha(opacity=60);
+            opacity: 0.9;
+        }
+
+        .modelpopup {
+            background-color: #FFFFFF;
+            width: 300px;
+            border: 3px solid #0DA9D0;
+            border-radius: 12px;
+            padding: 0
+        }
+
+            .modelpopup .header {
+                background-color: #2FBDF1;
+                height: 30px;
+                color: White;
+                line-height: 30px;
+                text-align: center;
+                font-weight: bold;
+                border-top-left-radius: 6px;
+                border-top-right-radius: 6px;
+            }
+
+            .modelpopup .body {
+                font-family: Arial;
+                min-height: 50px;
+                line-height: 30px;
+                text-align: center;
+                font-weight: bold;
+            }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
@@ -68,7 +118,7 @@
                         </table>
                     </li>
                 </ol>
-                <table style="width:100%">
+                <table style="width: 100%">
                     <tr>
                         <td colspan="5">
                             <marquee>
@@ -1671,7 +1721,32 @@
                 autoclose: true,
                 format: 'dd-M-yyyy'
             });
+            $('#txtEntDate').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
 
         });
     </script>
+    <asp:Panel ID="pnlChangePwd" runat="server" Style="width: 300px; height: 100px; display: none;" CssClass="modelpopup">
+        <div class="header">Entry Date</div>
+        <div class="body">
+            <table>
+                <tr>
+                    <td colspan="2" style="height:10px;"></td>
+                </tr>
+                <tr>
+                    <td width="50%" style="padding-left: 25px; font-size: 12px;">Date</td>
+                    <td width="45%" class="tablepadding">
+                        <asp:TextBox ID="txtEntDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" AutoPostBack="True"
+                            ClientIDMode="Static" OnTextChanged="txtEntDate_TextChanged" Width="120px" Height="35px"></asp:TextBox>
+
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </asp:Panel>
+    <asp:HiddenField ID="hfChange" runat="server" />
+    <asp:ModalPopupExtender ID="mpeChange" runat="server" TargetControlID="hfChange" PopupControlID="pnlChangePwd" BackgroundCssClass="modelbackground">
+    </asp:ModalPopupExtender>
 </asp:Content>

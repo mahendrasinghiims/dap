@@ -98,6 +98,12 @@ namespace IMS.EOD
                                 .Where(cc => (cc.ItemCategoryId == itemCategoryId || itemCategoryId == 0)
                                 && (cc.SubCategoryId == itemSubCategoryId || itemSubCategoryId == 0) && cc.ParentItem==0).OrderBy(cc => cc.ItemCategoryId).ToList();
             CommonFunctions.BindGridViewGeneric(lstItems, gvItems);
+            TextBox txtStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtStockInHand");
+            TextBox txtConvertedStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtConvertedStockInHand");
+            TextBox txtVoucherQuantity = (TextBox)gvItems.FooterRow.FindControl("txtVoucherQuantity");
+            txtStockInHand.Text = lstItems.Sum(cc => cc.ItemQuantity).ToString();
+            txtConvertedStockInHand.Text = lstItems.Sum(cc => Convert.ToDecimal(cc.StrStockInHand)).ToString();
+            txtVoucherQuantity.Text = lstItems.Sum(cc => cc.VoucherQuantity).ToString();
         }
 
         protected void ddlCategory_SelectedIndexChanged(object sender, EventArgs e)
@@ -146,7 +152,7 @@ namespace IMS.EOD
                 string uomId = (row.FindControl("lblUOMId") as Label).Text; ;
                 string uomName = (row.FindControl("lblUOMName") as Label).Text; ;
                 string itemCompoundQty = (row.FindControl("lblCompoundValue") as Label).Text;
-                string itemQty = (row.FindControl("lblTransferredQuantity") as TextBox).Text;
+                string itemQty = (row.FindControl("txtVolume") as TextBox).Text;
                 string uomValue = (row.FindControl("txtInventoryUOM") as Label).Text;
 
                 decimal.TryParse(itemPrimaryKey, out decimal pkItemId);
