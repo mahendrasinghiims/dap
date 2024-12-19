@@ -3,6 +3,58 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+        <script type = "text/javascript">
+            var GridId = "<%=GridView1.ClientID %>";
+            var ScrollHeight = 700;
+            window.onload = function () {
+                var grid = document.getElementById(GridId);
+                var gridWidth = grid.offsetWidth;
+                var gridHeight = grid.offsetHeight;
+                var headerCellWidths = new Array();
+                for (var i = 0; i < grid.getElementsByTagName("TH").length; i++) {
+                    headerCellWidths[i] = grid.getElementsByTagName("TH")[i].offsetWidth;
+                }
+                grid.parentNode.appendChild(document.createElement("div"));
+                var parentDiv = grid.parentNode;
+
+                var table = document.createElement("table");
+                for (i = 0; i < grid.attributes.length; i++) {
+                    if (grid.attributes[i].specified && grid.attributes[i].name != "id") {
+                        table.setAttribute(grid.attributes[i].name, grid.attributes[i].value);
+                    }
+                }
+                table.style.cssText = grid.style.cssText;
+                table.style.width = gridWidth + "px";
+                table.appendChild(document.createElement("tbody"));
+                table.getElementsByTagName("tbody")[0].appendChild(grid.getElementsByTagName("TR")[0]);
+                var cells = table.getElementsByTagName("TH");
+
+                var gridRow = grid.getElementsByTagName("TR")[0];
+                for (var i = 0; i < cells.length; i++) {
+                    var width;
+                    if (headerCellWidths[i] > gridRow.getElementsByTagName("TD")[i].offsetWidth) {
+                        width = headerCellWidths[i];
+                    }
+                    else {
+                        width = gridRow.getElementsByTagName("TD")[i].offsetWidth;
+                    }
+                    cells[i].style.width = parseInt(width - 3) + "px";
+                    gridRow.getElementsByTagName("TD")[i].style.width = parseInt(width - 3) + "px";
+                }
+                parentDiv.removeChild(grid);
+
+                var dummyHeader = document.createElement("div");
+                dummyHeader.appendChild(table);
+                parentDiv.appendChild(dummyHeader);
+                var scrollableDiv = document.createElement("div");
+                if (parseInt(gridHeight) > ScrollHeight) {
+                    gridWidth = parseInt(gridWidth) + 17;
+                }
+                scrollableDiv.style.cssText = "overflow:auto;height:" + ScrollHeight + "px;width:" + gridWidth + "px";
+                scrollableDiv.appendChild(grid);
+                parentDiv.appendChild(scrollableDiv);
+            }
+        </script>
     <div class="content-wrapper">
         <ol class="breadcrumb">
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
@@ -70,7 +122,7 @@
                             <div class="col-md-6" style="text-align:right"><asp:Label ID="lblDate" runat="server" Text="Date : "></asp:Label></div>--%>
                 </div>
                 <div class="col-md-12" style="padding-top: 4px;">
-                    <asp:GridView ID="GridView1" Width="600px" Height="150px" ShowHeader="true" ShowFooter="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                    <asp:GridView ID="GridView1" Width="1200px" Height="10px" ShowHeader="true" ShowFooter="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
                         <EmptyDataTemplate>
                             <div class="text-center">No record found</div>
                         </EmptyDataTemplate>
@@ -90,12 +142,11 @@
                                     <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank"><%# Eval("InvoiceFileName") %></a>
                                 </ItemTemplate>
                             </asp:TemplateField>
-
-                            <asp:BoundField HeaderText="Invoice No" DataField="InvoiceNo" HeaderStyle-Wrap="false" ItemStyle-Wrap="false" />
-                            <asp:BoundField HeaderText="Invoice Date" DataField="InvoiceDate" HeaderStyle-Wrap="false" ItemStyle-Wrap="false" />
-                            <asp:BoundField HeaderText="Receipt No" DataField="ReceiptNo" HeaderStyle-Wrap="false" ItemStyle-Wrap="false" />
-                            <asp:BoundField HeaderText="Receipt Date" DataField="ReceiptDate" HeaderStyle-Wrap="false" ItemStyle-Wrap="false" />
-                            <asp:BoundField HeaderText="Vendor Name" DataField="VendorId" HeaderStyle-Wrap="false" ItemStyle-Wrap="false" />
+                            <asp:BoundField HeaderText="Invoice No" DataField="InvoiceNo" />
+                            <asp:BoundField HeaderText="Invoice Date" DataField="InvoiceDate"/>
+                            <asp:BoundField HeaderText="Receipt No" DataField="ReceiptNo"  />
+                            <asp:BoundField HeaderText="Receipt Date" DataField="ReceiptDate" />
+                            <asp:BoundField HeaderText="Vendor Name" DataField="VendorId"  />
                             <asp:TemplateField HeaderText="Amount">
                                 <ItemTemplate>
                                     <asp:Label ID="lblgvInvAmt" runat="server" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
@@ -112,7 +163,7 @@
                                     <asp:Label ID="lblgvGSTAmtF" runat="server" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Total Amount">
+                            <asp:TemplateField HeaderText="Total Amount" HeaderStyle-Width="120px">
                                 <ItemTemplate>
                                     <asp:Label ID="lblgvTotAmt" runat="server" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
                                 </ItemTemplate>
@@ -132,7 +183,7 @@
             </div>
         </div>
     </div>
-    </div>
+    
     <script type="text/javascript">
         $(function () {
             //Date picker

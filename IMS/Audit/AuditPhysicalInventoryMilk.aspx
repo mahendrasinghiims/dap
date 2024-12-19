@@ -127,7 +127,7 @@
                                             <tr>
                                                 <td colspan="2">
                                                     <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
-                                                        <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("InvoiceFileName") %>'></asp:Label>
+                                                        <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
                                                     </a>
                                                 </td>
                                             </tr>

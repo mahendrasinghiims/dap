@@ -37,6 +37,7 @@ namespace IMSCommon
         public int DisplayOrder { get; set; }
         public decimal AdjustQty { get; set; }
         public decimal ExpiredQty { get; set; }
+        public decimal PurchaseQty { get; set; }
     }
 }
 

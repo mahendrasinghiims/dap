@@ -44,7 +44,8 @@ namespace IMSDataProvider
                         CarwasRentPDI = cc.CarwasRentPDI ?? 0M,
                         CarwashRentCalculation = cc.CarwashRentCalculation ?? 0M,
                         CarwashDiffLast = cc.CarwashDiffLast ?? 0M,
-                        TotalCarWashSale = cc.TotalCarWashSale ?? 0M
+                        TotalCarWashSale = cc.TotalCarWashSale ?? 0M,
+                        Remark=cc.Remark
                     }).FirstOrDefault();
                 return result;
             }

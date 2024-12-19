@@ -44,7 +44,7 @@
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Merchandise </span>
+                                        <span class="input-group-addon">Merchandise/Item Sale <span style="color:red; font-weight:bold;">*</span> </span>
                                         <asp:TextBox ID="txtTotalSaleAmt" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="fte2" runat="server" TargetControlID="txtTotalSaleAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789.">
                                         </asp:FilteredTextBoxExtender>
@@ -55,7 +55,7 @@
                             <div class="col-md-3">
                                 <div class="input-group">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Fuel</span>
+                                        <span class="input-group-addon">Fuel<span style="color:red; font-weight:bold;">*</span></span>
                                         <asp:TextBox ID="txtfuelAmt" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="fte1" runat="server" TargetControlID="txtfuelAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789.">
                                         </asp:FilteredTextBoxExtender>
@@ -88,7 +88,8 @@
                                             <FooterTemplate>
                                                 <asp:DropDownList ID="ddlSale" runat="server" CssClass="form-control">
                                                     <asp:ListItem Text="Shift Report" Value="Shift Report"></asp:ListItem>
-                                                    <asp:ListItem Text="Merchandise Sales" Value="Merchandise Sales"></asp:ListItem>
+                                                    <asp:ListItem Text="Merchandise Sales Pdf" Value="Merchandise Sales"></asp:ListItem>
+                                                    <asp:ListItem Text="Merchandise Sales Excel" Value="Merchandise Sales"></asp:ListItem>
                                                     <asp:ListItem Text="Day sheet report" Value="Day Sheet Report"></asp:ListItem>
                                                     <asp:ListItem Text="End Of Day Report" Value="End Of Day Report"></asp:ListItem>
                                                     <asp:ListItem Text="CarWash" Value="CarWash"></asp:ListItem>
@@ -249,12 +250,12 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12" style="display:none;">
                             <div class="box box-warning">
                                 <div class="box-header with-border" style="color: #F39C12">
                                     <h3 class="box-title">
                                         <b>Tobacco Sale</b></h3>
-                                    &nbsp;&nbsp;<asp:CheckBox ID="cbTSale" runat="server" Text=" No Sale"></asp:CheckBox>
+                                    &nbsp;&nbsp;<asp:CheckBox ID="cbTSale" runat="server" Text=" No Sale" Checked="true"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvTobacco" runat="server" AutoGenerateColumns="false" ShowFooter="true"
                                     class="table table-bordered" ShowHeader="true"
@@ -326,7 +327,7 @@
                                             <FooterTemplate>
                                                 <asp:DropDownList ID="ddlLSale" runat="server" CssClass="form-control">
                                                     <asp:ListItem Text="Online Lotto Report" Value="Online Lotto Report"></asp:ListItem>
-                                                    <asp:ListItem Text="EOD" Value="EOD"></asp:ListItem>
+                                                    <%--<asp:ListItem Text="EOD" Value="EOD"></asp:ListItem>--%>
                                                     <asp:ListItem Text="Weekly Lotto Report" Value="Weekly Lotto Report"></asp:ListItem>                                                    
                                                 </asp:DropDownList>
                                             </FooterTemplate>
@@ -365,12 +366,12 @@
 
 
 
-                        <div class="col-md-12">
+                        <div class="col-md-12" style="display:none;">
                             <div class="box box-success">
                                 <div class="box-header with-border" style="color: #00A65A">
                                     <h3 class="box-title">
                                         <b>Milk Sale</b></h3>
-                                    &nbsp;&nbsp;<asp:CheckBox ID="cbMilkSale" runat="server" Text=" No Sale"></asp:CheckBox>
+                                    &nbsp;&nbsp;<asp:CheckBox ID="cbMilkSale" runat="server" Text=" No Sale" Checked="true"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvMilk" runat="server" AutoGenerateColumns="false" ShowFooter="true"
                                     class="table table-bordered" ShowHeader="true"
@@ -419,12 +420,12 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12" style="display:none;">
                             <div class="box box-danger">
                                 <div class="box-header with-border" style="color: #DD4B39">
                                     <h3 class="box-title">
                                         <b>WWF</b></h3>
-                                    &nbsp;&nbsp;<asp:CheckBox ID="cbWWF" runat="server" Text=" No Sale"></asp:CheckBox>
+                                    &nbsp;&nbsp;<asp:CheckBox ID="cbWWF" runat="server" Text=" No Sale" Checked="true"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvWWF" runat="server" AutoGenerateColumns="false" ShowFooter="true"
                                     class="table table-bordered" ShowHeader="true"
@@ -477,7 +478,7 @@
                             <div class="box box-warning">
                                 <div class="box-header with-border" style="color: #F39C12">
                                     <h3 class="box-title">
-                                        <b>Gift Card</b></h3>
+                                        <b>Phone Card/Gift Card</b></h3>
                                     &nbsp;&nbsp;<asp:CheckBox ID="cbGCard" runat="server" Text=" No Sale"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvGiftCard" runat="server" AutoGenerateColumns="false" ShowFooter="true"
@@ -527,12 +528,12 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12" style="display:none">
                             <div class="box box-primary">
                                 <div class="box-header with-border" style="color: #3C8DBC">
                                     <h3 class="box-title">
                                         <b>Phone Card</b></h3>
-                                    &nbsp;&nbsp;<asp:CheckBox ID="cbPCard" runat="server" Text=" No Sale"></asp:CheckBox>
+                                    &nbsp;&nbsp;<asp:CheckBox ID="cbPCard" runat="server" Text=" No Sale" Checked="true"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvPhoneCard" runat="server" AutoGenerateColumns="false" ShowFooter="true"
                                     class="table table-bordered" ShowHeader="true"
@@ -850,7 +851,7 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12" style="display:none;">
                             <div class="box box-warning">
                                 <div class="box-header with-border" style="color: #F39C12">
                                     <h3 class="box-title">
@@ -968,7 +969,7 @@
                             <div class="box box-default">
                                 <div class="box-header with-border">
                                     <h3 class="box-title">
-                                        <b>Physical Counting Slips</b></h3>
+                                        <b>Physical Counting Slips/Back Office Physical Count Slips</b></h3>
                                     &nbsp;&nbsp;<asp:CheckBox ID="CheckBox2" runat="server" Text=" No Sale"></asp:CheckBox>
                                 </div>
                                 <asp:GridView ID="gvPhysical" runat="server" AutoGenerateColumns="false" ShowFooter="true"

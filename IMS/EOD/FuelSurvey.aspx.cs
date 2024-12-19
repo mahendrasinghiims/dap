@@ -71,6 +71,38 @@ namespace IMS.EOD
                 TextBox txtCompetitorPrice = (TextBox)gvFuelSurvey.FooterRow.FindControl("txtCompetitorPrice");
                 DropDownList ddlSurvey = (DropDownList)gvFuelSurvey.FooterRow.FindControl("ddlSurvey");
                 DropDownList ddlfueltype = (DropDownList)gvFuelSurvey.FooterRow.FindControl("ddlFuelType");
+                CheckBox chksame = (CheckBox)gvFuelSurvey.FooterRow.FindControl("chksame");
+                CheckBox chkreplace = (CheckBox)gvFuelSurvey.FooterRow.FindControl("chkreplace");
+                if(chkreplace.Checked)
+                {
+                    Session["File"] = txtDate.Text + "_Fuel_Survey"; 
+                    Session["image"] = fu.PostedFile.FileName.ToString();
+                    Session["imgType"] = fu.PostedFile.ContentType; 
+                }
+                //else if(chksame.Checked)
+                //{
+                //    Session["File"] = null;
+                //    Session["image"] = null;
+                //    Session["imgType"] = null;
+                //}
+                if (chksame.Checked && (Session["File"] != null && Session["image"] != null && Session["imgType"] != null))
+                {
+                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],[OurFuelPrice],[CompetitorPrice])" +
+                                                          "VALUES('" + ddlfueltype.SelectedValue + "','" + Session["File"].ToString() + "','" + Session["image"].ToString() + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDate.Text + "','" + ddlSurvey.SelectedValue + "','" + txtOurPrice.Text + "','" + txtCompetitorPrice.Text + "')");
+                    DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDate.Text + "' AND [SaleType] IN('Fuel Survey','Diesel','Gas')");
+                    if (srch != null)
+                    {
+                        gvFuelSurvey.DataSource = srch;
+                        gvFuelSurvey.DataBind();
+                        lstCount++;
+                        if (srch.Rows.Count > 0)
+                        {
+                            ViewState["_gvFuelSurvey"] = "1";
+                        }
+                        srch.Dispose(); srch.Clear(); srch = null;
+                    }
+                    //return;
+                }
                 if (!string.IsNullOrEmpty(txtOurPrice.Text) && !string.IsNullOrEmpty(txtCompetitorPrice.Text))
                 {
 
@@ -106,8 +138,20 @@ namespace IMS.EOD
                         {
                             string imgType = fu.PostedFile.ContentType;
                             string imgName = fu.PostedFile.FileName.ToString();
-                            if (imgName != "" && fu.PostedFile.FileName != null)
+                            if ((imgName != "" && fu.PostedFile.FileName != null) || Session["image"] != null)
                             {
+                                if (chksame.Checked)
+                                {
+                                    Session["File"] = file;
+                                    Session["image"] = imgName;
+                                    Session["imgType"] = imgType;
+                                }
+                                else
+                                {
+                                    Session["File"] = null;
+                                    Session["image"] = null;
+                                    Session["imgType"] = null;
+                                }
                                 if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
                                 {
                                     fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
@@ -129,9 +173,16 @@ namespace IMS.EOD
                                     if (File.Exists(filePath))
                                         File.Delete(filePath);
                                     fu.PostedFile.SaveAs(filePath);
-
+                                    if (Session["File"] != null && Session["image"] != null)
+                                    {
+                                        file = Session["File"].ToString();
+                                        imgName = Session["image"].ToString();
+                                        imgType = Session["imgType"].ToString();
+                                    }
                                     Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],[OurFuelPrice],[CompetitorPrice])" +
                                                               "VALUES('" + ddlfueltype.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDate.Text + "','" + ddlSurvey.SelectedValue + "','" + txtOurPrice.Text + "','" + txtCompetitorPrice.Text + "')");
+
+
                                     DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDate.Text + "' AND [SaleType] IN('Fuel Survey','Diesel','Gas')");
                                     if (srch != null)
                                     {
@@ -214,9 +265,9 @@ namespace IMS.EOD
             Fueltype.ColumnName = "EODFileID";
             namesTable.Columns.Add(EODFileID);
 
-            
+
             DataColumn srno = new DataColumn();
-            srno.DataType = System.Type.GetType("System.Int32"); 
+            srno.DataType = System.Type.GetType("System.Int32");
             srno.ColumnName = "srno";
             srno.AutoIncrement = true;
             srno.AutoIncrementSeed = 1;
@@ -271,23 +322,24 @@ namespace IMS.EOD
         {
             try
             {
-
-                Label lblFuelSFName = (Label)gvFuelSurvey.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblEODfileId");
-                string sql = "";
-                sql = "DELETE FROM [tbl_EODFile] WHERE [SaleType] IN('Fuel Survey','Diesel','Gas') AND EODFileId='" + lblFuelSFName.Text + "'";
-                db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                if (db.ExecuteNonQuery(CommandType.Text, sql) == 1)
+                if (e.CommandName == "FSSurveyDelete")
                 {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Delete Successfully');", true);
-                    gvbind();
-                    lbMessage.Text = "";
+                    Label lblFuelSFName = (Label)gvFuelSurvey.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblEODfileId");
+                    string sql = "";
+                    sql = "DELETE FROM [tbl_EODFile] WHERE [SaleType] IN('Fuel Survey','Diesel','Gas') AND EODFileId='" + lblFuelSFName.Text + "'";
+                    db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+                    if (db.ExecuteNonQuery(CommandType.Text, sql) == 1)
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Delete Successfully');", true);
+                        gvbind();
+                        lbMessage.Text = "";
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Deletion');", true);
+                        return;
+                    }
                 }
-                else
-                {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Deletion');", true);
-                    return;
-                }
-
             }
             catch
             {

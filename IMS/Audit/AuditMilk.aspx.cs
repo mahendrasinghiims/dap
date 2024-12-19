@@ -223,11 +223,23 @@ namespace IMS.Audit
         }
         public void BindEODfile()
         {
-            string saleType = "Milk";
-            List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-            dlImg.DataSource = result;
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            string saleType = "Merchandise Sales";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+            dlImg.DataSource = combinedResult;
             dlImg.DataBind();
         }
+        //public void BindEODfile()
+        //{
+        //    string saleType = "Milk";
+        //    List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+        //    dlImg.DataSource = result;
+        //    dlImg.DataBind();
+        //}
         public void BindUploadedEODfile()
         {
             string saleType = "Milk";

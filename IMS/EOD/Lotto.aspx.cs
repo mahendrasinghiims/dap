@@ -324,9 +324,9 @@ namespace IMS.EOD
                 TextBox lblFSoldAmt = (TextBox)gvTLotto.FooterRow.FindControl("lblFSoldAmt");
                 foreach (GridViewRow rw in gvTLotto.Rows)
                 {
-                    TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
+                    //TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
                     TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
-                    txtFSoldQty.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
+                    //txtFSoldQty.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
                     lblFSoldAmt.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount).ToString();
                 }
             }
@@ -396,7 +396,8 @@ namespace IMS.EOD
             string saleType = "Lotto";
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift("Merchandise Sales", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-            var newList = result.Concat(result1);
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift("End Of Day Report", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            var newList = result.Concat(result1).Concat(result2);
             dlImg.DataSource = newList;
             dlImg.DataBind();
         }

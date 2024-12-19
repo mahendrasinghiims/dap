@@ -109,7 +109,7 @@
                                                         <asp:TextBox ID="txtChequeBankName" runat="server" class="form-control"></asp:TextBox>
                                                     </FooterTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Invoice No" HeaderStyle-HorizontalAlign="Center">
+                                                <asp:TemplateField HeaderText="Invoice No" HeaderStyle-HorizontalAlign="Center" Visible="false">
                                                     <ItemTemplate>
                                                         <asp:Label ID="lblInvoiceNo" runat="server" Text='<%# Eval("InvoiceNo") %>'></asp:Label>
                                                     </ItemTemplate>

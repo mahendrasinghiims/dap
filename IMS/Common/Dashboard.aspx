@@ -337,6 +337,9 @@
                                     </asp:GridView>
 
                                 </div>
+                                <div class="col-md-12 text-right">
+                                    <a href="PaperWorkStatus.aspx">Show All</a>
+                                </div>
                                 <!-- /.table-responsive -->
                             </div>
                         </div>

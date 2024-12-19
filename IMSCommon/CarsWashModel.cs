@@ -69,7 +69,7 @@ namespace IMSCommon
         public decimal SumOfCarwashRentCalculation { get; set; }
         public decimal SumOfCarwashDiffLast { get; set; }
         public decimal SumOfTotalCarWashSale { get; set; }
-
+        public string  Remark { get; set; }
 
     }
 }

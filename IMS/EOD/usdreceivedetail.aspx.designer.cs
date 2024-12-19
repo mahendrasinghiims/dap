@@ -123,6 +123,24 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.TextBox txtTotalBalance;
 
         /// <summary>
+        /// b5 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl b5;
+
+        /// <summary>
+        /// ddlusd control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlusd;
+
+        /// <summary>
         /// b4 control.
         /// </summary>
         /// <remarks>

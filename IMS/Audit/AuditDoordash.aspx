@@ -9,8 +9,8 @@
                 <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
             </h1>
             <ol class="breadcrumb">
-                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-                <li class="active">Doordash Sale List</li>
+                <li><a href="DEOAudit.aspx"><i class="fa fa-home"></i>Home</a></li>
+                <li class="active"><a href="DEOAudit.aspx">Doordash Sale List</a></li>
             </ol>
         </section>
         <section class="content">
@@ -18,7 +18,7 @@
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title">Doordash Sale List</h3>
+                            <h3 class="box-title"><a href="DEOAudit.aspx">Doordash Sale List</a></h3>
                         </div>
                         <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                             <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">

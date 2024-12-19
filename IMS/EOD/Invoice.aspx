@@ -7,7 +7,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <asp:UpdatePanel ID="pnl" runat="server">
         <ContentTemplate>
-            <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
+            <div class="content-wrapper" style="min-height: 560px;">
                 <section class="content-header">
                     <h1>
                         <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
@@ -18,7 +18,7 @@
                             <li class="active">Invoice</li>
                         </ol>
                 </section>
-                <section class="content">
+                <section class="content" id="form" runat="server">
 
                     <div class="row">
                         <div class="col-md-12">
@@ -45,26 +45,26 @@
                                 <div class="box-body">
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;Receipt No <span style="color:red">*</span> </span>
+                                            <span class="input-group-addon">&nbsp;Receipt No <span style="color: red">*</span> </span>
                                             <asp:TextBox ID="txtReceiptNo" runat="server" class="form-control"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="input-group date">
-                                            <span class="input-group-addon">Receipt Date<span style="color:red">*</span></span>
+                                            <span class="input-group-addon">Receipt Date<span style="color: red">*</span></span>
                                             <asp:TextBox ID="txtReceiptDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right"
                                                 ClientIDMode="Static"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                         <div class="input-group date">
-                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Invoice No<span style="color:red">*</span></span>
+                                        <div class="input-group date">
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Invoice No<span style="color: red">*</span></span>
                                             <asp:TextBox ID="txtInvNo" runat="server" class="form-control"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="input-group date">
-                                            <span class="input-group-addon">&nbsp;Invoice Date<span style="color:red">*</span></span>
+                                            <span class="input-group-addon">&nbsp;Invoice Date<span style="color: red">*</span></span>
                                             <asp:TextBox ID="txtInvDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
                                             <%-- <asp:CalendarExtender ID="ceReceiptDate" runat="server" TargetControlID="txtInvDate" Format="dd-MMM-yyyy"></asp:CalendarExtender>--%>
                                         </div>
@@ -87,7 +87,7 @@
 
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vendor<span style="color:red">*</span></span>
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vendor<span style="color: red">*</span></span>
                                             <asp:DropDownList ID="ddlVendor" runat="server" AutoPostBack="True" class="form-control"
                                                 OnSelectedIndexChanged="ddlVendor_SelectedIndexChanged">
                                             </asp:DropDownList>
@@ -96,7 +96,7 @@
 
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Invoices<span style="color:red">*</span></span>
+                                            <span class="input-group-addon">Invoices<span style="color: red">*</span></span>
                                             <asp:DropDownList ID="ddlInvoices" runat="server" class="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlInvoices_SelectedIndexChanged"></asp:DropDownList>
                                             <asp:RequiredFieldValidator ID="RFddlInvoices" runat="server" ErrorMessage="select invoice" Display="Dynamic" ForeColor="Red" ControlToValidate="ddlInvoices" InitialValue="<-Select->"></asp:RequiredFieldValidator>
                                         </div>
@@ -162,14 +162,14 @@
                                     </asp:Panel>
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">&nbsp;&nbsp;Received by<span style="color:red">*</span></span>
+                                            <span class="input-group-addon">&nbsp;&nbsp;Received by<span style="color: red">*</span></span>
                                             <asp:DropDownList ID="ddlCheckedBy" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
 
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="input-group date">
-                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verified By<span style="color:red">*</span></span>
+                                            <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verified By<span style="color: red">*</span></span>
                                             <asp:DropDownList ID="ddlVerifiedBy" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
 
                                         </div>
@@ -349,7 +349,7 @@
                                         </asp:Panel>
                                     </div>
                                     <div class="col-md-12" id="Div2" runat="server">
-                                        <asp:Panel ID="pnlInvoiceSummary" runat="server" class="form-control" Style="height: 210px; width: 100%; overflow-x: scroll;">
+                                        <asp:Panel ID="pnlInvoiceSummary" runat="server" class="form-control" Style="height: 310px; width: 100%; overflow-x: scroll;">
                                             <br />
                                             <asp:GridView ID="gvInvoiceSummary" runat="server" AutoGenerateColumns="false">
                                                 <Columns>
@@ -365,7 +365,7 @@
                                         <asp:Label ID="lblShortage" runat="server" data-toggle="modal" data-target="#myModal" Text="Invoice Shortage"></asp:Label>
                                     </div>
                                     <div class="col-md-12" id="dvItem" runat="server">
-                                        <asp:Panel ID="pCS" runat="server" class="form-control" Style="height: 210px; overflow-x: scroll;">
+                                        <asp:Panel ID="pCS" runat="server" class="form-control" Style="height: 310px; overflow-x: scroll;">
 
                                             <br />
                                             <asp:GridView ID="GVClaimedItems" runat="server" OnRowCommand="GVClaimedItems_RowCommand" AutoGenerateColumns="false">
@@ -408,7 +408,7 @@
                                             <div class="box-header with-border" style="color: #00C0EF">
                                                 <h3 class="box-title">Conversation On Invoice</h3>
                                             </div>
-                                            <div style="height: 150px; width: 100%; overflow: scroll;">
+                                            <div style="height: 250px; width: 100%; overflow: scroll;">
                                                 <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
                                                     class="table table-bordered" ShowHeader="true">
                                                     <Columns>
@@ -427,6 +427,16 @@
                                         </div>
 
                                     </div>
+                                    <div class="col-md-12">
+                                        <br />
+                                        <br />
+                                        <div class="col-md-2">
+                                            <asp:Label ID="lbl" runat="server" Text="General Comment"></asp:Label>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <asp:TextBox ID="txtGcomment" runat="server" TextMode="MultiLine" Width="100%"></asp:TextBox>
+                                        </div>
+                                    </div>
                                     <div class="box-footer">
                                         <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
                                             Text="Save" OnClick="btnSubmit_Click" Style="display: none;"></asp:Button>
@@ -441,70 +451,7 @@
                                            Text="Delete" Style="display: none;" OnClick="btnDelete_Click" CausesValidation="false"></asp:Button>&nbsp;&nbsp;
                         <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
                                     </div>
-                                    <div class="box-body">
-                                        <div class="col-md-12">
-                                            <asp:GridView ID="gvInvoice" runat="server" AutoGenerateColumns="false" ShowFooter="true"
-                                                CssClass="table table-bordered" OnRowCommand="gvInvoice_RowCommand">
-                                                <Columns>
 
-                                                    <asp:TemplateField HeaderText="#">
-                                                        <ItemTemplate>
-                                                            <asp:LinkButton CssClass="UnderLink" ID="LinkButton1" Font-Bold="true" Font-Underline="true"
-                                                                Text="Select" runat="server" CommandName="Select" CommandArgument='<%# Container.DataItemIndex %>' CausesValidation="false"></asp:LinkButton>
-                                                        </ItemTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="SNo">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
-                                                        </ItemTemplate>
-                                                        <FooterTemplate>
-                                                            <asp:Label ID="lblTot" runat="server" Text="Total" Style="font-weight: bold;"></asp:Label>
-                                                        </FooterTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Invoice No">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblInvNo" runat="server" Text='<%# Eval("InvoiceNo") %>'></asp:Label>
-                                                            <asp:HiddenField ID="hfIvoiceId" runat="server" Value='<%# Eval("InvoiceId") %>'></asp:HiddenField>
-                                                        </ItemTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Invoice Date">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblInvDate" runat="server" Text='<%# Eval("StrInvoiceDate") %>'></asp:Label>
-                                                        </ItemTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Vendor">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblVendor" runat="server" Text='<%# Eval("Vendor") %>'></asp:Label>
-                                                        </ItemTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Invoice Amount">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblInvAmt" runat="server" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
-                                                        </ItemTemplate>
-                                                        <FooterTemplate>
-                                                            <asp:Label ID="lblInvAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
-                                                        </FooterTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Invoice GST Amount">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblInvGSTAmt" runat="server" Text='<%# Eval("InvoiceGstAmount") %>'></asp:Label>
-                                                        </ItemTemplate>
-                                                        <FooterTemplate>
-                                                            <asp:Label ID="lblInvGSTAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
-                                                        </FooterTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Total Invoice Amount">
-                                                        <ItemTemplate>
-                                                            <asp:Label ID="lblTotalInvAmt" runat="server" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
-                                                        </ItemTemplate>
-                                                        <FooterTemplate>
-                                                            <asp:Label ID="lblTotalInvAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
-                                                        </FooterTemplate>
-                                                    </asp:TemplateField>
-                                                </Columns>
-                                            </asp:GridView>
-                                        </div>
-                                    </div>
                                     <%-- </div>--%>
                                 </div>
                             </div>
@@ -512,6 +459,70 @@
                     </div>
 
                 </section>
+                <div class="box-body">
+                    <div class="col-md-12">
+                        <asp:GridView ID="gvInvoice" runat="server" AutoGenerateColumns="false" ShowFooter="true"
+                            CssClass="table table-bordered" OnRowCommand="gvInvoice_RowCommand">
+                            <Columns>
+
+                                <asp:TemplateField HeaderText="#">
+                                    <ItemTemplate>
+                                        <asp:LinkButton CssClass="UnderLink" ID="LinkButton1" Font-Bold="true" Font-Underline="true"
+                                            Text="Select" runat="server" CommandName="Select" CommandArgument='<%# Container.DataItemIndex %>' CausesValidation="false"></asp:LinkButton>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="SNo">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                    </ItemTemplate>
+                                    <FooterTemplate>
+                                        <asp:Label ID="lblTot" runat="server" Text="Total" Style="font-weight: bold;"></asp:Label>
+                                    </FooterTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Invoice No">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblInvNo" runat="server" Text='<%# Eval("InvoiceNo") %>'></asp:Label>
+                                        <asp:HiddenField ID="hfIvoiceId" runat="server" Value='<%# Eval("InvoiceId") %>'></asp:HiddenField>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Invoice Date">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblInvDate" runat="server" Text='<%# Eval("StrInvoiceDate") %>'></asp:Label>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Vendor">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblVendor" runat="server" Text='<%# Eval("Vendor") %>'></asp:Label>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Invoice Amount">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblInvAmt" runat="server" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
+                                    </ItemTemplate>
+                                    <FooterTemplate>
+                                        <asp:Label ID="lblInvAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
+                                    </FooterTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Invoice GST Amount">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblInvGSTAmt" runat="server" Text='<%# Eval("InvoiceGstAmount") %>'></asp:Label>
+                                    </ItemTemplate>
+                                    <FooterTemplate>
+                                        <asp:Label ID="lblInvGSTAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
+                                    </FooterTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Total Invoice Amount">
+                                    <ItemTemplate>
+                                        <asp:Label ID="lblTotalInvAmt" runat="server" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
+                                    </ItemTemplate>
+                                    <FooterTemplate>
+                                        <asp:Label ID="lblTotalInvAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
+                                    </FooterTemplate>
+                                </asp:TemplateField>
+                            </Columns>
+                        </asp:GridView>
+                    </div>
+                </div>
             </div>
             <script type="text/javascript">
                 $(function () {

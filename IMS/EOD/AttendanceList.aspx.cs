@@ -17,26 +17,33 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
-                pnlDuty.Visible = false;
-                Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
-                ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
-                ddlSite.SelectedValue = Session["SId"].ToString();
-                if (Session["EODDt"] != null)
+                if (Session["VId"] != null)
                 {
-                    txtDate.Text = Session["EODDt"].ToString();
+                    pnlDuty.Visible = false;
+                    Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+                    Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
+                    ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                    ddlSite.SelectedValue = Session["SId"].ToString();
+                    if (Session["EODDt"] != null)
+                    {
+                        txtDate.Text = Session["EODDt"].ToString();
+                    }
+
+                    txtDate_TextChanged(null, null);
+
+                    PayrollQuery.FillDDNon(ddlInsertShift, "EXEC usp_GetShiftList '" + Session["SId"].ToString() + "'", "ShortName", "ShiftId");
+                    ddlInsertShift.Items.Insert(0, new ListItem("---Select---", "0"));
+
+                    PayrollQuery.FillDDNon(ddlEmp, "EXEC usp_GetEmployeeSiteAccess '" + Session["SId"].ToString() + "'", "EmpName", "EmpId");
+                    ddlEmp.Items.Insert(0, new ListItem("---Select---", "0"));
+                    ddlSite.Enabled = false;
+                    DisableEnable();
+                    //gvbind();
                 }
-
-                txtDate_TextChanged(null, null);
-
-                PayrollQuery.FillDDNon(ddlInsertShift, "EXEC usp_GetShiftList '" + Session["SId"].ToString() + "'", "ShortName", "ShiftId");
-                ddlInsertShift.Items.Insert(0, new ListItem("---Select---", "0"));
-
-                PayrollQuery.FillDDNon(ddlEmp, "EXEC usp_GetEmployeeSiteAccess '" + Session["SId"].ToString() + "'", "EmpName", "EmpId");
-                ddlEmp.Items.Insert(0, new ListItem("---Select---", "0"));
-                ddlSite.Enabled = false;
-                DisableEnable();
-                //gvbind();
+                else
+                {
+                      Response.Redirect("../default.aspx"); 
+                }
             }
 
         }
@@ -129,8 +136,8 @@ namespace IMS.EOD
                 if (Session["mRoleID"].ToString() == "2"|| Session["mRoleID"].ToString() == "8")
                 {
                     ddlSite.Enabled = true;
-                    dtAtten = PayrollQuery.ShowResult.FetchDataTable("EXEC usp_GetEmployeeListForAttendance'" + ddlSite.SelectedValue + "','" + datestr[2].ToString() + "','" + datestr[1].ToString() + "','" + datestr[0].ToString() + "','" + txtDate.Text + "'");
-                    srchAtten = PayrollQuery.ShowResult.FetchDataTable("EXEC usp_GetAddedEmployeeListForAttendance'" + ddlSite.SelectedValue + "','" + datestr[2].ToString() + "','" + datestr[1].ToString() + "','" + datestr[0].ToString() + "','" + txtDate.Text + "'");
+                    dtAtten = PayrollQuery.ShowResult.FetchDataTable("EXEC usp_GetEmployeeListForAttendance_v2'" + ddlSite.SelectedValue + "','" + datestr[2].ToString() + "','" + datestr[1].ToString() + "','" + datestr[0].ToString() + "','" + txtDate.Text + "'");
+                    srchAtten = PayrollQuery.ShowResult.FetchDataTable("EXEC usp_GetAddedEmployeeListForAttendance_v2'" + ddlSite.SelectedValue + "','" + datestr[2].ToString() + "','" + datestr[1].ToString() + "','" + datestr[0].ToString() + "','" + txtDate.Text + "'");
                     //dtAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT a.SiteId,a.EmpId,[dbo].[udf_Emp](a.EmpId) EmpName,c.ShiftId,[dbo].[udf_Shift] (c.ShiftId) ShiftName,[dbo].[udf_ShiftTime] (c.ShiftId,'" + ddlSite.SelectedValue + "') ShiftTime,CONVERT(varchar(15),CAST(d.[InTime] AS TIME),100) AS[InTime],CONVERT(varchar(15),CAST(d.[OutTime] AS TIME),100) AS[OutTime],d.TotHrs,d.Remark,'" + txtDate.Text + "' AS AttendanceDate FROM[tblSiteAccess] a INNER JOIN [tbl_Employee] b ON a.SiteId=b.SiteId AND a.EmpId= b.EmpId INNER JOIN (SELECT* FROM [tbl_EmpDutyRosterDetail] WHERE [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "' AND[Day]= '" + datestr[0].ToString() + "' AND SiteId='" + ddlSite.SelectedValue + "' AND (Add_Employee=0 OR Add_Employee IS NULL)) c ON a.EmpId=c.EmpId LEFT OUTER JOIN(SELECT* FROM [tbl_Attendance] where AttendanceDate = '" + txtDate.Text + "' AND SiteId='" + ddlSite.SelectedValue + "')d ON a.EmpId=d.EmpId WHERE b.RoleId NOT IN('1','3') and b.PayrollStatusID=1 and a.EmpId not in(select empid from tbl_EmpRosterDisable where siteid='" + ddlSite.SelectedValue + "' and  [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "')");
                     //srchAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT a.SiteId,a.EmpId,[dbo].[udf_Emp](a.EmpId) EmpName,c.ShiftId,[dbo].[udf_Shift] (c.ShiftId) ShiftName,[dbo].[udf_ShiftTime] (c.ShiftId,'" + ddlSite.SelectedValue + "') ShiftTime,CONVERT(varchar(15),CAST(d.[InTime] AS TIME),100) AS[InTime],CONVERT(varchar(15),CAST(d.[OutTime] AS TIME),100) AS[OutTime],d.TotHrs,d.Remark,'" + txtDate.Text + "' AS AttendanceDate FROM[tblSiteAccess] a INNER JOIN [tbl_Employee] b ON a.SiteId=b.SiteId AND a.EmpId= b.EmpId INNER JOIN (SELECT* FROM [tbl_EmpDutyRosterDetail] WHERE [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "' AND[Day]= '" + datestr[0].ToString() + "' AND SiteId='" + ddlSite.SelectedValue + "' AND Add_Employee=1) c ON a.EmpId=c.EmpId LEFT OUTER JOIN(SELECT* FROM [tbl_Attendance] where AttendanceDate = '" + txtDate.Text + "' AND SiteId='"+ ddlSite.SelectedValue + "')d ON a.EmpId=d.EmpId WHERE b.RoleId NOT IN('1','3') and b.PayrollStatusID=1 and a.EmpId not in(select empid from tbl_EmpRosterDisable where siteid='" + ddlSite.SelectedValue + "' and [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "')");
 
@@ -138,7 +145,7 @@ namespace IMS.EOD
                 else
                 {
                     ddlSite.Enabled = false;
-                    dtAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT d.sno,a.SiteId,a.EmpId,[dbo].[udf_Emp](a.EmpId) EmpName,c.ShiftId,[dbo].[udf_Shift] (c.ShiftId) ShiftName,[dbo].[udf_ShiftTime] (c.ShiftId,'" + ddlSite.SelectedValue + "') ShiftTime,CONVERT(varchar(15),CAST(d.[InTime] AS TIME),100) AS[InTime],CONVERT(varchar(15),CAST(d.[OutTime] AS TIME),100) AS[OutTime],d.TotHrs,d.Remark,'" + txtDate.Text + "' AS AttendanceDate FROM[tblSiteAccess] a INNER JOIN [tbl_Employee] b ON a.SiteId=b.SiteId AND a.EmpId= b.EmpId INNER JOIN (SELECT* FROM [tbl_EmpDutyRosterDetail] WHERE [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "' AND[Day]= '" + datestr[0].ToString() + "' AND SiteId='" + ddlSite.SelectedValue + "' AND (Add_Employee=0 OR Add_Employee IS NULL)) c ON a.EmpId=c.EmpId LEFT OUTER JOIN(SELECT* FROM [tbl_Attendance] where AttendanceDate = '" + txtDate.Text + "' AND SiteId='" + ddlSite.SelectedValue + "')d ON a.EmpId=d.EmpId WHERE b.RoleId NOT IN('1','3') AND a.EmpId='" + Session["EId"].ToString() + "' and b.PayrollStatusID=1 and a.EmpId not in(select empid from tbl_EmpRosterDisable where siteid='" + ddlSite.SelectedValue + "' and  [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "')");
+                    dtAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT d.sno,a.SiteId,a.EmpId,[dbo].[udf_Emp](a.EmpId) EmpName,c.ShiftId,[dbo].[udf_Shift] (c.ShiftId) ShiftName,[dbo].[udf_ShiftTime] (c.ShiftId,'" + ddlSite.SelectedValue + "') ShiftTime,CONVERT(varchar(15),CAST(d.[InTime] AS TIME),100) AS[InTime],CONVERT(varchar(15),CAST(d.[OutTime] AS TIME),100) AS[OutTime],d.TotHrs,d.Remark,'" + txtDate.Text + "' AS AttendanceDate,C.ID FROM[tblSiteAccess] a INNER JOIN [tbl_Employee] b ON a.SiteId=b.SiteId AND a.EmpId= b.EmpId INNER JOIN (SELECT* FROM [tbl_EmpDutyRosterDetail] WHERE [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "' AND[Day]= '" + datestr[0].ToString() + "' AND SiteId='" + ddlSite.SelectedValue + "' AND (Add_Employee=0 OR Add_Employee IS NULL)) c ON a.EmpId=c.EmpId LEFT OUTER JOIN(SELECT* FROM [tbl_Attendance] where AttendanceDate = '" + txtDate.Text + "' AND SiteId='" + ddlSite.SelectedValue + "')d ON a.EmpId=d.EmpId WHERE b.RoleId NOT IN('1','3') AND a.EmpId='" + Session["EId"].ToString() + "' and b.PayrollStatusID=1 and a.EmpId not in(select empid from tbl_EmpRosterDisable where siteid='" + ddlSite.SelectedValue + "' and  [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "')");
                     srchAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT d.sno,a.SiteId,a.EmpId,[dbo].[udf_Emp](a.EmpId) EmpName,c.ShiftId,[dbo].[udf_Shift] (c.ShiftId) ShiftName,[dbo].[udf_ShiftTime] (c.ShiftId,'" + ddlSite.SelectedValue + "') ShiftTime,CONVERT(varchar(15),CAST(d.[InTime] AS TIME),100) AS[InTime],CONVERT(varchar(15),CAST(d.[OutTime] AS TIME),100) AS[OutTime],d.TotHrs,d.Remark,'" + txtDate.Text + "' AS AttendanceDate FROM[tblSiteAccess] a INNER JOIN [tbl_Employee] b ON a.SiteId=b.SiteId AND a.EmpId= b.EmpId INNER JOIN (SELECT* FROM [tbl_EmpDutyRosterDetail] WHERE [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "' AND[Day]= '" + datestr[0].ToString() + "' AND SiteId='" + ddlSite.SelectedValue + "' AND Add_Employee=1) c ON a.EmpId=c.EmpId LEFT OUTER JOIN(SELECT* FROM [tbl_Attendance] where AttendanceDate = '" + txtDate.Text + "' AND SiteId='" + ddlSite.SelectedValue + "')d ON a.EmpId=d.EmpId WHERE b.RoleId NOT IN('1','3') AND a.EmpId='" + Session["EId"].ToString() + "' and b.PayrollStatusID=1 and a.EmpId not in(select empid from tbl_EmpRosterDisable where siteid='" + ddlSite.SelectedValue + "' and  [Year]= '" + datestr[2].ToString() + "' AND[Month]= '" + datestr[1].ToString() + "')");
                 }
                 if (dtAtten != null)
@@ -152,6 +159,11 @@ namespace IMS.EOD
                             TextBox txtInTime = (TextBox)rw.FindControl("txtInTime");
                             TextBox txtOutTime = (TextBox)rw.FindControl("txtOutTime");
                         }
+                    }
+                    else
+                    {
+                        gvAtten.DataSource = null;
+                        gvAtten.DataBind();
                     }
 
                     dtAtten.Dispose(); dtAtten.Clear(); dtAtten = null;
@@ -192,8 +204,10 @@ namespace IMS.EOD
                     int RowIndex = oItem.RowIndex;
                     GridViewRow row = gvNewUser.Rows[RowIndex];
                     HiddenField hiddenField = (HiddenField)row.FindControl("hdnsno");
+                    HiddenField hiddenField1 = (HiddenField)row.FindControl("HiddenField1");
                     string hiddenFieldValue = hiddenField.Value;
                     PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_EmpDutyRosterDetail WHERE ID="+ hiddenFieldValue);
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE SNo=" + hiddenField.Value);
                     txtDate_TextChanged(null, null);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Attendance is Delete Successfully.');", true);
                 }
@@ -211,10 +225,12 @@ namespace IMS.EOD
                 {
                     GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
                     int RowIndex = oItem.RowIndex;
-                    GridViewRow row = gvNewUser.Rows[RowIndex];
+                    GridViewRow row = gvAtten.Rows[RowIndex];
                     HiddenField hiddenField = (HiddenField)row.FindControl("hdnsno");
+                    HiddenField hdiId= (HiddenField)row.FindControl("hdnid");
                     string hiddenFieldValue = hiddenField.Value;
-                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE sno=" + hiddenFieldValue);
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_EmpDutyRosterDetail WHERE ID=" + hdiId.Value);
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE sno=" + hiddenFieldValue);                    
                     txtDate_TextChanged(null,null);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Attendance is Delete Successfully.');", true);
                 }
@@ -334,7 +350,7 @@ namespace IMS.EOD
                         {
                             PayrollComp = Convert.ToInt32(dt.Rows[0][0]);
                         }
-                        dtAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT [EmpId],[InTime],[OutTime],[TotHrs],Remark FROM [tbl_Attendance] WHERE [CmpId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + ddlSite.SelectedValue + "' AND [AttendanceDate]='" + txtDate.Text + "' AND [EmpId]='" + hfEmp.Value + "'");
+                        dtAtten = PayrollQuery.ShowResult.FetchDataTable("SELECT [EmpId],[InTime],[OutTime],[TotHrs],Remark FROM [tbl_Attendance] WHERE [CmpId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + ddlSite.SelectedValue + "' AND [AttendanceDate]='" + txtDate.Text + "' AND [EmpId]='" + hfEmp.Value + "' and ShiftId='" + hfShiftId.Value + "'");
                         if (dtAtten != null)
                         {
                             if (dtAtten.Rows.Count > 0)
@@ -345,6 +361,10 @@ namespace IMS.EOD
                             else
                             {
                                 PayrollQuery.ShowResult.DMLanguage("INSERT INTO [tbl_Attendance]([CmpId],[SiteId],[AttendanceDate],[EmpId],[ShiftId],[InTime],[OutTime],[TotHrs],[InitBy],[InitDate],[ShiftName],[ShiftTime],[THrs],[TMins],Remark,PayrollCompanyId) VALUES('" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + ")");
+                                int DayfromNew = Convert.ToInt32(Convert.ToDateTime(txtfromdate.Text).Day);
+                                int year = Convert.ToInt32((Convert.ToDateTime(txtDate.Text).ToString("yyyy")));
+                                int smonth = Convert.ToInt32(Convert.ToDateTime(txtDate.Text).ToString("MM"));
+                                PayrollQuery.ShowResult.DMLanguage("UPDATE [tbl_EmpDutyRosterDetail] SET Savedrecord=1 WHERE  [SiteId]='" + ddlSite.SelectedValue + "' and [Year]= "+ year + " AND[Month]= "+ smonth + " AND[Day]= "+ DayfromNew + " and EmpId='"+ hfEmp.Value + "'");
                                 if (Session["mRoleID"].ToString() == "8")
                                 {
                                     PayrollQuery.ShowResult.DMLanguage("EXEC usp_InsertAttendanceAdjustmentBySadmin '" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + "");

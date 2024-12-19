@@ -258,7 +258,7 @@ namespace IMS.EOD
             });
 
             //item category binding for Inventory Items
-            ddlItemCat.DataSource = result;
+            ddlItemCat.DataSource = result.OrderBy(cc=>cc.ItemCategoryName);
             ddlItemCat.DataTextField = "ItemCategoryName";
             ddlItemCat.DataValueField = "ItemCategoryId";
             ddlItemCat.SelectedIndex = 0;
@@ -276,7 +276,7 @@ namespace IMS.EOD
             int categoryId = 0;
             int.TryParse(ddlItemCat.SelectedValue, out categoryId);
             List<ItemCategoryModel> lstSubCategory = new SubCategoryProvider().GetSubCategoryForGrid()
-                                                      .Where(cc => cc.ItemCategoryId == categoryId).ToList();
+                                                      .Where(cc => cc.ItemCategoryId == categoryId).OrderBy(cc=>cc.ItemSubCategoryName).ToList();
             lstSubCategory.Insert(0, new ItemCategoryModel
             {
                 ItemSubCategoryId = 0,
@@ -306,6 +306,7 @@ namespace IMS.EOD
             if (model != null)
             {
                 BindInvoiceDropdown();
+                txtGcomment.Text = model.GeneralComment;
                 txtInvDate.Text = model.InvoiceDate.ToString("dd-MMM-yyyy");
                 txtInvNo.Text = model.InvoiceNo;
                 txtReceiptNo.Text = model.ReceiptNo;
@@ -502,7 +503,7 @@ namespace IMS.EOD
                 model.DeliveryDocumentNo = txtDlvDocNo.Text.Trim();
                 model.VendorId = Convert.ToInt32(ddlVendor.SelectedValue);
                 model.Address = txtAddress.Text.Trim();
-
+                model.GeneralComment = txtGcomment.Text;
                 model.AmountPaidBySafe = safeAmount;
                 model.AmountPaidByDrawer = drawerAmout;
                 if (safeAmount > 0M || drawerAmout > 0M)
@@ -579,6 +580,7 @@ namespace IMS.EOD
                     model.App1 = arr[0].ToString();
                     model.App2 = arr[1].ToString();
                     model.App3 = arr[2].ToString();
+                    model.GeneralComment = txtGcomment.Text;
                     var msgCode = new InvoiceProvider().SaveUpdateInvoice(model);
                     UpdateStatus();
                     ResetItems();
@@ -663,6 +665,7 @@ namespace IMS.EOD
                 {
                     if (model.Status == 1) { btnUpdate.Enabled = false; }
                     else if (model.Status == 0) { btnUpdate.Enabled = true; }
+                    txtGcomment.Text = model.GeneralComment;
                     txtInvDate.Text = model.InvoiceDate.ToString("dd-MMM-yyyy");
                     txtInvNo.Text = model.InvoiceNo;
                     txtReceiptNo.Text = model.ReceiptNo;
@@ -807,6 +810,7 @@ namespace IMS.EOD
         {
             List<ItemModel> result = new ProductItemProvider().GetItemListWithInventoryManagedForDropdownInvoice(itemCategoryId, subCategoryId);
             //item item binding for Inventory Items
+            result = result.OrderBy(item => item.Item).ToList();
             if (result.Count > 0)
             {
                 ddInventoryItemList.DataSource = result;
@@ -1071,7 +1075,7 @@ namespace IMS.EOD
                     contran = new SqlConnection(cmg);
                     contran.Open();
                     SqlTransaction tran = contran.BeginTransaction("mytran");
-                    sql = "update tbl_invoice set IsReturn=0,InitiateComment='" + txtInit.Text + "', AuditStatus=4 where  InvoiceID=" + InvoiceId;
+                    sql = "update tbl_invoice set IsReturn=0,InitiateComment='" + txtInit.Text + "', AuditStatus=4,GeneralComment='"+txtGcomment.Text+"' where  InvoiceID=" + InvoiceId;
                     cmd = new SqlCommand(sql, contran);
                     cmd.Transaction = tran;
                     cmd.ExecuteNonQuery();

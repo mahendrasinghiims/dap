@@ -50,8 +50,9 @@
                             </div>
 
                             <div class="col-md-12">
+                               <div class="h3">Saved User Attenadance List</div>
                                 <asp:GridView ID="gvAtten" runat="server" AutoGenerateColumns="false"
-                                    CssClass="table table-bordered" OnRowCommand="gvAtten_RowCommand">
+                                    CssClass="table table-bordered" OnRowCommand="gvAtten_RowCommand" EmptyDataText="Record Not Found">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo">
                                             <ItemTemplate>
@@ -61,8 +62,9 @@
                                         <asp:TemplateField HeaderText="Employee">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblEmp" runat="server" Text='<%# Eval("EmpName") %>' CssClass="form-control"></asp:Label>
-                                                <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>
+                                                <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>                                               
                                                 <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>
+                                                <asp:HiddenField ID="hdnid" runat="server" Value='<%# Eval("ID") %>'></asp:HiddenField>
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Date">
@@ -114,8 +116,10 @@
                                 </asp:GridView>
                             </div>
                             <div class="col-md-12">
+                                <div class="h3">New User List Via Update Duty Roster</div>
+                                 <%--------------------------------Updated From Update Rster- New user----------------%>
                                 <asp:GridView ID="gvNewUser" runat="server" AutoGenerateColumns="false"
-                                    CssClass="table table-bordered" OnRowCommand="gvNewUser_RowCommand">
+                                    CssClass="table table-bordered" OnRowCommand="gvNewUser_RowCommand" EmptyDataText="Record Not Found">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo">
                                             <ItemTemplate>
@@ -126,7 +130,7 @@
                                             <ItemTemplate>
                                                 <asp:Label ID="lblEmp" runat="server" Text='<%# Eval("EmpName") %>' CssClass="form-control"></asp:Label>
                                                 <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>
-                                                <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>
+                                                <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>                                                
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Date">
@@ -266,6 +270,7 @@
                     });
                 });
             </script>
+    </div>
     </div>
     </div>
     </div>

@@ -261,8 +261,8 @@ namespace IMS.EOD
             dtNewCash.Columns.Add(DocFileCash);
             if (result != null)
             {
-                if (result.CashPaidToStorePurchase > 0M)
-                    dtNewCash.Rows.Add("Cash Payout(Drawer)", result.CashPaidToStorePurchase);
+                if (result.CashPayOutFromTill > 0M)
+                    dtNewCash.Rows.Add("Cash Payout(Drawer)", result.CashPayOutFromTill);
                 else
                     dtNewCash.Rows.Add("Cash Payout(Drawer)", "0.00");
                 if (result.CashPayoutFromDrawer > 0M)
@@ -320,7 +320,7 @@ namespace IMS.EOD
             {
                 actualBankDrops = bankdropResult.CashDetailList.Sum(cc => cc.CashCAD) + bankdropResult.ChequeDetailList.Sum(cc => cc.ChequeAmount);
                 cashCADBankDrop = bankdropResult.CashDetailList.Sum(cc => cc.CashCAD);
-                totalCashChequeBankDrops = actualBankDrops + bankdropResult.ChequeDetailList.Sum(cc => cc.ChequeAmount);
+                totalCashChequeBankDrops = actualBankDrops;// + bankdropResult.ChequeDetailList.Sum(cc => cc.ChequeAmount);
                 chequeAmount = bankdropResult.ChequeDetailList.Sum(cc => cc.ChequeAmount);
                 if (bankdropResult.ActualBankDropAmount > 0M)
                     dtNewSD.Rows.Add("Actual Bank Drop", bankdropResult.ActualBankDropAmount);
@@ -694,6 +694,7 @@ namespace IMS.EOD
                     consolidateModel.App2 = arr[1].ToString();
                     consolidateModel.App3 = arr[2].ToString();
                     var msgCode = new ConsolidateProvider().SaveUpdateConsolidateFile(consolidateModel);
+                    UpdateLastEntry();
                     Response.Write("<script>alert('" + ScreenMessage.GetScreenMessage(msgCode) + " & forwarded to next level!!" + "')</script>");
                     btnSubmit.Style["display"] = "none";
                 }
@@ -708,6 +709,10 @@ namespace IMS.EOD
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true);
             }
             //}
+        }
+        private  void UpdateLastEntry()
+        {
+            Query.ShowResult.DMLanguage("INSERT INTO [tbl_EntryDate]([CompId],[SiteId],[InitDate],[InitBy]) VALUES('" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDate.Text + "','" + Session["EId"].ToString() + "')");
         }
         protected void txtDate_TextChanged(object sender, EventArgs e)
         {

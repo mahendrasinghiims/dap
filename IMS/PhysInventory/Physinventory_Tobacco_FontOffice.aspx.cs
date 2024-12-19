@@ -76,11 +76,23 @@ namespace IMS.PhysInventory
                 else { Response.Redirect("../default.aspx"); }
             }
         }
+        //public void BindEODfile()
+        //{
+        //    string saleType = "Tobacco";
+        //    List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+        //    dlImg.DataSource = result;
+        //    dlImg.DataBind();
+        //}
         public void BindEODfile()
         {
-            string saleType = "Tobacco";
-            List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-            dlImg.DataSource = result;
+            string SurveyShift = "EOD Reconciliation";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            string saleType = "Merchandise Sales";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+            dlImg.DataSource = combinedResult;
             dlImg.DataBind();
         }
         private void gvbind()

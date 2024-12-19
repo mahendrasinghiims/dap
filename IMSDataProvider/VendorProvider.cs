@@ -215,6 +215,11 @@ namespace IMSDataProvider
                             db.Tbl_Ledger.DeleteObject(tblLedger);
                             result = db.SaveChanges() > 0 ? true : false;
                         }
+                        else if (tblVendor != null && tblLedger == null)
+                        {
+                            db.tbl_Vendor.DeleteObject(tblVendor);
+                            result = db.SaveChanges() > 0 ? true : false;
+                        }
                         return (int)ScreenMessageEnum.RecordDeletedSuccessfully;
                     }
                     else return (int)ScreenMessageEnum.CannotDeleteRecordRecordIsInUse;

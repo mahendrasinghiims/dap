@@ -1,6 +1,23 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="FuelSurvey.aspx.cs" Inherits="IMS.EOD.FuelSurvey" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Attach keydown event listener to the GridView
+            document.getElementById('<%= gvFuelSurvey.ClientID %>').addEventListener('keydown', function (e) {
+            // Check if the key pressed is Enter
+            if (e.key === 'Enter' || e.keyCode === 13) {
+                // Get the target element of the event
+                var target = e.target;
+
+                // Prevent the default behavior for Enter, except for buttons
+                if (target.tagName !== 'BUTTON' && target.type !== 'submit') {
+                    e.preventDefault();
+                }
+            }
+        });
+    });
+</script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
@@ -104,6 +121,8 @@
                                                 <asp:Label ID="lblFuelSFName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
+                                                <asp:CheckBox ID="chksame" runat="server" Text="Save Old Doc" Checked="true" Enabled="false" />
+                                                <asp:CheckBox ID="chkreplace" runat="server" Text="New Doc" />
                                             </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Physical File Name">
@@ -135,7 +154,7 @@
                                     </Columns>
                                     <HeaderStyle Width="200px" />
                                 </asp:GridView>
-
+                                <div style="margin-left:550px;color:red;">Please click Save Old Doc if you want to retain the selected file.</div>
                                 <div class="clearfix">&nbsp;</div>
                                 <div style="margin-left:50px;font-size:16px">
                                     <asp:Label ID="lbMessage" Font-Bold="true" runat="server"></asp:Label>

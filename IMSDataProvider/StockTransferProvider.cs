@@ -435,9 +435,11 @@ namespace IMSDataProvider
                         result.Remove(itemToRemove);
                     }
                 }
+                int row = 0;
                 foreach (var item in result)
                 {
-
+                    row++;
+                    decimal val=item.UOMCompoundValue;
                     // Getting Item Quantity
                     decimal stockInHand = 0M;
                     var itemInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.SiteId == SiteCode && cc.StockPointID == (int)StockPointEnum.Store).ToList();

@@ -129,6 +129,7 @@ namespace IMSCommon
         public decimal TotalGSTBalance { get; set; }
         public string SiteName { get; set; }
         public string StrDate { get; set; }
+        public string SiteCode { get; set; }
     }
 
     public enum ReportTypeEnum
@@ -180,7 +181,9 @@ namespace IMSCommon
         USDDailyReport=46,
         USDMonthlyReport=47,
         LoanAccountDailyReport=48,
-        LoanAccountMonthlyReport=49
+        LoanAccountMonthlyReport=49,
+        BankDropDailyReport = 103,
+        BankDropMonthlyReport = 104,
     }
     public class SkipSaleReportModel
     {
@@ -593,5 +596,18 @@ namespace IMSCommon
         public string MOP { get; set; }
         public string PaymentRemark { get; set; }
     }
-
+    public class BankReceiveReportModel
+    {
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string SiteName { get; set; }
+        public string StrTransactionDate { get; set; }
+        public string Bank { get; set; }
+        public decimal ActualBankDropAmount { get; set; }
+        public decimal usdDeposit { get; set; }
+        public decimal Balance { get; set; }
+        public string SiteCode { get; set; }
+        public string BankDropID { get; set; }
+    }
 }

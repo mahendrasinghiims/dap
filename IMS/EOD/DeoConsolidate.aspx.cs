@@ -320,6 +320,7 @@ namespace IMS.EOD
                         sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + txtCStoreSale.Text + "','" + txtCigarettes.Text + "','" + txtTobaccoSale.Text + "','" + txtOnlineLottoSale.Text + "','" + txtScratchandWin.Text + "','" + txtBtlDepositSkipDish.Text + "','" + txtSkipDishes.Text + "', " +
                             "'" + txtTotalonlineSale.Text + "','" + txtPhoneCardSaleAndActFees.Text + "','" + txtMiscChargesandDep.Text + "','" + txtActivationFee.Text + "','" + txtGSTCollected.Text + "','" + txtPSTCollected.Text + "','" + txtTotalNonCash.Text + "','" + txtDiffPDIvsCStoreSale.Text + "','" + txtTotalFuelVolumePDI.Text + "','" + txtTotalFuelSalePDI.Text + "','" + txtTotalNonCashTransaction.Text + "','" + txtGiftCardPDI.Text + "','" + txtRentableSalesGMRent.Text + "','" + txtCarWashRent.Text + "','" + txtTotalGstpaidonRentable.Text + "'," +
                             "'" + txtSkipRent.Text + "','" + txtSkipRentGst.Text + "','" + txtDoordashRent.Text + "','" + txtDoordashRentGst.Text + "','" + txtSkipUber.Text + "','" + txtGrandTotalGSTPaid.Text + "','" + txtFuelCommission.Text + "','" + txtTotalGST.Text + "','" + txtSkipCstoresaleandGstRefund.Text + "','" + txtUberCstoresaleandGstRefund.Text + "','" + txtOtherCharges.Text + "','" + txtOtherCredits.Text + "','" + txtTotalSettlement.Text + "','" + txtEFTNotification.Text + "',0,0,0,'" + Session["EId"].ToString() + "','" + txtInit.Text + "','" + arr[0].ToString() + "'";
+                        UpdateLastEntry();
                         DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);                        
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Consolidation Details saved successfully.');", true);
                         
@@ -336,7 +337,10 @@ namespace IMS.EOD
                 lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
             }
         }
-
+        private void UpdateLastEntry()
+        {
+            Query.ShowResult.DMLanguage("INSERT INTO [tbl_EntryDate]([CompId],[SiteId],[InitDate],[InitBy]) VALUES('" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDate.Text + "','" + Session["EId"].ToString() + "')");
+        }
         void GetTenderDetails()
         {
             ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);

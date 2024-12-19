@@ -101,9 +101,12 @@ namespace IMS.EOD
             TextBox txtStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtStockInHand");
             TextBox txtConvertedStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtConvertedStockInHand");
             TextBox txtVoucherQuantity = (TextBox)gvItems.FooterRow.FindControl("txtVoucherQuantity");
+            TextBox lblFVolume = (TextBox)gvItems.FooterRow.FindControl("lblFVolume");
+            
             txtStockInHand.Text = lstItems.Sum(cc => cc.ItemQuantity).ToString();
             txtConvertedStockInHand.Text = lstItems.Sum(cc => Convert.ToDecimal(cc.StrStockInHand)).ToString();
             txtVoucherQuantity.Text = lstItems.Sum(cc => cc.VoucherQuantity).ToString();
+            lblFVolume.Text = lstItems.Sum(cc=>cc.TransferredQuantity).ToString();
         }
 
         protected void ddlCategory_SelectedIndexChanged(object sender, EventArgs e)
@@ -180,6 +183,8 @@ namespace IMS.EOD
             {
                 int msgCode = new StockTransferProvider().SaveStockTransferredQuantity(model);
                 //lblMsg.Text = ScreenMessage.GetScreenMessage(msgCode);
+                int.TryParse(ddlCategory.SelectedValue, out int itemCatId);
+                BindItemsInGrid(itemCatId);
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Stock Transfred Successful..');", true);
             }
             else lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.FieldsCannotBeLeftBlank);

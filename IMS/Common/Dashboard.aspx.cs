@@ -55,6 +55,7 @@ namespace IMS.Common
                     BindPaperStatus();
                     BindReturnInventory();
                     BindCreditInventory();
+                    DisplayLastEntry();
                     if (Session["mRoleID"] != null)
                     {
                         if (Session["mRoleID"].ToString().Trim() == "2" || (Session["stype"] != null && Session["stype"].ToString().Trim() == "2"))
@@ -216,7 +217,24 @@ namespace IMS.Common
             }
 
         }
+        void DisplayLastEntry()
+        {
+            srch = Query.ShowResult.FetchDataTable("EXEC usp_GetLastDateEntry '" + Session["SId"].ToString()+ "','" + Session["mRoleID"].ToString()+ "'");
+            if (srch != null)
+            {
+                if (srch.Rows.Count > 0)
+                {
+                    if (Session["mRoleID"].ToString() == "1")
+                    { txtDEOLastEntryDate.Text = srch.Rows[0]["SaleDate"].ToString(); }
+                    if (Session["mRoleID"].ToString() == "2")
+                    { txtLastDate.Text = srch.Rows[0]["SaleDate"].ToString(); }
 
+                }
+                else
+                {
+                }               
+            }
+        }
         void BindReturnedCashpayout()
         {
             //List<CashPayoutModel> result = new CommonProvider().GetReturnedCashpayout();
@@ -249,10 +267,21 @@ namespace IMS.Common
                 gvAtten.Dispose(); gvAtten = null;
             }
         }
+        //void BindPaperStatus()
+        //{
+        //    sql = "";
+        //    sql = "EXEC [dbo].[usp_GetAuditPaperStatusList] '" + Session["SId"].ToString() + "'";
+        //    DataTable dt = Query.ShowResult.FetchDataTable(sql);
+        //    if (dt.Rows.Count > 0)
+        //    {
+        //        gvPaperStatus.DataSource = dt;
+        //        gvPaperStatus.DataBind();
+        //    }
+        //}
         void BindPaperStatus()
         {
             sql = "";
-            sql = "EXEC [dbo].[usp_GetAuditPaperStatusList] '" + Session["SId"].ToString() + "'";
+            sql = "EXEC [dbo].[usp_GetAuditPaperStatusList] '" + Session["SId"].ToString() + "','" + DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd") + "','" + DateTime.Today.AddDays(1).ToString("yyyy-MM-dd") + "'";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
@@ -1269,7 +1298,7 @@ namespace IMS.Common
         {
             if (Session["mRoleID"].ToString().Trim() == "2")
             {
-                DataTable dtEnty = Query.ShowResult.FetchDataTable("SELECT [LastUpdatedDate],[InitDate] FROM [tbl_EntryDate] WHERE [CompId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitBy]='" + Session["EId"].ToString() + "'");
+                DataTable dtEnty = Query.ShowResult.FetchDataTable("SELECT TOP(1) [LastUpdatedDate],[InitDate] FROM [tbl_EntryDate] WHERE [CompId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitBy]='" + Session["EId"].ToString() + "' and LastUpdatedDate is not null ORDER BY LastUpdatedDate DESC");
                 if (dtEnty != null)
                 {
                     if (dtEnty.Rows.Count > 0)
@@ -1286,10 +1315,10 @@ namespace IMS.Common
                             Session["EODDt"] = txtdate.Text;
                         }
 
-                        if (dtEnty.Rows[0]["LastUpdatedDate"].ToString().Trim() != "")
-                            txtLastDate.Text = Convert.ToDateTime(dtEnty.Rows[0]["LastUpdatedDate"].ToString()).ToString("dd-MMM-yyyy");
-                        else
-                            txtLastDate.Text = "";
+                        //if (dtEnty.Rows[0]["LastUpdatedDate"].ToString().Trim() != "")
+                        //    txtLastDate.Text = Convert.ToDateTime(dtEnty.Rows[0]["LastUpdatedDate"].ToString()).ToString("dd-MMM-yyyy");
+                        //else
+                        //    txtLastDate.Text = "";
                         DataTable dtFind = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [InitDate]='" + txtdate.Text + "'");
                         if (dtFind != null)
                         {
@@ -1367,10 +1396,10 @@ namespace IMS.Common
                             txtDEOEntryDate.BorderColor = System.Drawing.Color.DimGray;
                         }
 
-                        if (dtDEOEnty.Rows[0]["LastUpdatedDate"].ToString().Trim() != "")
-                            txtDEOLastEntryDate.Text = Convert.ToDateTime(dtDEOEnty.Rows[0]["LastUpdatedDate"].ToString()).ToString("dd-MMM-yyyy");
-                        else
-                            txtDEOLastEntryDate.Text = "";
+                        //if (dtDEOEnty.Rows[0]["LastUpdatedDate"].ToString().Trim() != "")
+                        //    txtDEOLastEntryDate.Text = Convert.ToDateTime(dtDEOEnty.Rows[0]["LastUpdatedDate"].ToString()).ToString("dd-MMM-yyyy");
+                        //else
+                        //    txtDEOLastEntryDate.Text = "";
                         DataTable dtFind = Query.ShowResult.FetchDataTable("SELECT SaleDocId FROM [tbl_CStore] WHERE CompId='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitiateBy]='" + Session["EId"].ToString() + "' AND [SaleDate]='" + txtdate.Text + "'");
                         if (dtFind != null)
                         {

@@ -24,7 +24,21 @@
                         <h3 class="box-title"><a href="DEOAudit.aspx">Car Wash</a></h3>
                     </div>
                     <!-- /.box-header -->
-
+                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
+                        <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                            <ItemTemplate>
+                                <table class="table">
+                                    <tr>
+                                        <td colspan="2">
+                                            <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </ItemTemplate>
+                        </asp:DataList>
+                    </asp:Panel>
                     <div class="box-body">
                         <div class="container">
                             <div class="row" id="form" runat="server">

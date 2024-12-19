@@ -73,5 +73,6 @@ namespace IMSCommon
         public bool IsApproved { get; set; }
         public string EODFileID { get; set; }
         public int CreatedBy { get; set; }
+        public string GeneralComment { get; set; }
     }
 }

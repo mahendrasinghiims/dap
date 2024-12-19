@@ -112,6 +112,7 @@ namespace IMSDataProvider
                             tblInvoice.App5Date = invoiceModel.App5Date;
                         tblInvoice.App5Comment = invoiceModel.App5Comment;
                         tblInvoice.PrintComment = invoiceModel.PrintComment;
+                        tblInvoice.GeneralComment = invoiceModel.GeneralComment;
                         tblInvoice.Status = invoiceModel.Status;
                         if (invoiceModel.PrintDate != DateTime.MinValue)
                             tblInvoice.PrintDate = invoiceModel.PrintDate;
@@ -863,7 +864,7 @@ namespace IMSDataProvider
                             App3Comment = cc.App3Comment,
                             App4Comment = cc.App4Comment,
                             App5Comment = cc.App5Comment,
-                            PrintComment = cc.PrintComment,
+                            PrintComment = cc.PrintComment,                           
                             PrintDate = cc.PrintDate ?? default(DateTime),
                             Status = cc.Status ?? 0,
                             ClaimFormNo = cc.ClaimFormNo,
@@ -876,6 +877,7 @@ namespace IMSDataProvider
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
                             AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
                             EODFileID = cc.EODFileID,
+                            GeneralComment=cc.GeneralComment,
                             InvoiceModelList = cc.Tbl_InvoiceDetail.ToList().Select(ii => new InvoiceDetailModel
                             {
                                 InvoiceId = ii.InvoiceID,

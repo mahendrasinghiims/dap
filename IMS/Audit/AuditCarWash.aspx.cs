@@ -35,8 +35,16 @@ namespace IMS.Audit
                     fillForwardTo();
                     FillConversation();
                     GetCurrentStatusOfTransaction(Convert.ToBoolean(model.IsApproved));
+                    BindEODfile(Convert.ToDateTime(Request.QueryString["Date"]));
                 }
             }
+        }
+        public void BindEODfile(DateTime date)
+        {
+            string saleType = "CarWash";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, date, Session["SId"].ToString());
+            dlImg.DataSource = result1;
+            dlImg.DataBind();
         }
         private void fillForwardTo()
         {

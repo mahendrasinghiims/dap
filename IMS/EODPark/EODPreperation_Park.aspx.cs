@@ -25,7 +25,7 @@ namespace IMS.EOD.Park
                     rbclaim_SelectedIndexChanged(null, null);
                 }
                 else { Response.Redirect("../default.aspx"); }
-                //DisableEnable();
+                DisableEnable();
             }
         }
         private void DisableEnable()
@@ -39,7 +39,6 @@ namespace IMS.EOD.Park
                 }
             }
         }
-
         private DataTable MakeNamesTable()
         {
             DataTable namesTable = new DataTable("Names");
@@ -158,7 +157,7 @@ namespace IMS.EOD.Park
                                     }
                                     else
                                     {
-                                        file = Session["Sid"]+"/"+txtDatePark.Text.Trim() + "_EOD_Shift_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
+                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_EOD_Shift_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
                                         if (ddlSale.SelectedValue == "Shift Report")
                                         {
                                             file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_EOD_Shift_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
@@ -192,7 +191,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('Sale','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + _shift + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('Sale','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + _shift + "','"+txtfuelAmt.Text+"','"+ txtTotalSaleAmt.Text+ "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Sale'");
                                 if (srch != null)
                                 {
@@ -256,7 +255,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],GeneralComment) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "','"+txtGeneralComment.Text+"')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],GeneralComment,FuelSale,CStore) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "','" + txtGeneralComment.Text + "','"+txtfuelAmt.Text+"','"+txtTotalSaleAmt.Text+"')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel Survey'");
                                 if (srch != null)
                                 {
@@ -334,7 +333,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Fuel','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Fuel','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel'");
                                 if (srch != null)
                                 {
@@ -397,7 +396,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Tobacco','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Tobacco','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Tobacco'");
                                 if (srch != null)
                                 {
@@ -448,7 +447,7 @@ namespace IMS.EOD.Park
                                 {
                                     if (srchdt.Rows.Count == 0)
                                     {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_"+ (ddlLSale.SelectedValue).Replace(" ","_")+"_" + Path.GetExtension(fileName);
+                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_" + (ddlLSale.SelectedValue).Replace(" ", "_") + "_" + Path.GetExtension(fileName);
                                     }
                                     else
                                     {
@@ -461,7 +460,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],SurveyShift) VALUES('Lotto','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','"+ddlLSale.SelectedValue+"')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],SurveyShift,FuelSale,CStore) VALUES('Lotto','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlLSale.SelectedValue + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Lotto'");
                                 if (srch != null)
                                 {
@@ -524,7 +523,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Milk','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Milk','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Milk'");
                                 if (srch != null)
                                 {
@@ -587,7 +586,6 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('WWF','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='WWF'");
                                 if (srch != null)
                                 {
@@ -650,7 +648,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Gift Card','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Gift Card','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Gift Card'");
                                 if (srch != null)
                                 {
@@ -713,7 +711,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Phone Card','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Phone Card','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Phone Card'");
                                 if (srch != null)
                                 {
@@ -776,7 +774,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Misc','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Misc','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Misc'");
                                 if (srch != null)
                                 {
@@ -839,7 +837,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('SkipSale','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('SkipSale','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='SkipSale'");
                                 if (srch != null)
                                 {
@@ -921,7 +919,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Bulloach','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Bulloach','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bulloach'");
                                 if (srch != null)
                                 {
@@ -945,7 +943,6 @@ namespace IMS.EOD.Park
                 //lblMsg.Text = "Please Browse the File...!";
             }
         }
-
         protected void btnInvAttach_Click(object sender, EventArgs e)
         {
             Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
@@ -955,7 +952,7 @@ namespace IMS.EOD.Park
             TextBox txtFileGroup = (TextBox)gvInv.FooterRow.FindControl("txtFileGroup");
             DropDownList ddlInvoiceType = (DropDownList)gvInv.FooterRow.FindControl("ddlInvoiceType");
             CheckBoxList chkInvoiceType = (CheckBoxList)gvInv.FooterRow.FindControl("chkInvoiceType");
-            
+
             string str = "";
             if (Session["FileGroup"] != null)
             {
@@ -1038,12 +1035,12 @@ namespace IMS.EOD.Park
                                 if (Session["FileGroupnumber"] != null && txtFileGroup.Text != "")
                                 {
 
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[FileGroup],[FileGroupNumber],[SurveyShift]) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "'," + txtFileGroup.Text + ",'" + Session["FileGroupnumber"].ToString() + "','" + ddlInvoiceType.SelectedItem + "')");
+                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[FileGroup],[FileGroupNumber],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "'," + txtFileGroup.Text + ",'" + Session["FileGroupnumber"].ToString() + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
 
 
                                 }
                                 else
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlInvoiceType.SelectedItem + "')");
+                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Purchase/Invoice','ReturnInvoice','OtherInvoice')");
                                 if (srch != null)
                                 {
@@ -1067,7 +1064,6 @@ namespace IMS.EOD.Park
                 //lblMsg.Text = "Please Browse the File...!";
             }
         }
-
         protected void btnCreditInvAttach_Click(object sender, EventArgs e)
         {
             Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
@@ -1120,16 +1116,16 @@ namespace IMS.EOD.Park
                                 {
                                     if (srchdt.Rows.Count == 0)
                                     {
-                                         if (ddlInvoiceType.SelectedValue == "CreditInvoice")
+                                        if (ddlInvoiceType.SelectedValue == "CreditInvoice")
                                         { file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Credit_Invoice" + Path.GetExtension(fileName); }
-                                        
+
                                     }
                                     else
                                     {
                                         if (ddlInvoiceType.SelectedValue == "CreditInvoice")
                                         {
                                             file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Credit_Invoice" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }                                        
+                                        }
                                     }
                                     srchdt.Dispose(); srchdt.Clear(); srchdt = null;
                                 }
@@ -1141,12 +1137,12 @@ namespace IMS.EOD.Park
                                 if (Session["FileGroupnumber"] != null && txtFileGroup.Text != "")
                                 {
 
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[FileGroup],[FileGroupNumber],[SurveyShift]) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "'," + txtFileGroup.Text + ",'" + Session["FileGroupnumber"].ToString() + "','" + ddlInvoiceType.SelectedItem + "')");
+                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[FileGroup],[FileGroupNumber],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "'," + txtFileGroup.Text + ",'" + Session["FileGroupnumber"].ToString() + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
 
 
                                 }
                                 else
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlInvoiceType.SelectedItem + "')");
+                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('CreditInvoice')");
                                 if (srch != null)
                                 {
@@ -1170,7 +1166,6 @@ namespace IMS.EOD.Park
                 //lblMsg.Text = "Please Browse the File...!";
             }
         }
-
         protected void btnBDAttach_Click(object sender, EventArgs e)
         {
             if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
@@ -1210,7 +1205,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate]) VALUES('Bank Drops','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Bank Drops','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bank Drops'");
                                 if (srch != null)
                                 {
@@ -1354,16 +1349,16 @@ namespace IMS.EOD.Park
                     return;
                 }
             }
-            if (!cbSkipSale.Checked)
-            {
-                if (ViewState["_gvSkipSale"].ToString().Trim() == "0")
-                {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please attach the file of Misc');", true);
-                    return;
-                }
-            }
+            //if (!cbSkipSale.Checked)
+            //{
+            //    if (ViewState["_gvSkipSale"].ToString().Trim() == "0")
+            //    {
+            //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please attach the file of Misc');", true);
+            //        return;
+            //    }
             //}
-            if (Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET Status='1',FuelSale='" + txtfuelAmt.Text.Trim() + "',CStore='" + txtTotalSaleAmt.Text.Trim() + "',CondAccept='" + _cbRemark + "',Struck='" + _cbStruck + "',GeneralComment='"+txtGeneralComment.Text+"' WHERE SaleDocId IS NULL AND InitDate='" + txtDatePark.Text + "' AND InitBy='" + Session["EId"].ToString() + "'"))
+            //}
+            if (Query.ShowResult.DMLanguage("EXEC usp_InsertUpdateEOD '" + txtfuelAmt.Text.Trim() + "','" + txtTotalSaleAmt.Text.Trim() + "','" + _cbRemark + "','" + _cbStruck + "','" + txtGeneralComment.Text + "','" + Convert.ToDateTime(txtDatePark.Text).ToString("yyyy-MM-dd") + "','" + Session["EId"].ToString() + "'"))
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('File Saved.');", true);
             }
@@ -1689,12 +1684,10 @@ namespace IMS.EOD.Park
                 srch.Dispose(); srch.Clear(); srch = null;
             }
         }
-
         protected void txtDatePark_TextChanged(object sender, EventArgs e)
         {
             gvbind();
         }
-
         protected void gvMisc_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvMisc.FooterRow.FindControl("fuMisc");
@@ -1770,7 +1763,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvBankDrops_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvBankDrops.FooterRow.FindControl("fuBD");
@@ -1796,7 +1788,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvInv_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvInv.FooterRow.FindControl("fuInv");
@@ -1890,7 +1881,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvPhoneCard_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvPhoneCard.FooterRow.FindControl("fuSale");
@@ -1916,7 +1906,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvGiftCard_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvGiftCard.FooterRow.FindControl("fuGC");
@@ -1942,7 +1931,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvWWF_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvWWF.FooterRow.FindControl("fuWWF");
@@ -1968,7 +1956,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvMilk_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvMilk.FooterRow.FindControl("fuMilk");
@@ -1994,7 +1981,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvLotto_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvLotto.FooterRow.FindControl("fuLotto");
@@ -2020,7 +2006,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvTobacco_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvTobacco.FooterRow.FindControl("fuTobacco");
@@ -2046,7 +2031,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvFuelSale_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvFuelSale.FooterRow.FindControl("fuFuel");
@@ -2072,7 +2056,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void gvFuelSurvey_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "CMDAttachSurvey")
@@ -2106,7 +2089,6 @@ namespace IMS.EOD.Park
                 }
             }
         }
-
         protected void gvSale_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             FileUpload fu = (FileUpload)gvSale.FooterRow.FindControl("fuSale");
@@ -2140,10 +2122,9 @@ namespace IMS.EOD.Park
                 }
             }
         }
-
         protected void rbclaim_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(rbclaim.SelectedValue=="2")
+            if (rbclaim.SelectedValue == "2")
             {
                 invoice.Style["pointer-events"] = "none";
             }
@@ -2174,7 +2155,6 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-
         protected void btnPhysiaclCounting_Click(object sender, EventArgs e)
         {
             FileUpload fu = (FileUpload)gvPhysical.FooterRow.FindControl("fuPhysical");
@@ -2234,7 +2214,7 @@ namespace IMS.EOD.Park
                                 if (File.Exists(filePath))
                                     File.Delete(filePath);
                                 fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift]) VALUES('Physical','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlShift.SelectedItem + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('Physical','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlShift.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
                                 DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Physical')");
                                 if (srch != null)
                                 {

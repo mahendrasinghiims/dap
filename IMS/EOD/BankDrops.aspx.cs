@@ -71,8 +71,9 @@ namespace IMS.EOD
 
                     if (Request.QueryString["vid"] != null)
                     {
-                        _BankDropId = Convert.ToDecimal(Request.QueryString["vid"]);
+                        ViewState["BankDropId"] = Convert.ToDecimal(Request.QueryString["vid"]);
                         PopulateRecordForStatus();
+                        BindEODfile();
                     }
                     DisableEnable();
                 }
@@ -161,9 +162,18 @@ namespace IMS.EOD
 
         public void PopulateRecordForStatus()
         {
-            if (_BankDropId > 0M)
+            if (Convert.ToInt32(ViewState["BankDropId"]) > 0M)
             {
-                var result = new BankDropProvider().GetBankDropDetailsForBankDropStatusById(_BankDropId, Session["SId"].ToString());
+                string siteCode = "";
+                if (Request.QueryString["vid"] != null)
+                {
+                    siteCode = Request.QueryString["SId"];
+                }
+                else
+                {
+                    siteCode = Session["SId"].ToString();
+                }
+                var result = new BankDropProvider().GetBankDropDetailsForBankDropStatusById(Convert.ToInt32(ViewState["BankDropId"]), siteCode);
                 ddlBank.SelectedValue = result.Bank;
                 txtDocDate.Text = result.SaleDocDate.ToString("dd-MMM-yyyy");
                 txtDocNo.Text = result.SaleDocId;

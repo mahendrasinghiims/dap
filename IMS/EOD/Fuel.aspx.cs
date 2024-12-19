@@ -207,11 +207,14 @@ namespace IMS.EOD
         private void DisableEnable()
         {
             DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + datepicker.Text + "','" + Session["SId"].ToString() + "'");
-            if (dtCon.Rows[0][0].ToString() != "0")
+            if (dtCon.Rows.Count>0)
             {
-                if (Session["mRoleID"].ToString() != "8")
+                if (dtCon.Rows[0][0].ToString() != "0")
                 {
-                    form.Style["pointer-events"] = "none";
+                    if (Session["mRoleID"].ToString() != "8")
+                    {
+                        form.Style["pointer-events"] = "none";
+                    }
                 }
             }
         }

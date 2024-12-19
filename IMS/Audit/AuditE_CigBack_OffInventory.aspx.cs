@@ -81,14 +81,26 @@ namespace IMS.Audit
         }
         public void BindEODfile()
         {
-            sql = "EXEC usp_GetInvoiceFile '" + txtDate.Text + "',7,'" + Session["SId"].ToString() + "'";
-            DataTable dt = Query.ShowResult.FetchDataTable(sql);
-            if (dt.Rows.Count > 0)
-            {
-                dlImg.DataSource = dt;
-                dlImg.DataBind();
-            }
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            string saleType = "Merchandise Sales";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+                        
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+            dlImg.DataSource = combinedResult;
+            dlImg.DataBind();
         }
+        //public void BindEODfile()
+        //{
+        //    sql = "EXEC usp_GetInvoiceFile '" + txtDate.Text + "',7,'" + Session["SId"].ToString() + "'";
+        //    DataTable dt = Query.ShowResult.FetchDataTable(sql);
+        //    if (dt.Rows.Count > 0)
+        //    {
+        //        dlImg.DataSource = dt;
+        //        dlImg.DataBind();
+        //    }
+        //}
         private void gvbind()
         {
 

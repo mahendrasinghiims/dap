@@ -5,6 +5,7 @@ using IMSDataProvider;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
@@ -138,21 +139,34 @@ namespace IMS.Audit
                         //btnApproved.Style["display"] = "inline-block";
                         //btnReturn.Style["display"] = "inline-block";
                     }
-                    DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType] IN('WWF') AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "' and SiteId='" + Session["SId"].ToString() + "'");//='" + Request.QueryString["VId"].ToString() + "'");
-                                                                                                                                                                                                                                            //DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] where [SaleDocId]='" + Request.QueryString["VId"].ToString() + "'");
-                    if (srch != null)
-                    {
-                        //gvUpload.DataSource = srch;
-                        //gvUpload.DataBind();
-                        dlImg.DataSource = srch;
-                        dlImg.DataBind();
-                        srch.Dispose(); srch.Clear(); srch = null;
-                    }
+                    //DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType] IN('WWF') AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "' and SiteId='" + Session["SId"].ToString() + "'");//='" + Request.QueryString["VId"].ToString() + "'");
+                    //                                                                                                                                                                                                                        //DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODlink] where [SaleDocId]='" + Request.QueryString["VId"].ToString() + "'");
+                    //if (srch != null)
+                    //{
+                    //    //gvUpload.DataSource = srch;
+                    //    //gvUpload.DataBind();
+                    //    dlImg.DataSource = srch;
+                    //    dlImg.DataBind();
+                    //    srch.Dispose(); srch.Clear(); srch = null;
+                    //}
+                    BindEODfile();
                     FillConversation();                    
                     fillForwardTo();
                 }
                 else { Response.Redirect("../default.aspx"); }
             }
+        }
+        public void BindEODfile()
+        {
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            string saleType = "Merchandise Sales";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+            dlImg.DataSource = combinedResult;
+            dlImg.DataBind();
         }
         void gvbind()
         {

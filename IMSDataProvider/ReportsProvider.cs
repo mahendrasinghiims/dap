@@ -1602,6 +1602,24 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<LoanAccountReportModel>(); }
         }
         #endregion
+        public List<BankReceiveReportModel> GetBankReceiveReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<BankReceiveReportModel>();
+                // This code will get USD Receive Monthly Report
+                if (reportType == ReportTypeEnum.BankDropMonthlyReport)
+                {
+                    result = ExecuteCommonReportProcedure<BankReceiveReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    return result;
+                }
+                // This code will get USD Receive Daily Report
+                result = ExecuteCommonReportProcedure<BankReceiveReportModel>(ReportTypeEnum.BankDropDailyReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<BankReceiveReportModel>(); }
+        }
     }
 }
 

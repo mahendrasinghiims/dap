@@ -316,7 +316,7 @@ namespace IMS.EOD
         }
         public void BindEODfile()
         {
-            string saleType = "Milk";
+            string saleType = "End Of Day Report";
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift("Merchandise Sales", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             var newList = result.Concat(result1);

@@ -73,7 +73,7 @@ namespace IMS.EOD
                 txtEntryDate.Text = dt.Rows[0]["TransactionDocDate"].ToString();
                 txtRemark.Text = dt.Rows[0]["Remark"].ToString();
                 txtTotalBalance.Text = dt.Rows[0]["TotalBalance"].ToString();
-                
+                ddlusd.SelectedItem.Value= dt.Rows[0]["USDStatus"].ToString();
             }
         }
 
@@ -81,12 +81,12 @@ namespace IMS.EOD
         {
             try
             {
-                if (txtusdDeposit.Text != "" || txtusdreceive.Text != "" || txtRemark.Text != "")
+                if (txtusdDeposit.Text != "" || txtusdreceive.Text != "" || ddlusd.SelectedValue != "")
                 {
                     if (Session["EId"] != null)
                     {
                         sql = "";
-                        sql = "EXEC [dbo].[usp_Insert_Update_usd_receive] '" + Session["SId"].ToString() + "','" + txtusdreceive.Text + "','" + txtusdDeposit.Text + "','" + txtBalance.Text + "','" + txtRemark.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "'";
+                        sql = "EXEC [dbo].[usp_Insert_Update_usd_receive] '" + Session["SId"].ToString() + "','" + txtusdreceive.Text + "','" + txtusdDeposit.Text + "','" + txtBalance.Text + "','" + txtRemark.Text + "','" + Convert.ToDateTime(txtEntryDate.Text).ToString("yyyy-MM-dd") + "','"+ddlusd.SelectedItem+"'";
                         DataTable dt = Query.ShowResult.FetchDataTable(sql);
                         FillUberSaleList();
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Record saved successfully!');", true);
@@ -113,6 +113,13 @@ namespace IMS.EOD
                 txtBalance.Text = (Convert.ToDecimal(txtusdreceive.Text) - Convert.ToDecimal(txtusdDeposit.Text)).ToString();
             }
         }
-       
+
+        protected void txtusdreceive_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtusdDeposit.Text))
+            {
+                txtBalance.Text = (Convert.ToDecimal(txtusdreceive.Text) - Convert.ToDecimal(txtusdDeposit.Text)).ToString();
+            }
+        }
     }
 }

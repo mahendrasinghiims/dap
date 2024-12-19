@@ -27,7 +27,7 @@ namespace IMS.Report
         [WebMethod]
         public static string GetGSTReport(string isMonthly, string siteCode, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.Daily : ReportTypeEnum.GSTMonthlyReport;
+            ReportTypeEnum reportType = isMonthly == "False" ? ReportTypeEnum.GSTDailyReport : ReportTypeEnum.GSTMonthlyReport;
             List<GSTReportModel> lstGSTReport = report.GetGSTReport(reportType, siteCode, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(lstGSTReport);

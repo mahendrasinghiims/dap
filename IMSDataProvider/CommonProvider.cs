@@ -353,7 +353,7 @@ namespace IMSDataProvider
                                                                                               LotteryPayout = cc.TotalLotteryPayout,
                                                                                               SafeDrop = cc.TotalSafeDrop,
                                                                                               VendorPayout = cc.TotalVendorPayout,
-                                                                                              App1 = cc.App1,
+                                                                                              App1 = cc.App1,                                                                                              
                                                                                               App1Comment = cc.App1Comment,
                                                                                               SalesDocVoucherDetailModelList = cc.Tbl_SalesDocVoucherDetail
                                                                                               .Select(dd => new SalesDocVoucherDetailModel
@@ -376,6 +376,7 @@ namespace IMSDataProvider
                                                                                                   VoucherSafeDrop = dd.SafeDrop,
                                                                                                   VoucherLotteryPayout = dd.LotteryPayout,
                                                                                                   AdjustQty = Convert.ToDecimal(dd.AdjustQty),
+                                                                                                  PurchaseQty = 0,
                                                                                                   ExpiredQty = Convert.ToDecimal(dd.ExpiredQty),
                                                                                               }).OrderByDescending(dd => dd.DisplayOrder).ToList()
                                                                                           }).OrderByDescending(cc => cc.DisplayOrder).FirstOrDefault();

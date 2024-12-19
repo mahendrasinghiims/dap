@@ -83,16 +83,28 @@ namespace IMS.Audit
                 ddlForwardTo.Items.Insert(0, "<-Select->");
             }
         }
+        //public void BindEODfile()
+        //{
+
+        //    sql = "EXEC usp_GetMilkInvoiceFile '" + txtDate.Text + "',3,'" + Session["SId"].ToString() + "'"; //  tobacoo
+        //    DataTable dt = Query.ShowResult.FetchDataTable(sql);
+        //    if (dt.Rows.Count > 0)
+        //    {
+        //        dlImg.DataSource = dt;
+        //        dlImg.DataBind();
+        //    }
+        //}
         public void BindEODfile()
         {
+            string SurveyShift = "End Of Day Report";
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
 
-            sql = "EXEC usp_GetMilkInvoiceFile '" + txtDate.Text + "',3,'" + Session["SId"].ToString() + "'"; //  tobacoo
-            DataTable dt = Query.ShowResult.FetchDataTable(sql);
-            if (dt.Rows.Count > 0)
-            {
-                dlImg.DataSource = dt;
-                dlImg.DataBind();
-            }
+            string saleType = "Merchandise Sales";
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+
+            List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
+            dlImg.DataSource = combinedResult;
+            dlImg.DataBind();
         }
         private void gvbind()
         {

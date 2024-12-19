@@ -164,7 +164,7 @@
                                                 <asp:TextBox ID="txtVoucherQuantity" runat="server" CssClass="txtVoucherQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                             </FooterTemplate>
                                         </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Stock In Hand(Pcs)" ItemStyle-Width="280">
+                                        <asp:TemplateField HeaderText="Stock In Hand" ItemStyle-Width="280">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblStockInHand" runat="server" Text='<%# Eval("ItemQuantity") %>'></asp:Label>
                                             </ItemTemplate>
@@ -172,7 +172,7 @@
                                                 <asp:TextBox ID="txtStockInHand" runat="server" CssClass="txtStockInHand" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                             </FooterTemplate>
                                         </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Converted Stock In Hand(Pcs)" ItemStyle-Width="280">
+                                        <asp:TemplateField HeaderText="Converted Stock In Hand" ItemStyle-Width="280">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblConvertedStockInHand" runat="server" Text='<%# Eval("StrStockInHand") %>'></asp:Label>
                                             </ItemTemplate>
