@@ -105,29 +105,63 @@ namespace IMSDataProvider
                         tbl_physicalInventory.CreatedBy = 2;
                         db.Tbl_FrontOfficePhysicalInventory.AddObject(tbl_physicalInventory);
                     }
-                    if (physicalInventoryModel.FrontOfficePhysicalInventoryId > 0)
+                    //if (physicalInventoryModel.FrontOfficePhysicalInventoryId > 0)
+                    //{
+                    //    // Deleting Existing Records.
+                    //    var physicalInvDocDtlList = db.Tbl_FrontOfficePhysicalInventoryDetail.Where(cc => cc.FrontOfficePhysicalInventoryID == physicalInventoryModel.FrontOfficePhysicalInventoryId).ToList();
+                    //    foreach (var phyDocDtl in physicalInvDocDtlList)
+                    //    {
+                    //        db.Tbl_FrontOfficePhysicalInventoryDetail.DeleteObject(phyDocDtl);
+                    //        db.SaveChanges();
+                    //    }
+                    //}
+
+                    //foreach (var phyDocDetailModel in physicalInventoryModel.FrontOfficePhysicalInventoryVoucherDetailModelList)
+                    //{
+                    //    tbl_PhysicalInventoryDetail = new Tbl_FrontOfficePhysicalInventoryDetail();
+                    //    tbl_PhysicalInventoryDetail.Tbl_FrontOfficePhysicalInventory = tbl_physicalInventory;
+                    //    tbl_PhysicalInventoryDetail.ItemSubCategoryID = phyDocDetailModel.ItemSubCategoryId;
+                    //    tbl_PhysicalInventoryDetail.Quantity = phyDocDetailModel.Quantity;
+                    //    tbl_PhysicalInventoryDetail.DifferenceQuantity = phyDocDetailModel.DifferenceQuantity;
+                    //    tbl_PhysicalInventoryDetail.PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate;
+                    //    tbl_PhysicalInventoryDetail.ReturnQuantity = phyDocDetailModel.ReturnQuantity;
+                    //    db.Tbl_FrontOfficePhysicalInventoryDetail.AddObject(tbl_PhysicalInventoryDetail);
+                    //}
+                    foreach (var phyDocDetailModel in physicalInventoryModel.FrontOfficePhysicalInventoryVoucherDetailModelList)
                     {
-                        // Deleting Existing Records.
-                        var physicalInvDocDtlList = db.Tbl_FrontOfficePhysicalInventoryDetail.Where(cc => cc.FrontOfficePhysicalInventoryID == physicalInventoryModel.FrontOfficePhysicalInventoryId).ToList();
-                        foreach (var phyDocDtl in physicalInvDocDtlList)
+                        var existingRecord = db.Tbl_FrontOfficePhysicalInventoryDetail
+                            .FirstOrDefault(d =>
+                                d.FrontOfficePhysicalInventoryID == physicalInventoryModel.FrontOfficePhysicalInventoryId &&
+                                d.ItemSubCategoryID == phyDocDetailModel.ItemSubCategoryId);
+
+                        if (existingRecord != null)
                         {
-                            db.Tbl_FrontOfficePhysicalInventoryDetail.DeleteObject(phyDocDtl);
-                            db.SaveChanges();
+                            // Update the existing record
+                            existingRecord.Quantity = phyDocDetailModel.Quantity;
+                            existingRecord.DifferenceQuantity = phyDocDetailModel.DifferenceQuantity;
+                            existingRecord.PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate;
+                            existingRecord.ReturnQuantity = phyDocDetailModel.ReturnQuantity;
+                        }
+                        else
+                        {
+                            // Add a new record
+                            var Tbl_FrontOfficePhysicalInventoryDetail = new Tbl_FrontOfficePhysicalInventoryDetail
+                            {
+                                FrontOfficePhysicalInventoryID = physicalInventoryModel.FrontOfficePhysicalInventoryId, // Set the foreign key
+                                ItemSubCategoryID = phyDocDetailModel.ItemSubCategoryId,
+                                Quantity = phyDocDetailModel.Quantity,
+                                DifferenceQuantity = phyDocDetailModel.DifferenceQuantity,
+                                PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate,
+                                ReturnQuantity = phyDocDetailModel.ReturnQuantity
+                            };
+
+                            db.Tbl_FrontOfficePhysicalInventoryDetail.AddObject(Tbl_FrontOfficePhysicalInventoryDetail);
                         }
                     }
 
-                    foreach (var phyDocDetailModel in physicalInventoryModel.FrontOfficePhysicalInventoryVoucherDetailModelList)
-                    {
-                        tbl_PhysicalInventoryDetail = new Tbl_FrontOfficePhysicalInventoryDetail();
-                        tbl_PhysicalInventoryDetail.Tbl_FrontOfficePhysicalInventory = tbl_physicalInventory;
-                        tbl_PhysicalInventoryDetail.ItemSubCategoryID = phyDocDetailModel.ItemSubCategoryId;
-                        tbl_PhysicalInventoryDetail.Quantity = phyDocDetailModel.Quantity;
-                        tbl_PhysicalInventoryDetail.DifferenceQuantity = phyDocDetailModel.DifferenceQuantity;
-                        tbl_PhysicalInventoryDetail.PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate;
-                        tbl_PhysicalInventoryDetail.ReturnQuantity = phyDocDetailModel.ReturnQuantity;
-                        db.Tbl_FrontOfficePhysicalInventoryDetail.AddObject(tbl_PhysicalInventoryDetail);
-                    }
+                    // Save changes to the database
                     db.SaveChanges();
+
                     return (int)ScreenMessageEnum.RecordSavedSuccessfully;
                 }
             }

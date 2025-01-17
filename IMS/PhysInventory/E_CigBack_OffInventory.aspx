@@ -19,7 +19,7 @@
                     Ftotal = Number($(this).val()) + Ftotal;
                 });
                 var currow = $(this).closest('tr');
-                balanceQty = Number(currow.find('td:eq(6)').text());
+                balanceQty = Number(currow.find('td:eq(10)').text());
                 physicalQty = Number($(this).val());
                 differenceQty = physicalQty - balanceQty;
                 $('.txtFVolume').val(Ftotal.toFixed(3));
@@ -426,7 +426,7 @@
             </div>
         </section>
     </div>
-    <script>
+    <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
             $(".select2").select2();

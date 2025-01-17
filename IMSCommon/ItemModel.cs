@@ -104,5 +104,7 @@ namespace IMSCommon
         public string ExternalStockReceivedSite { get; set; }
         public string  ExternalStockTransferedSite { get; set; }
         public int ParentItem { get; set; }
+        public Boolean IsDeleted { get; set; }
+        public DateTime DeletedDate { get; set; } 
     }
 }

@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace IMSCommon
 {
-   public class BankDropDetailModel
+    [Serializable]
+    public class BankDropDetailModel
     {
         //Cheque Detail Properties
         public decimal BankDropChequeDetailId { get; set; }

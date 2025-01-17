@@ -37,7 +37,7 @@ namespace IMS.Report
             string jsonData = serializer.Serialize(lstSite);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
-        }
+        }       
 
         [WebMethod]
         public static string GetCurrentMonthDateRange()

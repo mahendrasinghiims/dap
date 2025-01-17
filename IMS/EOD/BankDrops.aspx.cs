@@ -24,8 +24,8 @@ namespace IMS.EOD
         String sql; IDataReader DataReader = null; SqlDatabase db;
         DateTime _TransactionDocDate = DateTime.Now;
         DateTime initiateDate = DateTime.Now;
-        static List<BankDropDetailModel> _ListChequeDetail = new List<BankDropDetailModel>();
-        static List<BankDropDetailModel> _ListCashDetail = new List<BankDropDetailModel>();
+        List<BankDropDetailModel> _ListChequeDetail = new List<BankDropDetailModel>();
+        List<BankDropDetailModel> _ListCashDetail = new List<BankDropDetailModel>();
         static decimal _BankDropId = 0M;
         static string _CompanyId, _SiteId, _EmployeeId = string.Empty;
         protected void Page_Load(object sender, EventArgs e)
@@ -35,7 +35,7 @@ namespace IMS.EOD
             if (!IsPostBack)
             {
                 _ListCashDetail.Clear();
-                if (Session["mRoleID"] != null)
+                if (Session["mRoleID"] != null && Session["EId"] != null)
                 {
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                     //Query.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] ORDER BY [EmpName]", "EmpName", "EmpId");
@@ -62,7 +62,7 @@ namespace IMS.EOD
                         txtDocNo.Text = new BankDropProvider().GenerateDocumentNoBySiteId(str);
                         BindEODfile();
                         gvbind();
-                        BindInvoiceDropdown();
+                        //BindInvoiceDropdown();
                         BindInternalPaymentGrid();
                         _BankDropId = new BankDropProvider().GetEodBankDropId(_EmployeeId, _TransactionDocDate, Session["SId"].ToString());
                         if (_BankDropId > 0)
@@ -119,6 +119,7 @@ namespace IMS.EOD
                 {
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
+                    ViewState["ListChequeDetail"] = _ListChequeDetail;
                 }
                 else
                 {
@@ -126,13 +127,14 @@ namespace IMS.EOD
                     dtBlank.Rows.Add(1, "", "", "");
                     gvCheque.DataSource = dtBlank;
                     gvCheque.DataBind();
-                    BindInvoiceDropdown();
+                    //BindInvoiceDropdown();
                 }
                 _ListCashDetail = result.CashDetailList;
                 if (_ListCashDetail.Count > 0)
                 {
                     gvCash.DataSource = _ListCashDetail;
                     gvCash.DataBind();
+                    ViewState["ListCashDetail"] = _ListCashDetail;
                 }
                 else
                 {
@@ -184,7 +186,8 @@ namespace IMS.EOD
                 {
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
-                    BindInvoiceDropdown();
+                    //BindInvoiceDropdown();
+                    ViewState["ListChequeDetail"] = _ListChequeDetail;
                 }
                 else
                 {
@@ -199,6 +202,7 @@ namespace IMS.EOD
                 {
                     gvCash.DataSource = _ListCashDetail;
                     gvCash.DataBind();
+                    ViewState["ListCashDetail"] = _ListCashDetail;
                 }
                 else
                 {
@@ -225,21 +229,24 @@ namespace IMS.EOD
         }
         public void BindInvoiceDropdown()
         {
-            var result = new BankDropProvider().GetInvoiceNoForDropdown(_TransactionDocDate, Session["SId"].ToString());
-
-            if (gvCheque.DataSource != null)
+            if (Session["SId"] != null)
             {
-                DropDownList ddlInvoiceNo = gvCheque.FooterRow.FindControl("ddlInvoiceNo") as DropDownList;
-                result.Insert(0, new InvoiceModel
+                var result = new BankDropProvider().GetInvoiceNoForDropdown(_TransactionDocDate, Session["SId"].ToString());
+
+                if (gvCheque.DataSource != null)
                 {
-                    InvoiceId = 0,
-                    InvoiceNo = "<-Select->"
-                });
-                ddlInvoiceNo.DataSource = result;
-                ddlInvoiceNo.DataTextField = "InvoiceNo";
-                ddlInvoiceNo.DataValueField = "InvoiceId";
-                ddlInvoiceNo.SelectedIndex = 0;
-                ddlInvoiceNo.DataBind();
+                    DropDownList ddlInvoiceNo = gvCheque.FooterRow.FindControl("ddlInvoiceNo") as DropDownList;
+                    result.Insert(0, new InvoiceModel
+                    {
+                        InvoiceId = 0,
+                        InvoiceNo = "<-Select->"
+                    });
+                    ddlInvoiceNo.DataSource = result;
+                    ddlInvoiceNo.DataTextField = "InvoiceNo";
+                    ddlInvoiceNo.DataValueField = "InvoiceId";
+                    ddlInvoiceNo.SelectedIndex = 0;
+                    ddlInvoiceNo.DataBind();
+                }
             }
         }
         void gvbind()
@@ -284,7 +291,7 @@ namespace IMS.EOD
                     _ListChequeDetail.Add(new BankDropDetailModel
                     {
                         BankName = txtChequeBankName.Text,
-                        InvoiceNo = ddlInvoiceNo.SelectedItem.Text,
+                        //InvoiceNo = ddlInvoiceNo.SelectedItem.Text,
                         ChequeNo = txtChequeNo.Text,
                         ChequeDate = Convert.ToDateTime(txtChequeDate.Text),
                         ChequeAmount = Convert.ToDecimal(txtChequeAmt.Text),
@@ -294,12 +301,13 @@ namespace IMS.EOD
                     });
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
+                    ViewState["ListChequeDetail"] = _ListChequeDetail;
                 }
                 else
                 {
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Cheque No , Cheque Date and Cheque Amount...!');", true);
                 }
-                BindInvoiceDropdown();
+                //BindInvoiceDropdown();
             }
             else
             {
@@ -308,7 +316,7 @@ namespace IMS.EOD
         }
         protected void btnCashAdd_Click(object sender, EventArgs e)
         {
-            
+
             TextBox txtCAD = (TextBox)gvCash.FooterRow.FindControl("txtCAD");
             TextBox txtUSD = (TextBox)gvCash.FooterRow.FindControl("txtUSD");
             TextBox txtCashAmt = (TextBox)gvCash.FooterRow.FindControl("txtCashAmt");
@@ -323,12 +331,18 @@ namespace IMS.EOD
 
             gvCash.DataSource = _ListCashDetail;
             gvCash.DataBind();
+            ViewState["ListCashDetail"] = _ListCashDetail;
         }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             btnSubmit.Enabled = false;
+            decimal ActualBankDropAmount = 0;
             BankDropModel bankDropModel = new BankDropModel();
             BankDropDetailModel bankDropDetailModel = new BankDropDetailModel();
+            if (ViewState["ListChequeDetail"] != null)
+                _ListChequeDetail = ViewState["ListChequeDetail"] as List<BankDropDetailModel>;
+            if (ViewState["ListCashDetail"] != null)
+                _ListCashDetail = ViewState["ListCashDetail"] as List<BankDropDetailModel>;
             List<CashPayoutDetailModel> lstCashPayoutDetailModels = new BankDropProvider().GetInterPaymentList(_EmployeeId, _TransactionDocDate);
             if (ddlBank.SelectedIndex > 0)
             {
@@ -381,11 +395,18 @@ namespace IMS.EOD
                 else
                     bankDropModel.IsApproved = false;
                 //bankDropModel.CashPaidToEmpNm = ddlThirdPartyEmp.SelectedValue;
-                if (_ListChequeDetail.Count > 0)
+                if (_ListChequeDetail!=null && _ListChequeDetail.Count > 0)
                     bankDropModel.ChequeDetailList.AddRange(_ListChequeDetail);
-                if (_ListCashDetail.Count > 0)
+                if (_ListCashDetail!=null && _ListCashDetail.Count > 0)
                     bankDropModel.CashDetailList.AddRange(_ListCashDetail);
-                bankDropModel.ActualBankDropAmount = _ListCashDetail.Sum(cc => cc.CashCAD + cc.CashUSD) + _ListChequeDetail.Sum(cc => cc.ChequeAmount);
+                if (_ListCashDetail != null)
+                    ActualBankDropAmount=_ListCashDetail.Sum(cc => cc.CashCAD + cc.CashUSD);
+                if (_ListChequeDetail != null)
+                {
+                    ActualBankDropAmount = ActualBankDropAmount + _ListChequeDetail.Sum(cc => cc.ChequeAmount);
+                }
+                bankDropModel.ActualBankDropAmount = ActualBankDropAmount;// _ListCashDetail.Sum(cc => cc.CashCAD + cc.CashUSD) + _ListChequeDetail.Sum(cc => cc.ChequeAmount);
+                
                 var msgCode = new BankDropProvider().SaveUpdateBankdrop(bankDropModel);
 
                 _ListCashDetail = new List<BankDropDetailModel>();
@@ -647,20 +668,35 @@ namespace IMS.EOD
 
         protected void gvCheque_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            Label lblChequeNo = (Label)gvCheque.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblChequeNo");
-            Label lblChequeDate = (Label)gvCheque.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblChequeDate");
-            Label lblChequeAmt = (Label)gvCheque.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblChequeAmt");
             if (e.CommandName.Equals("DeleteRow"))
             {
+                Label lblChequeNo = (Label)gvCheque.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblChequeNo");
+                Label lblChequeDate = (Label)gvCheque.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblChequeDate");
+                Label lblChequeAmt = (Label)gvCheque.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblChequeAmt");
+
                 GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
                 int RowIndex = oItem.RowIndex;
+                _ListChequeDetail = ViewState["ListChequeDetail"] as List<BankDropDetailModel>;
                 foreach (var item in _ListChequeDetail)
                 {
                     if (item.ChequeNo == lblChequeNo.Text)
                     {
                         _ListChequeDetail.Remove(item);
-                        gvCheque.DataSource = _ListChequeDetail;
-                        gvCheque.DataBind();
+                        ViewState["ListChequeDetail"] = _ListChequeDetail;
+                        if (_ListChequeDetail.Count > 0)
+                        {
+                            gvCheque.DataSource = _ListChequeDetail;
+                            gvCheque.DataBind();
+
+                        }
+                        else
+                        {
+                            dtBlank = MakeNamesTable();
+                            dtBlank.Rows.Add(1, "", "", "");
+                            gvCheque.DataSource = dtBlank;
+                            gvCheque.DataBind();
+                            //BindInvoiceDropdown();
+                        }
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Record deleted successfully');", true);
                         return;
                     }
@@ -679,13 +715,27 @@ namespace IMS.EOD
             {
                 GridViewRow cashItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
                 int RowIndex = cashItem.RowIndex;
+                //_ListCashDetail =(List<BankDropDetailModel>) ViewState["ListCashDetail"];
+                _ListCashDetail = ViewState["ListCashDetail"] as List<BankDropDetailModel>;
                 foreach (var item in _ListCashDetail)
                 {
                     if (item.CashCAD.ToString() == lblCAD.Text)
                     {
                         _ListCashDetail.Remove(item);
-                        gvCash.DataSource = _ListCashDetail;
-                        gvCash.DataBind();
+                        ViewState["ListCashDetail"] = _ListCashDetail;
+                        if (_ListCashDetail.Count > 0)
+                        {
+                            gvCash.DataSource = _ListCashDetail;
+                            gvCash.DataBind();
+
+                        }
+                        else
+                        {
+                            dtBlank = MakeNamesTableC();
+                            dtBlank.Rows.Add(1, "", "", "", 1);
+                            gvCash.DataSource = dtBlank;
+                            gvCash.DataBind();
+                        }
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Record deleted successfully');", true);
                         return;
                     }

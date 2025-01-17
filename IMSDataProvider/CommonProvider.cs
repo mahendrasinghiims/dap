@@ -559,6 +559,25 @@ namespace IMSDataProvider
                 return new List<CommonModel>();
             }
         }
+        public List<CommonModel> GetSiteBySiteId(string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    List<CommonModel> result = db.tbl_Site.Where(cc=>cc.SiteCode==SiteCode).Select(cc => new CommonModel
+                    {
+                        SiteId = cc.SiteCode,
+                        SiteName = cc.SiteName
+                    }).ToList();
+                    return result;
+                }
+            }
+            catch (Exception)
+            {
+                return new List<CommonModel>();
+            }
+        }
         public List<CommonModel> GetEmployeesClockIn()
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())

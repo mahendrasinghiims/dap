@@ -66,12 +66,12 @@ namespace IMS.EOD
                             dtNew.Columns.Add(DocFile);
                             dtNew.Rows.Add("EOD Reconsolidation", "Sale");
                             dtNew.Rows.Add("Fuel Sale", "Fuel");
-                            dtNew.Rows.Add("Tobacco Sale", "Tobacco");
+                            //dtNew.Rows.Add("Tobacco Sale", "Tobacco");
                             dtNew.Rows.Add("Lotto Sale", "Lotto");
-                            dtNew.Rows.Add("Milk Sale", "Milk");
-                            dtNew.Rows.Add("WWF", "WWF");
+                            //dtNew.Rows.Add("Milk Sale", "Milk");
+                            //dtNew.Rows.Add("WWF", "WWF");
                             dtNew.Rows.Add("Gift Card", "Gift Card");
-                            dtNew.Rows.Add("Phone Card", "Phone Card");
+                            //dtNew.Rows.Add("Phone Card", "Phone Card");
                             dtNew.Rows.Add("Purchase/Invoice", "Purchase/invoice");
                             dtNew.Rows.Add("Bank Drops", "Bank Drops");
                             dtNew.Rows.Add("Misc", "Misc");
@@ -111,12 +111,12 @@ namespace IMS.EOD
                             dtNew.Columns.Add(DocFile);
                             dtNew.Rows.Add("EOD Reconsolidation", "Sale");
                             dtNew.Rows.Add("Fuel Sale", "Fuel");
-                            dtNew.Rows.Add("Tobacco Sale", "Tobacco");
+                            //dtNew.Rows.Add("Tobacco Sale", "Tobacco");
                             dtNew.Rows.Add("Lotto Sale", "Lotto");
-                            dtNew.Rows.Add("Milk Sale", "Milk");
-                            dtNew.Rows.Add("WWF", "WWF");
+                            //dtNew.Rows.Add("Milk Sale", "Milk");
+                            //dtNew.Rows.Add("WWF", "WWF");
                             dtNew.Rows.Add("Gift Card", "Gift Card");
-                            dtNew.Rows.Add("Phone Card", "Phone Card");
+                            //dtNew.Rows.Add("Phone Card", "Phone Card");
                             dtNew.Rows.Add("Purchase/Invoice", "Purchase/Invoice");
                             dtNew.Rows.Add("Bank Drops", "Bank Drops");
                             dtNew.Rows.Add("Misc", "Misc");
@@ -156,12 +156,12 @@ namespace IMS.EOD
                         dtNew.Columns.Add(DocFile);
                         dtNew.Rows.Add("EOD Reconsolidation", "Sale");
                         dtNew.Rows.Add("Fuel Sale", "Fuel");
-                        dtNew.Rows.Add("Tobacco Sale", "Tobacco");
+                        //dtNew.Rows.Add("Tobacco Sale", "Tobacco");
                         dtNew.Rows.Add("Lotto Sale", "Lotto");
-                        dtNew.Rows.Add("Milk Sale", "Milk");
-                        dtNew.Rows.Add("WWF", "WWF");
+                        //dtNew.Rows.Add("Milk Sale", "Milk");
+                        //dtNew.Rows.Add("WWF", "WWF");
                         dtNew.Rows.Add("Gift Card", "Gift Card");
-                        dtNew.Rows.Add("Phone Card", "Phone Card");
+                        //dtNew.Rows.Add("Phone Card", "Phone Card");
                         dtNew.Rows.Add("Purchase/Invoice", "Purchase/Invoice");
                         dtNew.Rows.Add("Bank Drops", "Bank Drops");
                         dtNew.Rows.Add("Misc", "Misc");
@@ -198,7 +198,25 @@ namespace IMS.EOD
                 else { Response.Redirect("../default.aspx"); }
             }
         }
-
+        private string PhysicalInventoryStatus()
+        {
+            string str = "";
+            DataTable srchdt = Data_Access.Query.ShowResult.FetchDataTable("EXEC usp_GetPhysicalInventoryStatus '" + Session["SId"].ToString() + "','" + txtDate.Text + "'");
+            if (srchdt.Rows.Count > 0)
+            {
+                string[] itemsToCheck = { "CigBack", "CigFront", "LottoBack", "LottoFront", "Tobacco_Backoff", "Tobacco_FontOffice", "Milk", "WWF" };
+                foreach (string item in itemsToCheck)
+                {
+                    bool itemFound = srchdt.AsEnumerable()
+                                              .Any(row => row.Field<string>("Status") == item);
+                    if (!itemFound)
+                    {
+                        str=" Please Save Physical Inventory Of " + item;                        
+                    }
+                }
+            }
+            return str;
+        }
         //void BindPendingInvoices()
         //{
         //    sql = "";
@@ -448,8 +466,23 @@ namespace IMS.EOD
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please save usd receive before consolidate');", true);
                 return;
             }
+            string str = PhysicalInventoryStatus();
+            if (str != "")
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('" + str + "');", true);
+                return;
+            }
+            if(gvCS3.Rows.Count==0)
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please Save Cashpayout Details');", true);
+                return;
+            }
+            if (gvCS2.Rows.Count == 0)
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please Save BankDrop Details');", true);
+                return;
+            }
             ConsolidateModel consolidateModel = new ConsolidateModel();
-
             if (txtDate.Text.Trim() != "")
             {
                 if (gvCS4.Rows.Count > 0)
@@ -473,9 +506,8 @@ namespace IMS.EOD
                     {
                         ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
                         return;
-                    }
+                    }                    
                     DataReader.Close();
-
                     consolidateModel.ConsolidateFileId = _ConsolidateFileId;
                     contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                     contran.Open();
@@ -693,7 +725,7 @@ namespace IMS.EOD
                     consolidateModel.App1 = arr[0].ToString();
                     consolidateModel.App2 = arr[1].ToString();
                     consolidateModel.App3 = arr[2].ToString();
-                    var msgCode = new ConsolidateProvider().SaveUpdateConsolidateFile(consolidateModel);
+                    var msgCode =  new ConsolidateProvider().SaveUpdateConsolidateFile(consolidateModel);
                     UpdateLastEntry();
                     Response.Write("<script>alert('" + ScreenMessage.GetScreenMessage(msgCode) + " & forwarded to next level!!" + "')</script>");
                     btnSubmit.Style["display"] = "none";
@@ -747,7 +779,7 @@ namespace IMS.EOD
                 HtmlGenericControl dvOk = (HtmlGenericControl)rwgv.FindControl("dvOk");
                 dvOk.Style["display"] = "none";
             }
-            srchdt = Data_Access.Query.ShowResult.FetchDataTable("SELECT [CashPayOutFromTill],[CashLottoPayOutFromTill],[TotalPayout],[CashRecieved],[CashPaidToStorePurchase],[CashPaidToEmployee],[CashPaidToManagement] FROM [tbl_EODCashOut] WHERE [InitiateBy]='" + Session["EId"].ToString() + "' AND [TransactionDocDate]='" + txtDate.Text + "'");
+            srchdt = Data_Access.Query.ShowResult.FetchDataTable("SELECT [CashPayOutFromTill],[CashLottoPayOutFromTill],[TotalPayout],[CashRecieved],[CashPaidToStorePurchase],[CashPaidToEmployee],[CashPaidToManagement] FROM [tbl_EODCashOut] WHERE [InitiateBy]='" + Session["EId"].ToString() + "' and SiteId='"+ Session["SId"].ToString() + "' AND [TransactionDocDate]='" + txtDate.Text + "'");
             if (srchdt != null)
             {
                 if (srchdt.Rows.Count > 0)

@@ -49,7 +49,7 @@ namespace IMS.EOD
                                 //txtTotalFuelSale.Text = result.TotalAmount.ToString();
                                 //txtTotalFuelVolume.Text = new TenderProvider().GetTotalFuelVolume(result.SalesDocId).ToString();
                             }
-                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
                             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                             if (tenderId > 0M)
                             {
@@ -327,7 +327,7 @@ namespace IMS.EOD
                     }
                     else
                     {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Invoice Details...!');", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Pending Details...!');", true);
                     }
                 }
             }
@@ -343,7 +343,7 @@ namespace IMS.EOD
         }
         void GetTenderDetails()
         {
-            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderId, Session["SId"].ToString());
             if (model != null)

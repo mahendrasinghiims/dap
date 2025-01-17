@@ -24,7 +24,20 @@
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title">Attendance</h3>
+                            <h2 class="box-title">Attendance</h2>
+                        </div>
+                        <div class="box-header with-border">
+                            <h3 class="box-title">Contact info of concerned peroson to be add on attdance section for changes and updates</h3>
+                        </div>
+                        <div class="col-md-12">
+                            <asp:GridView ID="grdContactInfo" runat="server" AutoGenerateColumns="false"
+                                CssClass="table table-bordered">
+                                <Columns>
+                                    <asp:BoundField HeaderText="Name" DataField="Name" />
+                                    <asp:BoundField HeaderText="Mobile No" DataField="MobileNo" />
+                                    <asp:BoundField HeaderText="Eail" DataField="Email" />
+                                </Columns>
+                            </asp:GridView>
                         </div>
                         <!-- /.box-header -->
                         <div class="box-body">
@@ -50,7 +63,7 @@
                             </div>
 
                             <div class="col-md-12">
-                               <div class="h3">Saved User Attenadance List</div>
+                                <div class="h3">Saved User Attendance List</div>
                                 <asp:GridView ID="gvAtten" runat="server" AutoGenerateColumns="false"
                                     CssClass="table table-bordered" OnRowCommand="gvAtten_RowCommand" EmptyDataText="Record Not Found">
                                     <Columns>
@@ -62,7 +75,7 @@
                                         <asp:TemplateField HeaderText="Employee">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblEmp" runat="server" Text='<%# Eval("EmpName") %>' CssClass="form-control"></asp:Label>
-                                                <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>                                               
+                                                <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>
                                                 <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>
                                                 <asp:HiddenField ID="hdnid" runat="server" Value='<%# Eval("ID") %>'></asp:HiddenField>
                                             </ItemTemplate>
@@ -110,14 +123,14 @@
                                         <asp:TemplateField HeaderText="Action">
                                             <ItemTemplate>
                                                 <asp:Button ID="btnSaleDel" runat="server" Text="X" class="btn-danger" CommandName="DeleteRow" CommandArgument='<%# Container.DataItemIndex %>' OnClientClick="return confirm('Are You Sure want to delete attendance?')" />
-                                            </ItemTemplate>                                           
+                                            </ItemTemplate>
                                         </asp:TemplateField>
                                     </Columns>
                                 </asp:GridView>
                             </div>
                             <div class="col-md-12">
                                 <div class="h3">New User List Via Update Duty Roster</div>
-                                 <%--------------------------------Updated From Update Rster- New user----------------%>
+                                <%--------------------------------Updated From Update Rster- New user----------------%>
                                 <asp:GridView ID="gvNewUser" runat="server" AutoGenerateColumns="false"
                                     CssClass="table table-bordered" OnRowCommand="gvNewUser_RowCommand" EmptyDataText="Record Not Found">
                                     <Columns>
@@ -130,7 +143,7 @@
                                             <ItemTemplate>
                                                 <asp:Label ID="lblEmp" runat="server" Text='<%# Eval("EmpName") %>' CssClass="form-control"></asp:Label>
                                                 <asp:HiddenField ID="hfEmp" runat="server" Value='<%# Eval("EmpId") %>'></asp:HiddenField>
-                                                <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>                                                
+                                                <asp:HiddenField ID="hdnsno" runat="server" Value='<%# Eval("sno") %>'></asp:HiddenField>
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Date">
@@ -175,13 +188,13 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Action">
                                             <ItemTemplate>
-                                                <asp:Button ID="btnSaleDel" runat="server" Text="X" class="btn-danger" CommandName="DeleteRow" CommandArgument='<%# Container.DataItemIndex %>'  OnClientClick="return confirm('Are You Sure want to delete attendance?')"  />
-                                            </ItemTemplate>                                           
+                                                <asp:Button ID="btnSaleDel" runat="server" Text="X" class="btn-danger" CommandName="DeleteRow" CommandArgument='<%# Container.DataItemIndex %>' OnClientClick="return confirm('Are You Sure want to delete attendance?')" />
+                                            </ItemTemplate>
                                         </asp:TemplateField>
                                     </Columns>
                                 </asp:GridView>
                             </div>
-                            <div class="col-md-12" style="text-align: center;">                                
+                            <div class="col-md-12" style="text-align: center;">
                                 <asp:Button ID="btnSave" runat="server" Text="Save"
                                     CssClass="btn btn-primary" OnClick="btnSave_Click"></asp:Button>
                             </div>

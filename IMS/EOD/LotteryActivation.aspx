@@ -26,6 +26,32 @@
             });
         });
     </script>
+        <script type="text/javascript">
+            function highlightRow(element) {
+                // Get the parent row of the textbox
+                var row = element.closest('tr');
+                // Check if the value is not empty
+                if (element.value.trim() !== "") {
+                    // Change the background color of the row
+                    row.style.backgroundColor = "#ffcccc"; // Light red
+                } else {
+                    // Reset the background color if empty
+                    row.style.backgroundColor = "";
+                }
+            }
+            function highlightRowReturn(element) {
+                // Get the parent row of the textbox
+                var row = element.closest('tr');
+                // Check if the value is not empty
+                if (element.value.trim() !== "") {
+                    // Change the background color of the row
+                    row.style.backgroundColor = "#8bc992"; // Light red
+                } else {
+                    // Reset the background color if empty
+                    row.style.backgroundColor = "";
+                }
+            }
+</script>
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
     <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
@@ -163,7 +189,7 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Return Quantity(non activated)" ItemStyle-Width="280">
                                             <ItemTemplate>
-                                                <asp:TextBox ID="lblReturnQuantity" runat="server" CssClass="lblReturnQuantity" Text='<%# Eval("ReturnQuantity") %>'></asp:TextBox>
+                                                <asp:TextBox ID="lblReturnQuantity"  oninput="highlightRowReturn(this)"  runat="server" CssClass="lblReturnQuantity" Text='<%# Eval("ReturnQuantity") %>'></asp:TextBox>
                                             </ItemTemplate>
                                             <FooterTemplate>
                                                 <asp:TextBox ID="txtReturnQuantity" runat="server" CssClass="txtFReturnQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
@@ -176,7 +202,7 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Quantity( to be activated in booklet)" ItemStyle-Width="280">
                                             <ItemTemplate>
-                                                <asp:TextBox ID="lblActivatedQuantity" runat="server" CssClass="lblActivatedQuantity" Text='<%# Eval("ActivatedTicketQuantity") %>'></asp:TextBox>
+                                                <asp:TextBox ID="lblActivatedQuantity" oninput="highlightRow(this)"  runat="server" CssClass="lblActivatedQuantity" Text='<%# Eval("ActivatedTicketQuantity") %>'></asp:TextBox>
                                             </ItemTemplate>
                                             <FooterTemplate>
                                                 <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>

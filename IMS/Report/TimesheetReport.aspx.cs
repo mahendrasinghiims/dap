@@ -93,10 +93,19 @@ namespace IMS.Report
         /// <param name="companyName"></param>
         /// <param name="siteCode"></param>
         /// <returns></returns>
+        //[WebMethod]
+        //public static string GetEmployeeForDropdown(int companyName = 0, string siteCode = "")
+        //{
+        //    List<EmployeeModelDropdown> result = report.GetEmployeeFromClockin(companyName, siteCode);
+        //    JavaScriptSerializer serializer = new JavaScriptSerializer();
+        //    string jsonData = serializer.Serialize(result);
+        //    HttpContext.Current.Response.ContentType = "application/json";
+        //    return jsonData;
+        //}
         [WebMethod]
-        public static string GetEmployeeForDropdown(int companyName = 0, string siteCode = "")
+        public static string GetEmployeeForDropdown(string siteCode, int month, int year)
         {
-            List<EmployeeModelDropdown> result = report.GetEmployeeFromClockin(companyName, siteCode);
+            List<EmployeeModelDropdown> result = report.GetEmployeeFromClockinNew(siteCode, month, year);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

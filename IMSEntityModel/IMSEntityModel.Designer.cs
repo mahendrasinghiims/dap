@@ -5977,7 +5977,8 @@ namespace IMSEntityModel
         /// <param name="contacntNo1">No Metadata Documentation available.</param>
         /// <param name="supervisor2">No Metadata Documentation available.</param>
         /// <param name="contacntNo2">No Metadata Documentation available.</param>
-        public int usp_insertSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword, global::System.String supervisor1, global::System.String contacntNo1, global::System.String supervisor2, global::System.String contacntNo2)
+        /// <param name="siteWorkingHours">No Metadata Documentation available.</param>
+        public int usp_insertSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword, global::System.String supervisor1, global::System.String contacntNo1, global::System.String supervisor2, global::System.String contacntNo2, Nullable<global::System.Int32> siteWorkingHours)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -6229,7 +6230,17 @@ namespace IMSEntityModel
                 contacntNo2Parameter = new ObjectParameter("ContacntNo2", typeof(global::System.String));
             }
     
-            return base.ExecuteFunction("usp_insertSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter, supervisor1Parameter, contacntNo1Parameter, supervisor2Parameter, contacntNo2Parameter);
+            ObjectParameter siteWorkingHoursParameter;
+            if (siteWorkingHours.HasValue)
+            {
+                siteWorkingHoursParameter = new ObjectParameter("SiteWorkingHours", siteWorkingHours);
+            }
+            else
+            {
+                siteWorkingHoursParameter = new ObjectParameter("SiteWorkingHours", typeof(global::System.Int32));
+            }
+    
+            return base.ExecuteFunction("usp_insertSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter, supervisor1Parameter, contacntNo1Parameter, supervisor2Parameter, contacntNo2Parameter, siteWorkingHoursParameter);
         }
     
         /// <summary>
@@ -6260,7 +6271,8 @@ namespace IMSEntityModel
         /// <param name="contacntNo1">No Metadata Documentation available.</param>
         /// <param name="supervisor2">No Metadata Documentation available.</param>
         /// <param name="contacntNo2">No Metadata Documentation available.</param>
-        public int usp_UpdateSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, Nullable<global::System.TimeSpan> openingTime, Nullable<global::System.TimeSpan> closingTime, global::System.String vendorId, global::System.String emailPassword, global::System.String supervisor1, global::System.String contacntNo1, global::System.String supervisor2, global::System.String contacntNo2)
+        /// <param name="siteWorkingHours">No Metadata Documentation available.</param>
+        public int usp_UpdateSiteMaster(global::System.String siteCode, global::System.String siteName, global::System.String siteAdd, Nullable<global::System.Int32> siteCountry, Nullable<global::System.Int32> siteState, Nullable<global::System.Int32> siteCity, global::System.String sitePin, global::System.String contactNo, global::System.String emailId, global::System.String companyName, global::System.String gSTNumber, global::System.String payrollNumber, global::System.String corporateBusinessNumber, global::System.String typeOfCompany, global::System.String extraProvincialRegistered, global::System.String provinceName, global::System.String pSTNumber, global::System.String openingTime, global::System.String closingTime, global::System.String vendorId, global::System.String emailPassword, global::System.String supervisor1, global::System.String contacntNo1, global::System.String supervisor2, global::System.String contacntNo2, Nullable<global::System.Int32> siteWorkingHours)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -6433,23 +6445,23 @@ namespace IMSEntityModel
             }
     
             ObjectParameter openingTimeParameter;
-            if (openingTime.HasValue)
+            if (openingTime != null)
             {
                 openingTimeParameter = new ObjectParameter("OpeningTime", openingTime);
             }
             else
             {
-                openingTimeParameter = new ObjectParameter("OpeningTime", typeof(global::System.TimeSpan));
+                openingTimeParameter = new ObjectParameter("OpeningTime", typeof(global::System.String));
             }
     
             ObjectParameter closingTimeParameter;
-            if (closingTime.HasValue)
+            if (closingTime != null)
             {
                 closingTimeParameter = new ObjectParameter("ClosingTime", closingTime);
             }
             else
             {
-                closingTimeParameter = new ObjectParameter("ClosingTime", typeof(global::System.TimeSpan));
+                closingTimeParameter = new ObjectParameter("ClosingTime", typeof(global::System.String));
             }
     
             ObjectParameter vendorIdParameter;
@@ -6512,7 +6524,17 @@ namespace IMSEntityModel
                 contacntNo2Parameter = new ObjectParameter("ContacntNo2", typeof(global::System.String));
             }
     
-            return base.ExecuteFunction("usp_UpdateSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter, supervisor1Parameter, contacntNo1Parameter, supervisor2Parameter, contacntNo2Parameter);
+            ObjectParameter siteWorkingHoursParameter;
+            if (siteWorkingHours.HasValue)
+            {
+                siteWorkingHoursParameter = new ObjectParameter("SiteWorkingHours", siteWorkingHours);
+            }
+            else
+            {
+                siteWorkingHoursParameter = new ObjectParameter("SiteWorkingHours", typeof(global::System.Int32));
+            }
+    
+            return base.ExecuteFunction("usp_UpdateSiteMaster", siteCodeParameter, siteNameParameter, siteAddParameter, siteCountryParameter, siteStateParameter, siteCityParameter, sitePinParameter, contactNoParameter, emailIdParameter, companyNameParameter, gSTNumberParameter, payrollNumberParameter, corporateBusinessNumberParameter, typeOfCompanyParameter, extraProvincialRegisteredParameter, provinceNameParameter, pSTNumberParameter, openingTimeParameter, closingTimeParameter, vendorIdParameter, emailPasswordParameter, supervisor1Parameter, contacntNo1Parameter, supervisor2Parameter, contacntNo2Parameter, siteWorkingHoursParameter);
         }
     
         /// <summary>
@@ -11078,15 +11100,10 @@ namespace IMSEntityModel
         /// <param name="totalCarWashSale">No Metadata Documentation available.</param>
         /// <param name="initiateBy">No Metadata Documentation available.</param>
         /// <param name="initiateDate">No Metadata Documentation available.</param>
-        /// <param name="initiateComment">No Metadata Documentation available.</param>
         /// <param name="app1">No Metadata Documentation available.</param>
         /// <param name="app2">No Metadata Documentation available.</param>
-        /// <param name="status">No Metadata Documentation available.</param>
-        /// <param name="approvedDate">No Metadata Documentation available.</param>
-        /// <param name="isApproved">No Metadata Documentation available.</param>
-        /// <param name="returnedDate">No Metadata Documentation available.</param>
-        /// <param name="isReturn">No Metadata Documentation available.</param>
-        public int usp_insertCarwash(Nullable<global::System.Decimal> itemSalePos, Nullable<global::System.Decimal> gSTCollected, Nullable<global::System.Decimal> totalSalePos, Nullable<global::System.Decimal> totalPos, Nullable<global::System.Decimal> tapWashPayment, Nullable<global::System.Decimal> canadianCash, Nullable<global::System.Decimal> diff, Nullable<global::System.Decimal> automativeProdOther, Nullable<global::System.Decimal> gSTOnAutomative, Nullable<global::System.Decimal> tapWash, Nullable<global::System.Decimal> oneMinCarWash, Nullable<global::System.Decimal> gSTOnOneMinCarWash, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> saleDiff, Nullable<global::System.Decimal> dummyCoinSold, Nullable<global::System.Decimal> carWashMoneyCoins, Nullable<global::System.Decimal> dummyCoins, Nullable<global::System.Decimal> totalCoins, Nullable<global::System.Decimal> cashDiff, global::System.String siteCode, Nullable<global::System.DateTime> date, Nullable<global::System.Decimal> accupumpTapWash, Nullable<global::System.Decimal> accupumpCashIncomeIncludeDummy, Nullable<global::System.Decimal> diffCashAccuVSActual, Nullable<global::System.Decimal> carwasRentPDI, Nullable<global::System.Decimal> carwashRentCalculation, Nullable<global::System.Decimal> carwashDiffLast, Nullable<global::System.Decimal> totalCarWashSale, global::System.String initiateBy, Nullable<global::System.DateTime> initiateDate, global::System.String initiateComment, global::System.String app1, global::System.String app2, Nullable<global::System.Int32> status, Nullable<global::System.DateTime> approvedDate, Nullable<global::System.Boolean> isApproved, Nullable<global::System.DateTime> returnedDate, Nullable<global::System.Boolean> isReturn)
+        /// <param name="remark">No Metadata Documentation available.</param>
+        public int usp_insertCarwash(Nullable<global::System.Decimal> itemSalePos, Nullable<global::System.Decimal> gSTCollected, Nullable<global::System.Decimal> totalSalePos, Nullable<global::System.Decimal> totalPos, Nullable<global::System.Decimal> tapWashPayment, Nullable<global::System.Decimal> canadianCash, Nullable<global::System.Decimal> diff, Nullable<global::System.Decimal> automativeProdOther, Nullable<global::System.Decimal> gSTOnAutomative, Nullable<global::System.Decimal> tapWash, Nullable<global::System.Decimal> oneMinCarWash, Nullable<global::System.Decimal> gSTOnOneMinCarWash, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> saleDiff, Nullable<global::System.Decimal> dummyCoinSold, Nullable<global::System.Decimal> carWashMoneyCoins, Nullable<global::System.Decimal> dummyCoins, Nullable<global::System.Decimal> totalCoins, Nullable<global::System.Decimal> cashDiff, global::System.String siteCode, Nullable<global::System.DateTime> date, Nullable<global::System.Decimal> accupumpTapWash, Nullable<global::System.Decimal> accupumpCashIncomeIncludeDummy, Nullable<global::System.Decimal> diffCashAccuVSActual, Nullable<global::System.Decimal> carwasRentPDI, Nullable<global::System.Decimal> carwashRentCalculation, Nullable<global::System.Decimal> carwashDiffLast, Nullable<global::System.Decimal> totalCarWashSale, global::System.String initiateBy, Nullable<global::System.DateTime> initiateDate, global::System.String app1, global::System.String app2, global::System.String remark)
         {
             ObjectParameter itemSalePosParameter;
             if (itemSalePos.HasValue)
@@ -11388,16 +11405,6 @@ namespace IMSEntityModel
                 initiateDateParameter = new ObjectParameter("InitiateDate", typeof(global::System.DateTime));
             }
     
-            ObjectParameter initiateCommentParameter;
-            if (initiateComment != null)
-            {
-                initiateCommentParameter = new ObjectParameter("InitiateComment", initiateComment);
-            }
-            else
-            {
-                initiateCommentParameter = new ObjectParameter("InitiateComment", typeof(global::System.String));
-            }
-    
             ObjectParameter app1Parameter;
             if (app1 != null)
             {
@@ -11418,57 +11425,17 @@ namespace IMSEntityModel
                 app2Parameter = new ObjectParameter("App2", typeof(global::System.String));
             }
     
-            ObjectParameter statusParameter;
-            if (status.HasValue)
+            ObjectParameter remarkParameter;
+            if (remark != null)
             {
-                statusParameter = new ObjectParameter("Status", status);
+                remarkParameter = new ObjectParameter("Remark", remark);
             }
             else
             {
-                statusParameter = new ObjectParameter("Status", typeof(global::System.Int32));
+                remarkParameter = new ObjectParameter("Remark", typeof(global::System.String));
             }
     
-            ObjectParameter approvedDateParameter;
-            if (approvedDate.HasValue)
-            {
-                approvedDateParameter = new ObjectParameter("ApprovedDate", approvedDate);
-            }
-            else
-            {
-                approvedDateParameter = new ObjectParameter("ApprovedDate", typeof(global::System.DateTime));
-            }
-    
-            ObjectParameter isApprovedParameter;
-            if (isApproved.HasValue)
-            {
-                isApprovedParameter = new ObjectParameter("IsApproved", isApproved);
-            }
-            else
-            {
-                isApprovedParameter = new ObjectParameter("IsApproved", typeof(global::System.Boolean));
-            }
-    
-            ObjectParameter returnedDateParameter;
-            if (returnedDate.HasValue)
-            {
-                returnedDateParameter = new ObjectParameter("ReturnedDate", returnedDate);
-            }
-            else
-            {
-                returnedDateParameter = new ObjectParameter("ReturnedDate", typeof(global::System.DateTime));
-            }
-    
-            ObjectParameter isReturnParameter;
-            if (isReturn.HasValue)
-            {
-                isReturnParameter = new ObjectParameter("IsReturn", isReturn);
-            }
-            else
-            {
-                isReturnParameter = new ObjectParameter("IsReturn", typeof(global::System.Boolean));
-            }
-    
-            return base.ExecuteFunction("usp_insertCarwash", itemSalePosParameter, gSTCollectedParameter, totalSalePosParameter, totalPosParameter, tapWashPaymentParameter, canadianCashParameter, diffParameter, automativeProdOtherParameter, gSTOnAutomativeParameter, tapWashParameter, oneMinCarWashParameter, gSTOnOneMinCarWashParameter, totalParameter, saleDiffParameter, dummyCoinSoldParameter, carWashMoneyCoinsParameter, dummyCoinsParameter, totalCoinsParameter, cashDiffParameter, siteCodeParameter, dateParameter, accupumpTapWashParameter, accupumpCashIncomeIncludeDummyParameter, diffCashAccuVSActualParameter, carwasRentPDIParameter, carwashRentCalculationParameter, carwashDiffLastParameter, totalCarWashSaleParameter, initiateByParameter, initiateDateParameter, initiateCommentParameter, app1Parameter, app2Parameter, statusParameter, approvedDateParameter, isApprovedParameter, returnedDateParameter, isReturnParameter);
+            return base.ExecuteFunction("usp_insertCarwash", itemSalePosParameter, gSTCollectedParameter, totalSalePosParameter, totalPosParameter, tapWashPaymentParameter, canadianCashParameter, diffParameter, automativeProdOtherParameter, gSTOnAutomativeParameter, tapWashParameter, oneMinCarWashParameter, gSTOnOneMinCarWashParameter, totalParameter, saleDiffParameter, dummyCoinSoldParameter, carWashMoneyCoinsParameter, dummyCoinsParameter, totalCoinsParameter, cashDiffParameter, siteCodeParameter, dateParameter, accupumpTapWashParameter, accupumpCashIncomeIncludeDummyParameter, diffCashAccuVSActualParameter, carwasRentPDIParameter, carwashRentCalculationParameter, carwashDiffLastParameter, totalCarWashSaleParameter, initiateByParameter, initiateDateParameter, app1Parameter, app2Parameter, remarkParameter);
         }
     
         /// <summary>
@@ -12836,7 +12803,8 @@ namespace IMSEntityModel
         /// <param name="totalRefund">No Metadata Documentation available.</param>
         /// <param name="difference">No Metadata Documentation available.</param>
         /// <param name="transactionDate">No Metadata Documentation available.</param>
-        public int usp_InsertDoordashSale(global::System.String siteCode, Nullable<global::System.Decimal> doordashSale, Nullable<global::System.Decimal> bottleDeposit, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> totalRefund, Nullable<global::System.Decimal> difference, Nullable<global::System.DateTime> transactionDate)
+        /// <param name="initiateBy">No Metadata Documentation available.</param>
+        public int usp_InsertDoordashSale(global::System.String siteCode, Nullable<global::System.Decimal> doordashSale, Nullable<global::System.Decimal> bottleDeposit, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> totalRefund, Nullable<global::System.Decimal> difference, Nullable<global::System.DateTime> transactionDate, global::System.String initiateBy)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -12908,7 +12876,17 @@ namespace IMSEntityModel
                 transactionDateParameter = new ObjectParameter("TransactionDate", typeof(global::System.DateTime));
             }
     
-            return base.ExecuteFunction("usp_InsertDoordashSale", siteCodeParameter, doordashSaleParameter, bottleDepositParameter, totalParameter, totalRefundParameter, differenceParameter, transactionDateParameter);
+            ObjectParameter initiateByParameter;
+            if (initiateBy != null)
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", initiateBy);
+            }
+            else
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction("usp_InsertDoordashSale", siteCodeParameter, doordashSaleParameter, bottleDepositParameter, totalParameter, totalRefundParameter, differenceParameter, transactionDateParameter, initiateByParameter);
         }
     
         /// <summary>
@@ -12921,7 +12899,8 @@ namespace IMSEntityModel
         /// <param name="totalRefund">No Metadata Documentation available.</param>
         /// <param name="difference">No Metadata Documentation available.</param>
         /// <param name="transactionDate">No Metadata Documentation available.</param>
-        public int usp_InsertUberSale(global::System.String siteCode, Nullable<global::System.Decimal> uberSale, Nullable<global::System.Decimal> bottleDeposit, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> totalRefund, Nullable<global::System.Decimal> difference, Nullable<global::System.DateTime> transactionDate)
+        /// <param name="initiateBy">No Metadata Documentation available.</param>
+        public int usp_InsertUberSale(global::System.String siteCode, Nullable<global::System.Decimal> uberSale, Nullable<global::System.Decimal> bottleDeposit, Nullable<global::System.Decimal> total, Nullable<global::System.Decimal> totalRefund, Nullable<global::System.Decimal> difference, Nullable<global::System.DateTime> transactionDate, global::System.String initiateBy)
         {
             ObjectParameter siteCodeParameter;
             if (siteCode != null)
@@ -12993,7 +12972,17 @@ namespace IMSEntityModel
                 transactionDateParameter = new ObjectParameter("TransactionDate", typeof(global::System.DateTime));
             }
     
-            return base.ExecuteFunction("usp_InsertUberSale", siteCodeParameter, uberSaleParameter, bottleDepositParameter, totalParameter, totalRefundParameter, differenceParameter, transactionDateParameter);
+            ObjectParameter initiateByParameter;
+            if (initiateBy != null)
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", initiateBy);
+            }
+            else
+            {
+                initiateByParameter = new ObjectParameter("InitiateBy", typeof(global::System.String));
+            }
+    
+            return base.ExecuteFunction("usp_InsertUberSale", siteCodeParameter, uberSaleParameter, bottleDepositParameter, totalParameter, totalRefundParameter, differenceParameter, transactionDateParameter, initiateByParameter);
         }
     
         /// <summary>
@@ -27349,6 +27338,30 @@ namespace IMSEntityModel
         private global::System.Boolean _IsReturn;
         partial void OnIsReturnChanging(global::System.Boolean value);
         partial void OnIsReturnChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String Remark
+        {
+            get
+            {
+                return _Remark;
+            }
+            set
+            {
+                OnRemarkChanging(value);
+                ReportPropertyChanging("Remark");
+                _Remark = StructuralObject.SetValidValue(value, true, "Remark");
+                ReportPropertyChanged("Remark");
+                OnRemarkChanged();
+            }
+        }
+        private global::System.String _Remark;
+        partial void OnRemarkChanging(global::System.String value);
+        partial void OnRemarkChanged();
 
         #endregion
 
@@ -34577,6 +34590,198 @@ namespace IMSEntityModel
         private Nullable<global::System.DateTime> _TransactionDate;
         partial void OnTransactionDateChanging(Nullable<global::System.DateTime> value);
         partial void OnTransactionDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String InitiateBy
+        {
+            get
+            {
+                return _InitiateBy;
+            }
+            set
+            {
+                OnInitiateByChanging(value);
+                ReportPropertyChanging("InitiateBy");
+                _InitiateBy = StructuralObject.SetValidValue(value, true, "InitiateBy");
+                ReportPropertyChanged("InitiateBy");
+                OnInitiateByChanged();
+            }
+        }
+        private global::System.String _InitiateBy;
+        partial void OnInitiateByChanging(global::System.String value);
+        partial void OnInitiateByChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App1
+        {
+            get
+            {
+                return _App1;
+            }
+            set
+            {
+                OnApp1Changing(value);
+                ReportPropertyChanging("App1");
+                _App1 = StructuralObject.SetValidValue(value, true, "App1");
+                ReportPropertyChanged("App1");
+                OnApp1Changed();
+            }
+        }
+        private global::System.String _App1;
+        partial void OnApp1Changing(global::System.String value);
+        partial void OnApp1Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App2
+        {
+            get
+            {
+                return _App2;
+            }
+            set
+            {
+                OnApp2Changing(value);
+                ReportPropertyChanging("App2");
+                _App2 = StructuralObject.SetValidValue(value, true, "App2");
+                ReportPropertyChanged("App2");
+                OnApp2Changed();
+            }
+        }
+        private global::System.String _App2;
+        partial void OnApp2Changing(global::System.String value);
+        partial void OnApp2Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> Status
+        {
+            get
+            {
+                return _Status;
+            }
+            set
+            {
+                OnStatusChanging(value);
+                ReportPropertyChanging("Status");
+                _Status = StructuralObject.SetValidValue(value, "Status");
+                ReportPropertyChanged("Status");
+                OnStatusChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _Status;
+        partial void OnStatusChanging(Nullable<global::System.Int32> value);
+        partial void OnStatusChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Boolean> IsReturned
+        {
+            get
+            {
+                return _IsReturned;
+            }
+            set
+            {
+                OnIsReturnedChanging(value);
+                ReportPropertyChanging("IsReturned");
+                _IsReturned = StructuralObject.SetValidValue(value, "IsReturned");
+                ReportPropertyChanged("IsReturned");
+                OnIsReturnedChanged();
+            }
+        }
+        private Nullable<global::System.Boolean> _IsReturned;
+        partial void OnIsReturnedChanging(Nullable<global::System.Boolean> value);
+        partial void OnIsReturnedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Boolean> IsApproved
+        {
+            get
+            {
+                return _IsApproved;
+            }
+            set
+            {
+                OnIsApprovedChanging(value);
+                ReportPropertyChanging("IsApproved");
+                _IsApproved = StructuralObject.SetValidValue(value, "IsApproved");
+                ReportPropertyChanged("IsApproved");
+                OnIsApprovedChanged();
+            }
+        }
+        private Nullable<global::System.Boolean> _IsApproved;
+        partial void OnIsApprovedChanging(Nullable<global::System.Boolean> value);
+        partial void OnIsApprovedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> ApprovedDate
+        {
+            get
+            {
+                return _ApprovedDate;
+            }
+            set
+            {
+                OnApprovedDateChanging(value);
+                ReportPropertyChanging("ApprovedDate");
+                _ApprovedDate = StructuralObject.SetValidValue(value, "ApprovedDate");
+                ReportPropertyChanged("ApprovedDate");
+                OnApprovedDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _ApprovedDate;
+        partial void OnApprovedDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApprovedDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> SaleDocDate
+        {
+            get
+            {
+                return _SaleDocDate;
+            }
+            set
+            {
+                OnSaleDocDateChanging(value);
+                ReportPropertyChanging("SaleDocDate");
+                _SaleDocDate = StructuralObject.SetValidValue(value, "SaleDocDate");
+                ReportPropertyChanged("SaleDocDate");
+                OnSaleDocDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _SaleDocDate;
+        partial void OnSaleDocDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnSaleDocDateChanged();
 
         #endregion
 
@@ -45182,6 +45387,30 @@ namespace IMSEntityModel
         private global::System.String _InvoiceType;
         partial void OnInvoiceTypeChanging(global::System.String value);
         partial void OnInvoiceTypeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String GeneralComment
+        {
+            get
+            {
+                return _GeneralComment;
+            }
+            set
+            {
+                OnGeneralCommentChanging(value);
+                ReportPropertyChanging("GeneralComment");
+                _GeneralComment = StructuralObject.SetValidValue(value, true, "GeneralComment");
+                ReportPropertyChanged("GeneralComment");
+                OnGeneralCommentChanged();
+            }
+        }
+        private global::System.String _GeneralComment;
+        partial void OnGeneralCommentChanging(global::System.String value);
+        partial void OnGeneralCommentChanged();
 
         #endregion
 
@@ -58299,6 +58528,30 @@ namespace IMSEntityModel
         private global::System.String _Remark;
         partial void OnRemarkChanging(global::System.String value);
         partial void OnRemarkChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String GeneralComment
+        {
+            get
+            {
+                return _GeneralComment;
+            }
+            set
+            {
+                OnGeneralCommentChanging(value);
+                ReportPropertyChanging("GeneralComment");
+                _GeneralComment = StructuralObject.SetValidValue(value, true, "GeneralComment");
+                ReportPropertyChanged("GeneralComment");
+                OnGeneralCommentChanged();
+            }
+        }
+        private global::System.String _GeneralComment;
+        partial void OnGeneralCommentChanging(global::System.String value);
+        partial void OnGeneralCommentChanged();
 
         #endregion
 
@@ -80529,6 +80782,78 @@ namespace IMSEntityModel
         private global::System.String _ContacntNo2;
         partial void OnContacntNo2Changing(global::System.String value);
         partial void OnContacntNo2Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> DailyOtHours
+        {
+            get
+            {
+                return _DailyOtHours;
+            }
+            set
+            {
+                OnDailyOtHoursChanging(value);
+                ReportPropertyChanging("DailyOtHours");
+                _DailyOtHours = StructuralObject.SetValidValue(value, "DailyOtHours");
+                ReportPropertyChanged("DailyOtHours");
+                OnDailyOtHoursChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _DailyOtHours;
+        partial void OnDailyOtHoursChanging(Nullable<global::System.Int32> value);
+        partial void OnDailyOtHoursChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> WeeklyOtHours
+        {
+            get
+            {
+                return _WeeklyOtHours;
+            }
+            set
+            {
+                OnWeeklyOtHoursChanging(value);
+                ReportPropertyChanging("WeeklyOtHours");
+                _WeeklyOtHours = StructuralObject.SetValidValue(value, "WeeklyOtHours");
+                ReportPropertyChanged("WeeklyOtHours");
+                OnWeeklyOtHoursChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _WeeklyOtHours;
+        partial void OnWeeklyOtHoursChanging(Nullable<global::System.Int32> value);
+        partial void OnWeeklyOtHoursChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> SiteWorkingHours
+        {
+            get
+            {
+                return _SiteWorkingHours;
+            }
+            set
+            {
+                OnSiteWorkingHoursChanging(value);
+                ReportPropertyChanging("SiteWorkingHours");
+                _SiteWorkingHours = StructuralObject.SetValidValue(value, "SiteWorkingHours");
+                ReportPropertyChanged("SiteWorkingHours");
+                OnSiteWorkingHoursChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _SiteWorkingHours;
+        partial void OnSiteWorkingHoursChanging(Nullable<global::System.Int32> value);
+        partial void OnSiteWorkingHoursChanged();
 
         #endregion
 
@@ -83600,6 +83925,198 @@ namespace IMSEntityModel
         private Nullable<global::System.DateTime> _TransactionDate;
         partial void OnTransactionDateChanging(Nullable<global::System.DateTime> value);
         partial void OnTransactionDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String InitiateBy
+        {
+            get
+            {
+                return _InitiateBy;
+            }
+            set
+            {
+                OnInitiateByChanging(value);
+                ReportPropertyChanging("InitiateBy");
+                _InitiateBy = StructuralObject.SetValidValue(value, true, "InitiateBy");
+                ReportPropertyChanged("InitiateBy");
+                OnInitiateByChanged();
+            }
+        }
+        private global::System.String _InitiateBy;
+        partial void OnInitiateByChanging(global::System.String value);
+        partial void OnInitiateByChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App1
+        {
+            get
+            {
+                return _App1;
+            }
+            set
+            {
+                OnApp1Changing(value);
+                ReportPropertyChanging("App1");
+                _App1 = StructuralObject.SetValidValue(value, true, "App1");
+                ReportPropertyChanged("App1");
+                OnApp1Changed();
+            }
+        }
+        private global::System.String _App1;
+        partial void OnApp1Changing(global::System.String value);
+        partial void OnApp1Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String App2
+        {
+            get
+            {
+                return _App2;
+            }
+            set
+            {
+                OnApp2Changing(value);
+                ReportPropertyChanging("App2");
+                _App2 = StructuralObject.SetValidValue(value, true, "App2");
+                ReportPropertyChanged("App2");
+                OnApp2Changed();
+            }
+        }
+        private global::System.String _App2;
+        partial void OnApp2Changing(global::System.String value);
+        partial void OnApp2Changed();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> Status
+        {
+            get
+            {
+                return _Status;
+            }
+            set
+            {
+                OnStatusChanging(value);
+                ReportPropertyChanging("Status");
+                _Status = StructuralObject.SetValidValue(value, "Status");
+                ReportPropertyChanged("Status");
+                OnStatusChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _Status;
+        partial void OnStatusChanging(Nullable<global::System.Int32> value);
+        partial void OnStatusChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Boolean> IsReturned
+        {
+            get
+            {
+                return _IsReturned;
+            }
+            set
+            {
+                OnIsReturnedChanging(value);
+                ReportPropertyChanging("IsReturned");
+                _IsReturned = StructuralObject.SetValidValue(value, "IsReturned");
+                ReportPropertyChanged("IsReturned");
+                OnIsReturnedChanged();
+            }
+        }
+        private Nullable<global::System.Boolean> _IsReturned;
+        partial void OnIsReturnedChanging(Nullable<global::System.Boolean> value);
+        partial void OnIsReturnedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Boolean> IsApproved
+        {
+            get
+            {
+                return _IsApproved;
+            }
+            set
+            {
+                OnIsApprovedChanging(value);
+                ReportPropertyChanging("IsApproved");
+                _IsApproved = StructuralObject.SetValidValue(value, "IsApproved");
+                ReportPropertyChanged("IsApproved");
+                OnIsApprovedChanged();
+            }
+        }
+        private Nullable<global::System.Boolean> _IsApproved;
+        partial void OnIsApprovedChanging(Nullable<global::System.Boolean> value);
+        partial void OnIsApprovedChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> ApprovedDate
+        {
+            get
+            {
+                return _ApprovedDate;
+            }
+            set
+            {
+                OnApprovedDateChanging(value);
+                ReportPropertyChanging("ApprovedDate");
+                _ApprovedDate = StructuralObject.SetValidValue(value, "ApprovedDate");
+                ReportPropertyChanged("ApprovedDate");
+                OnApprovedDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _ApprovedDate;
+        partial void OnApprovedDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnApprovedDateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.DateTime> SaleDocDate
+        {
+            get
+            {
+                return _SaleDocDate;
+            }
+            set
+            {
+                OnSaleDocDateChanging(value);
+                ReportPropertyChanging("SaleDocDate");
+                _SaleDocDate = StructuralObject.SetValidValue(value, "SaleDocDate");
+                ReportPropertyChanged("SaleDocDate");
+                OnSaleDocDateChanged();
+            }
+        }
+        private Nullable<global::System.DateTime> _SaleDocDate;
+        partial void OnSaleDocDateChanging(Nullable<global::System.DateTime> value);
+        partial void OnSaleDocDateChanged();
 
         #endregion
 

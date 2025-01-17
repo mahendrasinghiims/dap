@@ -6,44 +6,42 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
-    <script>
+    <script type="text/javascript">
         $(document).ready(function () {
             CalculateDiff();
-            $(document).ready(function () {
-                $('.txtVolume').on('change', function (evt) {
-                    debugger;
-                    var balanceQty = 0.00;
-                    var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
-                    $('.txtVolume').each(function () {
-                        Ftotal = Number($(this).val()) + Ftotal;
-                    });
-                    var currow = $(this).closest('tr');
-                    balanceQty = Number(currow.find('td:eq(6)').text());
-                    physicalQty = Number($(this).val());
-                    differenceQty = physicalQty - balanceQty;
-                    $('.txtFVolume').val(Ftotal.toFixed(3));
-                    $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-                    $(currow.find('td:eq(12)').html(differenceQty));
-
-                    var sumOfColumn12 = 0;
-                    $('table tr').each(function () {
-                        var value = parseFloat($(this).find('td:eq(12)').text());
-                        if (!isNaN(value)) {
-                            sumOfColumn12 += value;
-                        }
-                    });
-                    $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
-
+            $('.txtVolume').on('change', function (evt) {
+                debugger;
+                var balanceQty = 0.00;
+                var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
+                $('.txtVolume').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
                 });
-                $('.txtReturnQuantity').on('change', function (evt) {
-                    debugger;
-                    var Ftotal = 0.00;
-                    $('.txtReturnQuantity').each(function () {
-                        Ftotal = Number($(this).val()) + Ftotal;
-                    });
-                    var currow = $(this).closest('tr');
-                    $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
+                var currow = $(this).closest('tr');
+                balanceQty = Number(currow.find('td:eq(10)').text());
+                physicalQty = Number($(this).val());
+                differenceQty = physicalQty - balanceQty;
+                $('.txtFVolume').val(Ftotal.toFixed(3));
+                $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
+                $(currow.find('td:eq(12)').html(differenceQty));
+
+                var sumOfColumn12 = 0;
+                $('table tr').each(function () {
+                    var value = parseFloat($(this).find('td:eq(12)').text());
+                    if (!isNaN(value)) {
+                        sumOfColumn12 += value;
+                    }
                 });
+                $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
+
+            });
+            $('.txtReturnQuantity').on('change', function (evt) {
+                debugger;
+                var Ftotal = 0.00;
+                $('.txtReturnQuantity').each(function () {
+                    Ftotal = Number($(this).val()) + Ftotal;
+                });
+                var currow = $(this).closest('tr');
+                $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
         });
         function CalculateDiff() {
@@ -101,63 +99,63 @@
             $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
         }
     </script>
-        <script type = "text/javascript">
-            var GridId = "<%=gvFuel.ClientID %>";
-            var ScrollHeight = 300;
-            window.onload = function () {
-                var grid = document.getElementById(GridId);
-                var gridWidth = grid.offsetWidth;
-                var gridHeight = grid.offsetHeight;
-                var headerCellWidths = new Array();
-                for (var i = 0; i < grid.getElementsByTagName("TH").length; i++) {
-                    headerCellWidths[i] = grid.getElementsByTagName("TH")[i].offsetWidth;
-                }
-                grid.parentNode.appendChild(document.createElement("div"));
-                var parentDiv = grid.parentNode;
-
-                var table = document.createElement("table");
-                for (i = 0; i < grid.attributes.length; i++) {
-                    if (grid.attributes[i].specified && grid.attributes[i].name != "id") {
-                        table.setAttribute(grid.attributes[i].name, grid.attributes[i].value);
-                    }
-                }
-                table.style.cssText = grid.style.cssText;
-                table.style.width = gridWidth + "px";
-                table.appendChild(document.createElement("tbody"));
-                table.getElementsByTagName("tbody")[0].appendChild(grid.getElementsByTagName("TR")[0]);
-                var cells = table.getElementsByTagName("TH");
-
-                var gridRow = grid.getElementsByTagName("TR")[0];
-                for (var i = 0; i < cells.length; i++) {
-                    var width;
-                    if (headerCellWidths[i] > gridRow.getElementsByTagName("TD")[i].offsetWidth) {
-                        width = headerCellWidths[i];
-                    }
-                    else {
-                        width = gridRow.getElementsByTagName("TD")[i].offsetWidth;
-                    }
-                    cells[i].style.width = parseInt(width - 3) + "px";
-                    gridRow.getElementsByTagName("TD")[i].style.width = parseInt(width - 3) + "px";
-                }
-                parentDiv.removeChild(grid);
-
-                var dummyHeader = document.createElement("div");
-                dummyHeader.appendChild(table);
-                parentDiv.appendChild(dummyHeader);
-                var scrollableDiv = document.createElement("div");
-                if (parseInt(gridHeight) > ScrollHeight) {
-                    gridWidth = parseInt(gridWidth) + 17;
-                }
-                scrollableDiv.style.cssText = "overflow:auto;height:" + ScrollHeight + "px;width:" + gridWidth + "px";
-                scrollableDiv.appendChild(grid);
-                parentDiv.appendChild(scrollableDiv);
+    <script type="text/javascript">
+        var GridId = "<%=gvFuel.ClientID %>";
+        var ScrollHeight = 300;
+        window.onload = function () {
+            var grid = document.getElementById(GridId);
+            var gridWidth = grid.offsetWidth;
+            var gridHeight = grid.offsetHeight;
+            var headerCellWidths = new Array();
+            for (var i = 0; i < grid.getElementsByTagName("TH").length; i++) {
+                headerCellWidths[i] = grid.getElementsByTagName("TH")[i].offsetWidth;
             }
-        </script>
+            grid.parentNode.appendChild(document.createElement("div"));
+            var parentDiv = grid.parentNode;
+
+            var table = document.createElement("table");
+            for (i = 0; i < grid.attributes.length; i++) {
+                if (grid.attributes[i].specified && grid.attributes[i].name != "id") {
+                    table.setAttribute(grid.attributes[i].name, grid.attributes[i].value);
+                }
+            }
+            table.style.cssText = grid.style.cssText;
+            table.style.width = gridWidth + "px";
+            table.appendChild(document.createElement("tbody"));
+            table.getElementsByTagName("tbody")[0].appendChild(grid.getElementsByTagName("TR")[0]);
+            var cells = table.getElementsByTagName("TH");
+
+            var gridRow = grid.getElementsByTagName("TR")[0];
+            for (var i = 0; i < cells.length; i++) {
+                var width;
+                if (headerCellWidths[i] > gridRow.getElementsByTagName("TD")[i].offsetWidth) {
+                    width = headerCellWidths[i];
+                }
+                else {
+                    width = gridRow.getElementsByTagName("TD")[i].offsetWidth;
+                }
+                cells[i].style.width = parseInt(width - 3) + "px";
+                gridRow.getElementsByTagName("TD")[i].style.width = parseInt(width - 3) + "px";
+            }
+            parentDiv.removeChild(grid);
+
+            var dummyHeader = document.createElement("div");
+            dummyHeader.appendChild(table);
+            parentDiv.appendChild(dummyHeader);
+            var scrollableDiv = document.createElement("div");
+            if (parseInt(gridHeight) > ScrollHeight) {
+                gridWidth = parseInt(gridWidth) + 17;
+            }
+            scrollableDiv.style.cssText = "overflow:auto;height:" + ScrollHeight + "px;width:" + gridWidth + "px";
+            scrollableDiv.appendChild(grid);
+            parentDiv.appendChild(scrollableDiv);
+        }
+    </script>
 
     <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
-        <div class="content-wrapper" style="min-height: 560px;">
-                <section class="content-header">
+    <div class="content-wrapper" style="min-height: 560px;">
+        <section class="content-header">
             <h1>
                 <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
                 <%--<small>Preview</small>--%>
@@ -174,7 +172,7 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"><a href="SSRVAudit.aspx">e-Cigarette Back Office Physical Inventory</a></h3>
-                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow:auto;">
+                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                     <ItemTemplate>
                                         <table class="table">
@@ -212,7 +210,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                             </div>
 
                             <div class="col-md-12">
@@ -265,7 +263,7 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>'></asp:Label>
                                         </ItemTemplate>
-                                         <FooterTemplate>
+                                        <FooterTemplate>
                                             <asp:TextBox ID="lblFPurchaseQty" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
@@ -277,7 +275,7 @@
                                             <asp:TextBox ID="lblFtransferdQty" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="Transfered To">
+                                    <asp:TemplateField HeaderText="Transfered To">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalStockTransferSIte" CssClass="lblExternalStockTransferSite" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockTransferedSite") %>'></asp:Label>
                                         </ItemTemplate>
@@ -290,11 +288,11 @@
                                             <asp:TextBox ID="lblFExternalStockTransfer" runat="server" CssClass="lblExternalStockTransfer" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="External Stock Received">
+                                    <asp:TemplateField HeaderText="External Stock Received">
                                         <ItemTemplate>
                                             <asp:Label ID="lblExternalstockReceived" CssClass="lblExternalstockReceived" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ExternalStockReceived") %>'></asp:Label>
                                         </ItemTemplate>
-                                         <FooterTemplate>
+                                        <FooterTemplate>
                                             <asp:TextBox ID="lblFExternalstockReceived" runat="server" CssClass="lblExternalstockReceived" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
@@ -354,7 +352,7 @@
                                         <div>
                                             <asp:Label ID="lblInit" runat="server" Text="Remark"></asp:Label>
                                             <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
-                                        </div>                                        
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -383,8 +381,8 @@
                                     <div class="input-group">
                                         <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return/Forward To</span>
                                         <asp:DropDownList ID="ddlForwardTo" runat="server" class="form-control"></asp:DropDownList>
-                                    </div>                                    
-                                </div>   
+                                    </div>
+                                </div>
                                 <div class="col-md-6">
                                     <div class="box-header with-border" style="color: #00C0EF">
                                         <h3 class="box-title">Conversation On Physical Inventory</h3>
@@ -423,7 +421,7 @@
             </div>
         </section>
     </div>
-    <script>
+    <script type="text/javascript">
         $(function () {
             //Initialize Select2 Elements
             $(".select2").select2();

@@ -33,19 +33,24 @@ namespace IMS.Common
                     Response.Redirect("~/default.aspx");
                 }
                 //DataTable dt = Query.ShowResult.FetchDataTable("EXEC SelectAll '" + query + "'");
-                DataTable dt = PayrollQuery.ShowResult.FetchDataTable(query);
-                if (dt != null)
+                if (Session["SId"] != null)
                 {
-                    ViewState["usrInfo"] = dt;
-                    if (dt.Rows.Count > 0)
+                    DataTable dt = PayrollQuery.ShowResult.FetchDataTable(query);
+                    if (dt != null)
                     {
-                        ViewState["usrName"] = dt.Rows[0]["EmpName"].ToString();
-                        ViewState["usrId"] = dt.Rows[0]["EmpId"].ToString();
+                        ViewState["usrInfo"] = dt;
+                        if (dt.Rows.Count > 0)
+                        {
+                            ViewState["usrName"] = dt.Rows[0]["EmpName"].ToString();
+                            ViewState["usrId"] = dt.Rows[0]["EmpId"].ToString();
+                        }
+                        //GridView1.DataSource = dt;[tbl_Message]
+                        //GridView1.DataBind();
                     }
-                    //GridView1.DataSource = dt;[tbl_Message]
-                    //GridView1.DataBind();
+                    getRec();
                 }
-                getRec();
+                else
+                { Response.Redirect("~/default.aspx"); }
             }
         }
 

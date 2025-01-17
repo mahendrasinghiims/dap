@@ -171,7 +171,13 @@ namespace IMS.Master
             model.UOM = ddlUOM.SelectedValue;
             model.CommissionRate = commission;
             model.UOMId = Convert.ToInt32(ddlUOM.SelectedValue);
-            model.VendorId = ddlVendorId.SelectedValue;
+            model.VendorId = ddlVendorId.SelectedValue;            
+            if (rbactive.SelectedValue == "0")
+            {
+                model.IsDeleted = false;
+            }
+            else
+            { model.IsDeleted = true; model.DeletedDate = System.DateTime.Now; }
             if (txtGST.Text != "")
                 model.GST = Convert.ToDecimal(txtGST.Text);
             else
@@ -330,7 +336,10 @@ namespace IMS.Master
                 txtCommission.Text = Convert.ToString(model.CommissionRate);
                 txtActivationFee.Text = Convert.ToString(model.ActivationFee);
                 txtGST.Text = Convert.ToString(model.GST);
-                //ddlParent.SelectedValue = model.ParentItem.ToString();
+                ddlParent.SelectedValue = model.ParentItem.ToString();
+                if (model.IsDeleted==false)
+                    rbactive.SelectedValue = "0";
+                else { rbactive.SelectedValue = "1"; }
                 fillPhoneDetails(model.Item);
             }
         }
@@ -380,7 +389,7 @@ namespace IMS.Master
         void BindItemGridList(string CategoryId, string SubCategoryId, string SubSubCategoryId)
         {
             sql = "";
-            sql = "EXEC [dbo].[usp_GetItemList] '" + CategoryId + "'," + SubCategoryId + ",'" + SubSubCategoryId + "'";
+            sql = "EXEC [dbo].[usp_GetItemList] '" + CategoryId + "'," + SubCategoryId + ",'" + SubSubCategoryId + "',"+rbactive.SelectedValue+"";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
@@ -392,6 +401,11 @@ namespace IMS.Master
                 gvItem.DataSource = null;
                 gvItem.DataBind();
             }
+        }
+
+        protected void rbactive_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            BindItemGridList(ddlCategoryId.SelectedValue, ddlSubCategory.SelectedValue, ddlSubSubCategory.SelectedValue);
         }
     }
 }

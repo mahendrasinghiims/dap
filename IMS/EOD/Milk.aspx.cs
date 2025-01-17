@@ -326,7 +326,7 @@ namespace IMS.EOD
         public void BindUploadedEODfile()
         {
             string saleType = "Milk";
-            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text));
+            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), txtDocNo.Text);
             gvUpload.DataSource = result;
             gvUpload.DataBind();
         }

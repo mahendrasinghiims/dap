@@ -1736,7 +1736,7 @@
         <div class="body">
             <table>
                 <tr>
-                    <td colspan="2" style="height:10px;"></td>
+                    <td colspan="2" style="height: 10px;"></td>
                 </tr>
                 <tr>
                     <td width="50%" style="padding-left: 25px; font-size: 12px;">Date</td>
@@ -1752,4 +1752,106 @@
     <asp:HiddenField ID="hfChange" runat="server" />
     <asp:ModalPopupExtender ID="mpeChange" runat="server" TargetControlID="hfChange" PopupControlID="pnlChangePwd" BackgroundCssClass="modelbackground">
     </asp:ModalPopupExtender>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            var role = '<%= Session["mRoleID"].ToString() %>'
+            if (role === "1") {
+                const txtLastDate = document.getElementById('<%= txtDEOEntryDate.ClientID %>');
+
+                function isValidDate(dateString) {
+                    // Check for different valid date formats
+                    const datePattern = /^\d{2}-[A-Za-z]{3}-\d{4}$/; // Example: 30-Dec-2024
+                    if (datePattern.test(dateString)) {
+                        // Parse the date using the specified format
+                        const date = new Date(dateString);
+                        return !isNaN(date.getTime());
+                    }
+
+                    // Additional validation for other formats like YYYY-MM-DD or MM/DD/YYYY
+                    const standardDatePattern = /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/;
+                    if (standardDatePattern.test(dateString)) {
+                        const date = new Date(dateString);
+                        return !isNaN(date.getTime());
+                    }
+
+                    // If none of the patterns match, return false
+                    return false;
+                }
+
+                function validateDateInput(event) {
+                    const dateValue = txtLastDate.value.trim();
+
+                    if (!dateValue) {
+                        alert("Please enter a date before proceeding.");
+                        event.preventDefault(); // Prevent the default action
+                        return false;
+                    }
+
+                    if (!isValidDate(dateValue)) {
+                        alert("Please enter a valid date in the format DD-MMM-YYYY, YYYY-MM-DD, or MM/DD/YYYY.");
+                        event.preventDefault(); // Prevent the default action
+                        return false;
+                    }
+
+                    // If date is valid, allow the action
+                    return true;
+                }
+
+                // Attach the validation to all buttons and links
+                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
+                clickableElements.forEach(function (element) {
+                    element.addEventListener("click", validateDateInput);
+                });
+            }
+
+            else if (role === "2") {
+                const txtLastDate = document.getElementById('<%= txtdate.ClientID %>');
+                function isValidDate(dateString) {
+                    // Check for different valid date formats
+                    const datePattern = /^\d{2}-[A-Za-z]{3}-\d{4}$/; // Example: 30-Dec-2024
+                    if (datePattern.test(dateString)) {
+                        // Parse the date using the specified format
+                        const date = new Date(dateString);
+                        return !isNaN(date.getTime());
+                    }
+
+                    // Additional validation for other formats like YYYY-MM-DD or MM/DD/YYYY
+                    const standardDatePattern = /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/;
+                    if (standardDatePattern.test(dateString)) {
+                        const date = new Date(dateString);
+                        return !isNaN(date.getTime());
+                    }
+
+                    // If none of the patterns match, return false
+                    return false;
+                }
+
+                function validateDateInput(event) {
+                    const dateValue = txtLastDate.value.trim();
+
+                    if (!dateValue) {
+                        alert("Please enter a date before proceeding.");
+                        event.preventDefault(); // Prevent the default action
+                        return false;
+                    }
+
+                    if (!isValidDate(dateValue)) {
+                        alert("Please enter a valid date in the format DD-MMM-YYYY, YYYY-MM-DD, or MM/DD/YYYY.");
+                        event.preventDefault(); // Prevent the default action
+                        return false;
+                    }
+
+                    // If date is valid, allow the action
+                    return true;
+                }
+
+                // Attach the validation to all buttons and links
+                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
+                clickableElements.forEach(function (element) {
+                    element.addEventListener("click", validateDateInput);
+                });
+            }
+            else {}
+        });
+    </script>
 </asp:Content>

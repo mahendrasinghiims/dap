@@ -492,9 +492,9 @@ namespace IMS.EOD
         public void BindUploadedEODfile()
         {
             string saleType = "Fuel";
-            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text));
+            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text), txtDocNo.Text);
             string saleType1 = "Delivery";
-            result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType1, Convert.ToDateTime(datepicker.Text));
+            result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType1, Convert.ToDateTime(datepicker.Text), txtDocNo.Text);
             gvUpload.DataSource = result;
             gvUpload.DataBind();
         }

@@ -25,6 +25,12 @@ namespace IMS
                 Query.FillDDNon(ddlSite, "EXEC usp_GetUserSiteList '" + Session["UserId"].ToString() + "'", "SiteName", "SiteCode");
                 ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
                 ddlSite.SelectedValue = Session["SId"].ToString();
+                Session.Remove("DEODt");
+                Session.Remove("VId");
+                Session.Remove("VName");
+                Session.Remove("SId");
+                //Session.Remove("SNm");
+                //Session.Remove("EId");               
             }
         }       
 

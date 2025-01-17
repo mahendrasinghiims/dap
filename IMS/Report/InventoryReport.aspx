@@ -153,6 +153,14 @@
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-4">
+                                        <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Category</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" id="ddlCategory">
+                                                <option>Select Category</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
                                         <label style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">&nbsp;</label>
 
                                         <div class="col-sm-9">
@@ -168,9 +176,8 @@
                                                 <tr>
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Month</th>
-                                                    <th class="thead1">Stock Point Name</th>
                                                     <th class="thead1">Item Category</th>
-<%--                                                    <th class="thead1">Item</th>--%>
+                                                    <th class="thead1">Stock Point Name</th>
                                                     <th class="thead1">Quantity</th>
                                                     <th class="thead1">Difference Quantity</th>
                                                     <th class="thead1">Return Quantity</th>
@@ -201,10 +208,8 @@
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Year</th>
                                                     <th class="thead1">Month</th>
-
-                                                    <th class="thead1">Stock Point Name</th>
                                                     <th class="thead1">Item Category</th>
-<%--                                                    <th class="thead1">Item</th>--%>
+                                                    <th class="thead1">Stock Point Name</th>
                                                     <th class="thead1">Quantity</th>
                                                     <th class="thead1">Difference Quantity</th>
                                                     <th class="thead1">Return Quantity</th>
@@ -235,8 +240,7 @@
                                             <thead>
                                                 <tr>
                                                     <th class="thead1">#</th>
-                                                    <th class="thead1">Date</th>
-
+                                                    <%--<th class="thead1">Date</th>--%>
                                                     <th class="thead1">Stock Point Name</th>
                                                     <th class="thead1">Item Category</th>
                                                     <th class="thead1">Item</th>
@@ -250,7 +254,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="5"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_D1"></label>
@@ -305,6 +309,7 @@
             showHideTables(3);
             bindMonths();
             bindTable(3);
+            getItemCategoryList();
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = "";
@@ -320,54 +325,94 @@
                 var lastDateString = formatDateString(lastDate);
                 $("#fm_Datepicker").val(firstDateString);
                 $("#to_Datepicker").val(lastDateString);
-                bindTable();
+                //bindTable();
             });
             $('#ddlType').change(function () {
                 var selectedType = parseInt($("#ddlType").val()) || 0;
                 showHideTables(selectedType);
-                bindTable(selectedType);
+                //bindTable(selectedType);
                 if (selectedType === 1) {
+                    if ($('#yearDropdown').val() != 'Select Year' && $("#ddlMonth").val() != '0')
+                    {
+                        var selectedYear = $('#yearDropdown').val();
+                        var firstDayOfYear = new Date(selectedYear, 0, 1);
+                        var lastDayOfYear = new Date(selectedYear, 11, 31);
+                        var dateFM = formatDateString(firstDayOfYear);
+                        var tDate = formatDateString(lastDayOfYear);
+                        $('#fm_Datepicker').val(dateFM);
+                        $('#to_Datepicker').val(tDate);
+                    }
+
                     $('#ddlMonth').prop("disabled", false);
                     $('#yearDropdown').prop("disabled", false);
                     $('#fm_Datepicker').prop("disabled", true);
                     $('#to_Datepicker').prop("disabled", true);
+                    $('#yearDropdown').val("Select Year");
+                    $("#ddlMonth").val("0");
+                    reset()
                 }
                 if (selectedType === 2) {
                     $('#ddlMonth').prop("disabled", false);
                     $('#yearDropdown').prop("disabled", false);
                     $('#fm_Datepicker').prop("disabled", true);
                     $('#to_Datepicker').prop("disabled", true);
+                    $('#yearDropdown').val("Select Year");
+                    $("#ddlMonth").val("0");
+                    reset()
                 }
                 if (selectedType === 3) {
                     $('#ddlMonth').prop("disabled", true);
                     $('#yearDropdown').prop("disabled", true);
                     $('#fm_Datepicker').prop("disabled", false);
                     $('#to_Datepicker').prop("disabled", false);
+                    $('#yearDropdown').val("Select Year");
+                    $("#ddlMonth").val("0");
+                    reset()
                 }
             });
             $('#yearDropdown').change(function () {
-                var selectedYear = $('#yearDropdown').val();
-                var firstDayOfYear = new Date(selectedYear, 0, 1);
-                var lastDayOfYear = new Date(selectedYear, 11, 31);
-                var dateFM = formatDateString(firstDayOfYear);
-                var tDate = formatDateString(lastDayOfYear);
-                $('#fm_Datepicker').val(dateFM);
-                $('#to_Datepicker').val(tDate);
-                bindTable(2);
+                debugger;
+                var selectedType = parseInt($("#ddlType").val()) || 0;
+                if (selectedType === 1) {
+                    var selectedMonth = parseInt($("#ddlMonth").val(), 10);
+                    var currentYear = "";
+                    if ($('#yearDropdown').val() > 0) {
+                        currentYear = $('#yearDropdown').val();
+                    }
+                    else {
+                        currentYear = (new Date()).getFullYear();
+                    }
+                    var firstDate = new Date(currentYear, selectedMonth - 1, 1);
+                    var lastDate = new Date(currentYear, selectedMonth, 0);
+                    var firstDateString = formatDateString(firstDate);
+                    var lastDateString = formatDateString(lastDate);
+                    $("#fm_Datepicker").val(firstDateString);
+                    $("#to_Datepicker").val(lastDateString);
+                }
+                else {
+                    var selectedYear = $('#yearDropdown').val();
+                    var firstDayOfYear = new Date(selectedYear, 0, 1);
+                    var lastDayOfYear = new Date(selectedYear, 11, 31);
+                    var dateFM = formatDateString(firstDayOfYear);
+                    var tDate = formatDateString(lastDayOfYear);
+                    $('#fm_Datepicker').val(dateFM);
+                    $('#to_Datepicker').val(tDate);
+                }
+                //bindTable(2);
             })
             $("#btnExport").click(function () {
                 if (confirm("Are you sure you want to download this report?")) {
                     let table = "";
                     let isChecked = $('#ddlType').val();
-                    if (isChecked==1)
+                    if (isChecked == 1)
                         table = document.getElementsByClassName("tableMonthly");
                     else if (isChecked == 2)
                         table = document.getElementsByClassName("tableYearly");
                     else
                         table = document.getElementsByClassName("tableDaily");
-                    if (count > 0 && isChecked==1) {
+                    if (count > 0 && isChecked == 1) {
                         TableToExcel.convert(table[0], {
-                            name:`InventoryMonthlyReport.xlsx`,
+                            name: `InventoryMonthlyReport.xlsx`,
                             sheet: {
                                 name: 'Inventory Report'
                             }
@@ -406,7 +451,7 @@
                 //if ($('#ddlSite option:selected').text() != "Select an option")
                 //    siteName = $('#ddlSite option:selected').text();
                 let isChecked = $('#ddlType').val();
-                if (isChecked==1) {
+                if (isChecked == 1) {
                     table = document.getElementsByClassName("tbl_Months")[0];
                     customHeading = siteName + ' Inventory Monthly Report';
                 }
@@ -453,10 +498,19 @@
                 reportType = $('#ddlType').val();
             var fDate = $("#fm_Datepicker").val();
             var tDate = $("#to_Datepicker").val();
+            var category = $("#ddlCategory").val();
+            if (category == '') { category = 0; }
+            var role = '<%=Session["mRoleID"]%>';
+            var siteId = "0";
+            if (role == "2") {
+                siteId ='<%= Session["SId"] %>'
+            }
             var dataToSend = {
                 fromDate: fDate,
                 toDate: tDate,
-                type: reportType
+                siteId: siteId,
+                type: reportType,
+                ItemCategory: category
             };
             if (fDate !== "" && tDate !== "") {
                 if (reportType == 1) {
@@ -476,9 +530,9 @@
                                 if (data.length > 0) {
                                     count = data.length;
                                     $.each(data, function (index, item) {
-                                        GlbReport.Quantity = parseFloat(GlbReport.Quantity||0) + parseFloat(item.Quantity);
-                                        GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity||0) + parseFloat(item.DifferenceQuantity);
-                                        GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity||0) + parseFloat(item.ReturnQuantity);
+                                        GlbReport.Quantity = parseFloat(GlbReport.Quantity || 0) + parseFloat(item.Quantity);
+                                        GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity || 0) + parseFloat(item.DifferenceQuantity);
+                                        GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity || 0) + parseFloat(item.ReturnQuantity);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
@@ -527,9 +581,9 @@
                                 if (data.length > 0) {
                                     count = data.length;
                                     $.each(data, function (index, item) {
-                                        GlbReport.Quantity = parseFloat(GlbReport.Quantity||0) + parseFloat(item.Quantity);
-                                        GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity||0) + parseFloat(item.DifferenceQuantity);
-                                        GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity||0) + parseFloat(item.ReturnQuantity);
+                                        GlbReport.Quantity = parseFloat(GlbReport.Quantity || 0) + parseFloat(item.Quantity);
+                                        GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity || 0) + parseFloat(item.DifferenceQuantity);
+                                        GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity || 0) + parseFloat(item.ReturnQuantity);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.YearNumber + '</td>' +
@@ -580,12 +634,12 @@
                                 if (data.length > 0) {
                                     count = data.length;
                                     $.each(data, function (index, item) {
-                                        GlbReport.Quantity = parseFloat(GlbReport.Quantity||0) + parseFloat(item.Quantity);
-                                        GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity||0) + parseFloat(item.DifferenceQuantity);
-                                        GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity||0) + parseFloat(item.ReturnQuantity);
+                                        GlbReport.Quantity = parseFloat(GlbReport.Quantity || 0) + parseFloat(item.Quantity);
+                                        GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity || 0) + parseFloat(item.DifferenceQuantity);
+                                        GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity || 0) + parseFloat(item.ReturnQuantity);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td>' + item.StrTransactionDate + '</td>' +
+                                            /*'<td>' + item.StrTransactionDate + '</td>' +*/
                                             '<td>' + item.StockPointName + '</td>' +
                                             '<td>' + item.ItemCategoryName + '</td>' +
                                             '<td>' + item.Item + '</td>' +
@@ -595,9 +649,13 @@
                                             '</tr>';
                                         tblDailyReportBody.append(row);
                                     });
-                                    $("#lbl_D1").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
-                                    $("#lbl_D2").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
-                                    $("#lbl_D3").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
+                                    //$("#lbl_D1").text(formatAmount(GlbReport.TotalGSTPaid.toFixed(2)));
+                                    //$("#lbl_D2").text(formatAmount(GlbReport.TotalGSTReceived.toFixed(2)));
+                                    //$("#lbl_D3").text(formatAmount(GlbReport.TotalGSTPayable.toFixed(2)));
+
+                                    $("#lbl_D1").text(formatAmount(GlbReport.Quantity.toFixed(2)));
+                                    $("#lbl_D2").text(formatAmount(GlbReport.DifferenceQuantity.toFixed(2)));
+                                    $("#lbl_D3").text(formatAmount(GlbReport.ReturnQuantity.toFixed(2)));
                                 }
                                 else {
                                     count = 0;
@@ -702,7 +760,7 @@
             var formattedDate = `${day}-${monthAbbreviation}-${year}`;
             return formattedDate;
         }
-      
+
         function bindYear() {
             var currentYear = 2020;
             var endYear = 2050;
@@ -714,6 +772,45 @@
                     text: year
                 }));
             }
+        }
+
+        function getItemCategoryList() {
+            $.ajax({
+                type: 'POST',
+                url: 'InventoryReport.aspx/GetItemCategory',
+                data: {},
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                async: true,
+                success: function (response) {
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+                        if (data.length > 0) {
+                            populateItemCategoryDropdown(data);
+                        }
+                        else {
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log('Error:', error);
+                }
+            });
+        }
+        function populateItemCategoryDropdown(data) {
+            const dropdown = $('#ddlCategory');
+            dropdown.empty();
+            dropdown.append($('<option>', {
+                value: '',
+                text: 'Select an option'
+            }));
+            $.each(data, function (index, item) {
+                dropdown.append($('<option>', {
+                    value: item.ItemCategoryId,
+                    text: item.ItemCategoryName
+                }));
+            });
         }
     </script>
 </asp:Content>

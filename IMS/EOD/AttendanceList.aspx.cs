@@ -38,14 +38,23 @@ namespace IMS.EOD
                     ddlEmp.Items.Insert(0, new ListItem("---Select---", "0"));
                     ddlSite.Enabled = false;
                     DisableEnable();
+                    DisplayContactInfo();
                     //gvbind();
                 }
                 else
                 {
-                      Response.Redirect("../default.aspx"); 
+                    Response.Redirect("../default.aspx");
                 }
             }
-
+        }
+        private void DisplayContactInfo()
+        {
+            DataTable dt = Query.ShowResult.FetchDataTable("SELECT ID,Name,Email,MobileNo FROM tbl_contactinfo ORDER BY ID DESC");
+            if(dt.Rows.Count>0)
+            {
+                grdContactInfo.DataSource = dt;
+                grdContactInfo.DataBind();
+            }
         }
         private void DisableEnable()
         {
@@ -133,7 +142,7 @@ namespace IMS.EOD
                 }
                 txtDate.Text = txtDate.Text.Trim().Length == 10 ? "0" + txtDate.Text.Trim() : txtDate.Text.Trim();
                 //Session["EODDt"] = txtDate.Text.Trim();
-                if (Session["mRoleID"].ToString() == "2"|| Session["mRoleID"].ToString() == "8")
+                if (Session["mRoleID"].ToString() == "2" || Session["mRoleID"].ToString() == "8")
                 {
                     ddlSite.Enabled = true;
                     dtAtten = PayrollQuery.ShowResult.FetchDataTable("EXEC usp_GetEmployeeListForAttendance_v2'" + ddlSite.SelectedValue + "','" + datestr[2].ToString() + "','" + datestr[1].ToString() + "','" + datestr[0].ToString() + "','" + txtDate.Text + "'");
@@ -206,7 +215,7 @@ namespace IMS.EOD
                     HiddenField hiddenField = (HiddenField)row.FindControl("hdnsno");
                     HiddenField hiddenField1 = (HiddenField)row.FindControl("HiddenField1");
                     string hiddenFieldValue = hiddenField.Value;
-                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_EmpDutyRosterDetail WHERE ID="+ hiddenFieldValue);
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_EmpDutyRosterDetail WHERE ID=" + hiddenFieldValue);
                     PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE SNo=" + hiddenField.Value);
                     txtDate_TextChanged(null, null);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Attendance is Delete Successfully.');", true);
@@ -227,11 +236,11 @@ namespace IMS.EOD
                     int RowIndex = oItem.RowIndex;
                     GridViewRow row = gvAtten.Rows[RowIndex];
                     HiddenField hiddenField = (HiddenField)row.FindControl("hdnsno");
-                    HiddenField hdiId= (HiddenField)row.FindControl("hdnid");
+                    HiddenField hdiId = (HiddenField)row.FindControl("hdnid");
                     string hiddenFieldValue = hiddenField.Value;
                     PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_EmpDutyRosterDetail WHERE ID=" + hdiId.Value);
-                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE sno=" + hiddenFieldValue);                    
-                    txtDate_TextChanged(null,null);
+                    PayrollQuery.ShowResult.DMLanguage("DELETE FROM tbl_Attendance WHERE sno=" + hiddenFieldValue);
+                    txtDate_TextChanged(null, null);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Employee Attendance is Delete Successfully.');", true);
                 }
             }
@@ -303,7 +312,7 @@ namespace IMS.EOD
                                 }
                                 _flag = true;
                             }
-                           
+
                             dtAtten.Dispose(); dtAtten.Clear(); dtAtten = null;
                         }
                         rw.Cells[0].BackColor = ColorTranslator.FromHtml("#3AC0F2");
@@ -361,16 +370,17 @@ namespace IMS.EOD
                             else
                             {
                                 PayrollQuery.ShowResult.DMLanguage("INSERT INTO [tbl_Attendance]([CmpId],[SiteId],[AttendanceDate],[EmpId],[ShiftId],[InTime],[OutTime],[TotHrs],[InitBy],[InitDate],[ShiftName],[ShiftTime],[THrs],[TMins],Remark,PayrollCompanyId) VALUES('" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + ")");
-                                int DayfromNew = Convert.ToInt32(Convert.ToDateTime(txtfromdate.Text).Day);
-                                int year = Convert.ToInt32((Convert.ToDateTime(txtDate.Text).ToString("yyyy")));
-                                int smonth = Convert.ToInt32(Convert.ToDateTime(txtDate.Text).ToString("MM"));
-                                PayrollQuery.ShowResult.DMLanguage("UPDATE [tbl_EmpDutyRosterDetail] SET Savedrecord=1 WHERE  [SiteId]='" + ddlSite.SelectedValue + "' and [Year]= "+ year + " AND[Month]= "+ smonth + " AND[Day]= "+ DayfromNew + " and EmpId='"+ hfEmp.Value + "'");
                                 if (Session["mRoleID"].ToString() == "8")
                                 {
                                     PayrollQuery.ShowResult.DMLanguage("EXEC usp_InsertAttendanceAdjustmentBySadmin '" + Session["VId"].ToString() + "','" + ddlSite.SelectedValue + "','" + txtDate.Text + "','" + hfEmp.Value + "','" + hfShiftId.Value + "','" + DateTime.Parse(txtInTime.Text).ToString("HH:mm") + "','" + DateTime.Parse(txtOutTime.Text).ToString("HH:mm") + "','" + txtHrs.Text + "','" + Session["EId"].ToString() + "','" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "','" + lblShiftNm.Text + "','" + lblShiftTime.Text + "','" + _time[0].ToString() + "','" + _time[1].ToString() + "','" + txtRemark.Text + "'," + PayrollComp + "");
                                 }
                                 _flag = true;
                             }
+                            int DayfromNew = Convert.ToInt32(Convert.ToDateTime(txtfromdate.Text).Day);
+                            int year = Convert.ToInt32((Convert.ToDateTime(txtDate.Text).ToString("yyyy")));
+                            int smonth = Convert.ToInt32(Convert.ToDateTime(txtDate.Text).ToString("MM"));
+                            PayrollQuery.ShowResult.DMLanguage("UPDATE [tbl_EmpDutyRosterDetail] SET Savedrecord=1 WHERE  [SiteId]='" + ddlSite.SelectedValue + "' and [Year]= " + year + " AND[Month]= " + smonth + " AND[Day]= " + DayfromNew + " and EmpId='" + hfEmp.Value + "'");
+
                             dtAtten.Dispose(); dtAtten.Clear(); dtAtten = null;
                         }
                         rw.Cells[0].BackColor = ColorTranslator.FromHtml("#3AC0F2");

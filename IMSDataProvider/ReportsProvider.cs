@@ -669,6 +669,20 @@ namespace IMSDataProvider
             var _proc = @"sp_Report @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate";
             return ExecuteSQLQueryToList<T>(_proc, sqlparams);
         }
+        private List<T> ExecuteInventoryCommonReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "", string empId = "",
+                                                       DateTime? fromDate = null, DateTime? toDate = null,int ItemCategory=0) where T : class
+        {
+            var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=empId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate},
+                          new SqlParameter {ParameterName="@ItemCategory",Value=ItemCategory}
+                    };
+            var _proc = @"Get_InventoryReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@ItemCategory";
+            return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+        }
         #endregion
 
         #region [Get Fuel Report]
@@ -1096,7 +1110,7 @@ namespace IMSDataProvider
                 DateTime fromDate = new DateTime(year, month, 1);
                 int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
                 DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
-                int workingHours = 0;
+                decimal workingHours = 0;
 
                 var result = new TimesheetReportModel();
                 var timesheetEmployee = new TimesheetEmployeeModel();
@@ -1111,6 +1125,108 @@ namespace IMSDataProvider
                     };
 
                 var _proc = @"sp_GetTimesheetReport @SiteCode,@CompanyId, @EmployeeId, @FromDate, @ToDate";
+                var queryResult = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
+                queryResult.ForEach(cc => cc.StrDate = cc.Date.ToString());
+
+
+                if (queryResult.Count > 0)
+                {
+                    Int64 maxRowRank = queryResult.Max(cc => cc.RowRank);
+                    int numberOfDaysInMonth = DateTime.DaysInMonth(queryResult[0].Date.Year, queryResult[0].Date.Month);
+                    // Get All Employees
+                    for (int i = 1; i <= maxRowRank; i++)
+                    {
+                        timesheetEmployee = new TimesheetEmployeeModel();
+
+                        timesheetEmployee.EmployeeName = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.EmployeeName).FirstOrDefault();
+                        timesheetEmployee.RowRank = queryResult.Where(cc => cc.RowRank == i).Select(cc => cc.RowRank).FirstOrDefault();
+                        result.NumOfDaysInMonth = numberOfDaysInMonth;
+                        result.EmployeeList.Add(timesheetEmployee);
+                    }
+
+                    for (int j = 1; j <= numberOfDaysInMonth; j++)
+                    {
+                        workingHours = 0;
+                        for (int e = 1; e <= maxRowRank; e++)
+                        {
+                            timesheetDetail = new TimesheetDetailReportModel();
+                            timesheetDetail.Date = new DateTime(year, month, j);
+                            timesheetDetail.StrDate = timesheetDetail.Date.ToString("dd-MMM-yy");
+                            timesheetDetail.Day = timesheetDetail.Date.DayOfWeek.ToString();
+                            timesheetDetail.BusinessHours = queryResult[0].BusinessHours;
+
+                            bool doBlankEntry = false;
+                            timesheetEmployee = new TimesheetEmployeeModel();
+                            var specificDateList = queryResult.Where(cc => cc.Date == timesheetDetail.Date).ToList();
+                            if (specificDateList.Count > 0)
+                            {
+                                var employeeTimeSheet = specificDateList.Where(cc => cc.RowRank == e).FirstOrDefault();
+                                if (employeeTimeSheet != null)
+                                {
+                                    timesheetDetail.ShiftName = employeeTimeSheet.ShiftName;
+                                    timesheetDetail.Timings = employeeTimeSheet.Timings;
+                                    timesheetDetail.Hours = employeeTimeSheet.Hours;
+                                    workingHours = workingHours + employeeTimeSheet.Hours;
+                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    timesheetDetail.SiteCode = employeeTimeSheet.SiteCode;
+                                    timesheetDetail.Remark = employeeTimeSheet.Remark;
+                                    timesheetDetail.CompanyName = employeeTimeSheet.CompanyName;
+                                    timesheetDetail.OpeningTime = employeeTimeSheet.OpeningTime;
+                                    timesheetDetail.ClosingTime = employeeTimeSheet.ClosingTime;
+                                    timesheetDetail.RowRank = e;
+                                    timesheetDetail.RowDateRank = j;
+                                }
+                                else doBlankEntry = true;
+                            }
+                            else doBlankEntry = true;
+
+                            if (doBlankEntry)
+                            {
+                                timesheetDetail.Timings = "Off";
+                                timesheetDetail.Hours = 0;
+                                timesheetDetail.HoursDifference = 0;
+                                timesheetDetail.StrHours = String.Empty;
+                                timesheetDetail.Remark = String.Empty;
+                                timesheetDetail.RowDateRank = j;
+                                timesheetDetail.RowRank = e;
+                                doBlankEntry = false;
+                            }
+                            if (workingHours > timesheetDetail.BusinessHours)
+                                timesheetDetail.HoursDifference = workingHours - timesheetDetail.BusinessHours;
+                            timesheetDetail.WorkingHours = workingHours;
+                            result.TimesheetDetail.Add(timesheetDetail);
+                        }
+                    }
+                }
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new TimesheetReportModel(); }
+        }
+        public TimesheetReportModel GetEmpTimesheetReport(int companyId, string siteCode,
+                        int year = 0, int month = 0, string empId = "")
+        {
+            try
+            {
+
+                DateTime fromDate = new DateTime(year, month, 1);
+                int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
+                DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
+                decimal workingHours = 0;
+
+                var result = new TimesheetReportModel();
+                var timesheetEmployee = new TimesheetEmployeeModel();
+                var timesheetDetail = new TimesheetDetailReportModel();
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@CompanyId",Value=companyId},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=empId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+
+                var _proc = @"sp_GetEmpTimesheetReport @SiteCode,@CompanyId, @EmployeeId, @FromDate, @ToDate";
                 var queryResult = ExecuteSQLQueryToList<TimesheetReportModel>(_proc, sqlparams);
                 queryResult.ForEach(cc => cc.StrDate = cc.Date.ToString());
 
@@ -1294,6 +1410,22 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<EmployeeModelDropdown>(); }
         }
+        public List<EmployeeModelDropdown> GetEmployeeFromClockinNew(string siteCode,int month,int year)
+        {
+            try
+            {
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@Month",Value=month},
+                          new SqlParameter {ParameterName="@year",Value=year}
+                    };
+                var _proc = @"usp_GetEmpFromAttendance @SiteCode,@Month,@year";
+                var queryResult = ExecuteSQLQueryToList<EmployeeModelDropdown>(_proc, sqlparams);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<EmployeeModelDropdown>(); }
+        }
         public List<SiteCommonModel> GetSiteByCompanyId(int companyId = 0)
         {
             try
@@ -1353,7 +1485,7 @@ namespace IMSDataProvider
                 DateTime fromDate = new DateTime(year, month, 1);
                 int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
                 DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
-                int workingHours = 0;
+                decimal workingHours = 0;
 
                 var result = new TimesheetReportModel();
                 var timesheetEmployee = new TimesheetEmployeeModel();
@@ -1517,7 +1649,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null,int ItemCategoryId=0)
         {
             try
             {
@@ -1526,18 +1658,18 @@ namespace IMSDataProvider
                 // This code will get Inventory Monthly Report
                 if (reportType == ReportTypeEnum.InventoryMonthlyReport)
                 {
-                    result = ExecuteCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId);
                     return result;
                 }
                 //Inventory Yearly Report
                 else if (reportType == ReportTypeEnum.InventoryYearlyReport)
                 {
-                    result = ExecuteCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId);
                     return result;
                 }
                 else
                 // This code will get Inventory Daily Report
-                result = ExecuteCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate);
+                result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId);
                 return result;
             }
             catch (Exception ex)

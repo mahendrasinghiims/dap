@@ -269,7 +269,7 @@ namespace IMS.Audit
         public void BindUploadedEODfile()
         {
             string saleType = "Fuel";
-            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text));
+            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(datepicker.Text),txtDocNo.Text);
             gvUpload.DataSource = result;
             gvUpload.DataBind();
         }

@@ -97,7 +97,7 @@ namespace IMS.EOD
             if (!IsPostBack)
             {
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                if (Session["mRoleID"] != null)
+                if (Session["mRoleID"] != null && Session["EId"]!=null)
                 {
 
                     if (Request.QueryString["dt"] != null && Request.QueryString["sid"] != null)
@@ -137,13 +137,15 @@ namespace IMS.EOD
                         }
                         btnSubmit.Visible = false;
                         db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                        PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                        // PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                        PayrollQuery.FillDDNon(ddlThirdPartyEmp, "EXEC usp_GetEmployeeSiteAccess '" + Session["SId"].ToString() + "'", "EmpName", "EmpId");
                         ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
 
                         PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
                         ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                        PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                        //PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                        PayrollQuery.FillDDNon(ddlCashreceived, "EXEC usp_GetEmployeeSiteAccess '" + Session["SId"].ToString() + "'", "EmpName", "EmpId");
                         ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));
                         ddlCashreceived.Items.Insert(0, new ListItem("---Select---", "0"));
 
@@ -157,96 +159,98 @@ namespace IMS.EOD
                     else
                     {
 
-                    btnSubmit.Visible = true;
-                    db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
-                    PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString()+"'  ORDER BY [EmpName]", "EmpName", "EmpId");
-                    ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
+                        btnSubmit.Visible = true;
+                        db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+                        //PayrollQuery.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString()+"'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                        PayrollQuery.FillDDNon(ddlThirdPartyEmp, "EXEC usp_GetEmployeeSiteAccess '" + Session["SId"].ToString() + "'", "EmpName", "EmpId");
+                        ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
-                    ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
+                        PayrollQuery.FillDDNon(ddlToManagement, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]='4' ORDER BY [EmpName]", "EmpName", "EmpId");
+                        ddlToManagement.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
-                    ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));                  
-                    ddlCashreceived.Items.Insert(0, new ListItem("---Select---", "0"));
+                        //PayrollQuery.FillDDNon(ddlCashreceived, "SELECT [EmpId],[EmpName] FROM [RetailERP_Park].dbo.[tbl_Employee] WHERE [DesignationId]!='4' AND SiteId='" + Session["SId"].ToString() + "'  ORDER BY [EmpName]", "EmpName", "EmpId");
+                        PayrollQuery.FillDDNon(ddlCashreceived, "EXEC usp_GetEmployeeSiteAccess '" + Session["SId"].ToString() + "'", "EmpName", "EmpId");
+                        ddlCashreceived.Items.Insert(1, new ListItem("ThirdPary", "Th0001"));
+                        ddlCashreceived.Items.Insert(0, new ListItem("---Select---", "0"));
 
-                    DataTable dt=ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
-                    ddlpaymenttype.DataSource = dt;                    
-                    ddlpaymenttype.DataValueField = "ID";
-                    ddlpaymenttype.DataTextField = "PaymentType";
-                    ddlpaymenttype.DataBind();
+                        DataTable dt = ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_PaymentType");
+                        ddlpaymenttype.DataSource = dt;
+                        ddlpaymenttype.DataValueField = "ID";
+                        ddlpaymenttype.DataTextField = "PaymentType";
+                        ddlpaymenttype.DataBind();
 
-                    DataTable dtreceive = ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_ReceivePaymentType");
-                    ddlCashReceivedType.DataSource = dtreceive;
-                    ddlCashReceivedType.DataValueField = "ID";
-                    ddlCashReceivedType.DataTextField = "PaymentType";
-                    ddlCashReceivedType.DataBind();
+                        DataTable dtreceive = ERPDAL.ShowResult.FetchDataTable("SELECT ID,PaymentType FROM tbl_ReceivePaymentType");
+                        ddlCashReceivedType.DataSource = dtreceive;
+                        ddlCashReceivedType.DataValueField = "ID";
+                        ddlCashReceivedType.DataTextField = "PaymentType";
+                        ddlCashReceivedType.DataBind();
 
-                    string str = "CP" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
-                    txtDocNo.Text = new CashPayOutProvider().GenerateDocumentNoBySiteId(str);
-                    if (Request.QueryString["VId"] == null)
-                    {
-                        gvbind();
-                        BindblankInvoiceGrid();
-                        if (Session["EODDt"]!=null)
+                        string str = "CP" + Session["VId"].ToString() + "/" + Session["SId"].ToString() + "/" + DateTime.Now.ToString("yyMMdd") + "/";
+                        txtDocNo.Text = new CashPayOutProvider().GenerateDocumentNoBySiteId(str);
+                        if (Request.QueryString["VId"] == null)
                         {
-                            txtDate.Text = Session["EODDt"].ToString();// DateTime.Now.ToString("dd-MMM-yyyy"); txtActualBankDeposite
-                            txtDocDate.Text = Session["EODDt"].ToString();
+                            gvbind();
+                            BindblankInvoiceGrid();
+                            if (Session["EODDt"] != null)
+                            {
+                                txtDate.Text = Session["EODDt"].ToString();// DateTime.Now.ToString("dd-MMM-yyyy"); txtActualBankDeposite
+                                txtDocDate.Text = Session["EODDt"].ToString();
+                            }
+                            else
+                            {
+                                txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                                txtDocDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                            }
+                            txtInit.ReadOnly = false;
+                            if (Session["EId"] != null)
+                                _loginId = Session["EId"].ToString();
+                            if (Session["EODDt"].ToString() != string.Empty)
+                                DateTime.TryParse(Session["EODDt"].ToString(), out _sessionEntryDate);
+                            else
+                            {
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter entry date...!');", true); return;
+                            }
+                            if (Session["SId"] != null)
+                                _SiteId = Session["SId"].ToString();
+                            if (Session["VId"] != null)
+                                _CompanyId = Session["VId"].ToString();
+                            if (Session["EId"] != null)
+                                _EmployeeId = Session["EId"].ToString();
+                            BindVendorItemsGrid();
+                            BindReconcileifiles();
+                            decimal bankDropId = new BankDropProvider().GetEodBankDropId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
+                            if (bankDropId > 0M)
+                            {
+                                decimal actualBankDepositAmount = new BankDropProvider().GetActualBankDepositByBankdropId(bankDropId);
+                                txtActualBankDeposite.Text = actualBankDepositAmount.ToString();
+                            }
+                            _CashPayoutId = new CashPayOutProvider().GetEodCashPayoutId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
+                            if (_CashPayoutId > 0)
+                                PopulateRecord();
+                            else
+                                btnSubmit.Text = "Save";
                         }
-                        else
+                        if (Request.QueryString["vid"] != null)
                         {
-                            txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                            txtDocDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                        }
-                        txtInit.ReadOnly = false;
-                        if (Session["EId"] != null)
-                            _loginId = Session["EId"].ToString();
-                        if (Session["EODDt"].ToString() != string.Empty)
-                            DateTime.TryParse(Session["EODDt"].ToString(), out _sessionEntryDate);
-                        else
-                        {
-                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter entry date...!');", true); return;
-                        }
-                        if (Session["SId"] != null)
-                            _SiteId = Session["SId"].ToString();
-                        if (Session["VId"] != null)
-                            _CompanyId = Session["VId"].ToString();
-                        if (Session["EId"] != null)
-                            _EmployeeId = Session["EId"].ToString();
-                        BindVendorItemsGrid();
-                        BindReconcileifiles();
-                        decimal bankDropId = new BankDropProvider().GetEodBankDropId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
-                        if (bankDropId > 0M)
-                        {
-                            decimal actualBankDepositAmount = new BankDropProvider().GetActualBankDepositByBankdropId(bankDropId);
-                            txtActualBankDeposite.Text = actualBankDepositAmount.ToString();
-                        }
-                        _CashPayoutId = new CashPayOutProvider().GetEodCashPayoutId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
-                        if (_CashPayoutId > 0)
-                            PopulateRecord();
-                        else
-                            btnSubmit.Text = "Save";
-                    }
-                    if (Request.QueryString["vid"] != null)
-                    {
-                        if (Session["SId"] != null)
-                            _SiteId = Session["SId"].ToString();
-                        if (Session["VId"] != null)
-                            _CompanyId = Session["VId"].ToString();
-                        if (Session["EId"] != null)
-                            _EmployeeId = Session["EId"].ToString();
+                            if (Session["SId"] != null)
+                                _SiteId = Session["SId"].ToString();
+                            if (Session["VId"] != null)
+                                _CompanyId = Session["VId"].ToString();
+                            if (Session["EId"] != null)
+                                _EmployeeId = Session["EId"].ToString();
 
-                        _CashPayoutId = Convert.ToDecimal(Request.QueryString["vid"]);
-                        if (_CashPayoutId > 0)
-                            PopulateRecordForStatus();
-                    }
-                    TotPayOut();
-                    TotCashpaid();
-                    if (txtCashReceived.Text != "" && txtCashInHand.Text != "")
-                    {
-                        //txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtPayOut.Text))).ToString();
-                        txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
-                        //FillDiff();
-                    }
+                            _CashPayoutId = Convert.ToDecimal(Request.QueryString["vid"]);
+                            if (_CashPayoutId > 0)
+                                PopulateRecordForStatus();
+                        }
+                        TotPayOut();
+                        TotCashpaid();
+                        if (txtCashReceived.Text != "" && txtCashInHand.Text != "")
+                        {
+                            //txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - (Convert.ToDecimal(txtCashReceived.Text) + Convert.ToDecimal(txtPayOut.Text))).ToString();
+                            txtDifference.Text = (Convert.ToDecimal(txtCashInHand.Text) - Convert.ToDecimal(txtTotAvailDepositeBank.Text)).ToString();
+                            //FillDiff();
+                        }
 
                     }
                 }
@@ -460,7 +464,7 @@ namespace IMS.EOD
                 EODFileModel eodFileModel = new EODFileModel();
                 decimal cashRecieved, grandTotalCashPaid, availableCashToDepositInBank, actualBankDeposit, cashPayOutFromTill, cashLottoPayOutFromTill = 0M;
                 decimal totalPayout, cashPaidToStorePurchase, cashPaidToEmployee, cashPaidToManagement, cashShortAddedChange,
-                    giftCertificateUSDollar, totalInternalCashPaid, ToSafeDrop, CashInHand, Difference, cashPaidFromSafe = 0M,USDReceived=0M;
+                    giftCertificateUSDollar, totalInternalCashPaid, ToSafeDrop, CashInHand, Difference, cashPaidFromSafe = 0M, USDReceived = 0M;
                 if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
                 {
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
@@ -816,7 +820,7 @@ namespace IMS.EOD
             if (!string.IsNullOrWhiteSpace(txtCashReceived.Text))
             {
                 //txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashInHand.Text.Trim() != "" ? txtCashInHand.Text : "0.000") - (Convert.ToDouble(txtTotCPGross.Text.Trim() != "" ? txtTotCPGross.Text : "0.000"))).ToString("0.00");
-                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text)+ CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text)+Convert.ToDouble(txtusdreceived.Text))).ToString();
+                txtTotAvailDepositeBank.Text = (Convert.ToDouble(txtCashReceived.Text) + CashReceived + Convert.ToDouble(txtCashReceivedRent.Text) - (Convert.ToDouble(txtInternalPayOut.Text) + Convert.ToDouble(txtusdreceived.Text))).ToString();
             }
             else
             {
@@ -1085,7 +1089,7 @@ namespace IMS.EOD
                 TotPayOut();
                 TotCashpaid();
                 FillDiff();
-                txtDrop_TextChanged(null,null);
+                txtDrop_TextChanged(null, null);
             }
         }
         protected void btnAddEmployee_Click(object sender, EventArgs e)
@@ -1101,8 +1105,8 @@ namespace IMS.EOD
                 EmployeeCode = ddlThirdPartyEmp.SelectedValue.ToString(),
                 CreatedBy = Session["EId"].ToString(),
                 SessionEntryDate = Convert.ToDateTime(txtDate.Text),
-                PaymentType=ddlpaymenttype.SelectedItem.ToString(),
-                PaymentTypeId=Convert.ToInt32(ddlpaymenttype.SelectedValue),
+                PaymentType = ddlpaymenttype.SelectedItem.ToString(),
+                PaymentTypeId = Convert.ToInt32(ddlpaymenttype.SelectedValue),
             });
             lstEmp = lstEmployee;
             gvInternalPayment.DataSource = lstEmp;
@@ -1115,7 +1119,7 @@ namespace IMS.EOD
             }
             txtPaidtoEmployee.Text = string.Empty;
         }
-        
+
 
         protected void gvInternalPayment_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -1146,7 +1150,7 @@ namespace IMS.EOD
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", ex.Message, true);
             }
         }
-        
+
         protected void btnAddCashToManagement_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtCashPaidToManagement.Text))
@@ -1329,7 +1333,7 @@ namespace IMS.EOD
             txtEmpCashreceived.Text = string.Empty;
             TotCashpaid();
             //txtTotAvailDepositeBank.Text=(Convert.ToDecimal(txtTotAvailDepositeBank.Text)+ Convert.ToDecimal(txtCashReceived.Text)).ToString();
-        }        
+        }
         protected void gvCashReceived_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             try
@@ -1385,8 +1389,8 @@ namespace IMS.EOD
 
                 throw;
             }
-        }        
-        protected   void txtusdreceived_TextChanged(object sender, EventArgs e)
+        }
+        protected void txtusdreceived_TextChanged(object sender, EventArgs e)
         {
             TotCashpaid();
         }

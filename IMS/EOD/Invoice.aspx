@@ -177,7 +177,7 @@
 
                                     <div class="col-md-6">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Item Category</span>
+                                            <span class="input-group-addon"><span style="color: red">*</span>Item Category</span>
                                             <asp:DropDownList ID="ddlItemCat" runat="server" AutoPostBack="True"
                                                 class="form-control" OnSelectedIndexChanged="ddlItemCat_SelectedIndexChanged">
                                             </asp:DropDownList>
@@ -202,8 +202,8 @@
                                                     <td style="width: 250px;"><span>Item</span></td>
                                                     <td style="width: 220px;"><span>UOM</span></td>
                                                     <td style="width: 220px;"><span></span></td>
-                                                    <td style="width: 100px;"><span>Ordered Qty</span></td>
-                                                    <td style="width: 100px;"><span>Recieved Qty</span></td>
+                                                    <td style="width: 100px;"><span>Ordered Qty</span><span style="color: red">*</span></span></td>
+                                                    <td style="width: 100px;"><span>Recieved Qty</span><span style="color: red">*</span></span></td>
                                                     <td style="width: 100px;"><span>Rate</span></td>
                                                     <td style="width: 100px;"><span>Amount</span></td>
                                                     <td style="width: 100px;"><span>GST</span></td>
@@ -227,6 +227,7 @@
                                                         <asp:TextBox ID="txtOrderedQuantity" runat="server" CssClass="form-control"
                                                             Style="text-align: right;"></asp:TextBox>
                                                         <asp:FilteredTextBoxExtender ID="fteOrderedQuantity" runat="server" TargetControlID="txtOrderedQuantity" FilterMode="ValidChars" FilterType="Custom" ValidChars="-0123456789."></asp:FilteredTextBoxExtender>
+
                                                     </td>
                                                     <td>
                                                         <asp:TextBox ID="txtInventoryIemQuantity" runat="server" CssClass="form-control"
@@ -448,7 +449,7 @@
                         <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
                             Text="Return" Style="display: none;" OnClick="btnReturn_Click" CausesValidation="false"></asp:Button>&nbsp;&nbsp;
                                        <asp:Button ID="btnDelete" runat="server" class="btn btn-danger"
-                                           Text="Delete" Style="display: none;" OnClick="btnDelete_Click" CausesValidation="false"></asp:Button>&nbsp;&nbsp;
+                                           Text="Delete" Style="display: none;" OnClientClick="return confirm('Are you sure! you want to delete this record?')" OnClick="btnDelete_Click" CausesValidation="false"></asp:Button>&nbsp;&nbsp;
                         <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
                                     </div>
 

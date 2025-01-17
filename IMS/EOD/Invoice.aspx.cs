@@ -100,7 +100,10 @@ namespace IMS.EOD
                             {
                                 txtReceiptDate.Text = Session["DEODt"].ToString();
                             }
-                            txtReceiptDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                            else
+                            {
+                                txtReceiptDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                            }
                         }
                     }
                     BindInvoicesForCurrentDate();
@@ -157,7 +160,7 @@ namespace IMS.EOD
             if (Session["mRoleID"].ToString() == "2")
             {
                 if (Request.QueryString["VId"] == null)
-                {                
+                {
                     DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtReceiptDate.Text + "','" + Session["SId"].ToString() + "'");
                     if (dtCon.Rows[0][0].ToString() != "0")
                     {
@@ -258,7 +261,7 @@ namespace IMS.EOD
             });
 
             //item category binding for Inventory Items
-            ddlItemCat.DataSource = result.OrderBy(cc=>cc.ItemCategoryName);
+            ddlItemCat.DataSource = result.OrderBy(cc => cc.ItemCategoryName);
             ddlItemCat.DataTextField = "ItemCategoryName";
             ddlItemCat.DataValueField = "ItemCategoryId";
             ddlItemCat.SelectedIndex = 0;
@@ -276,7 +279,7 @@ namespace IMS.EOD
             int categoryId = 0;
             int.TryParse(ddlItemCat.SelectedValue, out categoryId);
             List<ItemCategoryModel> lstSubCategory = new SubCategoryProvider().GetSubCategoryForGrid()
-                                                      .Where(cc => cc.ItemCategoryId == categoryId).OrderBy(cc=>cc.ItemSubCategoryName).ToList();
+                                                      .Where(cc => cc.ItemCategoryId == categoryId).OrderBy(cc => cc.ItemSubCategoryName).ToList();
             lstSubCategory.Insert(0, new ItemCategoryModel
             {
                 ItemSubCategoryId = 0,
@@ -379,9 +382,9 @@ namespace IMS.EOD
             string sessionDate = txtReceiptDate.Text.Trim();
             List<InvoiceModel> lstInvoices = new List<InvoiceModel>();
             if (Session["mRoleID"].ToString() == "1")
-                lstInvoices = new InvoiceProvider().GetInvoicesByLoginIdandDate(loginid, sessionDate, Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
+                lstInvoices = new InvoiceProvider().GetInvoicesByLoginIdandDate(loginid, Convert.ToDateTime(txtReceiptDate.Text), Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
             else
-                lstInvoices = new InvoiceProvider().GetInvoicesByDate(sessionDate, Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
+                lstInvoices = new InvoiceProvider().GetInvoicesByDate(Convert.ToDateTime(txtReceiptDate.Text), Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
             gvInvoice.DataSource = lstInvoices;
             gvInvoice.DataBind();
 
@@ -543,7 +546,7 @@ namespace IMS.EOD
                 foreach (var item in invoiceDetailList)
                 {
                     decimal ItemID = item.Pk_ItemId;
-                    var titem = invoiceShortageDetailList.Where(c => c.Pk_ItemId == ItemID);
+                    var titem = invoiceShortageDetailList.Where(c => c.Pk_ItemId == ItemID && c.Rate==item.Rate);
                     if (titem == null || titem.Count() == 0)
                     {
                         invoiceDetailModel.Pk_ItemId = item.Pk_ItemId;
@@ -766,21 +769,18 @@ namespace IMS.EOD
                         TotalAmount = Math.Round(((item.OrderedQunatity * item.Rate) + item.GST), 2),
                         RecievedQty = item.Quantity,
                         DifferenceQty = diffenceQuantity,
-                        //ClaimedAmount = Math.Round(claimedAmount, 2),
+                        InvoiceDetailId = item.InvoiceDetailId,
                         //ClaimedGST = Math.Round(claimedGST, 2),
                         //ClaimedTotalAmount = Math.Round(claimedTotalAmount, 2),
                         IsShortage = true,
                         //ClaimNo = txtClaimNo.Text.Trim(),
                         //ClaimDate = claimDate,
-                    }); ;
-                    invoiceShortageDetailList = lst;
-                    BindGVClaimedGrid(lst);
+                    });
                     dvItem.Visible = true;
-                    //gvShortageInvoice.DataSource = lst;
-                    //gvShortageInvoice.DataBind();
-
                 }
             }
+            invoiceShortageDetailList = lst;
+            BindGVClaimedGrid(lst);
         }
         private void BindGVClaimedGrid(List<InvoiceDetailModel> lstSource)
         {
@@ -854,7 +854,7 @@ namespace IMS.EOD
         }
         protected void btnAddInventoryItem_Click(object sender, EventArgs e)
         {
-            if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0 && ddlInvoices.SelectedIndex > 0)
+            if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0 && ddlInvoices.SelectedIndex > 0 && ddlItemCat.SelectedIndex>0&& txtOrderedQuantity.Text!="" && txtOrderedQuantity.Text != "0" && txtInventoryIemQuantity.Text!="")
             {
                 try
                 {
@@ -873,26 +873,32 @@ namespace IMS.EOD
                     int Row = 0;
                     if (gvInventoryItems.Rows.Count > 0) { Row = gvInventoryItems.Rows.Count + 1; }
                     else { Row = 1; }
-                    invList.Add(new InvoiceDetailModel
+                    var titem = invList.Where(c => c.Pk_ItemId == Convert.ToDecimal(ddInventoryItemList.SelectedValue) && c.Rate == rate);
+                    if (titem.Any())
+                    {                       
+                    }
+                    else
                     {
-                        EntryDate = DateTime.Now,
-                        Pk_ItemId = Convert.ToDecimal(ddInventoryItemList.SelectedValue),
-                        ItemName = ddInventoryItemList.SelectedItem.Text,
-                        UOMCompoundValue = itemCompoundValue,
-                        OrderedQunatity = orderedQunatity,
-                        Quantity = itemQuantity,
-                        Rate = rate,
-                        Amount = amount,
-                        GST = gst,
-                        TotalAmount = totalAmount,
-                        IsShortage = false,
-                        UOM = ddlUOM.SelectedItem.Text.Trim(),
-                        UOMValue = txtInventoryUOM.Text.Trim(),
-                        UOMId = Convert.ToInt32(ddlUOM.SelectedValue),
-                        ItemCategoryName = ddlItemCat.SelectedItem.Text,
-                        InvoiceDetailId = Row
-                    }); ;
-
+                        invList.Add(new InvoiceDetailModel
+                        {
+                            EntryDate = DateTime.Now,
+                            Pk_ItemId = Convert.ToDecimal(ddInventoryItemList.SelectedValue),
+                            ItemName = ddInventoryItemList.SelectedItem.Text,
+                            UOMCompoundValue = itemCompoundValue,
+                            OrderedQunatity = orderedQunatity,
+                            Quantity = itemQuantity,
+                            Rate = rate,
+                            Amount = amount,
+                            GST = gst,
+                            TotalAmount = totalAmount,
+                            IsShortage = false,
+                            UOM = ddlUOM.SelectedItem.Text.Trim(),
+                            UOMValue = txtInventoryUOM.Text.Trim(),
+                            UOMId = Convert.ToInt32(ddlUOM.SelectedValue),
+                            ItemCategoryName = ddlItemCat.SelectedItem.Text,
+                            InvoiceDetailId = Row
+                        });
+                    }
                     invoiceDetailList = invList;
                     gvInventoryItems.DataSource = invoiceDetailList;
                     gvInventoryItems.DataBind();
@@ -900,6 +906,8 @@ namespace IMS.EOD
                     GridRowColor();
                     ResetForAddingItems();
                     BindShortageGrid();
+                    ddlUOM.SelectedIndex =0;
+                    ddInventoryItemList.SelectedIndex =0;
                 }
                 catch (Exception)
                 {
@@ -966,10 +974,11 @@ namespace IMS.EOD
                     List<InvoiceDetailModel> itemList = invoiceDetailList.ToList();
                     foreach (var item in invoiceDetailList)
                     {
-                        invoiceShortageDetailList = invoiceShortageDetailList
-                            .Where(cc => cc.InvoiceDetailId != item.InvoiceDetailId).ToList();
+                        //invoiceShortageDetailList = invoiceShortageDetailList
+                        //    .Where(cc => cc.InvoiceDetailId != item.InvoiceDetailId).ToList();
                         if (item.InvoiceDetailId == Id)
-                        {
+                        {                            
+                            invoiceShortageDetailList.RemoveAll(item1 => item1.InvoiceDetailId == Id);
                             invoiceDetailList.Remove(item);
                             gvInventoryItems.DataSource = invoiceDetailList;
                             gvInventoryItems.DataBind();
@@ -1075,7 +1084,7 @@ namespace IMS.EOD
                     contran = new SqlConnection(cmg);
                     contran.Open();
                     SqlTransaction tran = contran.BeginTransaction("mytran");
-                    sql = "update tbl_invoice set IsReturn=0,InitiateComment='" + txtInit.Text + "', AuditStatus=4,GeneralComment='"+txtGcomment.Text+"' where  InvoiceID=" + InvoiceId;
+                    sql = "update tbl_invoice set IsReturn=0,InitiateComment='" + txtInit.Text + "', AuditStatus=4,GeneralComment='" + txtGcomment.Text + "' where  InvoiceID=" + InvoiceId;
                     cmd = new SqlCommand(sql, contran);
                     cmd.Transaction = tran;
                     cmd.ExecuteNonQuery();

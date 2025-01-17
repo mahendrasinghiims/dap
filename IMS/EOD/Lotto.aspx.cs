@@ -167,7 +167,7 @@ namespace IMS.EOD
                                 txtApp3.Text = DataReader["App3Comment"].ToString();
                                 DataReader.Close();
                             }
-                            DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType]='Lotto' AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "'");//='" + Request.QueryString["VId"].ToString() + "'");
+                            DataTable srch = Query.ShowResult.FetchDataTable("SELECT * from [tbl_EODFile] WHERE [SaleType]='Lotto' AND [SaleDocId] IS NULL AND [InitDate]='" + txtDate.Text + "' and SiteId='" + Session["SId"].ToString() + "'");//='" + Request.QueryString["VId"].ToString() + "'");
                             if (srch != null)
                             {
                                 gvUpload.DataSource = srch;
@@ -245,8 +245,9 @@ namespace IMS.EOD
                 List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).ToList();
                 lstBrandName.Insert(0, "--Select--");
                 BindBrandDropdown(lstBrandName);
-                gvTLotto.DataSource = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
-                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
+                var data=voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
+                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).OrderByDescending(cc=>cc.DisplayOrder).ToList();
+                gvTLotto.DataSource = data;
                 gvTLotto.DataBind();
                 Pk_SalesDocId = voucherRecord.SalesDocId;
                 TextBox txtFStockInhand = (TextBox)gvTLotto.FooterRow.FindControl("lblFStockInhand");
@@ -404,7 +405,7 @@ namespace IMS.EOD
         public void BindUploadedEODfile()
         {
             string saleType = "Lotto";
-            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text));
+            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), txtDocNo.Text);
             gvUpload.DataSource = result;
             gvUpload.DataBind();
         }

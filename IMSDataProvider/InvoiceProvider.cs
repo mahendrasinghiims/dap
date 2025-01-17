@@ -500,13 +500,13 @@ namespace IMSDataProvider
         /// <param name="loginId"></param>
         /// <param name="sessionEntryDate"></param>
         /// <returns></returns>
-        public List<InvoiceModel> GetInvoicesByLoginIdandDate(string loginId, string sessionEntryDate, string SiteCode)
+        public List<InvoiceModel> GetInvoicesByLoginIdandDate(string loginId, DateTime sessionEntryDate, string SiteCode)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc =>cc.StrReceiptDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
+                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc =>cc.ReceiptDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new InvoiceModel
                         {
                             InvoiceId = cc.InvoiceID,
@@ -588,13 +588,13 @@ namespace IMSDataProvider
             }
         }
 
-        public List<InvoiceModel> GetInvoicesByDate(string sessionEntryDate, string Siteid)
+        public List<InvoiceModel> GetInvoicesByDate(DateTime sessionEntryDate, string Siteid)
         {
             try
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.StrReceiptDate == sessionEntryDate && cc.SiteId == Siteid).ToList()
+                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.ReceiptDate == sessionEntryDate && cc.SiteId == Siteid).ToList()
                         .Select(cc => new InvoiceModel
                         {
                             InvoiceId = cc.InvoiceID,

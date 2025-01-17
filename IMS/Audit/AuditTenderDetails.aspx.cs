@@ -108,7 +108,7 @@ namespace IMS.Audit
                 }
                 DataReader.Close();
                 if (!string.IsNullOrEmpty(txtDate.Text))
-                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
                 decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                 int msgCode = 0;
                 decimal.TryParse(txtCStoreSale.Text, out cStoreSale);
@@ -169,7 +169,7 @@ namespace IMS.Audit
 
         void GetTenderDetails()
         {
-            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderId, Session["SId"].ToString());
             if (model != null)

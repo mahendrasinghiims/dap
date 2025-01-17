@@ -189,7 +189,7 @@
                                         </FooterTemplate>
                                     </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="Sold Amnt." Visible="false">
+                                    <asp:TemplateField HeaderText="Sold Amnt." >
                                         <ItemTemplate>
                                             <asp:TextBox ID="txtValueSold" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="lblValueSold" Text='<%# Eval("VoucherNetAmount") %>'></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fte2" runat="server" TargetControlID="txtValueSold" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>

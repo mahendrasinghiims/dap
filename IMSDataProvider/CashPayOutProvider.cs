@@ -215,10 +215,10 @@ namespace IMSDataProvider
                         tblEODCashOut.CashReceivedRentOther = cashPayoutModel.CashReceivedRentOther;
                         tblEODCashOut.CarWash = cashPayoutModel.CarWash;
                         tblEODCashOut.USDReceived = cashPayoutModel.USDReceived;
+                        tblEODCashOut.InitiateBy = cashPayoutModel.InitiateBy;
+                        tblEODCashOut.InitiateDate = cashPayoutModel.InitiateDate;
                         if (cashPayoutModel.EODCashpayoutId == 0)
                         {
-                            tblEODCashOut.InitiateBy = cashPayoutModel.InitiateBy;
-                            tblEODCashOut.InitiateDate = cashPayoutModel.InitiateDate;
                             db.tbl_EODCashOut.AddObject(tblEODCashOut);
                         }
                         // Deleting Existing Records.

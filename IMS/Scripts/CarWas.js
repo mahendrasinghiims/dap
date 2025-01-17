@@ -93,7 +93,7 @@ function calculateAutoMotiveSection() {
     var diffFromTotalSalesPOS = sumOfAutoMotive.toFixed(2) - diffFromPOS.toFixed(2);
     $("#txt_Diff_AutoFromPOS").val(diffFromTotalSalesPOS.toFixed(2));
 
-    var carWashRentCalculation = (((parseFloat(tapNWash) || 0) + (parseFloat(oneMinCarWash) || 0)) * 80) / 100;
+    var carWashRentCalculation = (((parseFloat(tapNWash) || 0) + (parseFloat(oneMinCarWash) || 0)) * 75) / 100;
     $("#txt_CarWashRentCalculation").val(carWashRentCalculation.toFixed(2));
     totalCarWashSale();
 }

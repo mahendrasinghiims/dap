@@ -24,10 +24,10 @@ namespace IMS.Audit
         String sql; IDataReader DataReader = null; SqlDatabase db;
         DateTime _TransactionDocDate = DateTime.Now;
         DateTime initiateDate = DateTime.Now;
-        static List<BankDropDetailModel> _ListChequeDetail = new List<BankDropDetailModel>();
-        static List<BankDropDetailModel> _ListCashDetail = new List<BankDropDetailModel>();
-        static decimal _BankDropId = 0M;
-        static string _CompanyId, _SiteId, _EmployeeId = string.Empty;
+        List<BankDropDetailModel> _ListChequeDetail = new List<BankDropDetailModel>();
+        List<BankDropDetailModel> _ListCashDetail = new List<BankDropDetailModel>();
+        decimal _BankDropId = 0M;
+        string _CompanyId, _SiteId, _EmployeeId = string.Empty;
         protected void Page_Load(object sender, EventArgs e)
         {
 
@@ -75,6 +75,7 @@ namespace IMS.Audit
                         _BankDropId = Convert.ToDecimal(Request.QueryString["vid"]);
                         PopulateRecordForStatus();
                         BindEODfile();
+                        
                     }
                 }
                 else
@@ -111,19 +112,20 @@ namespace IMS.Audit
         }
         public void PopulateRecord()
         {
-            if (_BankDropId > 0M)
+            if (Convert.ToDecimal(Request.QueryString["vid"]) > 0M)
             {
-                var result = new BankDropProvider().GetBankDropDetails(_BankDropId, _EmployeeId, _TransactionDocDate, Session["SId"].ToString());
+                var result = new BankDropProvider().GetBankDropDetails(Convert.ToDecimal(Request.QueryString["vid"]), _EmployeeId, _TransactionDocDate, Session["SId"].ToString());
                 ddlBank.SelectedValue = result.Bank;
                 txtDocDate.Text = result.SaleDocDate.ToString("dd-MMM-yyyy");
                 txtDocNo.Text = result.SaleDocId;
                 txtParticular.Text = result.Particular;
-                GetCurrentStatusOfTransaction(_BankDropId,result.IsApproved);
+                GetCurrentStatusOfTransaction(Convert.ToDecimal(Request.QueryString["vid"]), result.IsApproved);
                 _ListChequeDetail = result.ChequeDetailList;
                 if (_ListChequeDetail.Count > 0)
                 {
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
+                    ViewState["ListChequeDetail"] = _ListChequeDetail;
                 }
                 else
                 {
@@ -138,6 +140,8 @@ namespace IMS.Audit
                 {
                     gvCash.DataSource = _ListCashDetail;
                     gvCash.DataBind();
+                    ViewState["ListCashDetail"] = _ListCashDetail;
+
                 }
                 else
                 {
@@ -156,19 +160,20 @@ namespace IMS.Audit
 
         public void PopulateRecordForStatus()
         {
-            if (_BankDropId > 0M)
+            if (Convert.ToDecimal(Request.QueryString["vid"]) > 0M)
             {
-                var result = new BankDropProvider().GetBankDropDetailsForBankDropStatusById(_BankDropId, Session["SId"].ToString());
+                var result = new BankDropProvider().GetBankDropDetailsForBankDropStatusById(Convert.ToDecimal(Request.QueryString["vid"]), Session["SId"].ToString());
                 ddlBank.SelectedValue = result.Bank;
                 txtDocDate.Text = result.SaleDocDate.ToString("dd-MMM-yyyy");
                 txtDocNo.Text = result.SaleDocId;
                 txtParticular.Text = result.Particular;
-                GetCurrentStatusOfTransaction(_BankDropId,result.IsApproved);
+                GetCurrentStatusOfTransaction(Convert.ToDecimal(Request.QueryString["vid"]), result.IsApproved);
                 _ListChequeDetail = result.ChequeDetailList;
                 if (_ListChequeDetail.Count > 0)
                 {
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
+                    ViewState["ListChequeDetail"] = _ListChequeDetail;
                 }
                 else
                 {
@@ -183,6 +188,7 @@ namespace IMS.Audit
                 {
                     gvCash.DataSource = _ListCashDetail;
                     gvCash.DataBind();
+                    ViewState["ListCashDetail"] = _ListCashDetail;
                 }
                 else
                 {
@@ -255,11 +261,11 @@ namespace IMS.Audit
 
                 if (Session["mRoleID"].ToString() == "3") // For Auditor Role
                 {
-                    sql = "update tbl_EODBankDrop set IsReturn=0,App1Comment='" + txtInit.Text + "', Status=3,IsApproved=1,App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  BankDropID=" + _BankDropId;
+                    sql = "update tbl_EODBankDrop set IsReturn=0,App1Comment='" + txtInit.Text + "', Status=3,IsApproved=1,App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  BankDropID=" + Convert.ToDecimal(Request.QueryString["vid"]);
                 }
                 else if (Session["mRoleID"].ToString() == "4")// for Management Role
                 {
-                    sql = "update tbl_EODBankDrop set IsReturn=0,App2Comment='" + txtInit.Text + "', Status=3,IsApproved=1,App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  BankDropID=" + _BankDropId;
+                    sql = "update tbl_EODBankDrop set IsReturn=0,App2Comment='" + txtInit.Text + "', Status=3,IsApproved=1,App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  BankDropID=" + Convert.ToDecimal(Request.QueryString["vid"]);
                 }
                 cmd = new SqlCommand(sql, contran);
                 cmd.Transaction = tran;
@@ -292,11 +298,11 @@ namespace IMS.Audit
 
                 if (Session["mRoleID"].ToString() == "3") // For Auditor Role
                 {
-                    sql = "update tbl_EODBankDrop set IsReturn=1,App1Comment='" + txtInit.Text.Trim() + "',App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',Status=1 where  BankDropID='" + _BankDropId + "'";
+                    sql = "update tbl_EODBankDrop set IsReturn=1,App1Comment='" + txtInit.Text.Trim() + "',App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',Status=1 where  BankDropID='" + Convert.ToDecimal(Request.QueryString["vid"]) + "'";
                 }
                 else if (Session["mRoleID"].ToString() == "4")// for Management Role
                 {
-                    sql = "update tbl_EODBankDrop set IsReturn=1,App2Comment='" + txtInit.Text.Trim() + "',App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',Status=1 where  BankDropID='" + _BankDropId + "'";
+                    sql = "update tbl_EODBankDrop set IsReturn=1,App2Comment='" + txtInit.Text.Trim() + "',App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',Status=1 where  BankDropID='" + Convert.ToDecimal(Request.QueryString["vid"]) + "'";
                 }
 
                 cmd = new SqlCommand(sql, contran);
@@ -450,14 +456,28 @@ namespace IMS.Audit
             if (e.CommandName.Equals("DeleteRow"))
             {
                 GridViewRow oItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
+                _ListChequeDetail = ViewState["ListChequeDetail"] as List<BankDropDetailModel>;
                 int RowIndex = oItem.RowIndex;
                 foreach (var item in _ListChequeDetail)
                 {
                     if (item.ChequeNo == lblChequeNo.Text)
                     {
                         _ListChequeDetail.Remove(item);
-                        gvCheque.DataSource = _ListChequeDetail;
-                        gvCheque.DataBind();
+                        ViewState["ListChequeDetail"] = _ListChequeDetail;
+                        if (_ListChequeDetail.Count > 0)
+                        {
+                            gvCheque.DataSource = _ListChequeDetail;
+                            gvCheque.DataBind();
+                        }
+                        else
+                        {
+                            dtBlank = MakeNamesTable();
+                            dtBlank.Rows.Add(1, "", "", "");
+                            gvCheque.DataSource = dtBlank;
+                            gvCheque.DataBind();
+                            //BindInvoiceDropdown();
+                        }
+
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Record deleted successfully');", true);
                         return;
                     }
@@ -475,14 +495,26 @@ namespace IMS.Audit
             if (e.CommandName.Equals("DeleteCash"))
             {
                 GridViewRow cashItem = (GridViewRow)((Button)e.CommandSource).NamingContainer;
+                _ListCashDetail = ViewState["ListCashDetail"] as List<BankDropDetailModel>;
                 int RowIndex = cashItem.RowIndex;
                 foreach (var item in _ListCashDetail)
                 {
                     if (item.CashCAD.ToString() == lblCAD.Text)
                     {
                         _ListCashDetail.Remove(item);
-                        gvCash.DataSource = _ListCashDetail;
-                        gvCash.DataBind();
+                        ViewState["ListCashDetail"] = _ListCashDetail;
+                        if (_ListCashDetail.Count > 0)
+                        {
+                            gvCash.DataSource = _ListCashDetail;
+                            gvCash.DataBind();
+                        }
+                        else
+                        {
+                            dtBlank = MakeNamesTableC();
+                            dtBlank.Rows.Add(1, "", "", "", 1);
+                            gvCash.DataSource = dtBlank;
+                            gvCash.DataBind();
+                        }
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Record deleted successfully');", true);
                         return;
                     }
@@ -504,7 +536,7 @@ namespace IMS.Audit
                 try
                 {
 
-                    sql = "update tbl_EODBankDrop set IsReturn=0,App1Comment='" + txtInit.Text + "', Status=2 where  BankDropID=" + _BankDropId;
+                    sql = "update tbl_EODBankDrop set IsReturn=0,App1Comment='" + txtInit.Text + "', Status=2 where  BankDropID=" + Convert.ToDecimal(Request.QueryString["vid"]);
                     cmd = new SqlCommand(sql, contran);
                     cmd.Transaction = tran;
                     cmd.ExecuteNonQuery();
@@ -595,7 +627,7 @@ namespace IMS.Audit
             {
                 sql = "";
                 //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
-                sql = "EXEC [dbo].[usp_InsertConversation]  " + _BankDropId + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','ABD'";
+                sql = "EXEC [dbo].[usp_InsertConversation]  " + Convert.ToDecimal(Request.QueryString["vid"]) + "," + Session["EId"].ToString() + ",'" + ddlForwardTo.SelectedValue + "','" + txtInit.Text + "','ABD'";
                 bool val = Query.ShowResult.DMLanguage(sql);
 
             }
@@ -610,7 +642,7 @@ namespace IMS.Audit
             try
             {
                 sql = "";
-                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='ABD' AND TransactionID=" + _BankDropId;
+                sql = "SELECT TransactionID,dbo.udf_Emp(ForwardedBy)ForwardedBy,dbo.udf_Emp(ForwardedTo)ForwardedTo,Remarks,Datetime FROM Tbl_Conversation WHERE TransactionType='ABD' AND TransactionID=" + Convert.ToDecimal(Request.QueryString["vid"]);
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (dt.Rows.Count > 0)
                 {
@@ -678,6 +710,7 @@ namespace IMS.Audit
 
             gvCash.DataSource = _ListCashDetail;
             gvCash.DataBind();
+            ViewState["ListCashDetail"] = _ListCashDetail;
         }
         protected void btnBankAdd_Click(object sender, EventArgs e)
         {
@@ -694,7 +727,7 @@ namespace IMS.Audit
                     _ListChequeDetail.Add(new BankDropDetailModel
                     {
                         BankName = txtChequeBankName.Text,
-                        InvoiceNo = ddlInvoiceNo.SelectedItem.Text,
+                        //InvoiceNo = ddlInvoiceNo.SelectedItem.Text,
                         ChequeNo = txtChequeNo.Text,
                         ChequeDate = Convert.ToDateTime(txtChequeDate.Text),
                         ChequeAmount = Convert.ToDecimal(txtChequeAmt.Text),
@@ -704,6 +737,7 @@ namespace IMS.Audit
                     });
                     gvCheque.DataSource = _ListChequeDetail;
                     gvCheque.DataBind();
+                    ViewState["ListChequeDetail"] = _ListChequeDetail;
                 }
                 else
                 {
@@ -719,6 +753,10 @@ namespace IMS.Audit
         {
             BankDropModel bankDropModel = new BankDropModel();
             BankDropDetailModel bankDropDetailModel = new BankDropDetailModel();
+            if (ViewState["ListChequeDetail"] != null)
+                _ListChequeDetail = ViewState["ListChequeDetail"] as List<BankDropDetailModel>;
+            if (ViewState["ListCashDetail"] != null)
+                _ListCashDetail = ViewState["ListCashDetail"] as List<BankDropDetailModel>;
             List<CashPayoutDetailModel> lstCashPayoutDetailModels = new BankDropProvider().GetInterPaymentList(_EmployeeId, _TransactionDocDate);
             if (ddlBank.SelectedIndex > 0)
             {
@@ -745,16 +783,24 @@ namespace IMS.Audit
                 DataReader.Close();
 
                 decimal cashPaidToEmp = 0M;
+                decimal ActualBankDropAmount = 0M;
                 //decimal.TryParse(txtCashPaidToEmp.Text.Trim(), out cashPaidToEmp);
-                bankDropModel.BankDropId = _BankDropId;
+                bankDropModel.BankDropId = Convert.ToDecimal(Request.QueryString["vid"]);
                 bankDropModel.Bank = ddlBank.SelectedValue;
                 bankDropModel.SaleDocId = txtDocNo.Text.Trim();
                 bankDropModel.SaleDocDate = Convert.ToDateTime(txtDocDate.Text.Trim());
                 bankDropModel.Particular = txtParticular.Text.Trim();
                 bankDropModel.InitiateComment = txtInit.Text.Trim();
+                bankDropModel.App1 = arr[0].ToString();
+                bankDropModel.App1Comment = txtInit.Text.Trim();
+                bankDropModel.App2 = arr[1].ToString();
+                bankDropModel.App2Comment = txtInit.Text.Trim();
+                bankDropModel.App3 = arr[2].ToString();
+                bankDropModel.App3Comment = txtInit.Text.Trim();
+                bankDropModel.InitiateComment = txtInit.Text.Trim();
                 bankDropModel.Status = 0;
-                bankDropModel.CompId = _CompanyId;
-                bankDropModel.SiteId = _SiteId;
+                bankDropModel.CompId = Session["VId"].ToString();
+                bankDropModel.SiteId = Session["SId"].ToString(); 
                 if (lstCashPayoutDetailModels.Count > 0)
                     bankDropModel.CashPaidToEmp = lstCashPayoutDetailModels.Sum(cc => cc.CashPaidAmount);
                 bankDropModel.InitiateComment = txtInit.Text.Trim();
@@ -765,11 +811,19 @@ namespace IMS.Audit
                 else
                     bankDropModel.IsApproved = false;
                 //bankDropModel.CashPaidToEmpNm = ddlThirdPartyEmp.SelectedValue;
-                if (_ListChequeDetail.Count > 0)
+                if (_ListChequeDetail != null && _ListChequeDetail.Count > 0)
                     bankDropModel.ChequeDetailList.AddRange(_ListChequeDetail);
-                if (_ListCashDetail.Count > 0)
+                if (_ListCashDetail != null && _ListCashDetail.Count > 0)
                     bankDropModel.CashDetailList.AddRange(_ListCashDetail);
-                bankDropModel.ActualBankDropAmount = _ListCashDetail.Sum(cc => cc.CashCAD + cc.CashUSD) + _ListChequeDetail.Sum(cc => cc.ChequeAmount);
+                if (_ListCashDetail != null)
+                    ActualBankDropAmount = _ListCashDetail.Sum(cc => cc.CashCAD + cc.CashUSD);
+                if (_ListChequeDetail != null)
+                {
+                    ActualBankDropAmount = ActualBankDropAmount + _ListChequeDetail.Sum(cc => cc.ChequeAmount);
+                }
+                bankDropModel.ActualBankDropAmount = ActualBankDropAmount;// _ListCashDetail.Sum(cc => cc.CashCAD + cc.CashUSD) + _ListChequeDetail.Sum(cc => cc.ChequeAmount);
+
+
                 var msgCode = new BankDropProvider().SaveUpdateBankdrop(bankDropModel);
 
                 _ListCashDetail = new List<BankDropDetailModel>();
@@ -793,7 +847,7 @@ namespace IMS.Audit
 
                 if (Session["mRoleID"].ToString() == "4")// for Management Role
                 {
-                    sql = "update tbl_EODBankDrop set IsReturn=0,App2Comment='" + txtInit.Text.Trim() + "',App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',Status=4 where  BankDropID='" + _BankDropId + "'";
+                    sql = "update tbl_EODBankDrop set IsReturn=0,App2Comment='" + txtInit.Text.Trim() + "',App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',Status=4 where  BankDropID='" + Convert.ToDecimal(Request.QueryString["vid"]) + "'";
                 }
                 cmd = new SqlCommand(sql, contran);
                 cmd.Transaction = tran;

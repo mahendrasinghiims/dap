@@ -192,6 +192,12 @@
                                         </asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
+                                <div class="col-md-4">
+                                    <asp:RadioButtonList ID="rbactive" runat="server" RepeatDirection="Horizontal" AutoPostBack="True" OnSelectedIndexChanged="rbactive_SelectedIndexChanged">
+                                       <asp:ListItem Text="Active" Value="0" Selected="True"></asp:ListItem>
+                                         <asp:ListItem Text="InActive" Value="1"></asp:ListItem>
+                                    </asp:RadioButtonList> 
+                                </div>
                             </div>
                             <div class="col-md-12" id="phonecard" runat="server">
                                 <div class="col-md-4">

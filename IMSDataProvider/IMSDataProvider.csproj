@@ -44,8 +44,7 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="PayrollDataAccess, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="PayrollDataAccess">
       <HintPath>..\PayrollDataAccess\bin\Debug\PayrollDataAccess.dll</HintPath>
     </Reference>
     <Reference Include="System" />
@@ -76,6 +75,7 @@
     <Compile Include="InvoiceProvider.cs" />
     <Compile Include="ItemCategoryProvider.cs" />
     <Compile Include="LedgerProvider.cs" />
+    <Compile Include="LoanAccountProvider.cs" />
     <Compile Include="LottoryProvider.cs" />
     <Compile Include="OtherProvider.cs" />
     <Compile Include="PhoneCardProvider.cs" />
@@ -89,6 +89,7 @@
     <Compile Include="SettlementAdviceProvider.cs" />
     <Compile Include="SettlementVoucherProvider.cs" />
     <Compile Include="SiteProvider.cs" />
+    <Compile Include="SmokeMarginProvider.cs" />
     <Compile Include="StockTransferProvider.cs" />
     <Compile Include="SubAccountGroupDataProvider.cs" />
     <Compile Include="SubCategoryProvider.cs" />

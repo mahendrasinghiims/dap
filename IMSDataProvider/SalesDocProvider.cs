@@ -106,7 +106,7 @@ namespace IMSDataProvider
                                                                                               TotalVendorPayout = cc.TotalVendorPayout,
                                                                                               App1Comment = cc.App1Comment,
                                                                                               App1 = cc.App1,
-                                                                                              IsApproved=Convert.ToBoolean(cc.IsApproved),
+                                                                                              IsApproved = Convert.ToBoolean(cc.IsApproved),
                                                                                               SalesDocVoucherDetailModelList = cc.Tbl_SalesDocVoucherDetail
                                                                                               .Select(dd => new SalesDocVoucherDetailModel
                                                                                               {
@@ -143,6 +143,7 @@ namespace IMSDataProvider
                         itemModel.SalePrice = item.SalePrice;
                         itemModel.ItemCategoryId = item.ItemCategoryId;
                         //itemModel.VoucherUnitPrice = item.VoucherUnitPrice;
+                        itemModel.DisplayOrder = item.DisplayOrder;
                         itemModel.VoucherUnitPrice = item.PurchasePricePerUOM;
                         if (salesDocVoucherModel.SalesDocVoucherDetailModelList.Count > 0)
                         {
@@ -161,7 +162,7 @@ namespace IMSDataProvider
                                 itemModel.BalanceStockAmount = 0;
                                 itemModel.SoldQtyAmt = 0;
                                 itemModel.ExpiredQty = vchrDtl.ExpiredQty;
-                                
+
                             }
                         }
                         int Itemcat = ((int)itemCategory);
@@ -590,7 +591,7 @@ namespace IMSDataProvider
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 DateTime date = dt.Date;
-                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == saleType  && cc.SiteId == SiteId &&
+                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == saleType && cc.SiteId == SiteId &&
                 EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
                     .Select(cc => new EODFileModel
                     {
@@ -601,7 +602,7 @@ namespace IMSDataProvider
                 return result;
             }
         }
-        public List<EODFileModel> GetEodFileLinksBySurveyShift(string SurveyShift, DateTime dt,string SiteId)
+        public List<EODFileModel> GetEodFileLinksBySurveyShift(string SurveyShift, DateTime dt, string SiteId)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
@@ -633,11 +634,11 @@ namespace IMSDataProvider
                 return result;
             }
         }
-        public List<EODFileModel> GetEodDEOUploadedFileLinksByDate(string saleType, DateTime dateTime)
+        public List<EODFileModel> GetEodDEOUploadedFileLinksByDate(string saleType, DateTime dateTime, string SaleDocId)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<EODFileModel> result = db.tbl_EODlink.Where(cc => cc.SaleType == saleType && cc.SaleDocDate == dateTime)
+                List<EODFileModel> result = db.tbl_EODlink.Where(cc => cc.SaleType == saleType && cc.SaleDocDate == dateTime && cc.SaleDocId == SaleDocId)
                     .Select(cc => new EODFileModel
                     {
                         SaleLink = cc.SaleLink,

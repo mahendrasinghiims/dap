@@ -236,11 +236,11 @@ namespace IMSDataProvider
                 return tenderDetailMdel.ParkTenderID > 0 ? (int)ScreenMessageEnum.RecordUpdatedSuccessfully : (int)ScreenMessageEnum.RecordSavedSuccessfully;
             }
         }
-        public decimal GetTenderIdByDate(string strSessionDate)
+        public decimal GetTenderIdByDate(DateTime strSessionDate,string SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                decimal tenderId = db.TenderDetails.Where(cc => cc.StrSessionDate == strSessionDate)
+                decimal tenderId = db.TenderDetails.Where(cc => cc.SaleDocDate == strSessionDate && cc.SiteCode== SiteCode)
                     .Select(cc => cc.TenderID).FirstOrDefault();
                 return tenderId;
             }

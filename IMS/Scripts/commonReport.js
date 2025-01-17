@@ -98,4 +98,29 @@ function formatDate(date) {
     return `${day}-${monthAbbreviation}-${year}`;
 }
 
+function highlightRow(element) {
+    // Get the parent row of the textbox
+    var row = element.closest('tr');
+    // Check if the value is not empty
+    if (element.value.trim() !== "") {
+        // Change the background color of the row
+        row.style.backgroundColor = "#ffcccc"; // Light red
+    } else {
+        // Reset the background color if empty
+        row.style.backgroundColor = "";
+    }
+}
+function highlightRowReturn(element) {
+    // Get the parent row of the textbox
+    var row = element.closest('tr');
+    // Check if the value is not empty
+    if (element.value.trim() !== "") {
+        // Change the background color of the row
+        row.style.backgroundColor = "#8bc992"; // Light red
+    } else {
+        // Reset the background color if empty
+        row.style.backgroundColor = "";
+    }
+}
+
 

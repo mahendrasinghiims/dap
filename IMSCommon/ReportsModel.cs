@@ -342,14 +342,14 @@ namespace IMSCommon
         public string StrDate { get; set; }
         public string Day { get; set; }
         public string Timings { get; set; }
-        public int Hours { get; set; }
+        public decimal Hours { get; set; }
         public int NumOfDaysInMonth { get; set; }
         public Int64 RowRank { get; set; }
 
         public string Remark { get; set; }
         public TimeSpan OpeningTime { get; set; }
         public TimeSpan ClosingTime { get; set; }
-        public int BusinessHours { get; set; }
+        public decimal BusinessHours { get; set; }
 
 
         public List<TimesheetEmployeeModel> EmployeeList { get; set; } = new List<TimesheetEmployeeModel>();
@@ -372,11 +372,11 @@ namespace IMSCommon
         public string Day { get; set; }
         public string StrDate { get; set; }
         public string Timings { get; set; }
-        public int Hours { get; set; }
+        public decimal Hours { get; set; }
         public string StrHours { get; set; }
         public long RowRank { get; set; }
         public int RowDateRank { get; set; }
-        public int WorkingHours { get; set; }
+        public decimal WorkingHours { get; set; }
 
 
         public string Remark { get; set; }
@@ -384,8 +384,8 @@ namespace IMSCommon
         public string CompanyName { get; set; }
         public TimeSpan OpeningTime { get; set; }
         public TimeSpan ClosingTime { get; set; }
-        public int BusinessHours { get; set; }
-        public int HoursDifference { get; set; }
+        public decimal BusinessHours { get; set; }
+        public decimal HoursDifference { get; set; }
 
     }
 

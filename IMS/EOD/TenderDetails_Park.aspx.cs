@@ -44,8 +44,8 @@ namespace IMS.EOD
                         Session["SId"] = param2Value;
                         if (!string.IsNullOrEmpty(txtDate.Text))
                         {
-                            SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
-                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                            //SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
+                            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
                             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                             if (tenderId > 0M)
                             {
@@ -83,7 +83,7 @@ namespace IMS.EOD
                             if (!string.IsNullOrEmpty(txtDate.Text))
                             {
                                 SalesDocVoucherModel result = new TenderProvider().GetTotalFuelSale(txtDate.Text, txtDocNo.Text);
-                                ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                                ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
                                 decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                                 if (tenderId > 0M)
                                 {
@@ -110,21 +110,21 @@ namespace IMS.EOD
 
             }
         }
-        void GetSalesData()
-        {
-            sql = "";
-            sql = "EXEC [dbo].[usp_GetSalesData] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
-            DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
-            if (ds.Tables[0].Rows.Count > 0)
-            {
+        //void GetSalesData()
+        //{
+        //    sql = "";
+        //    sql = "EXEC [dbo].[usp_GetSalesData] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+        //    DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
+        //    if (ds.Tables[0].Rows.Count > 0)
+        //    {
 
-                txtCigarettes.Text = ds.Tables[0].Rows[0]["ECigarette"].ToString();
-                txtTobaccoSale.Text = ds.Tables[0].Rows[0]["Tobacco"].ToString();
-                txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["TotalSold"].ToString();
-                txtScratchandWin.Text = ds.Tables[0].Rows[0]["ScratchWinQty"].ToString();
-                txtPhoneCardSaleAndActFees.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
-            }
-        }
+        //        txtCigarettes.Text = ds.Tables[0].Rows[0]["ECigarette"].ToString();
+        //        txtTobaccoSale.Text = ds.Tables[0].Rows[0]["Tobacco"].ToString();
+        //        txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["TotalSold"].ToString();
+        //        txtScratchandWin.Text = ds.Tables[0].Rows[0]["ScratchWinQty"].ToString();
+        //        txtPhoneCardSaleAndActFees.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
+        //    }
+        //}
         public void BindMerchandisandFuelSaleAmount()
         {
             salesDocDate = txtDate.Text.ToString();
@@ -174,7 +174,7 @@ namespace IMS.EOD
                 }
                 DataReader.Close();
                 if (!string.IsNullOrEmpty(txtDate.Text))
-                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+                    ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
                 decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
                 int msgCode = 0;
                 decimal.TryParse(txtCStoreSale.Text, out cStoreSale);
@@ -221,8 +221,16 @@ namespace IMS.EOD
                 tenderDetailModel.WWFSale = Convert.ToDecimal(txtWWFSale.Text);
                 tenderDetailModel.OtherSale = Convert.ToDecimal(txtOthersale.Text);
                 msgCode = new TenderProvider().SaveUpdateTenderDetail(tenderDetailModel);
-                string msg = ScreenMessage.GetScreenMessage(msgCode);
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Tender Details saved successfully.');", true);
+                if (msgCode == 1 || msgCode == 2)
+                {
+                    string msg = ScreenMessage.GetScreenMessage(msgCode);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Tender Details saved successfully.');", true);
+                }
+                else
+                {
+                    string msg = ScreenMessage.GetScreenMessage(msgCode);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('"+ msg + "');", true);
+                }
                 //ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter All Fields...!');", true);
                 //Response.Redirect("~/EOD/TenderDetails_Park.aspx");
 
@@ -236,7 +244,7 @@ namespace IMS.EOD
 
         void GetTenderDetails()
         {
-            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text);
+            ViewState["_parkTenderDetailId"] = new TenderProvider().GetTenderIdByDate(Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
             TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderId, Session["SId"].ToString());
             if (model != null)

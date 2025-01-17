@@ -20,7 +20,7 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetInventoryReport(DateTime fromDate, DateTime toDate, int type)
+        public static string GetInventoryReport(DateTime fromDate, DateTime toDate,string siteId, int type,int ItemCategory)
         {
             var reportEnum = new ReportTypeEnum();
             if (type == 1)
@@ -29,10 +29,21 @@ namespace IMS.Report
                 reportEnum = ReportTypeEnum.InventoryYearlyReport;
             else
                 reportEnum = ReportTypeEnum.InventoryDailyReport;
-            List<InventoryReportModel> timesheetReport = report.GetInventoryReport(reportEnum, "", fromDate, toDate);
+            List<InventoryReportModel> timesheetReport = report.GetInventoryReport(reportEnum, siteId, fromDate, toDate,ItemCategory);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             serializer.MaxJsonLength = 5000000; // Set to a larger value
             string jsonData = serializer.Serialize(timesheetReport);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        [WebMethod]
+        public static string GetItemCategory()
+        {
+            List<ItemCategoryModel> result = ProductItemProvider.GetItemCategoryForDropdown();
+            var itemsToRemove = new List<string> { "Phone Cards", "Gift Card" };
+            result = result.Where(item => !itemsToRemove.Contains(item.ItemCategoryName)).ToList();
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }

@@ -1174,6 +1174,7 @@ namespace IMS.Common
                         txtDEOEntryDate.Focus();
                         txtDEOEntryDate.BorderColor = System.Drawing.Color.Red;
                         if (ViewState["date"] != null) { mpeChange.Show(); }
+                        txtDEOEntryDate.Text = "";
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('please select another date, selected date not consolidate by ssvr!...!');", true); return;
                     }
                 }

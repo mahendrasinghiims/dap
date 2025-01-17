@@ -16,6 +16,20 @@
             });
         });
     </script>
+    <script type="text/javascript">
+        function highlightRow(element) {
+            // Get the parent row of the textbox
+            var row = element.closest('tr');
+            // Check if the value is not empty
+            if (element.value.trim() !== "") {
+                // Change the background color of the row
+                row.style.backgroundColor = "#ffcccc"; // Light red
+            } else {
+                // Reset the background color if empty
+                row.style.backgroundColor = "";
+            }
+        }
+</script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
@@ -182,7 +196,7 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Quantity">
                                             <ItemTemplate>
-                                                <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("TransferredQuantity") %>' Width="100px"></asp:TextBox>
+                                                <asp:TextBox ID="txtVolume" runat="server" oninput="highlightRow(this)" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("TransferredQuantity") %>' Width="100px"></asp:TextBox>
                                             </ItemTemplate>
                                             <FooterTemplate>
                                                 <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -34,12 +35,24 @@ namespace IMS.Report
                     Query.FillDDNon(ddlVendor, "SELECT [VendorId],[VendorName] FROM [tbl_Vendor] ORDER BY [VendorName]", "VendorName", "VendorId");
                     ddlVendor.Items.Insert(0, new ListItem("---Select---", "0"));
                 }
+                if(Session["mRoleID"]!=null && Session["mRoleID"].ToString()=="2")
+                {
+                    company.Visible = false;
+                    bindSite(Session["SId"].ToString());
+                }
+                else
+                {
+                    company.Visible = true;
+                }
             }
         }
-
+        public override void VerifyRenderingInServerForm(Control control)
+        {
+            // Required for rendering controls
+        }
         protected void btnView_Click(object sender, EventArgs e)
         {
-            if (ddlSite.SelectedIndex > 0 && txtDate.Text.Trim() != "" && txtToDate.Text.Trim() != "")
+            if (ddlSite.SelectedValue!=null && txtDate.Text.Trim() != "" && txtToDate.Text.Trim() != "")
             {
                 lblSite.Text = ddlSite.SelectedItem.Text + "(" + txtDate.Text + " to " + txtToDate.Text + ")";
                 DataTable dt = new DataTable();
@@ -108,6 +121,33 @@ namespace IMS.Report
             var selectedVal = ddlCompany.SelectedValue;
             Query.FillDDNon(ddlSite, "EXEC usp_GetSiteByCompanyID '" + selectedVal + "'", "SiteName", "SiteCode");
 
+        }
+        private void bindSite(string selectedVal)
+        {
+            Query.FillDDNon(ddlSite, "EXEC usp_GetSiteBySiteID '" + selectedVal + "'", "SiteName", "SiteCode");            
+        }
+        protected void btnExportToExcel_Click(object sender, EventArgs e)
+        {
+            Response.Clear();
+            Response.Buffer = true;
+            Response.AddHeader("content-disposition", "attachment;filename=GridViewExport.xls");
+            Response.Charset = "";
+            Response.ContentType = "application/vnd.ms-excel";
+            using (StringWriter sw = new StringWriter())
+            {
+                using (HtmlTextWriter hw = new HtmlTextWriter(sw))
+                {
+                    // Remove controls like buttons, links, etc.
+                    GridView1.AllowPaging = false;
+                    // Rebind data if needed (optional, for cases with paging)
+                    // BindGridData();
+
+                    GridView1.RenderControl(hw);
+                    Response.Output.Write(sw.ToString());
+                    Response.Flush();
+                    Response.End();
+                }
+            }
         }
     }
 }

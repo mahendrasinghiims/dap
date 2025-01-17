@@ -115,7 +115,7 @@ namespace IMS.PhysInventory
                             foreach (GridViewRow rw in gvFuel.Rows)
                             {
                                 ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
-                                //((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
 
                             }
                         }

@@ -483,7 +483,7 @@ namespace IMSDataProvider
                         if (tblItemInventory.ItemInventoryID == 0M && itemDetailModel.DifferenceQuantity != 0M)
                         {
                             tblItemInventory.ReferenceDate = physicalInventoryModel.PhysicalInventoryDocDate;
-                            tblItemInventory.CreatedBy = 1;
+                            tblItemInventory.CreatedBy = physicalInventoryModel.CreatedBy;
                             tblItemInventory.CreatedDate = DateTime.Now;
                             db.Tbl_ItemInventory.AddObject(tblItemInventory);
                         }
@@ -523,29 +523,64 @@ namespace IMSDataProvider
                         tbl_physicalInventory.CreatedBy = 2;
                         db.tbl_PhysicalInventory.AddObject(tbl_physicalInventory);
                     }
-                    if (physicalInventoryModel.PhysicalInventoryId > 0)
-                    {
-                        // Deleting Existing Records.
-                        var salesDocDtlList = db.Tbl_PhysicalInventoryDetail.Where(cc => cc.PhysicalInventoryID == physicalInventoryModel.PhysicalInventoryId).ToList();
-                        foreach (var salesDocDtl in salesDocDtlList)
-                        {
-                            db.Tbl_PhysicalInventoryDetail.DeleteObject(salesDocDtl);
-                            db.SaveChanges();
-                        }
-                    }
+                    //if (physicalInventoryModel.PhysicalInventoryId > 0)
+                    //{
+                    //    // Deleting Existing Records.
+                    //    var salesDocDtlList = db.Tbl_PhysicalInventoryDetail.Where(cc => cc.PhysicalInventoryID == physicalInventoryModel.PhysicalInventoryId).ToList();
+                    //    foreach (var salesDocDtl in salesDocDtlList)
+                    //    {
+                    //        db.Tbl_PhysicalInventoryDetail.DeleteObject(salesDocDtl);
+                    //        db.SaveChanges();
+                    //    }
+                    //}
                     if (physicalInventoryModel.Status.ToString() != null)
                     { tbl_physicalInventory.Status = physicalInventoryModel.Status; }
+                    //foreach (var salesDocDetailModel in physicalInventoryModel.PhysicalInventoryVoucherDetailModelList)
+                    //{
+                    //    tbl_PhysicalInventoryDetail = new Tbl_PhysicalInventoryDetail();
+                    //    tbl_PhysicalInventoryDetail.tbl_PhysicalInventory = tbl_physicalInventory;
+                    //    tbl_PhysicalInventoryDetail.Pk_ItemId = salesDocDetailModel.Pk_ItemId;
+                    //    tbl_PhysicalInventoryDetail.Quantity = salesDocDetailModel.Quantity;
+                    //    tbl_PhysicalInventoryDetail.DifferenceQuantity = Math.Abs(salesDocDetailModel.DifferenceQuantity);
+                    //    tbl_PhysicalInventoryDetail.PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate;
+                    //    tbl_PhysicalInventoryDetail.ReturnQuantity = salesDocDetailModel.ReturnQuantity;
+                    //    db.Tbl_PhysicalInventoryDetail.AddObject(tbl_PhysicalInventoryDetail);
+                    //}
+
                     foreach (var salesDocDetailModel in physicalInventoryModel.PhysicalInventoryVoucherDetailModelList)
                     {
-                        tbl_PhysicalInventoryDetail = new Tbl_PhysicalInventoryDetail();
-                        tbl_PhysicalInventoryDetail.tbl_PhysicalInventory = tbl_physicalInventory;
-                        tbl_PhysicalInventoryDetail.Pk_ItemId = salesDocDetailModel.Pk_ItemId;
-                        tbl_PhysicalInventoryDetail.Quantity = salesDocDetailModel.Quantity;
-                        tbl_PhysicalInventoryDetail.DifferenceQuantity = Math.Abs(salesDocDetailModel.DifferenceQuantity);
-                        tbl_PhysicalInventoryDetail.PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate;
-                        tbl_PhysicalInventoryDetail.ReturnQuantity = salesDocDetailModel.ReturnQuantity;
-                        db.Tbl_PhysicalInventoryDetail.AddObject(tbl_PhysicalInventoryDetail);
+                        // Check if the record already exists in the database
+                        var existingDetail = db.Tbl_PhysicalInventoryDetail
+                            .FirstOrDefault(detail => detail.Pk_ItemId == salesDocDetailModel.Pk_ItemId && detail.PhysicalInventoryID== physicalInventoryModel.PhysicalInventoryId && detail.PhysicalInventoryDocDate== physicalInventoryModel.PhysicalInventoryDocDate);
+
+                        if (existingDetail != null)
+                        {
+                            // Update the existing record
+                            existingDetail.Quantity = salesDocDetailModel.Quantity;
+                            existingDetail.DifferenceQuantity = Math.Abs(salesDocDetailModel.DifferenceQuantity);
+                            existingDetail.PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate;
+                            existingDetail.ReturnQuantity = salesDocDetailModel.ReturnQuantity;
+                        }
+                        else
+                        {
+                            // Insert a new record
+                            var newDetail = new Tbl_PhysicalInventoryDetail
+                            {
+                                tbl_PhysicalInventory = tbl_physicalInventory,
+                                Pk_ItemId = salesDocDetailModel.Pk_ItemId,
+                                Quantity = salesDocDetailModel.Quantity,
+                                DifferenceQuantity = Math.Abs(salesDocDetailModel.DifferenceQuantity),
+                                PhysicalInventoryDocDate = physicalInventoryModel.PhysicalInventoryDocDate,
+                                ReturnQuantity = salesDocDetailModel.ReturnQuantity
+                            };
+                            db.Tbl_PhysicalInventoryDetail.AddObject(newDetail);
+                        }
                     }
+
+                    // Save changes to the database
+                    //db.SaveChanges();
+
+
                     db.SaveChanges();
                     return (int)ScreenMessageEnum.RecordSavedSuccessfully;
                 }
@@ -947,7 +982,7 @@ namespace IMSDataProvider
 
                         }
 
-                        itemModel.ItemDifferenceQuantityForDayBefore = Math.Abs(itemModel.BalanceQuantity - itemModel.VoucherQuantity);
+                        itemModel.ItemDifferenceQuantityForDayBefore = itemModel.VoucherQuantity-itemModel.BalanceQuantity;
                         itemModel.IsEditEnabled = item.IsEditEnabled;
                         physicalInventoryModel.PhysicalInventoryVoucherItemList.Add(itemModel);
                     }

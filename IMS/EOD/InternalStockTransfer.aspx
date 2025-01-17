@@ -152,7 +152,7 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Quantity" ItemStyle-Width="280">
                                             <ItemTemplate>
-                                                <asp:TextBox ID="lblTransferredQuantity" runat="server" class="form-control" Text='<%# Eval("TransferredQuantity") %>'></asp:TextBox>
+                                                <asp:TextBox ID="lblTransferredQuantity" oninput="highlightRow(this)" runat="server" class="form-control" Text='<%# Eval("TransferredQuantity") %>'></asp:TextBox>
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                     </Columns>
@@ -176,4 +176,18 @@
             });
         });
     </script>
+    <script type="text/javascript">
+        function highlightRow(element) {
+            // Get the parent row of the textbox
+            var row = element.closest('tr');
+            // Check if the value is not empty
+            if (element.value.trim() !== "") {
+                // Change the background color of the row
+                row.style.backgroundColor = "#ffcccc"; // Light red
+            } else {
+                // Reset the background color if empty
+                row.style.backgroundColor = "";
+            }
+        }
+</script>
 </asp:Content>

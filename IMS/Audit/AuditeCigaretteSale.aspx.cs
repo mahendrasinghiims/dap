@@ -186,7 +186,7 @@ namespace IMS.Audit
         public void BindUploadedEODfile()
         {
             string saleType = "eCig";
-            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text));
+            List<EODFileModel> result = new SalesDocProvider().GetEodDEOUploadedFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text),txtDocNo.Text);
             gvUpload.DataSource = result;
             gvUpload.DataBind();
         }

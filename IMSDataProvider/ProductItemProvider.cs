@@ -94,7 +94,7 @@ namespace IMSDataProvider
                     PriceMaster priceMaster = new PriceMaster();
                     if (productitem.Pk_ItemId > 0)
                     {
-                        product = db.tbl_Item.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId && cc.IsDeleted == false).FirstOrDefault();
+                        product = db.tbl_Item.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).FirstOrDefault();//&& cc.IsDeleted == false
                         var PMaster = db.PriceMasters.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).ToList();
                         foreach (var salesDocDtl in PMaster)
                         {
@@ -133,6 +133,13 @@ namespace IMSDataProvider
                         product.GST = productitem.GST;
                         product.ActivationFee = productitem.ActivationFee;
                         product.ParentItem = productitem.ParentItem;
+                        product.IsDeleted = productitem.IsDeleted;
+                        if(product.DeletedDate!=null)
+                        {
+                            product.DeletedDate = System.DateTime.Now;
+                        }
+                        else
+                        { product.DeletedDate = null; }
                         if (productitem.Pk_ItemId == 0)
                         { product.CreatedDate = DateTime.Now; db.tbl_Item.AddObject(product); }
                         var priceMasterinfo = db.PriceMasters.Where(cc => cc.Pk_ItemId == productitem.Pk_ItemId).OrderByDescending(cc => cc.PriceMasterID).FirstOrDefault();
@@ -501,7 +508,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                ItemModel result = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId && cc.IsDeleted == false)
+                ItemModel result = db.tbl_Item.Where(cc => cc.Pk_ItemId == pkItemId) //&& cc.IsDeleted == false
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -529,6 +536,7 @@ namespace IMSDataProvider
                           GST = cc.GST ?? 0,
                           ActivationFee = cc.ActivationFee ?? 0,
                           ParentItem = cc.ParentItem ?? 0,
+                          IsDeleted = cc.IsDeleted,
                           PriceMasterId = cc.PriceMasters.Select(pp => pp.PriceMasterID).FirstOrDefault()
                       }).FirstOrDefault();
                 return result;
