@@ -39,6 +39,7 @@ namespace Data_Access
             con.ConnectionString = constr;
             cmd = new SqlCommand();
             cmd.Connection = con;
+            cmd.CommandTimeout = 480;
             da = new SqlDataAdapter(cmd);
             SqlCommandBuilder cb = new SqlCommandBuilder(da);
             cmd1 = new SqlCommand();

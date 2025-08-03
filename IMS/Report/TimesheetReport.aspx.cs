@@ -9,6 +9,8 @@ using System.Web.Script.Serialization;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using OfficeOpenXml;
+using System.IO;
 
 namespace IMS.Report
 {
@@ -16,6 +18,7 @@ namespace IMS.Report
     {
         static IReport report;
         protected void Page_Load(object sender, EventArgs e) { report = new ReportsProvider(); }
+
 
         #region [Web Method - Get Timesheet Report]
         /// <summary>
@@ -67,23 +70,14 @@ namespace IMS.Report
         /// <param name="companyName"></param>
         /// <returns></returns>
         [WebMethod]
-        public static string GetSiteByCompanyNameForDropdown(int companyName)
+        public static string GetSiteByCompanyNameForDropdown(int companyId = 0, int year = 0, int month = 0)
         {
-            List<SiteCommonModel> result = report.GetSiteByCompanyId(companyName);
+            List<SiteCommonModel> result = report.GetSiteByEmployeeAttendance(companyId, year, month);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
-        //[WebMethod]
-        //public static string GetSiteByCompanyNameForDropdown(string companyName = "")
-        //{
-        //    List<SiteCommonModel> result = report.GetSiteByCompanyNameForDropdown(companyName);
-        //    JavaScriptSerializer serializer = new JavaScriptSerializer();
-        //    string jsonData = serializer.Serialize(result);
-        //    HttpContext.Current.Response.ContentType = "application/json";
-        //    return jsonData;
-        //}
         #endregion
 
         #region [Get Employee For Dropdown]
@@ -93,19 +87,10 @@ namespace IMS.Report
         /// <param name="companyName"></param>
         /// <param name="siteCode"></param>
         /// <returns></returns>
-        //[WebMethod]
-        //public static string GetEmployeeForDropdown(int companyName = 0, string siteCode = "")
-        //{
-        //    List<EmployeeModelDropdown> result = report.GetEmployeeFromClockin(companyName, siteCode);
-        //    JavaScriptSerializer serializer = new JavaScriptSerializer();
-        //    string jsonData = serializer.Serialize(result);
-        //    HttpContext.Current.Response.ContentType = "application/json";
-        //    return jsonData;
-        //}
         [WebMethod]
-        public static string GetEmployeeForDropdown(string siteCode, int month, int year)
+        public static string GetEmployeeForDropdown(int companyName = 0, string siteCode = "")
         {
-            List<EmployeeModelDropdown> result = report.GetEmployeeFromClockinNew(siteCode, month, year);
+            List<EmployeeModelDropdown> result = report.GetEmployeeFromClockin(companyName, siteCode);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

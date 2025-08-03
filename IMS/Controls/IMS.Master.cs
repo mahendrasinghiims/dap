@@ -44,7 +44,7 @@ namespace IMS.Controls
                         lblVendor.Text = Session["VName"].ToString();
                         lblSite.Text = "Site : " + Session["SNm"].ToString();
                         lblVendor1.Text = Session["VName"].ToString();
-                        lblSite1.Text = Session["SId"].ToString();
+                        //lblSite1.Text = Session["SId"].ToString();
                         string _lbl = "2";
                         StringBuilder objstr = new StringBuilder();
                         objstr.Append("<ul class=\"sidebar-menu\"><li class=\"header\"><font size=\"4px;\" color=\"#fff\">Retail ERP</font></li>");

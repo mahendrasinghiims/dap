@@ -55,6 +55,7 @@
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:BoundField HeaderText="SiteCode" DataField="VendorId" />
+                                        <asp:BoundField HeaderText="Store" DataField="StockPointName" />
                                         <asp:BoundField HeaderText="Site Name" DataField="SiteName" />
                                         <asp:BoundField HeaderText="Item Name" DataField="ItemDescript" />
                                         <asp:BoundField HeaderText="Return Quantity" DataField="ReturnQuantity" />

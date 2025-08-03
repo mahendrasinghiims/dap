@@ -61,7 +61,7 @@ namespace IMS.EOD
                     {
                         BindSubCategory();
                         BindSubSubCategory();
-                        if (Session["mRoleID"].ToString().Trim() == "1") txtApp1.ReadOnly = false;
+                        if (Session["mRoleID"].ToString().Trim() == "1"|| Session["mRoleID"].ToString().Trim() == "8") txtApp1.ReadOnly = false;
                         //btnSubmit.Style["display"] = "inline-block";
                         btnApproved.Style["display"] = "none";
                         btnReturn.Style["display"] = "none";
@@ -246,11 +246,14 @@ namespace IMS.EOD
                         TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
                         txtFSoldQty.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
                         lblFSoldAmt.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount).ToString();
-                        if (dtCon.Rows[0][0].ToString() != "0")
+                        if (Session["mRoleID"].ToString() != "8")
                         {
-                            ((TextBox)rw.FindControl("txtSoldQty")).Enabled = false;
-                            ((TextBox)rw.FindControl("txtExpiredQty")).Enabled = false;
-                            ((TextBox)rw.FindControl("lblSoldAmt")).Enabled = false;
+                            if (dtCon.Rows[0][0].ToString() != "0")
+                            {
+                                ((TextBox)rw.FindControl("txtSoldQty")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtExpiredQty")).Enabled = false;
+                                ((TextBox)rw.FindControl("lblSoldAmt")).Enabled = false;
+                            }
                         }
                     }
                 }

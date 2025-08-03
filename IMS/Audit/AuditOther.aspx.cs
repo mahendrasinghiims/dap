@@ -267,7 +267,7 @@ namespace IMS.Audit
                     TextBox lblValueSold = (TextBox)rw.FindControl("txtValueSold");//totamt
                     TextBox txtUsedOutside = (TextBox)rw.FindControl("txtUsedOutside");//UsedOutsideQty
                     TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");//qty
-                    if (lblSellPrice.Text.Trim() == "") lblSellPrice.Text = "0";
+                    //if (lblSellPrice.Text.Trim() == "") lblSellPrice.Text = "0";
                     if (lblValueSold.Text.Trim() == "") lblValueSold.Text = "0";
                     if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
                     NetSale = "0";
@@ -308,7 +308,7 @@ namespace IMS.Audit
                 int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.Other);
                // UpdateSalesStatus();
                 tran.Commit(); contran.Close();
-                btnSubmit.Enabled = false;
+                //btnSubmit.Enabled = false;
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
             }
             catch
@@ -447,8 +447,9 @@ namespace IMS.Audit
                 InsertConversation(77, "AOS", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Others sales is approved.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -483,8 +484,9 @@ namespace IMS.Audit
                 InsertConversation(0, "AOS", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Others sales is returned back to initiator.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -542,8 +544,9 @@ namespace IMS.Audit
                 InsertConversation(1, "AOS", Session["EId"].ToString()); //Update by initiator
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Others sales is forward  to next level.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -634,8 +637,9 @@ namespace IMS.Audit
                     InsertConversation(2, "AOS", Session["mRoleID"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('WWF is forward to next level.');", true);
+                    btnSubmit.Visible = false;
                     btnApproved.Visible = false;
-                    //btnReturn.Visible = false;
+                    btnForwardToManagement.Visible = false;
 
                 }
                 catch (Exception ex)

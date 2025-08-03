@@ -70,7 +70,7 @@ namespace IMS.Audit
         }
         private void fillForwardTo()
         {
-            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','"+ Session["SId"].ToString()+"'");
+            DataTable dt = Query.ShowResult.FetchDataTable("EXEC usp_getforwardto '" + Session["EId"].ToString() + "','" + Session["SId"].ToString() + "'");
             if (dt.Rows.Count > 0)
             {
 
@@ -125,7 +125,7 @@ namespace IMS.Audit
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFTransferredQuantity");
                     TextBox lblFLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFLastDayInventory");
-                    
+
                     foreach (GridViewRow rw in gvFuel.Rows)
                     {
                         //TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
@@ -202,7 +202,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Physical inventory is approved.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnSubmit.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -237,7 +238,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Physical inventory is returned back to initiator.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnSubmit.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch
@@ -266,7 +268,8 @@ namespace IMS.Audit
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Physical inventory is forward to next level.');", true);
                     btnApproved.Visible = false;
-                    //btnReturn.Visible = false;
+                    btnSubmit.Visible = false;
+                    btnForwardToManagement.Visible = false;
 
                 }
                 catch (Exception ex)
@@ -283,6 +286,7 @@ namespace IMS.Audit
         }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
+            //btnSubmit.Enabled = false;
             PhysicalInventoryModel physicalInventoryModel = new PhysicalInventoryModel();
             physicalInventoryModel.PhysicalInventoryId = Pk_SalesDocId;
 
@@ -329,7 +333,7 @@ namespace IMS.Audit
                 physicalInventoryModel.PhysicalInventoryDocNo = txtDocNo.Text.Trim();
                 physicalInventoryModel.PhysicalInventoryDocDate = physicalInventoryDocDate;
                 physicalInventoryModel.CompId = Session["VId"] != null ? Session["VId"].ToString() : string.Empty;
-                physicalInventoryModel.SiteId = siteId;
+                physicalInventoryModel.SiteId = Session["SId"].ToString();
 
                 foreach (GridViewRow rw in gvFuel.Rows)
                 {
@@ -340,22 +344,25 @@ namespace IMS.Audit
                     Label lblBalanceQuantity = (Label)rw.FindControl("lblBalanceQuantity");//balance quantity
                     Label lblDifferenceQuantity = (Label)rw.FindControl("lblDifferenceQuantity");//difference quantity
                     TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");//qty
+                    TextBox txtReturnQuantity = (TextBox)rw.FindControl("txtReturnQuantity");//txtReturnQuantity
                     if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
                     NetSale = "0";
-                    decimal soldAmount = 0, soldQty = 0, diffenceQty = 0M, balanceQty = 0M;
+                    decimal soldAmount = 0, soldQty = 0, diffenceQty = 0M, balanceQty = 0M, ReturnQuantity = 0;
                     decimal.TryParse(txtVolume.Text, out soldQty);
                     //decimal.TryParse(lblDifferenceQuantity.Text, out diffenceQty);
                     decimal.TryParse(lblBalanceQuantity.Text, out balanceQty);
+                    decimal.TryParse(txtReturnQuantity.Text, out ReturnQuantity);
                     diffenceQty = soldQty - balanceQty;
-                    if (soldQty > 0)
+                    //if (soldQty > 0)
+                    //{
+                    physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
                     {
-                        physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Add(new PhysicalInventoryDetailModel
-                        {
-                            Pk_ItemId = pk_ItemId,
-                            Quantity = soldQty,
-                            DifferenceQuantity = diffenceQty,
-                        });
-                    }
+                        Pk_ItemId = pk_ItemId,
+                        Quantity = soldQty,
+                        DifferenceQuantity = diffenceQty,
+                        ReturnQuantity = ReturnQuantity,
+                    });
+                    //}
                 }
 
                 /**************************** Saving To New Physical Inventory Table ****************************************/
@@ -367,13 +374,14 @@ namespace IMS.Audit
                 if (!string.IsNullOrEmpty(txtInit.Text))
                     physicalInventoryModel.InitiateComment = txtInit.Text.Trim();
                 physicalInventoryModel.App1 = arr[0].ToString();
-
+                physicalInventoryModel.Status = 0;
                 physicalInventoryModel.TotalQuantity = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Sum(cc => cc.Quantity);
-                int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.ECigarette);
+                int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, _CategoryId);
                 BindMilkGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.ECigarette);
                 tran.Commit(); contran.Close();
-                //tran.Commit(); contran.Close();
-                lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
+                //lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
+                return;
             }
             catch (Exception ex)
             {
@@ -420,7 +428,6 @@ namespace IMS.Audit
             }
             catch (Exception ex)
             {
-
                 throw;
             }
         }
@@ -446,7 +453,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Physical inventory is returned back to initiator.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnSubmit.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch
@@ -557,7 +565,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Physical inventory is forward to next level.');", true);
                 btnApproved.Visible = false;
-                // btnReturn.Visible = false;
+                btnSubmit.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)

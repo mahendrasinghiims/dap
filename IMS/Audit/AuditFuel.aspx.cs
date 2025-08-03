@@ -245,6 +245,7 @@ namespace IMS.Audit
                 //UpdateSalesStatus();
                 tran.Commit(); contran.Close();
                 lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Fuel saled.');", true);
             }
             catch
             {
@@ -359,8 +360,9 @@ namespace IMS.Audit
                 InsertConversation(77, "AFS", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Fuel sales is approved.');", true);
+                btnUpdate.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -394,8 +396,9 @@ namespace IMS.Audit
                 InsertConversation(0, "AFS", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Fuel sales is returned back to initiator.');", true);
+                btnUpdate.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch
@@ -455,8 +458,9 @@ namespace IMS.Audit
                 InsertConversation(1, "AFS", Session["EId"].ToString()); //Update by initiator
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Fuel sales is forward  to next level.');", true);
+                btnUpdate.Visible = false;
                 btnApproved.Visible = false;
-                // btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -528,8 +532,9 @@ namespace IMS.Audit
                     InsertConversation(2, "AFS", Session["EId"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Fuel sales is forward to next level.');", true);
+                    btnUpdate.Visible = false;
                     btnApproved.Visible = false;
-                    //btnReturn.Visible = false;
+                    btnForwardToManagement.Visible = false;
 
                 }
                 catch (Exception ex)
@@ -619,8 +624,9 @@ namespace IMS.Audit
                 InsertConversation(0, "AFS", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Fuel sales is returned back to initiator.');", true);
+                btnUpdate.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch

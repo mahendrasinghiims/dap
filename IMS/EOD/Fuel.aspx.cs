@@ -59,7 +59,7 @@ namespace IMS.EOD
                     _RoleId = Session["mRoleID"].ToString();
                     if (Request.QueryString["VId"] == null)
                     {
-                        if (Session["mRoleID"].ToString().Trim() == "1") txtApp1.ReadOnly = false;
+                        if (Session["mRoleID"].ToString().Trim() == "1" || Session["mRoleID"].ToString().Trim() == "8") txtApp1.ReadOnly = false;
                         //btnSubmit.Style["display"] = "inline-block";
                         btnApproved.Style["display"] = "none";
                         btnReturn.Style["display"] = "none";
@@ -207,7 +207,7 @@ namespace IMS.EOD
         private void DisableEnable()
         {
             DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + datepicker.Text + "','" + Session["SId"].ToString() + "'");
-            if (dtCon.Rows.Count>0)
+            if (dtCon.Rows.Count > 0)
             {
                 if (dtCon.Rows[0][0].ToString() != "0")
                 {
@@ -246,11 +246,14 @@ namespace IMS.EOD
                     txtFVolume.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
                     txtFValueSold.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount).ToString();
                     //txtBalanceStock.Text=
-                    if (dtCon.Rows[0][0].ToString() != "0")
+                    if (Session["mRoleID"].ToString() != "8")
                     {
-                        ((TextBox)rw.FindControl("txtValueSold")).Enabled = false;
-                        ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
-                        ((TextBox)rw.FindControl("txtAdjustmentQty")).Enabled = false;
+                        if (dtCon.Rows[0][0].ToString() != "0")
+                        {
+                            ((TextBox)rw.FindControl("txtValueSold")).Enabled = false;
+                            ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
+                            ((TextBox)rw.FindControl("txtAdjustmentQty")).Enabled = false;
+                        }
                     }
                 }
             }
@@ -461,7 +464,7 @@ namespace IMS.EOD
                     //}
 
                 }
-                catch(Exception EX)
+                catch (Exception EX)
                 {
                     tran.Rollback();
                     lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);

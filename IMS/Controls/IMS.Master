@@ -165,6 +165,9 @@
                                             <%--<a href="#" class="btn btn-default btn-flat"></a>--%>
                                             <asp:LinkButton ID="lnkLogout" runat="server" Text="Sign out" OnClick="lnkLogout_Click" CausesValidation="false" class="btn btn-default btn-flat"></asp:LinkButton>
                                         </div>
+                                        <div class="pull-left">
+                                            <a href="../WebForm1.aspx" target="_blank" class="btn btn-default btn-flat">Clear Session</a>
+                                        </div>
                                     </li>
                                 </ul>
                             </li>
@@ -208,7 +211,7 @@
                 <!-- /.sidebar -->
             </aside>
             <div>
-                 <asp:ScriptManager ID="ScriptManager1" runat="server">
+                <asp:ScriptManager ID="ScriptManager1" runat="server">
                 </asp:ScriptManager>
                 <%--<asp:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server"></asp:ToolkitScriptManager>--%>
 

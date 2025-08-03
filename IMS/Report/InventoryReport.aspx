@@ -42,7 +42,7 @@
         }
 
         .div1 {
-            height: 250px;
+            height: 600px;
             overflow: auto
         }
 
@@ -93,16 +93,46 @@
                                 <div class="col-sm-2">
                                     <h3 class="box-title" style="padding: 4%;">Inventory Report</h3>
                                 </div>
-                                <div class="col-sm-3">
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
                                     <select class="form-control" id="ddlType">
                                         <option value="3">Date</option>
                                         <option value="1">Month</option>
                                         <option value="2">Year</option>
 
                                     </select>
-
                                 </div>
-                                <div class="col-sm-8" style="float: right">
+                                <div class="col-sm-2">
+                                    <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Stock Point</label>
+                                    <div class="col-sm-10">
+                                        <select class="form-control" id="ddlStockPoint">                                            
+                                            <option value="1">Back Office</option>
+                                            <option value="2">Front Office</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Category</label>
+                                    <div class="col-sm-10">
+                                        <select class="form-control" id="ddlCategory">
+                                            <option>Select Category</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Sub Category</label>
+                                    <div class="col-sm-10">
+                                        <select class="form-control" id="ddlSubCategory">
+                                            <option value="0">Select Sub Category</option>
+                                            <option value="23">Cigarette</option>
+                                            <option value="26">Chewing Tobacco</option>
+                                            <option value="27">Cigars</option>
+                                            <option value="28">Singles</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-1" style="float: right">
                                     <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
                                     <span style="width: 5px; float: right">&nbsp; </span>
                                     <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
@@ -153,14 +183,6 @@
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-sm-4">
-                                        <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Category</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlCategory">
-                                                <option>Select Category</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
                                         <label style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">&nbsp;</label>
 
                                         <div class="col-sm-9">
@@ -201,7 +223,7 @@
                                             </tfoot>
                                         </table>
                                     </div>
-                                    <div id="tbl_Daily" class="tbl_Dailys">
+                                    <div id="tbl_Daily" class="tbl_Years">
                                         <table id="tblYearly" class="tableYearly table table-striped table-hover table-bordered table1  table-bordered1 border-1 ">
                                             <thead>
                                                 <tr>
@@ -240,7 +262,7 @@
                                             <thead>
                                                 <tr>
                                                     <th class="thead1">#</th>
-                                                    <%--<th class="thead1">Date</th>--%>
+                                                    <th class="thead1">Date</th>
                                                     <th class="thead1">Stock Point Name</th>
                                                     <th class="thead1">Item Category</th>
                                                     <th class="thead1">Item</th>
@@ -254,7 +276,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="5"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_D1"></label>
@@ -303,6 +325,7 @@
             $('#yearDropdown').prop("disabled", true);
             $('#fm_Datepicker').prop("disabled", false);
             $('#to_Datepicker').prop("disabled", false);
+            $('#ddlSubCategory').prop("disabled", true);
             bindYear();
             getCurrentMonthDateRange();
             reset();
@@ -332,8 +355,7 @@
                 showHideTables(selectedType);
                 //bindTable(selectedType);
                 if (selectedType === 1) {
-                    if ($('#yearDropdown').val() != 'Select Year' && $("#ddlMonth").val() != '0')
-                    {
+                    if ($('#yearDropdown').val() != 'Select Year' && $("#ddlMonth").val() != '0') {
                         var selectedYear = $('#yearDropdown').val();
                         var firstDayOfYear = new Date(selectedYear, 0, 1);
                         var lastDayOfYear = new Date(selectedYear, 11, 31);
@@ -442,6 +464,14 @@
                     return false;
                 }
             });
+            $('#ddlCategory').change(function () {
+                if ($('#ddlCategory').val() == "4") {
+                    $('#ddlSubCategory').prop("disabled", false);
+                }
+                else {
+                    $('#ddlSubCategory').prop("disabled", true);
+                }
+            })
         });
         function printContent() {
             if (confirm("Are you sure you want to download this report?")) {
@@ -456,11 +486,11 @@
                     customHeading = siteName + ' Inventory Monthly Report';
                 }
                 else if (isChecked == 2) {
-                    table = document.getElementsByClassName("tbl_Dailys")[0];
+                    table = document.getElementsByClassName("tbl_Years")[0];
                     customHeading = siteName + 'Inventory Yearly Report';
                 }
                 else {
-                    table = document.getElementsByClassName("tbl_Dailyss")[0];
+                    table = document.getElementsByClassName("tbl_Dailys")[0];
                     customHeading = siteName + 'Inventory Daily Report';
                 }
                 if (count > 0) {
@@ -499,6 +529,9 @@
             var fDate = $("#fm_Datepicker").val();
             var tDate = $("#to_Datepicker").val();
             var category = $("#ddlCategory").val();
+            var subcategory = $("#ddlSubCategory").val();
+            var stockpoint = $("#ddlStockPoint").val();
+            if (stockpoint == '') { stockpoint = 0; }
             if (category == '') { category = 0; }
             var role = '<%=Session["mRoleID"]%>';
             var siteId = "0";
@@ -510,7 +543,9 @@
                 toDate: tDate,
                 siteId: siteId,
                 type: reportType,
-                ItemCategory: category
+                ItemCategory: category,
+                StockPointID: stockpoint,
+                subcategory: subcategory
             };
             if (fDate !== "" && tDate !== "") {
                 if (reportType == 1) {
@@ -637,9 +672,40 @@
                                         GlbReport.Quantity = parseFloat(GlbReport.Quantity || 0) + parseFloat(item.Quantity);
                                         GlbReport.DifferenceQuantity = parseFloat(GlbReport.DifferenceQuantity || 0) + parseFloat(item.DifferenceQuantity);
                                         GlbReport.ReturnQuantity = parseFloat(GlbReport.ReturnQuantity || 0) + parseFloat(item.ReturnQuantity);
+                                        var url = "";
+                                        if (item.ItemCategoryName == "Lotto") {
+                                            if (item.StockPointName == "Back Office") {
+                                                url = "../PhysInventory/LottoBack_OffPhysicalInventory.aspx";
+                                            }
+                                            else if (item.StockPointName == "Front Office") {
+                                                url = "../PhysInventory/LottoFront_OffPhysicalInventory.aspx";
+                                            }
+                                        }
+                                        else if (item.ItemCategoryName == "Tobacco") {
+                                            if (item.StockPointName == "Back Office") {
+                                                url = "../PhysInventory/Physinventory_Tobacco_Backoff.aspx";
+                                            }
+                                            else if (item.StockPointName == "Front Office") {
+                                                url = "../PhysInventory/Physinventory_Tobacco_FontOffice.aspx";
+                                            }
+                                        }
+                                        else if (item.ItemCategoryName == "E-Cigarette") {
+                                            if (item.StockPointName == "Back Office") {
+                                                url = "../PhysInventory/E_CigBack_OffInventory.aspx";
+                                            }
+                                            else if (item.StockPointName == "Front Office") {
+                                                url = "../PhysInventory/E_CigFront_OffInventory.aspx";
+                                            }
+                                        }
+                                        else if (item.ItemCategoryName == "WWF") {
+                                            url = "../PhysInventory/PhyInvWWF.aspx";
+                                        }
+                                        else if (item.ItemCategoryName == "Milk") {
+                                            url = "../PhysInventory/PhyInvMilk.aspx";
+                                        }
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            /*'<td>' + item.StrTransactionDate + '</td>' +*/
+                                            '<td><a id="aid" href="' + url + '?EODDt=' + item.StrTransactionDate + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
                                             '<td>' + item.StockPointName + '</td>' +
                                             '<td>' + item.ItemCategoryName + '</td>' +
                                             '<td>' + item.Item + '</td>' +

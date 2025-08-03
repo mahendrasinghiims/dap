@@ -420,7 +420,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is approved.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
+                btnUpdate.Visible = false;
 
             }
             catch (Exception ex)
@@ -452,7 +453,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is returned back to initiator.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
+                btnUpdate.Visible = false;
 
             }
             catch
@@ -1264,9 +1266,9 @@ namespace IMS.Audit
                     InsertConversation(2, "CRP", Session["EID"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward to next level.');", true);
-                    btnApproved.Visible = false;
-                    // btnReturn.Visible = false;
-
+                    btnApproved.Enabled = false;
+                    btnUpdate.Enabled = false;
+                    btnForwardToManagement.Enabled = false;
                 }
                 catch (Exception ex)
                 {

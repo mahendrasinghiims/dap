@@ -65,7 +65,7 @@ namespace IMS.EOD
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                int Group = Convert.ToInt32(e.Row.Cells[13].Text);
+                int Group = Convert.ToInt32(e.Row.Cells[14].Text);
                 if (Group == 1)
                 {
                     e.Row.BackColor = System.Drawing.Color.Red;

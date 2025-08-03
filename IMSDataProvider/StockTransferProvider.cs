@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Data.Objects;
 using System.Data;
+using PayrollDataAccess;
 
 namespace IMSDataProvider
 {
@@ -43,7 +44,7 @@ namespace IMSDataProvider
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.ItemCategoryID == itemCategoryId && cc.IsDeleted== false)
+                List<ItemModel> result = db.tbl_Item.Where(cc => !cc.IsDeleted && cc.ItemCategoryID == itemCategoryId && cc.IsDeleted == false)
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -183,7 +184,7 @@ namespace IMSDataProvider
         /// </summary>
         /// <param name="lstProductitem"></param>
         /// <returns></returns>
-        public int SaveStockTransferredQuantity(StockTransferModel stockTransferModel)
+        public int SaveStockTransferredQuantity(StockTransferModel stockTransferModel,bool isLottoFront)
         {
             try
             {
@@ -210,16 +211,7 @@ namespace IMSDataProvider
                         stockTransferVoucher.CreatedDate = DateTime.Now;
                         stockTransferVoucher.CreatedBy = stockTransferModel.CreatedBy;
                         db.StockTransferVouchers.AddObject(stockTransferVoucher);
-                        //if (stockTransferModel.StockTransferVoucherId > 0)
-                        //{
-                        //    // Deleting Existing Records.
-                        //    var stockTransferDtlList = db.StockTransferVoucherDetails.Where(cc => cc.StockTransferVoucherID == stockTransferModel.StockTransferVoucherId).ToList();
-                        //    foreach (var stockTransfer in stockTransferDtlList)
-                        //    {
-                        //        db.StockTransferVoucherDetails.DeleteObject(stockTransfer);
-                        //        db.SaveChanges();
-                        //    }
-                        //}
+                        
                         foreach (var stockTransferDetailModel in stockTransferModel.StockTransferVoucherDetailModelList)
                         {
                             stockTransferVoucherDetail = new StockTransferVoucherDetail();
@@ -231,32 +223,66 @@ namespace IMSDataProvider
                             {
                                 /**************** Inward or Outward Entry in Item Inventory  ****************/
                                 /*****************************************************************/
-                                tbl_ItemInventory = new Tbl_ItemInventory();
-                                tbl_ItemInventory.Pk_ItemId = stockTransferDetailModel.Pk_ItemId;
-                                tbl_ItemInventory.StockTransferVoucherDetail = stockTransferVoucherDetail;
-                                tbl_ItemInventory.ReferenceDate = stockTransferModel.StockTransferVoucherDate;
-                                tbl_ItemInventory.InwardQuantity = i == 0 ? 0M : stockTransferDetailModel.ItemQuantity;
-                                tbl_ItemInventory.OutwardQuantity = i == 0 ? stockTransferDetailModel.ItemQuantity : 0M;
-                                tbl_ItemInventory.StockPointID = i == 0 ? (int)StockPointEnum.Store : (int)StockPointEnum.FrontOffice;
-                                tbl_ItemInventory.SiteId = stockTransferModel.SiteId;
-                                tbl_ItemInventory.IsStockTransfer = true;
-                                tbl_ItemInventory.CreatedBy = 1;
-                                tbl_ItemInventory.CreatedDate = DateTime.Now;
-                                db.Tbl_ItemInventory.AddObject(tbl_ItemInventory);
+                                if (isLottoFront)
+                                {
+                                    tbl_ItemInventory = new Tbl_ItemInventory();
+                                    tbl_ItemInventory.Pk_ItemId = stockTransferDetailModel.Pk_ItemId;
+                                    tbl_ItemInventory.StockTransferVoucherDetail = stockTransferVoucherDetail;
+                                    tbl_ItemInventory.ReferenceDate = stockTransferModel.StockTransferVoucherDate;
+                                    tbl_ItemInventory.InwardQuantity = i == 0 ? 0M : stockTransferDetailModel.ItemQuantity;
+                                    tbl_ItemInventory.OutwardQuantity = i == 0 ? stockTransferDetailModel.ItemQuantity : 0M;
+                                    tbl_ItemInventory.StockPointID = i == 0 ? (int)StockPointEnum.FrontOffice : (int)StockPointEnum.Store;
+                                    tbl_ItemInventory.SiteId = stockTransferModel.SiteId;
+                                    tbl_ItemInventory.IsStockTransfer = true;
+                                    tbl_ItemInventory.CreatedBy = 1;
+                                    tbl_ItemInventory.CreatedDate = DateTime.Now;
+                                    db.Tbl_ItemInventory.AddObject(tbl_ItemInventory);
+                                }
+                                else
+                                {
+                                    tbl_ItemInventory = new Tbl_ItemInventory();
+                                    tbl_ItemInventory.Pk_ItemId = stockTransferDetailModel.Pk_ItemId;
+                                    tbl_ItemInventory.StockTransferVoucherDetail = stockTransferVoucherDetail;
+                                    tbl_ItemInventory.ReferenceDate = stockTransferModel.StockTransferVoucherDate;
+                                    tbl_ItemInventory.InwardQuantity = i == 0 ? 0M : stockTransferDetailModel.ItemQuantity;
+                                    tbl_ItemInventory.OutwardQuantity = i == 0 ? stockTransferDetailModel.ItemQuantity : 0M;
+                                    tbl_ItemInventory.StockPointID = i == 0 ? (int)StockPointEnum.Store : (int)StockPointEnum.FrontOffice;
+                                    tbl_ItemInventory.SiteId = stockTransferModel.SiteId;
+                                    tbl_ItemInventory.IsStockTransfer = true;
+                                    tbl_ItemInventory.CreatedBy = 1;
+                                    tbl_ItemInventory.CreatedDate = DateTime.Now;
+                                    db.Tbl_ItemInventory.AddObject(tbl_ItemInventory);
+                                }
                             }
 
                             if (stockTransferModel.ItemCategoryId == (int)ItemCategoryEnum.Lotto)
                             {
-                                lottoActivation = new Tbl_LottoActivation();
-                                lottoActivation.Pk_ItemID = stockTransferDetailModel.Pk_ItemId;
-                                lottoActivation.OutwardQuantity = stockTransferDetailModel.ItemQuantity;
-                                lottoActivation.InwardQuantity = 0M;
-                                lottoActivation.StrSessionDate = stockTransferModel.SessionEntryDate;
-                                lottoActivation.SiteId = stockTransferModel.SiteId;
-                                lottoActivation.EmployeeId = stockTransferModel.EmployeeId;
-                                lottoActivation.CreatedBy = stockTransferModel.CreatedBy;
-                                lottoActivation.ActivationDate = stockTransferVoucher.StockTransferVoucherDate;
-                                db.Tbl_LottoActivation.AddObject(lottoActivation);
+                                if (isLottoFront)
+                                {
+                                    //lottoActivation = new Tbl_LottoActivation();
+                                    //lottoActivation.Pk_ItemID = stockTransferDetailModel.Pk_ItemId;
+                                    //lottoActivation.OutwardQuantity = 0M;
+                                    //lottoActivation.InwardQuantity = stockTransferDetailModel.ItemQuantity;
+                                    //lottoActivation.StrSessionDate = stockTransferModel.SessionEntryDate;
+                                    //lottoActivation.SiteId = stockTransferModel.SiteId;
+                                    //lottoActivation.EmployeeId = stockTransferModel.EmployeeId;
+                                    //lottoActivation.CreatedBy = stockTransferModel.CreatedBy;
+                                    //lottoActivation.ActivationDate = stockTransferVoucher.StockTransferVoucherDate;
+                                    //db.Tbl_LottoActivation.AddObject(lottoActivation);
+                                }
+                                else
+                                {
+                                    lottoActivation = new Tbl_LottoActivation();
+                                    lottoActivation.Pk_ItemID = stockTransferDetailModel.Pk_ItemId;
+                                    lottoActivation.OutwardQuantity = stockTransferDetailModel.ItemQuantity;
+                                    lottoActivation.InwardQuantity = 0M;
+                                    lottoActivation.StrSessionDate = stockTransferModel.SessionEntryDate;
+                                    lottoActivation.SiteId = stockTransferModel.SiteId;
+                                    lottoActivation.EmployeeId = stockTransferModel.EmployeeId;
+                                    lottoActivation.CreatedBy = stockTransferModel.CreatedBy;
+                                    lottoActivation.ActivationDate = stockTransferVoucher.StockTransferVoucherDate;
+                                    db.Tbl_LottoActivation.AddObject(lottoActivation);
+                                }
                             }
                             db.SaveChanges();
                         }
@@ -439,7 +465,7 @@ namespace IMSDataProvider
                 foreach (var item in result)
                 {
                     row++;
-                    decimal val=item.UOMCompoundValue;
+                    decimal val = item.UOMCompoundValue;
                     // Getting Item Quantity
                     decimal stockInHand = 0M;
                     var itemInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.SiteId == SiteCode && cc.StockPointID == (int)StockPointEnum.Store).ToList();
@@ -523,7 +549,7 @@ namespace IMSDataProvider
                     }
                     else
                     {
-                        ExternalTransfer = itemExternalTransferredCurrentDate.Sum(ff => ff.OutwardQuantity)/ item.UOMCompoundValue; 
+                        ExternalTransfer = itemExternalTransferredCurrentDate.Sum(ff => ff.OutwardQuantity) / item.UOMCompoundValue;
                     }
                     //decimal SoldQuantity = itemSoldInvetoryInfo.Sum(ss => ss.OutwardQuantity) / item.UOMCompoundValue;//Sold
 
@@ -641,6 +667,150 @@ namespace IMSDataProvider
                 return result;
             }
         }
+        public PhysicalInventoryModel GetLottoPhysicalInventoryVoucher(DateTime voucherDt, int categoryId, string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    PhysicalInventoryModel physicalInventoryModel = new PhysicalInventoryModel();
+                    Tbl_PhysicalInventoryDetail tbl_physicalInventoryDetail = new Tbl_PhysicalInventoryDetail();
+                    // Getting All Items List
+                    var itemList = new ProductItemProvider().GetItemListWithInventoryManagedForDropdown(categoryId);
+
+                    // Getting If Any Existing Voucher Is Saved
+                    physicalInventoryModel = db.tbl_PhysicalInventory.Where(cc => EntityFunctions.TruncateTime(cc.PhysicalInventoryDocDate) == voucherDt && cc.ItemCategoryID == categoryId && cc.SiteId == SiteCode && cc.StockPointID == (int)StockPointEnum.FrontOffice).ToList()
+                                                                                          .Select(cc => new PhysicalInventoryModel
+                                                                                          {
+                                                                                              PhysicalInventoryId = cc.PhysicalInventoryID,
+                                                                                              PhysicalInventoryDocNo = cc.PhysicalInventoryDocNo,
+                                                                                              PhysicalInventoryDocDate = cc.PhysicalInventoryDocDate,
+                                                                                              TotalQuantity = cc.TotalQuantity,
+                                                                                              CompId = cc.CompId,
+                                                                                              SiteId = cc.SiteId,
+                                                                                              ItemCategoryId = cc.ItemCategoryID,
+                                                                                              CreatedDate = cc.CreatedDate,
+                                                                                              CreatedBy = 1,
+                                                                                              InitiateComment = cc.InitiateComment,
+                                                                                              IsApproved = cc.IsApproved ?? false,
+                                                                                              PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
+                                                                                              .Select(dd => new PhysicalInventoryDetailModel
+                                                                                              {
+                                                                                                  Pk_ItemId = dd.Pk_ItemId,
+                                                                                                  Quantity = dd.Quantity,
+                                                                                                  ReturnQuantity = dd.ReturnQuantity,
+                                                                                              }).ToList()
+                                                                                          }).FirstOrDefault();
+
+                    // Initializing With Default Values If No Voucher Found.!!
+                    if (physicalInventoryModel == null)
+                        physicalInventoryModel = new PhysicalInventoryModel();
+
+
+                    // Getting All Items With Existing Voucher Values, If Any.
+                    foreach (var item in itemList)
+                    {
+                        if (item.Pk_ItemId != 29)
+                        {
+                            ItemModel itemModel = new ItemModel();
+                            itemModel.Pk_ItemId = item.Pk_ItemId;
+                            itemModel.UOMId = item.UOMId;
+                            itemModel.UOMName = item.UOMName;
+                            itemModel.UOMCompoundId = item.UOMCompoundId;
+                            itemModel.UOMCompoundValue = item.UOMCompoundValue;
+                            itemModel.Brand = item.Brand;
+                            itemModel.SubCategoryId = item.SubCategoryId;
+                            itemModel.SubSubCategoryId = item.SubSubCategoryId;
+                            itemModel.Item = item.Item;
+                            itemModel.PackSize = item.PackSize;
+                            itemModel.SalePricePerUOM = item.SalePricePerUOM;
+                            itemModel.StrSaleDocVoucherDate = voucherDt.ToString();
+                            itemModel.UOMValue= item.UOMName;
+                            if (physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Count > 0)
+                            {
+                                var vchrDtl = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Where(cc => cc.Pk_ItemId == item.Pk_ItemId).FirstOrDefault();
+                                if (vchrDtl != null)
+                                {                                    
+                                    itemModel.ReturnQuantity = vchrDtl.ReturnQuantity;
+                                }
+                            }
+                            DateTime dateTime = voucherDt.AddDays(-1);
+                            DateTime dateTime1 = voucherDt.AddDays(-2);
+                            //Last Day physical Inventory Detail
+                            var itemPhysicalInvetoryInfo = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
+                            && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                            && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
+
+                            var itemPhysicalInvetoryInfo1 = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
+                                         && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                                   && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) <= EntityFunctions.TruncateTime(dateTime1)).ToList();
+
+                            // item.IsEditEnabled = !db.Tbl_PhysicalInventoryDetail.Any(ii => ii.Pk_ItemId == item.Pk_ItemId
+                            // && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice
+                            //&& EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(voucherDt));
+                            item.IsEditEnabled = true;
+                            //Last Day Inventory Detail
+                            var itemInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.FrontOffice && cc.SiteId == SiteCode &&
+                            EntityFunctions.TruncateTime(cc.ReferenceDate) <= EntityFunctions.TruncateTime(dateTime)).ToList();
+                            var itemPurchaseInvetoryInfo = db.Tbl_ItemInventory
+                                .Where(
+                                cc => cc.Pk_ItemId == item.Pk_ItemId
+                                && cc.StockPointID == (int)StockPointEnum.FrontOffice
+                                && cc.SiteId == SiteCode
+                                && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
+                            && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+                            // Transferred Quantity back to front Of EOD
+                            var itemTransferredInfo = db.Tbl_ItemInventory
+                                .Where(
+                                cc => cc.Pk_ItemId == item.Pk_ItemId
+                                && cc.StockPointID == (int)StockPointEnum.FrontOffice
+                                && cc.SiteId == SiteCode
+                                && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                            && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+                            // Sold Quantity Of EOD
+                            //var itemSoldInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.FrontOffice &&
+                            //cc.SalesDocDetailID != null && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                            string sql = "";
+                            sql = "EXEC [dbo].[usp_GetItemSoldQty] '" + voucherDt.ToString("yyyy-MM-dd") + "','" + itemModel.Pk_ItemId + "','" + SiteCode + "'";
+                            DataTable dt = new DataTable();
+                            dt = ERPDAL.ShowResult.FetchDataTable(sql);
+                            if (dt.Rows.Count > 0)
+                            {
+                                itemModel.SoldQuantity = Convert.ToDecimal(dt.Rows[0]["Quantity"]);//Sold
+                            }
+                            //DataSet dsresign = db.ExecuteDataSet(CommandType.Text, sql);
+
+                            itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity);
+                            itemModel.ReceivedStock = itemTransferredInfo.Sum(ss => ss.InwardQuantity);//Received Quantity
+                            itemModel.VoucherQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                                                                                                       //itemModel.SoldQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Sold
+                            if (itemPhysicalInvetoryInfo.Count > 0)
+                            { itemModel.ItemQuantityForDayBefore = itemPhysicalInvetoryInfo[0].Quantity; }
+                            else
+                                itemModel.ItemQuantityForDayBefore = 0;
+                            //itemModel.ItemQuantityForDayBefore = itemInvetoryInfo.Sum(cc => cc.InwardQuantity) - itemInvetoryInfo.Sum(cc => cc.OutwardQuantity);
+                            itemModel.ItemQuantity = (itemModel.ItemPhysicalQuantityForDayBefore + itemModel.ReceivedStock) - (itemModel.SoldQuantity + itemModel.ReturnQuantity+ itemModel.VoucherQuantity);
+                            itemModel.IsEditEnabled = item.IsEditEnabled;                           
+                            itemModel.StrStockInHand = itemModel.ItemQuantity.ToString();
+                            physicalInventoryModel.PhysicalInventoryVoucherItemList.Add(itemModel);
+                        }
+                    }
+                    return physicalInventoryModel;
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorMsg = ex.Message;
+                return new PhysicalInventoryModel();
+            }
+
+        }
+
         #endregion
 
         #region [Get All Items For Internal Stock Transfer]
@@ -653,7 +823,7 @@ namespace IMSDataProvider
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 List<ItemModel> result = db.tbl_Item.Where(cc => (cc.ItemCategoryID == itemCategoryId || itemCategoryId == 0)
-                                         && (cc.SubCategoryID == subcategoryId || subcategoryId == 0) && cc.ParentItem == 0 && cc.IsDeleted== false).ToList()
+                                         && (cc.SubCategoryID == subcategoryId || subcategoryId == 0) && cc.ParentItem == 0 && cc.IsDeleted == false).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -1008,7 +1178,7 @@ namespace IMSDataProvider
                         cc => cc.Pk_ItemId == item.Pk_ItemId
                         && cc.StockPointID == (int)StockPointEnum.FrontOffice && cc.SiteId == SiteCode
                         && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco
-                        || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk) ?
+                        || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk || itemCategoryId == (int)ItemCategoryEnum.Other) ?
                         (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
                     && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
                     /***********Transfer Info***********/
@@ -1017,7 +1187,7 @@ namespace IMSDataProvider
                         cc => cc.Pk_ItemId == item.Pk_ItemId
                         && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode
                         && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco
-                        || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk) ?
+                        || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk || itemCategoryId == (int)ItemCategoryEnum.Other) ?
                         (cc.InternalStockTransferDetailID != null || cc.InternalStockTransferDetailID != null) : (cc.InternalStockTransferDetailID != null))
                     && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(voucherDt)).ToList();
                     //************Current Day Transfer Qty **********************/
@@ -1027,7 +1197,7 @@ namespace IMSDataProvider
                        && cc.StockPointID == (int)StockPointEnum.Store
                        && cc.SiteId == SiteCode
                        && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco
-                       || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk) ?
+                       || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk || itemCategoryId == (int)ItemCategoryEnum.Other) ?
                        (cc.InternalStockTransferDetailID != null || cc.InternalStockTransferDetailID != null) : (cc.InternalStockTransferDetailID != null))
                    && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(CurrentdateTime)
                    && (cc.StockTransferVoucherDetailID == null)).ToList();
@@ -1074,8 +1244,10 @@ namespace IMSDataProvider
                         item.VoucherQuantity = itemTransferredCurrentDate.Sum(tt => tt.OutwardQuantity);// / item.UOMCompoundValue;// Current day Transfer Qty
                     else
                         item.VoucherQuantity = 0;
-
-                    BalanceQuantity = (LastDayPhysicalQty + PurchasedQuantity) - (TransferredQuantity + ReturnQuantity);
+                    decimal ReceivedQty = 0M;
+                    if (itemTransferredInfo.Count > 0)
+                        ReceivedQty = itemTransferredInfo.Sum(tt => tt.InwardQuantity);// Received From Other Site in current date
+                    BalanceQuantity = (LastDayPhysicalQty + PurchasedQuantity+ ReceivedQty) - (TransferredQuantity + ReturnQuantity);
 
                     stockInHand = BalanceQuantity; //itemPhysicalInvetoryInfo[0].Quantity;
 

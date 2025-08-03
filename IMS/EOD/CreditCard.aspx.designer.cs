@@ -15,24 +15,6 @@ namespace IMS.EOD
     {
 
         /// <summary>
-        /// rbActive control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton rbActive;
-
-        /// <summary>
-        /// rbInActive control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton rbInActive;
-
-        /// <summary>
         /// ddlCompany control.
         /// </summary>
         /// <remarks>

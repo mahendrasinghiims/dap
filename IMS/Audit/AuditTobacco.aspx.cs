@@ -377,7 +377,7 @@ namespace IMS.Audit
                     int screenMsgCode = new SubCategoryWiseSaleProvider().SaveSaleDocVoucherBySubcategory(salesDocVoucherModel, (int)ItemCategoryEnum.Tobacco);
                     //UpdateSalesStatus();
                     tran.Commit(); contran.Close();
-                    btnSubmit.Enabled = false;
+                    //btnSubmit.Enabled = false;
                     //lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
                 }
@@ -483,7 +483,9 @@ namespace IMS.Audit
                 InsertConversation(77, "ATS", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tobacco sales is approved.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
 
 
             }
@@ -516,7 +518,9 @@ namespace IMS.Audit
                 InsertConversation(0, "ATS", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tobacco sales is returned back to initiator.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
 
 
             }
@@ -579,7 +583,9 @@ namespace IMS.Audit
                 InsertConversation(1, "ATS", Session["EId"].ToString()); //Update by initiator
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tobacco sales is forward  to next level.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
 
 
             }

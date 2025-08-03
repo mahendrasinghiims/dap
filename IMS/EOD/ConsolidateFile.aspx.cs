@@ -96,6 +96,8 @@ namespace IMS.EOD
                         }
                         else
                         {
+                            _ConsolidateFileId = new ConsolidateProvider().GetConsolidateFileIdBYDate(_sessionDt, Session["SId"].ToString());
+                            ViewState["_ConsolidateFileId"] = _ConsolidateFileId;
                             _CashPayoutId = new CashPayOutProvider().GetEodCashPayoutId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
                             _BankDropId = new BankDropProvider().GetEodBankDropId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
                             //if (_CashPayoutId > 0)
@@ -211,10 +213,12 @@ namespace IMS.EOD
                                               .Any(row => row.Field<string>("Status") == item);
                     if (!itemFound)
                     {
-                        str=" Please Save Physical Inventory Of " + item;                        
+                        str=" Please Save Physical Inventory Of " + item;
+                        return str;
                     }
                 }
             }
+            else { str = "Please Save Physical Inventory Data"; }
             return str;
         }
         //void BindPendingInvoices()
@@ -508,7 +512,11 @@ namespace IMS.EOD
                         return;
                     }                    
                     DataReader.Close();
-                    consolidateModel.ConsolidateFileId = _ConsolidateFileId;
+                    if (ViewState["_ConsolidateFileId"] != null)
+                    {
+                        consolidateModel.ConsolidateFileId = Convert.ToInt32(ViewState["_ConsolidateFileId"]);
+                    }
+                    else { consolidateModel.ConsolidateFileId = _ConsolidateFileId; }
                     contran = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                     contran.Open();
                     SqlTransaction tran = contran.BeginTransaction("mytran");

@@ -51,15 +51,18 @@ namespace IMS.PhysInventory
                         btnApproved.Style["display"] = "none";
                     btnReturn.Style["display"] = "none";
                     lblMsg.Text = "";
-                    if (Session["EODDt"]!= "")
+                    if (Session["EODDt"] != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }
+                    }                    
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                     }
-
+                    if (Request.QueryString["EODDt"] != null)
+                    {
+                        txtDate.Text = Request.QueryString["EODDt"].ToString();
+                    }
                     if (Session["SId"].ToString() != string.Empty)
                         siteId = Session["SId"].ToString();
 
@@ -266,7 +269,7 @@ namespace IMS.PhysInventory
                     TextBox txtReturnQuantity = (TextBox)rw.FindControl("txtReturnQuantity");//txtReturnQuantity
                     if (txtVolume.Text.Trim() == "") txtVolume.Text = "0";
                     NetSale = "0";
-                    decimal soldAmount = 0, soldQty = 0, diffenceQty = 0M, balanceQty = 0M, ReturnQuantity=0;
+                    decimal soldAmount = 0, soldQty = 0, diffenceQty = 0M, balanceQty = 0M, ReturnQuantity = 0;
                     decimal.TryParse(txtVolume.Text, out soldQty);
                     //decimal.TryParse(lblDifferenceQuantity.Text, out diffenceQty);
                     decimal.TryParse(lblBalanceQuantity.Text, out balanceQty);
@@ -279,7 +282,7 @@ namespace IMS.PhysInventory
                             Pk_ItemId = pk_ItemId,
                             Quantity = soldQty,
                             DifferenceQuantity = diffenceQty,
-                            ReturnQuantity= ReturnQuantity,
+                            ReturnQuantity = ReturnQuantity,
                         });
                     }
                 }
@@ -339,6 +342,24 @@ namespace IMS.PhysInventory
             int subSubCategoryId = 0;
             int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
             BindMilkGrid(dt, _CategoryId, 0, subSubCategoryId);
+        }
+        protected void gvFuel_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Invoice")
+            {
+                int index = Convert.ToInt32(e.CommandArgument);
+                GridViewRow row = gvFuel.Rows[index];
+                Label lblPurchasedQuantity = (Label)row.Cells[2].FindControl("lblPurchasedQuantity");
+                string date = txtDate.Text;
+                //Response.Redirect("../EOD/Invoice.aspx?date="+ date+"targe=_blank");
+                if (Convert.ToDecimal(lblPurchasedQuantity.Text) > 0)
+                {
+                    Session["EODDt"] = date;
+                    string url = $"../EOD/Invoice.aspx?d={Server.UrlEncode(date)}";
+                    string script = $"window.open('{url}', '_blank');";
+                    ClientScript.RegisterStartupScript(this.GetType(), "OpenNewTab", script, true);
+                }
+            }
         }
     }
 }

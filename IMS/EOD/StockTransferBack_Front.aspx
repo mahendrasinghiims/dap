@@ -35,7 +35,7 @@
 
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
-    <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
+    <div class="content-wrapper" style="min-height: 560px;">
         <%-- <div class="box-header with-border">
             <h5 class="box-title">
                 <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
@@ -106,7 +106,7 @@
                                     <div class="input-group">
                                         <span class="input-group-addon">&nbsp;From</span>
                                         <asp:DropDownList ID="ddlFrom" runat="server" AutoPostBack="true"
-                                            class="select2 form-control custom-select">
+                                            class="select2 form-control custom-select" OnSelectedIndexChanged="ddlFrom_SelectedIndexChanged">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
@@ -114,13 +114,13 @@
                                     <div class="input-group">
                                         <span class="input-group-addon">&nbsp;To</span>
                                         <asp:DropDownList ID="ddlTo" runat="server" AutoPostBack="true"
-                                            class="select2 form-control custom-select">
+                                            class="select2 form-control custom-select" OnSelectedIndexChanged="ddlTo_SelectedIndexChanged">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
                             </div>
                             <div class="clearfix">&nbsp;</div>
-                            <div class="col-md-12">
+                            <div class="col-md-12" id="form" runat="server">
                                 <div class="col-md-4">
                                     <asp:Button ID="btnShift" runat="server" CssClass="btn btn-primary" Text="Shift Item" OnClick="btnShift_Click"></asp:Button>
                                 </div>

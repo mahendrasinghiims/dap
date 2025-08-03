@@ -57,10 +57,14 @@ namespace IMS.PhysInventory
                     if (Session["EODDt"].ToString() != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }
+                    }                    
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                    }
+                    if (Request.QueryString["EODDt"] != null)
+                    {
+                        txtDate.Text = Request.QueryString["EODDt"].ToString();
                     }
 
                     if (Session["SId"].ToString() != string.Empty)
@@ -303,6 +307,35 @@ namespace IMS.PhysInventory
                 //lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
             }
 
+        }
+
+        protected void gvStockTransferredItemDetails_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Select")
+            {
+
+                int index = Convert.ToInt32(e.CommandArgument);
+                GridViewRow row = gvFrontendTobaccoInventory.Rows[index];
+                HiddenField hdn = (HiddenField)row.Cells[2].FindControl("hdfItemSubCategoryId");
+                if (hdn.Value == "23")
+                {
+                    Response.Redirect("../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=23");
+                }
+                else if (hdn.Value == "26")
+                {
+                    Response.Redirect("../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=26");
+                }
+                else if (hdn.Value == "27")
+                {
+                    Response.Redirect("../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=27");
+                }
+                else if (hdn.Value == "28")
+                {
+                    Response.Redirect("../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=28");
+                }
+
+
+            }
         }
     }
 }

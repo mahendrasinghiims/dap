@@ -239,6 +239,15 @@ namespace IMSDataProvider
                 return id;
             }
         }
+        public decimal GetConsolidateFileIdBYDate(string sessionEntryDate, string SiteCode)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                decimal id = db.tbl_ConsolidateFile.Where(cc => cc.SaleDate == sessionEntryDate && cc.SiteId == SiteCode)
+                    .Select(cc => cc.ConsolidateFileID).FirstOrDefault();
+                return id;
+            }
+        }
         #endregion
 
         #region [Get Consolidate Record By Id]

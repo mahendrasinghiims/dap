@@ -623,7 +623,7 @@ namespace IMSDataProvider
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
                 DateTime date = dt.Date;
-                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SaleType == saleType && cc.SiteId == SiteCode && cc.InvoiceType == InvoiceType &&
+                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SaleType == saleType && cc.SiteId == SiteCode && 
                 EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
                     .Select(cc => new EODFileModel
                     {

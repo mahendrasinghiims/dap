@@ -123,7 +123,7 @@
 
         </section>
     </div>
-    <script>
+    <script type="text/javascript">
         $(function () {
             //Date picker
             $('#txtDate').datepicker({

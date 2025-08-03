@@ -146,7 +146,9 @@ namespace IMS.Audit
                 InsertConversation(77, "ACW", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Car Wash  is approved.');", true);
+                divbtnSubmit.Visible = false;
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
 
 
             }
@@ -226,7 +228,9 @@ namespace IMS.Audit
                     InsertConversation(2, "ACW", Session["EId"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Car Wash is forward to next lavel.');", true);
+                    divbtnSubmit.Visible = false;
                     btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
                 }
                 catch (Exception ex)
                 {

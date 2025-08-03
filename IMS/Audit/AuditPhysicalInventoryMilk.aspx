@@ -44,7 +44,8 @@
         });
         function calculateTotal() {
             var sumOfColumn12 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0, sumOfColumn8 = 0, sumOfColumn10 = 0, Ftotal = 0, sumOfColumn5 = 0;
-            $('table tr').each(function () {
+            var $table = $("#<%= gvFuel.ClientID %>");
+            $table.find('tbody tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(12)').text());
                 if (!isNaN(value)) {
                     sumOfColumn12 += value;
@@ -190,7 +191,7 @@
                             <br />
                             <hr />
                             <div class="clearfix">&nbsp; </div>
-                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
+                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true"  OnRowCommand="gvFuel_RowCommand">
                                 <Columns>
                                     <asp:TemplateField HeaderText="SNo">
                                         <ItemTemplate>
@@ -203,7 +204,7 @@
                                             <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:Label ID="lblFT" runat="server" Text="Running variance"></asp:Label>
+                                            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Physical Inventory">
@@ -216,7 +217,8 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Addition">
                                         <ItemTemplate>
-                                            <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>'></asp:Label>
+                                            <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>' Visible="false"></asp:Label>
+                                            <asp:LinkButton ID="lnkInvoice" runat="server" CommandName="Invoice" CommandArgument="<%#((GridViewRow)Container).RowIndex%>" Text='<%# Eval("PurchasedQuantity") %>'></asp:LinkButton>
                                         </ItemTemplate>
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblTPurchasedQuantity" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>

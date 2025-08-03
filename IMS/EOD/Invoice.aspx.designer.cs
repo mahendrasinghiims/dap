@@ -24,15 +24,6 @@ namespace IMS.EOD
         protected global::System.Web.UI.UpdatePanel pnl;
 
         /// <summary>
-        /// form control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl form;
-
-        /// <summary>
         /// pnlImg control.
         /// </summary>
         /// <remarks>
@@ -49,6 +40,15 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlImg;
+
+        /// <summary>
+        /// form control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl form;
 
         /// <summary>
         /// txtReceiptNo control.

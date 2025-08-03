@@ -21,9 +21,7 @@ namespace IMS
         {
             if (!IsPostBack)
             {
-                DataTable dt = Query.ShowResult.FetchDataTable("EXEC [dbo].[spGetUOMList]");
-                GridView1.DataSource = dt;
-                GridView1.DataBind();
+                DataTable dt = Query.ShowResult.FetchDataTable("EXEC [dbo].[KillSleepingSessionsForSA]");                
             }
         }
     }

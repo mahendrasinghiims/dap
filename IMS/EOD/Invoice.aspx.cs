@@ -150,6 +150,8 @@ namespace IMS.EOD
 
                         btnSubmit.Style["display"] = "inline-block";
                     }
+                    if (Session["EODDt"] != null)
+                        txtReceiptDate.Text = Session["EODDt"].ToString(); //DateTime.Now.ToString("dd-MMM-yyyy");
                 }
                 else { Response.Redirect("../default.aspx"); }
                 DisableEnable();
@@ -454,7 +456,7 @@ namespace IMS.EOD
 
             if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0 && ddlInvoices.SelectedIndex > 0)
             {
-                btnSubmit.Enabled = false;
+                //btnSubmit.Enabled = false;
                 sql = "";
                 sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Invoice' and [RequestedID]='1' and [SiteId]='" + Session["SId"].ToString() + "'";
                 DataReader = db.ExecuteReader(CommandType.Text, sql);
@@ -513,7 +515,7 @@ namespace IMS.EOD
                     model.IsCashPaid = true;
                 else
                     model.IsCashPaid = false;
-                if (_RoleId == "1")
+                if (_RoleId == "1" || _RoleId == "8")
                 {
                     model.Status = 1;
                     model.IsApproved = true;
@@ -546,7 +548,7 @@ namespace IMS.EOD
                 foreach (var item in invoiceDetailList)
                 {
                     decimal ItemID = item.Pk_ItemId;
-                    var titem = invoiceShortageDetailList.Where(c => c.Pk_ItemId == ItemID && c.Rate==item.Rate);
+                    var titem = invoiceShortageDetailList.Where(c => c.Pk_ItemId == ItemID && c.Rate == item.Rate);
                     if (titem == null || titem.Count() == 0)
                     {
                         invoiceDetailModel.Pk_ItemId = item.Pk_ItemId;
@@ -667,7 +669,11 @@ namespace IMS.EOD
                 if (model != null)
                 {
                     if (model.Status == 1) { btnUpdate.Enabled = false; }
-                    else if (model.Status == 0) { btnUpdate.Enabled = true; }
+                    else if (model.Status == 0)
+                    {
+                        if (Session["mRoleID"].ToString() != "8")
+                            btnUpdate.Enabled = true;
+                    }
                     txtGcomment.Text = model.GeneralComment;
                     txtInvDate.Text = model.InvoiceDate.ToString("dd-MMM-yyyy");
                     txtInvNo.Text = model.InvoiceNo;
@@ -854,7 +860,7 @@ namespace IMS.EOD
         }
         protected void btnAddInventoryItem_Click(object sender, EventArgs e)
         {
-            if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0 && ddlInvoices.SelectedIndex > 0 && ddlItemCat.SelectedIndex>0&& txtOrderedQuantity.Text!="" && txtOrderedQuantity.Text != "0" && txtInventoryIemQuantity.Text!="")
+            if (txtReceiptNo.Text.Trim() != "" && txtReceiptDate.Text.Trim() != "" && txtInvNo.Text.Trim() != "" && txtInvDate.Text.Trim() != "" && Convert.ToInt32(ddlVendor.SelectedValue) > 0 && ddlCheckedBy.SelectedIndex > 0 && ddlVerifiedBy.SelectedIndex > 0 && ddlInvoices.SelectedIndex > 0 && ddlItemCat.SelectedIndex > 0 && txtOrderedQuantity.Text != "" && txtOrderedQuantity.Text != "0" && txtInventoryIemQuantity.Text != "")
             {
                 try
                 {
@@ -875,7 +881,7 @@ namespace IMS.EOD
                     else { Row = 1; }
                     var titem = invList.Where(c => c.Pk_ItemId == Convert.ToDecimal(ddInventoryItemList.SelectedValue) && c.Rate == rate);
                     if (titem.Any())
-                    {                       
+                    {
                     }
                     else
                     {
@@ -906,8 +912,8 @@ namespace IMS.EOD
                     GridRowColor();
                     ResetForAddingItems();
                     BindShortageGrid();
-                    ddlUOM.SelectedIndex =0;
-                    ddInventoryItemList.SelectedIndex =0;
+                    ddlUOM.SelectedIndex = 0;
+                    ddInventoryItemList.SelectedIndex = 0;
                 }
                 catch (Exception)
                 {
@@ -977,7 +983,7 @@ namespace IMS.EOD
                         //invoiceShortageDetailList = invoiceShortageDetailList
                         //    .Where(cc => cc.InvoiceDetailId != item.InvoiceDetailId).ToList();
                         if (item.InvoiceDetailId == Id)
-                        {                            
+                        {
                             invoiceShortageDetailList.RemoveAll(item1 => item1.InvoiceDetailId == Id);
                             invoiceDetailList.Remove(item);
                             gvInventoryItems.DataSource = invoiceDetailList;

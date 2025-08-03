@@ -273,8 +273,9 @@ namespace IMS.Audit
                 InsertConversation(77, "ABD", Session["EID"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is approved.');", true);
+                btnForward.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
                 //sql = "";
                 //sql = "EXEC [dbo].[usp_InsertLedgerTransaction] " + + "," + txtInvGSTAmt.Text + "," + InvoiceId + "," + ddlVendor.SelectedValue + ",'" + txtReceiptNo.Text + "','" + txtInvDate.Text + "','" + Session["SNo"].ToString() + "','" + System.DateTime.Now.ToString("yyyy-MM-dd") + "'";
@@ -311,8 +312,9 @@ namespace IMS.Audit
                 InsertConversation(0, "ABD", Session["EID"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is returned back to initiator.');", true);
+                btnForward.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch
@@ -543,7 +545,9 @@ namespace IMS.Audit
                     InsertConversation(2, "ABD", Session["EID"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Cashpayout is forward nexl level.');", true);
-                    btnApproved.Visible = false;
+                    btnApproved.Enabled = false;
+                    btnForward.Enabled = false;
+                    btnForwardToManagement.Enabled = false;
                     //btnReturn.Visible = false;
 
                 }
@@ -855,8 +859,9 @@ namespace IMS.Audit
                 InsertConversation(0, "ABD", Session["EID"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Bankdrops is returned back to auditor.');", true);
+                btnForward.Visible = false;
                 btnApproved.Visible = false;
-                // btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch

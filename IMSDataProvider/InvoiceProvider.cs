@@ -254,7 +254,7 @@ namespace IMSDataProvider
                             tbl_ItemInventory.InvoiceDetailID = invoiceDtl.InvoiceDetailID;
                             tbl_ItemInventory.InwardQuantity = (invoiceDtl.Qty * invoiceDtl.tbl_UOMMaster.UOMCompoundValue) ?? 0M;// Tbl_ItemInventory Store InwardQuantity in pics
                             tbl_ItemInventory.OutwardQuantity = 0;
-                            tbl_ItemInventory.ReferenceDate = invoiceDtl.tbl_Invoice.InvoiceDate;
+                            tbl_ItemInventory.ReferenceDate = invoiceDtl.tbl_Invoice.ReceiptDate;
                             tbl_ItemInventory.SiteId = invoiceModel.SiteId;
                             tbl_ItemInventory.IsStockTransfer = false;
                             if (invoiceDtl.tbl_Item.ItemCategoryID == (int)ItemCategoryEnum.Tobacco || invoiceDtl.tbl_Item.ItemCategoryID == (int)ItemCategoryEnum.ECigarette
@@ -978,6 +978,7 @@ namespace IMSDataProvider
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
                             AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
                             EODFileID = cc.EODFileID,
+                            AuditStatus=cc.AuditStatus??0,
                         }).FirstOrDefault();
                     return result;
                 }

@@ -286,7 +286,7 @@ namespace IMS.Audit
             salesDocVoucherModel.SalesDocId = Pk_SalesDocId;
             if (!string.IsNullOrWhiteSpace(txtInit.Text))
             {
-                btnSubmit.Enabled = false;
+                //btnSubmit.Enabled = false;
                 sql = "";
                 sql = "select * from [TBL_EMPLOYEEAPPROVAL] where FORM_NAME='Milk Sale' and [FromAmount]>='0' and [TOAmount] >='500000' and [RequestedID]='1'";
                 DataReader = db.ExecuteReader(CommandType.Text, sql);
@@ -505,7 +505,9 @@ namespace IMS.Audit
                 InsertConversation(77, "AMS", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Milk sales is approved.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
 
 
             }
@@ -540,7 +542,9 @@ namespace IMS.Audit
                 InsertConversation(0, "AMS", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Milk sales is returned back to initiator.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
 
 
             }
@@ -720,7 +724,9 @@ namespace IMS.Audit
                     InsertConversation(2, "AMS", Session["EId"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Milk sales is forward to next level.');", true);
+                    btnSubmit.Visible = false;
                     btnApproved.Visible = false;
+                    btnForwardToManagement.Visible = false;
 
 
                 }

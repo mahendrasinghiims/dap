@@ -88,7 +88,7 @@ namespace IMS.EOD
         {
             List<ItemCategoryModel> result = ProductItemProvider.GetItemCategoryForDropdown()
                 .Where(cc => cc.ItemCategoryId == (int)ItemCategoryEnum.Tobacco ||
-                cc.ItemCategoryId == (int)ItemCategoryEnum.Milk || cc.ItemCategoryId == (int)ItemCategoryEnum.ECigarette).ToList();
+                cc.ItemCategoryId == (int)ItemCategoryEnum.Milk || cc.ItemCategoryId == (int)ItemCategoryEnum.ECigarette || cc.ItemCategoryId == (int)ItemCategoryEnum.Other).ToList();
             result.Insert(0, new ItemCategoryModel
             {
                 ItemCategoryId = 0,
@@ -102,7 +102,7 @@ namespace IMS.EOD
         }
         private void BindItemsInGrid(int itemCategoryId = 0, int itemSubCategoryId = 0)
         {
-            if(ddlCategory.SelectedValue=="3")
+            if(ddlCategory.SelectedValue=="3"|| ddlCategory.SelectedValue == "6")
             { ItemList = new StockTransferProvider().GetMilkItemsInternalStockTransfer(itemCategoryId, itemSubCategoryId, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString()); }
             else
             { ItemList = new StockTransferProvider().GetAllItemsInternalStockTransfer(itemCategoryId, itemSubCategoryId, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString()); }

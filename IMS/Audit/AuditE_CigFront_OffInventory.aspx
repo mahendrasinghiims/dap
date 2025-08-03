@@ -46,7 +46,8 @@
         function CalculateDiff() {
             var FtotalDifferenceQty = 0; var Ftotal = 0; var totalReturn = 0;
             var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0;
-            $('table tr').each(function () {
+            var $table = $("#<%= gvFuel.ClientID %>");
+            $table.find('tbody tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(8)').text());
                 if (!isNaN(value)) {
                     sumOfColumn8 += value;
@@ -234,7 +235,7 @@
                                             <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:Label ID="lblFT" runat="server" Text="Running variance"></asp:Label>
+                                            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Physical Inventory (Packs)">

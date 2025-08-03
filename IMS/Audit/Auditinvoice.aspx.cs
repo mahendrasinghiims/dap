@@ -165,6 +165,26 @@ namespace IMS.Audit
                 dlImg.DataBind();
             }
         }
+        protected void ddlInvoices_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                DataTable dt = new DataTable();
+                sql = "EXEC [dbo].[usp_GetInvoiceFileListByEOD] '" + ddlInvoices.SelectedValue + "','" + Session["SId"].ToString() + "'";
+                dt = Query.ShowResult.FetchDataTable(sql);
+                if (dt.Rows.Count > 0 && dt != null)
+                {
+                    dlImg.DataSource = dt;
+                    dlImg.DataBind();
+                }
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
+        }
         public void BindInvoiceDropdown()
         {
 
@@ -465,7 +485,7 @@ namespace IMS.Audit
                     //GVClaimedItems.DataBind();
                     //gvInventoryItems.DataSource = invoiceDetailList;
                     //gvInventoryItems.DataBind();
-                    btnUpdate.Style["display"] = "none";
+                    //btnUpdate.Style["display"] = "none";
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Successfully saved !');", true);
                 }
                 else
@@ -504,8 +524,9 @@ namespace IMS.Audit
 
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Invoice is approved.');", true);
+                btnUpdate.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -539,8 +560,9 @@ namespace IMS.Audit
                 InsertConversation(0, "AI", Session["EID"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Invoice is returned back to initiator.');", true);
+                btnUpdate.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch
@@ -975,8 +997,9 @@ namespace IMS.Audit
                     InsertConversation(2, "AI", Session["EID"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Invoice inventory is forward to next level.');", true);
+                    btnUpdate.Visible = false;
                     btnApproved.Visible = false;
-                    //btnReturn.Visible = false;
+                    btnForwardToManagement.Visible = false;
 
                 }
                 catch (Exception ex)
@@ -1108,5 +1131,6 @@ namespace IMS.Audit
                 }
             }
         }
+        
     }
 }

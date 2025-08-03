@@ -18,7 +18,7 @@
                             <li class="active">Invoice</li>
                         </ol>
                 </section>
-                <section class="content" id="form" runat="server">
+                <section class="content" >
 
                     <div class="row">
                         <div class="col-md-12">
@@ -42,7 +42,7 @@
                                     </asp:Panel>
                                 </div>
                                 <!-- /.box-header -->
-                                <div class="box-body">
+                                <div class="box-body" id="form" runat="server">
                                     <div class="col-md-6">
                                         <div class="input-group">
                                             <span class="input-group-addon">&nbsp;Receipt No <span style="color: red">*</span> </span>

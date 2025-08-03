@@ -54,10 +54,14 @@ namespace IMS.PhysInventory
                     {
                         string dt = Session["EODDt"].ToString();
                         txtDate.Text = Session["EODDt"].ToString();
-                    }
+                    }                    
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                    }
+                     if (Request.QueryString["EODDt"] != null)
+                    {
+                        txtDate.Text = Request.QueryString["EODDt"].ToString();
                     }
 
                     if (Session["SId"].ToString() != string.Empty)
@@ -111,6 +115,7 @@ namespace IMS.PhysInventory
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
                     TextBox txtFTransferredQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFTransferredQuantity");
                     TextBox lblFLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblFLastDayInventory");
+                    TextBox lblFSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblFSoldQuantity");
                     if (dtCon.Rows[0][0].ToString() != "0")
                     {
                         if (Session["mRoleID"].ToString() != "8")
@@ -125,6 +130,7 @@ namespace IMS.PhysInventory
                     txtFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
                     txtFTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
                     lblFLastDayInventory.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantityForDayBefore).ToString();
+                    lblFSoldQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString(); 
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

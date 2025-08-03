@@ -224,7 +224,7 @@ namespace IMS.EOD
                                 decimal actualBankDepositAmount = new BankDropProvider().GetActualBankDepositByBankdropId(bankDropId);
                                 txtActualBankDeposite.Text = actualBankDepositAmount.ToString();
                             }
-                            _CashPayoutId = new CashPayOutProvider().GetEodCashPayoutId(_EmployeeId, _sessionEntryDate, Session["SId"].ToString());
+                            _CashPayoutId = new CashPayOutProvider().GetEodCashPayoutIdByDate(_sessionEntryDate, Session["SId"].ToString());
                             if (_CashPayoutId > 0)
                                 PopulateRecord();
                             else

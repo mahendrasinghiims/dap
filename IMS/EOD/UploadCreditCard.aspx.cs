@@ -57,11 +57,14 @@ namespace IMS.EOD
                 //}
                 //else if (ddlType.SelectedIndex == 2)
                 //{
-                    cmd = new SqlCommand("sp_GetCreditCard", con);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    string[] typeCard = ddlType.SelectedItem.Text.Split('_');
-                typeCard[0] = typeCard[0].ToString().Replace("CIB", "CIBC").Replace("WAL","Wallmart");
+                cmd = new SqlCommand("sp_GetCreditCard", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                string[] typeCard = ddlType.SelectedItem.Text.Split('_');
+                typeCard[0] = typeCard[0].ToString().Replace("CIB", "CIBC").Replace("WAL", "Wallmart");
                 cmd.Parameters.AddWithValue("@TYPE_NAME", SqlDbType.VarChar).Value = typeCard[0].ToString().Trim();
+                cmd.Parameters.AddWithValue("@FromDate", SqlDbType.VarChar).Value = txtDate.Text.Trim();
+                cmd.Parameters.AddWithValue("@ToDate", SqlDbType.VarChar).Value = txtToDate.Text.Trim();
+                cmd.Parameters.AddWithValue("@SiteId", SqlDbType.VarChar).Value = ddlSite.SelectedIndex;
                 //}
                 //else
                 //{
@@ -79,7 +82,7 @@ namespace IMS.EOD
             try
             {
                 lblMessage.Text = "";
-                if (ddlBank.SelectedIndex > 0 && txtDate.Text.Trim() != "" && txtToDate.Text.Trim() != "" && ddlType.SelectedIndex>0 && ddlSite.SelectedIndex>0)
+                if (ddlBank.SelectedIndex > 0 && txtDate.Text.Trim() != "" && txtToDate.Text.Trim() != "" && ddlType.SelectedIndex > 0 && ddlSite.SelectedIndex > 0)
                 {
                     if (FileUpload1.PostedFile != null)
                     {
@@ -109,35 +112,39 @@ namespace IMS.EOD
                             {
                                 FileUpload1.PostedFile.SaveAs(FilePath);
                                 string[] typeCard = ddlType.SelectedItem.Text.Split('_');
-                                if (typeCard[0].ToString().Trim()=="ATB")//ATB
+                                if (typeCard[0].ToString().Trim() == "ATB")//ATB
                                 {
-                                    //ReadCSVFile(FilePath);
                                     ReadCSVFileofCrCard(FilePath);
                                 }
                                 else if (typeCard[0].ToString().Trim() == "CIB")//CIBC
                                 {
-                                    //ReadCSVFile(FilePath);
                                     ReadCSVFileofCrCard2(FilePath);
                                 }
                                 else if (typeCard[0].ToString().Trim() == "PC")//PC
                                 {
-                                    //ReadCSVFile(FilePath);
                                     ReadCSVFileofCrCard3(FilePath);
                                 }
                                 else if (typeCard[0].ToString().Trim() == "RBC")//RBC
                                 {
-                                    //ReadCSVFile(FilePath);
                                     ReadCSVFileofCrCard4(FilePath);
                                 }
                                 else if (typeCard[0].ToString().Trim() == "WAL")//Wallmart
                                 {
-                                    //ReadCSVFile(FilePath);
                                     ReadCSVFileofCrCard5(FilePath);
                                 }
-                                //else if (ddlType.SelectedIndex == 2)
-                                //{
-                                //ReadCSVFileofCrCard(FilePath);
-                                //}
+                                else if (typeCard[0].ToString().Trim() == "AMEX")//AMEX
+                                {
+                                    ReadCSVFileofCrCard6(FilePath);
+                                }
+                                else if (typeCard[0].ToString().Trim() == "TD")//TD
+                                {
+                                    ReadCSVFileofCrCard7(FilePath);
+                                }
+                                else if (typeCard[0].ToString().Trim() == "Servus")//Servus
+                                {
+                                    ReadCSVFileofCrCard8(FilePath);
+                                }
+
                             }
 
                         }
@@ -172,7 +179,7 @@ namespace IMS.EOD
                 if (ddlBank.SelectedIndex > 0 && ddlType.SelectedIndex > 0)
                 {
                     string[] strCC = ddlType.SelectedValue.Split('_');
-                    strCC[0] = strCC[0].ToString().Trim()=="CIB"?"CIBC": (strCC[0].ToString().Trim() == "WAL" ? "Wallmart" : strCC[0].ToString().Trim());
+                    strCC[0] = strCC[0].ToString().Trim() == "CIB" ? "CIBC" : (strCC[0].ToString().Trim() == "WAL" ? "Wallmart" : strCC[0].ToString().Trim());
                     if (Query.ShowResult.DMLanguage("DELETE FROM [CreditCard] WHERE [SiteId]='" + ddlSite.SelectedValue + "' AND [Bank]='" + ddlBank.SelectedItem + "' AND [TransactionType]='" + strCC[0].ToString() + "'"))
                     {
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Records Deleted Successfully.');", true);
@@ -296,11 +303,10 @@ namespace IMS.EOD
             try
             {
                 DataTable dt = new DataTable();
-                dt.Columns.AddRange(new DataColumn[16] { new DataColumn("TransactionDate", typeof(string)),
+                dt.Columns.AddRange(new DataColumn[15] { new DataColumn("TransactionDate", typeof(string)),
                     new DataColumn("AccountRtn", typeof(string)),
                     new DataColumn("AccountNo", typeof(string)),
                     new DataColumn("TransactionType", typeof(string)),
-                    new DataColumn("CustomerRefNo", typeof(string)),
                     new DataColumn("BDebit", typeof(double)),
                     new DataColumn("BCredit", typeof(double)),
                     new DataColumn("Description", typeof(string)),
@@ -330,7 +336,7 @@ namespace IMS.EOD
                             {
                                 try
                                 {
-                                    if (i == 5 || i == 6)//Convert.ToDouble(cell) > 0 &&
+                                    if (i == 4 || i == 5)//Convert.ToDouble(cell) > 0 &&
                                     {
                                         if (cell.Trim() == "")
                                             dt.Rows[dt.Rows.Count - 1][i] = 0;
@@ -375,7 +381,8 @@ namespace IMS.EOD
                                 strDate[2] = "20" + strDate[2].ToString();
                             if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")))
                             {
-                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','" + rw["CustomerRefNo"].ToString() + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                                string str = "INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','','" + rw["BankRefNo"].ToString() + "','" + "0" + "'";
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
                             }
                         }
                         else
@@ -387,12 +394,12 @@ namespace IMS.EOD
                                     strDate2[2] = "20" + strDate2[2].ToString();
                                 if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")))
                                 {
-                                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','" + rw["CustomerRefNo"].ToString() + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
                                 }
                             }
                             else
                             {
-                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','" + rw["CustomerRefNo"].ToString() + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + rw["BCheque"].ToString() + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + rw["AccountRtn"].ToString() + "','" + rw["AccountNo"].ToString() + "','" + "ATB" + "','','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
                             }
                         }
                     }
@@ -431,7 +438,7 @@ namespace IMS.EOD
                 string csvData = File.ReadAllText(fileName);
 
                 //Execute a loop over the rows.
-                int cr_card = 1;
+                int cr_card = 0;
                 foreach (string row in csvData.Split('\n'))
                 {
                     if (!string.IsNullOrEmpty(row))
@@ -479,42 +486,42 @@ namespace IMS.EOD
                 }
                 string[] strDate, strDate2;
                 //string dtConvert;
-                cr_card = 1;
-                //foreach (DataRow rw in dt.Rows)
-                //{
-                //    if (cr_card != 0)
-                //    {
-                //        strDate = rw["TransactionDate"].ToString().Split('/');
-                //        if (strDate.Length == 3)
-                //        {
-                //            if (strDate[2].Length == 2)
-                //                strDate[2] = "20" + strDate[2].ToString();
-                //            if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")))
-                //            {
-                //                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + "" + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "CIBC" + "','" + "" + "','" + "" + "','" + "0" + "')");
-                //            }
-                //        }
-                //        else
-                //        {
-                //            strDate2 = rw["TransactionDate"].ToString().Split('-');
-                //            if (strDate2.Length == 3)
-                //            {
-                //                if (strDate2[2].Length == 2)
-                //                    strDate2[2] = "20" + strDate2[2].ToString();
-                //                if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")))
-                //                {
-                //                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + "" + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "CIBC" + "','" + "" + "','" + "" + "','" + "0" + "')");
-                //                }
-                //            }
-                //            else
-                //            {
-                //                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + "" + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "CIBC" + "','" + "" + "','" + "" + "','" + "0" + "')");
-                //            }
-                //        }
-                //    }
-                //    cr_card = 1;
-                //}
-                
+                cr_card = 0;
+                foreach (DataRow rw in dt.Rows)
+                {
+                    if (cr_card != 0)
+                    {
+                        strDate = rw["TransactionDate"].ToString().Split('/');
+                        if (strDate.Length == 3)
+                        {
+                            if (strDate[2].Length == 2)
+                                strDate[2] = "20" + strDate[2].ToString();
+                            if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")))
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + "" + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "CIBC" + "','" + "" + "','" + "" + "','" + "0" + "')");
+                            }
+                        }
+                        else
+                        {
+                            strDate2 = rw["TransactionDate"].ToString().Split('-');
+                            if (strDate2.Length == 3)
+                            {
+                                if (strDate2[2].Length == 2)
+                                    strDate2[2] = "20" + strDate2[2].ToString();
+                                if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")))
+                                {
+                                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + "" + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "CIBC" + "','" + "" + "','" + "" + "','" + "0" + "')");
+                                }
+                            }
+                            else
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + "" + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "CIBC" + "','" + "" + "','" + "" + "','" + "0" + "')");
+                            }
+                        }
+                    }
+                    cr_card = 1;
+                }
+
                 BindGridview();
 
 
@@ -563,16 +570,26 @@ namespace IMS.EOD
                             {
                                 try
                                 {
-                                    if (Convert.ToDouble(cell.Replace("\"", "").Replace("$", "")) > 0 && i == 5)
+                                    if (i == 5)
                                     {
-                                        dt.Rows[dt.Rows.Count - 1][i] = 0;
-                                        i++;
-                                        dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
-                                        i++;
+                                        if (cell.Contains("-"))
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                        }
+                                        else
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
+                                        }
                                     }
                                     else
                                     {
-                                        dt.Rows[dt.Rows.Count - 1][i] = Convert.ToDouble(cell.Replace("\"", "").Replace("$", "")) * (-1);
+                                        dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "");
                                         i++;
                                         if (i == 6)
                                         {
@@ -668,7 +685,7 @@ namespace IMS.EOD
                     new DataColumn("BCheque", typeof(string)),
                     new DataColumn("Description", typeof(string)),
                     new DataColumn("Description2", typeof(string)),
-                    
+
                     new DataColumn("BDebit", typeof(double)),
                     new DataColumn("BCredit", typeof(double)),
                     new DataColumn("USD", typeof(string)),
@@ -698,16 +715,26 @@ namespace IMS.EOD
                             {
                                 try
                                 {
-                                    if (Convert.ToDouble(cell.Replace("\"", "").Replace("$", "")) > 0 && i == 6)
+                                    if (i == 6)
                                     {
-                                        dt.Rows[dt.Rows.Count - 1][i] = 0;
-                                        i++;
-                                        dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
-                                        i++;
+                                        if (cell.Contains("-"))
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", ""); ;
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                        }
+                                        else
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
+                                        }
                                     }
                                     else
                                     {
-                                        dt.Rows[dt.Rows.Count - 1][i] = Convert.ToDouble(cell.Replace("\"", "").Replace("$", "")) * (-1);
+                                        dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
                                         i++;
                                         if (i == 7)
                                         {
@@ -797,7 +824,7 @@ namespace IMS.EOD
             try
             {
                 DataTable dt = new DataTable();
-                dt.Columns.AddRange(new DataColumn[19] { new DataColumn("TransactionDate", typeof(string)),
+                dt.Columns.AddRange(new DataColumn[20] { new DataColumn("TransactionDate", typeof(string)),
                     new DataColumn("PostedDate", typeof(string)),
                     new DataColumn("BankRefNo", typeof(string)),
                     new DataColumn("TransactionType", typeof(string)),
@@ -807,6 +834,7 @@ namespace IMS.EOD
                     new DataColumn("VendorDesc",typeof(string)),
                     new DataColumn("MarchantCity",typeof(string)),
                     new DataColumn("MarchantState",typeof(string)),
+                    new DataColumn("MarchantCountry",typeof(string)),
                     new DataColumn("MarchantPostalCode",typeof(string)),
                     new DataColumn("BDebit", typeof(double)),
                     new DataColumn("BCredit", typeof(double)),
@@ -836,22 +864,28 @@ namespace IMS.EOD
                             {
                                 try
                                 {
-                                    if (Convert.ToDouble(cell.Replace("\"", "").Replace("$", "")) > 0 && i == 11)
+                                    if (i == 12)
                                     {
-                                        dt.Rows[dt.Rows.Count - 1][i] = 0;
-                                        i++;
-                                        dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
-                                        i++;
-                                    }
-                                    else
-                                    {
-                                        dt.Rows[dt.Rows.Count - 1][i] = Convert.ToDouble(cell.Replace("\"", "").Replace("$", "")) * (-1);
-                                        i++;
-                                        if (i == 12)//!=4
+                                        if (cell.Contains("-"))
                                         {
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
                                             dt.Rows[dt.Rows.Count - 1][i] = 0;
                                             i++;
                                         }
+                                        else
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        dt.Rows[dt.Rows.Count - 1][i] = cell;
+                                        i++;
+
                                     }
                                     //if (i == 5 || i == 6)//Convert.ToDouble(cell) > 0 &&
                                     //{
@@ -930,12 +964,374 @@ namespace IMS.EOD
             }
             catch (Exception ex) { }
         }
+        public void ReadCSVFileofCrCard6(string fileName)
+        {
+            try
+            {
+                DataTable dt = new DataTable();
+                dt.Columns.AddRange(new DataColumn[20] { new DataColumn("TransactionDate", typeof(string)),
+                    new DataColumn("PostedDate", typeof(string)),
+                    new DataColumn("Description", typeof(string)),
+                    new DataColumn("BankRefNo", typeof(string)),
+                    new DataColumn("TransactionType", typeof(string)),
+                    new DataColumn("Status", typeof(string)),
+                    new DataColumn("AccountNo", typeof(string)),
+                    new DataColumn("VendorDesc",typeof(string)),
+                    new DataColumn("MarchantCity",typeof(string)),
+                    new DataColumn("MarchantState",typeof(string)),
+                    new DataColumn("MarchantCountry",typeof(string)),
+                    new DataColumn("MarchantPostalCode",typeof(string)),
+                    new DataColumn("BDebit", typeof(double)),
+                    new DataColumn("BCredit", typeof(double)),
+                    new DataColumn("Reward", typeof(string)),
+                    new DataColumn("SiteId",typeof(string)),
+                    new DataColumn("Bank",typeof(string)),
+                    new DataColumn("FromDt",typeof(string)),
+                    new DataColumn("ToDt",typeof(string)),
+                    new DataColumn("CreateDt",typeof(string)) });
+                string csvData = File.ReadAllText(fileName);
+
+                //Execute a loop over the rows.
+                int cr_card = 0;
+                foreach (string row in csvData.Split('\n'))
+                {
+                    if (!string.IsNullOrEmpty(row))
+                    {
+                        dt.Rows.Add();
+                        int i = 0;
+                        Regex regx = new Regex(",(?=(?:[^\"]*\"[^\"]*\")*(?![^\"]*\"))");
+                        if (cr_card != 0)
+                        {
+                            //Execute a loop over the columns.
+                            foreach (string cell in regx.Split(row)) // row.Split(','))
+                            {
+                                try
+                                {
+                                    if (i == 3)
+                                    {
+                                        if (cell.Contains("-"))
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                        }
+                                        else
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                            i++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        dt.Rows[dt.Rows.Count - 1][i] = cell;
+                                        i++;
+
+                                    }
+
+                                }
+                                catch (Exception ex)
+                                {
+                                    dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "");
+                                    i++;
+                                }
+                            }
+                        }
+                        cr_card = 1;
+                    }
+                }
+                string[] strDate, strDate2;
+                //string dtConvert;
+                cr_card = 0;
+                foreach (DataRow rw in dt.Rows)
+                {
+                    if (cr_card != 0)
+                    {
+                        strDate = rw["TransactionDate"].ToString().Split('/');
+                        if (strDate.Length == 3)
+                        {
+                            if (strDate[2].Length == 2)
+                                strDate[2] = "20" + strDate[2].ToString();
+                            if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")))
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "AMEX" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                            }
+                        }
+                        else
+                        {
+                            strDate2 = rw["TransactionDate"].ToString().Split('-');
+                            if (strDate2.Length == 3)
+                            {
+                                if (strDate2[2].Length == 2)
+                                    strDate2[2] = "20" + strDate2[2].ToString();
+                                if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")))
+                                {
+                                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "AMEX" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                                }
+                            }
+                            else
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "AMEX" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                            }
+                        }
+                    }
+                    cr_card = 1;
+                }
+                BindGridview();
+
+            }
+            catch (Exception ex) { }
+        }
+        public void ReadCSVFileofCrCard7(string fileName)
+        {
+            try
+            {
+                DataTable dt = new DataTable();
+                dt.Columns.AddRange(new DataColumn[21] { new DataColumn("TransactionDate", typeof(string)),
+                    new DataColumn("Description", typeof(string)),
+                    new DataColumn("BDebit", typeof(double)),
+                    new DataColumn("data", typeof(double)),
+                    new DataColumn("BCredit", typeof(double)),
+                    new DataColumn("PostedDate", typeof(string)),
+                    new DataColumn("BankRefNo", typeof(string)),
+                    new DataColumn("TransactionType", typeof(string)),
+                    new DataColumn("Status", typeof(string)),
+                    new DataColumn("AccountNo", typeof(string)),
+                    new DataColumn("VendorDesc",typeof(string)),
+                    new DataColumn("MarchantCity",typeof(string)),
+                    new DataColumn("MarchantState",typeof(string)),
+                    new DataColumn("MarchantCountry",typeof(string)),
+                    new DataColumn("MarchantPostalCode",typeof(string)),
+                    new DataColumn("Reward", typeof(string)),
+                    new DataColumn("SiteId",typeof(string)),
+                    new DataColumn("Bank",typeof(string)),
+                    new DataColumn("FromDt",typeof(string)),
+                    new DataColumn("ToDt",typeof(string)),
+                    new DataColumn("CreateDt",typeof(string)) });
+                string csvData = File.ReadAllText(fileName);
+
+                //Execute a loop over the rows.
+                int cr_card = 0;
+                foreach (string row in csvData.Split('\n'))
+                {
+                    if (!string.IsNullOrEmpty(row))
+                    {
+                        dt.Rows.Add();
+                        int i = 0;
+                        Regex regx = new Regex(",(?=(?:[^\"]*\"[^\"]*\")*(?![^\"]*\"))");
+                        //if (cr_card != 0)
+                        //{
+                        //Execute a loop over the columns.
+                        foreach (string cell in regx.Split(row)) // row.Split(','))
+                        {
+                            try
+                            {
+                                if (i == 2 || i == 3 || i == 4)
+                                {
+                                    if (!string.IsNullOrEmpty(cell))
+                                    {
+                                        dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                        i++;
+                                        //dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                        //i++;
+                                        //dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "");
+                                        //i++;
+                                    }
+                                    else
+                                        i++;
+                                }
+                                else
+                                {
+                                    dt.Rows[dt.Rows.Count - 1][i] = cell;
+                                    i++;
+
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "");
+                                i++;
+                            }
+                        }
+                        //}
+                        //cr_card = 1;
+                    }
+                }
+                string[] strDate, strDate2;
+                //string dtConvert;
+                cr_card = 0;
+                foreach (DataRow rw in dt.Rows)
+                {
+                    //if (cr_card != 0)
+                    //{
+                        strDate = rw["TransactionDate"].ToString().Split('/');
+                        if (strDate.Length == 3)
+                        {
+                            if (strDate[2].Length == 2)
+                                strDate[2] = "20" + strDate[2].ToString();
+                            if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")))
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "TD" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                            }
+                        }
+                        else
+                        {
+                            strDate2 = rw["TransactionDate"].ToString().Split('-');
+                            if (strDate2.Length == 3)
+                            {
+                                if (strDate2[2].Length == 2)
+                                    strDate2[2] = "20" + strDate2[2].ToString();
+                                if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")))
+                                {
+                                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "TD" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                                }
+                            }
+                            else
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "TD" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                            }
+                        }
+                    //}
+                    //cr_card = 1;
+                }
+                BindGridview();
+            }
+            catch (Exception ex) { }
+        }
+        public void ReadCSVFileofCrCard8(string fileName)
+        {
+            try
+            {
+                DataTable dt = new DataTable();
+                dt.Columns.AddRange(new DataColumn[20] {
+                    new DataColumn("AccountNo", typeof(string)),
+                    new DataColumn("VendorDesc",typeof(string)),
+                    new DataColumn("TransactionDate", typeof(string)),
+                    new DataColumn("PostedDate", typeof(string)),
+                    new DataColumn("TransactionType", typeof(string)),
+                    new DataColumn("BankRefNo", typeof(string)),
+                    new DataColumn("Status", typeof(string)),                   
+                    new DataColumn("MarchantCity",typeof(string)),
+                    new DataColumn("MarchantState",typeof(string)),
+                    new DataColumn("BDebit", typeof(string)),
+                    new DataColumn("BCredit", typeof(string)),
+                    new DataColumn("MarchantCountry",typeof(string)),
+                    new DataColumn("MarchantPostalCode",typeof(string)),
+                    new DataColumn("Description", typeof(string)),
+                    new DataColumn("Reward", typeof(string)),
+                    new DataColumn("SiteId",typeof(string)),
+                    new DataColumn("Bank",typeof(string)),
+                    new DataColumn("FromDt",typeof(string)),
+                    new DataColumn("ToDt",typeof(string)),
+                    new DataColumn("CreateDt",typeof(string)) });
+                string csvData = File.ReadAllText(fileName);
+
+                //Execute a loop over the rows.
+                int cr_card = 0;
+                foreach (string row in csvData.Split('\n'))
+                {
+                    if (!string.IsNullOrEmpty(row))
+                    {
+                        dt.Rows.Add();
+                        int i = 0;
+                        Regex regx = new Regex(",(?=(?:[^\"]*\"[^\"]*\")*(?![^\"]*\"))");
+                        if (cr_card != 0)
+                        {
+                            //Execute a loop over the columns.
+                            foreach (string cell in regx.Split(row)) // row.Split(','))
+                            {
+                                try
+                                {
+                                    if (i == 9)
+                                    {
+                                        if (cell.Contains("-"))
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "").Replace("(","").Replace(")","");
+                                            i++;
+                                            dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                            i++;
+                                        }
+                                        else
+                                        {
+                                            if (!string.IsNullOrEmpty(cell))
+                                            {
+                                                dt.Rows[dt.Rows.Count - 1][i] = 0;
+                                                i++;
+                                                dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "").Replace("$", "").Replace("(", "").Replace(")", "");
+                                                i++;
+                                            }
+                                            else i++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (!string.IsNullOrEmpty(cell))
+                                        {
+                                            dt.Rows[dt.Rows.Count - 1][i] = cell;
+                                            
+                                        }
+                                        i++;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    dt.Rows[dt.Rows.Count - 1][i] = cell.Replace("\"", "");
+                                    i++;
+                                }
+                            }
+                        }
+                        cr_card = 1;
+                    }
+                }
+                string[] strDate, strDate2;
+                //string dtConvert;
+                cr_card = 0;
+                foreach (DataRow rw in dt.Rows)
+                {
+                    if (cr_card > 1)
+                    {
+                        strDate = rw["TransactionDate"].ToString().Split('/');
+                        if (strDate.Length == 3)
+                        {
+                            if (strDate[2].Length == 2)
+                                strDate[2] = "20" + strDate[2].ToString();
+                            if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy")))
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate[1].ToString() + "-" + strDate[0].ToString() + "-" + strDate[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "Servus" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                            }
+                        }
+                        else
+                        {
+                            strDate2 = rw["TransactionDate"].ToString().Split('-');
+                            if (strDate2.Length == 3)
+                            {
+                                if (strDate2[2].Length == 2)
+                                    strDate2[2] = "20" + strDate2[2].ToString();
+                                if (Convert.ToDateTime(txtDate.Text) <= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")) && Convert.ToDateTime(txtToDate.Text) >= Convert.ToDateTime(Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy")))
+                                {
+                                    Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(strDate2[1].ToString() + "-" + strDate2[0].ToString() + "-" + strDate2[2].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString() + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "Servus" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                                }
+                            }
+                            else
+                            {
+                                Query.ShowResult.DMLanguage("INSERT INTO [CreditCard]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[AccountRtn],[AccountNo],[TransactionType],[CustomerRefNo],[BankRefNo],[CrStatus]) VALUES('" + Convert.ToDateTime(rw["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + rw["Description"].ToString() + "','" + rw["VendorDesc"].ToString() + "','" + rw["BDebit"].ToString().Replace("-", "") + "','" + rw["BCredit"].ToString() + "','" + "" + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedItem + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + "" + "','" + rw["AccountNo"].ToString() + "','" + "Servus" + "','" + "" + "','" + rw["BankRefNo"].ToString() + "','" + "0" + "')");
+                            }
+                        }
+                    }
+                    cr_card ++;
+                }
+                BindGridview();
+            }
+            catch (Exception ex) { }
+        }
 
         protected void ddlType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(ddlSite.SelectedIndex>0 && ddlType.SelectedIndex > 0)
+            if (ddlSite.SelectedIndex > 0 && ddlType.SelectedIndex > 0)
             {
-                Query.FillDDNon(ddlBank, "SELECT [Bank] FROM [CreditCardMaster] WHERE [SiteId]='" + Session["SId"].ToString() + "' AND [CrCardNm]='"+ddlType.SelectedValue+"' ORDER BY [Bank]", "Bank", "Bank");
+                Query.FillDDNon(ddlBank, "SELECT [Bank] FROM [CreditCardMaster] WHERE [SiteId]='" + Session["SId"].ToString() + "' AND [CrCardNm]='" + ddlType.SelectedValue + "' ORDER BY [Bank]", "Bank", "Bank");
                 ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
                 BindGridview();
             }

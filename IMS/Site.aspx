@@ -72,7 +72,7 @@
             }
     </style>
 </head>
-<body style="background-image: url(dist/img/credit/ShellGS.jpeg)">
+<body style="background-image: url(dist/img/credit/chevron.jpg)">
     <form id="form1" runat="server" method="post">
         <asp:ScriptManager ID="ScriptManager1" runat="server">
         </asp:ScriptManager>

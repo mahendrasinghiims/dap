@@ -195,6 +195,7 @@ namespace IMS.Audit
                 txtWWFSale.Text = model.WWFSale.ToString();
                 txtInit.Text = model.DEOComment;
                 txtOthersale.Text = model.OtherSale.ToString();
+                GetCurrentStatusOfTransaction(model.IsApproved);
             }
         }
         private void filltenderFor()
@@ -332,8 +333,9 @@ namespace IMS.Audit
                 InsertConversation(1, "ATD", Session["EId"].ToString()); //Update by initiator
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tender Detail is forward  to next level.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -365,8 +367,9 @@ namespace IMS.Audit
                 InsertConversation(77, "ATD", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tender Detail is approved.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch (Exception ex)
@@ -400,8 +403,9 @@ namespace IMS.Audit
                 InsertConversation(0, "ATD", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tender Detail is returned back to initiator.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
 
             }
             catch
@@ -490,8 +494,9 @@ namespace IMS.Audit
                     InsertConversation(2, "ATD", Session["EId"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Tender Details is forward to next level.');", true);
+                    btnSubmit.Visible = false;
                     btnApproved.Visible = false;
-                    //btnReturn.Visible = false;
+                    btnForwardToManagement.Visible = false;
 
                 }
                 catch (Exception ex)

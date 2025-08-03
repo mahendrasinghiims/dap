@@ -123,7 +123,7 @@ namespace IMSDataProvider
             {
                 List<ItemModel> itemList = new List<ItemModel>();
                 List<ItemModel> result = db.tbl_Item.Where(cc => cc.ItemCategoryID == (int)ItemCategoryEnum.Lotto
-                                                          && cc.SubCategoryID != 20 && cc.ParentItem == 0 && cc.IsDeleted== false).ToList()
+                                                          && cc.SubCategoryID != 20 && cc.ParentItem == 0 && cc.IsDeleted == false).ToList()
                       .Select(cc => new ItemModel
                       {
                           Pk_ItemId = cc.Pk_ItemId,
@@ -338,6 +338,7 @@ namespace IMSDataProvider
                                                                                               CreatedDate = cc.CreatedDate,
                                                                                               CreatedBy = 1,
                                                                                               InitiateComment = cc.InitiateComment,
+                                                                                              IsApproved = cc.IsApproved ?? false,
                                                                                               PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
                                                                                               .Select(dd => new PhysicalInventoryDetailModel
                                                                                               {
@@ -369,6 +370,7 @@ namespace IMSDataProvider
                             itemModel.Item = item.Item;
                             itemModel.PackSize = item.PackSize;
                             itemModel.SalePricePerUOM = item.SalePricePerUOM;
+                            itemModel.StrSaleDocVoucherDate = voucherDt.ToString();
                             if (physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Count > 0)
                             {
                                 var vchrDtl = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Where(cc => cc.Pk_ItemId == item.Pk_ItemId).FirstOrDefault();
@@ -430,14 +432,15 @@ namespace IMSDataProvider
                             //DataSet dsresign = db.ExecuteDataSet(CommandType.Text, sql);
 
                             itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity);
-                            itemModel.TransferredQuantity = itemTransferredInfo.Sum(ss => ss.InwardQuantity);//Transferred Quantity
+                            itemModel.ReceivedStock = itemTransferredInfo.Sum(ss => ss.InwardQuantity);//Transferred Quantity
+                            itemModel.TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
                                                                                                              //itemModel.SoldQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Sold
                             if (itemPhysicalInvetoryInfo.Count > 0)
                             { itemModel.ItemQuantityForDayBefore = itemPhysicalInvetoryInfo[0].Quantity; }
                             else
                                 itemModel.ItemQuantityForDayBefore = 0;
                             //itemModel.ItemQuantityForDayBefore = itemInvetoryInfo.Sum(cc => cc.InwardQuantity) - itemInvetoryInfo.Sum(cc => cc.OutwardQuantity);
-                            itemModel.BalanceQuantity = (itemModel.ItemPhysicalQuantityForDayBefore + itemModel.TransferredQuantity) - (itemModel.SoldQuantity + itemModel.ReturnQuantity);
+                            itemModel.BalanceQuantity = (itemModel.ItemPhysicalQuantityForDayBefore + itemModel.ReceivedStock) - (itemModel.SoldQuantity + itemModel.ReturnQuantity+ itemModel.TransferredQuantity);
                             itemModel.ItemDifferenceQuantityForDayBefore = Math.Abs(itemModel.VoucherQuantity - itemModel.BalanceQuantity);
                             itemModel.IsEditEnabled = item.IsEditEnabled;
                             itemModel.Difference1 = itemPhysicalInvetoryInfo.Sum(ii => ii.DifferenceQuantity);
@@ -457,17 +460,17 @@ namespace IMSDataProvider
         }
         #endregion
 
-        public List<StockTransferModel> GetLottoTransferredItemsDetail(string voucherDt,String SiteCode)
+        public List<StockTransferModel> GetLottoTransferredItemsDetail(string voucherDt, String SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                var itemList = db.tbl_Item.Where(ii => ii.ItemCategoryID == (int)ItemCategoryEnum.Lotto && ii.IsDeleted== false).ToList();
+                var itemList = db.tbl_Item.Where(ii => ii.ItemCategoryID == (int)ItemCategoryEnum.Lotto && ii.IsDeleted == false).ToList();
                 List<StockTransferModel> finalList = new List<StockTransferModel>();
                 foreach (var item in itemList)
                 {
                     StockTransferModel model = new StockTransferModel();
                     var result = db.StockTransferVoucherDetails.Where(cc => cc.StockTransferVoucher.SessionEntryDate == voucherDt
-                    && cc.Pk_ItemID == item.Pk_ItemId && cc.StockTransferVoucher.SiteId==SiteCode).ToList();
+                    && cc.Pk_ItemID == item.Pk_ItemId && cc.StockTransferVoucher.SiteId == SiteCode).ToList();
                     foreach (var item1 in result)
                     {
                         model.ItemName = item1.tbl_Item.Item;
@@ -497,7 +500,7 @@ namespace IMSDataProvider
         /// <param name="voucherDt"></param>
         /// <param name="itemCategory"></param>
         /// <returns></returns>
-        public PhysicalInventoryModel GetLottoBackOffPhysicalInventoryVoucher1(DateTime voucherDt, int categoryId,string SiteCode)
+        public PhysicalInventoryModel GetLottoBackOffPhysicalInventoryVoucher1(DateTime voucherDt, int categoryId, string SiteCode)
         {
             try
             {
@@ -510,7 +513,7 @@ namespace IMSDataProvider
 
                     // Getting If Any Existing Voucher Is Saved
                     physicalInventoryModel = db.tbl_PhysicalInventory.Where(cc => EntityFunctions.TruncateTime(cc.PhysicalInventoryDocDate) == voucherDt
-                    && cc.ItemCategoryID == categoryId && cc.SiteId==SiteCode && cc.StockPointID == (int)StockPointEnum.Store).ToList()
+                    && cc.ItemCategoryID == categoryId && cc.SiteId == SiteCode && cc.StockPointID == (int)StockPointEnum.Store).ToList()
                     .Select(cc => new PhysicalInventoryModel
                     {
                         PhysicalInventoryId = cc.PhysicalInventoryID,
@@ -565,7 +568,7 @@ namespace IMSDataProvider
                         string vtDate = voucherDt.ToString("dd-MMM-yyyy");
                         var itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && cc.SiteId == SiteCode && (cc.StrSessionDate == vtDate)).ToList();
                         var itemPhysicalInvetoryInfo = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
-                        && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId==SiteCode
+                        && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId == SiteCode
                         && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
 
                         //item.IsEditEnabled = !db.Tbl_PhysicalInventoryDetail.Any(ii => ii.Pk_ItemId == item.Pk_ItemId
@@ -573,7 +576,7 @@ namespace IMSDataProvider
                         //&& EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(voucherDt));
                         item.IsEditEnabled = true;
                         //Last Day Inventory Detail
-                        var itemInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.Store &&  cc.SiteId==SiteCode &&
+                        var itemInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode &&
                         EntityFunctions.TruncateTime(cc.ReferenceDate) <= EntityFunctions.TruncateTime(dateTime)).ToList();
                         var itemInvetoryInfo1 = db.Tbl_ItemInventory.Where(cc => !cc.IsSetteled && cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode &&
                        EntityFunctions.TruncateTime(cc.OpeningDate) <= EntityFunctions.TruncateTime(voucherDt)).ToList();
@@ -655,7 +658,7 @@ namespace IMSDataProvider
                         CreatedDate = cc.CreatedDate,
                         CreatedBy = 1,
                         InitiateComment = cc.InitiateComment,
-                        IsApproved=Convert.ToBoolean(cc.IsApproved),
+                        IsApproved = Convert.ToBoolean(cc.IsApproved),
                         PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
                                                                                               .Select(dd => new PhysicalInventoryDetailModel
                                                                                               {
@@ -759,6 +762,7 @@ namespace IMSDataProvider
                             itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity) + itemPhysicalInvetoryInfo1.Sum(ii => ii.Quantity);
                             itemModel.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) + itemPurchaseInvetoryInfo1.Sum(pp => pp.InwardQuantity);// Purchased
                             itemModel.TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity) + itemTransferredInfo1.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                            itemModel.ReceivedStock = itemTransferredInfo.Sum(ss => ss.InwardQuantity) + itemTransferredInfo1.Sum(ss => ss.InwardQuantity); ;//Received Quantity
                             itemModel.SoldQuantity = itemSoldInvetoryInfo.Sum(ss => ss.OutwardQuantity) + itemSoldInvetoryInfo1.Sum(ss => ss.OutwardQuantity);//Sold
                                                                                                                                                               //if (itemInvetoryInfo.Count > 0)
                             if (itemPhysicalInvetoryInfo.Count > 0 || itemPhysicalInvetoryInfo1.Count > 0)
@@ -766,7 +770,7 @@ namespace IMSDataProvider
                             else
                                 itemModel.ItemQuantityForDayBefore = 0;
                             itemModel.ActivatedLotteryQuantity = itemActivationInfo.Sum(cc => cc.InwardQuantity) + itemActivationInfo1.Sum(cc => cc.InwardQuantity);
-                            itemModel.BalanceQuantity = (itemModel.ItemQuantityForDayBefore + itemModel.ActivatedLotteryQuantity) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
+                            itemModel.BalanceQuantity = (itemModel.ItemQuantityForDayBefore + itemModel.ActivatedLotteryQuantity+ itemModel.ReceivedStock) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
                             itemModel.ItemDifferenceQuantityForDayBefore = Math.Abs(itemModel.VoucherQuantity - itemModel.BalanceQuantity);
                             itemModel.IsEditEnabled = item.IsEditEnabled;
                         }
@@ -803,6 +807,7 @@ namespace IMSDataProvider
                             itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity);
                             itemModel.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity);// Purchased
                             itemModel.TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                            itemModel.ReceivedStock = itemTransferredInfo.Sum(ss => ss.InwardQuantity);//Received Quantity
                             itemModel.SoldQuantity = itemSoldInvetoryInfo.Sum(ss => ss.OutwardQuantity);//Sold
                                                                                                         //if (itemInvetoryInfo.Count > 0)
                             if (itemPhysicalInvetoryInfo.Count > 0)
@@ -810,7 +815,7 @@ namespace IMSDataProvider
                             else
                                 itemModel.ItemQuantityForDayBefore = 0;
                             itemModel.ActivatedLotteryQuantity = itemActivationInfo.Sum(cc => cc.InwardQuantity);
-                            itemModel.BalanceQuantity = (itemModel.ItemQuantityForDayBefore + itemModel.ActivatedLotteryQuantity) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
+                            itemModel.BalanceQuantity = (itemModel.ItemQuantityForDayBefore + itemModel.ActivatedLotteryQuantity+ itemModel.ReceivedStock) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
                             itemModel.ItemDifferenceQuantityForDayBefore = Math.Abs(itemModel.VoucherQuantity - itemModel.BalanceQuantity);
                             itemModel.IsEditEnabled = item.IsEditEnabled;
                         }
@@ -828,6 +833,203 @@ namespace IMSDataProvider
                 return new PhysicalInventoryModel();
             }
 
+        }
+        public PhysicalInventoryModel GetLottoBackOffPhysicalInventoryVoucherLottoReport(DateTime voucherDt, int categoryId, string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    PhysicalInventoryModel physicalInventoryModel = new PhysicalInventoryModel();
+                    Tbl_PhysicalInventoryDetail tbl_physicalInventoryDetail = new Tbl_PhysicalInventoryDetail();
+                    if (physicalInventoryModel == null)
+                        physicalInventoryModel = new PhysicalInventoryModel();
+                    // Getting All Items List
+                    var itemList = new ProductItemProvider().GetItemListWithInventoryManagedForDropdown(categoryId);
+                    //for (DateTime voucherDt = fromDadate; voucherDt <= ToDate; voucherDt = voucherDt.AddDays(1))
+                    //{
+                        // Getting If Any Existing Voucher Is Saved
+                        physicalInventoryModel = db.tbl_PhysicalInventory.Where(cc => EntityFunctions.TruncateTime(cc.PhysicalInventoryDocDate) == voucherDt
+                    && cc.ItemCategoryID == categoryId && cc.SiteId == SiteCode && cc.StockPointID == (int)StockPointEnum.Store).ToList()
+                    .Select(cc => new PhysicalInventoryModel
+                    {
+                        PhysicalInventoryId = cc.PhysicalInventoryID,
+                        PhysicalInventoryDocNo = cc.PhysicalInventoryDocNo,
+                        PhysicalInventoryDocDate = cc.PhysicalInventoryDocDate,
+                        TotalQuantity = cc.TotalQuantity,
+                        CompId = cc.CompId,
+                        SiteId = cc.SiteId,
+                        ItemCategoryId = cc.ItemCategoryID,
+                        CreatedDate = cc.CreatedDate,
+                        CreatedBy = 1,
+                        InitiateComment = cc.InitiateComment,
+                        IsApproved = Convert.ToBoolean(cc.IsApproved),
+                        PhysicalInventoryVoucherDetailModelList = cc.Tbl_PhysicalInventoryDetail
+                                                                                              .Select(dd => new PhysicalInventoryDetailModel
+                                                                                              {
+                                                                                                  Pk_ItemId = dd.Pk_ItemId,
+                                                                                                  Quantity = dd.Quantity,
+                                                                                                  ReturnQuantity = dd.ReturnQuantity,
+                                                                                              }).ToList()
+                    }).FirstOrDefault();
+                        foreach (var item in itemList)
+                        {
+                            ItemModel itemModel = new ItemModel();
+                            itemModel.Pk_ItemId = item.Pk_ItemId;
+                            itemModel.UOMId = item.UOMId;
+                            itemModel.UOMName = item.UOMName;
+                            itemModel.UOMCompoundId = item.UOMCompoundId;
+                            itemModel.UOMCompoundValue = item.UOMCompoundValue;
+                            itemModel.Brand = item.Brand;
+                            itemModel.SubCategoryId = item.SubCategoryId;
+                            itemModel.SubSubCategoryId = item.SubSubCategoryId;
+                            itemModel.Item = item.Item;
+                            itemModel.PackSize = item.PackSize;
+                            itemModel.SalePricePerUOM = item.SalePricePerUOM;
+                            itemModel.StrSaleDocVoucherDate = voucherDt.ToString();
+                            if (physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Count > 0)
+                            {
+                                var vchrDtl = physicalInventoryModel.PhysicalInventoryVoucherDetailModelList.Where(cc => cc.Pk_ItemId == item.Pk_ItemId).FirstOrDefault();
+                                if (vchrDtl != null)
+                                {
+                                    itemModel.VoucherQuantity = vchrDtl.Quantity;
+                                    itemModel.ReturnQuantity = vchrDtl.ReturnQuantity;
+                                }
+                            }
+                            DateTime dateTime = voucherDt.AddDays(-1);
+                            string vtDate = voucherDt.ToString("dd-MMM-yyyy");
+                            if (item.Pk_ItemId == 30)
+                            {
+                                var itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && cc.SiteId == SiteCode && (cc.StrSessionDate == vtDate)).ToList();
+                                var itemActivationInfo1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId - 1 && cc.SiteId == SiteCode && (cc.StrSessionDate == vtDate)).ToList();
+                                var itemPhysicalInvetoryInfo = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
+                                && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                                && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
+
+                                var itemPhysicalInvetoryInfo1 = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId - 1
+                               && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                               && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
+
+                                item.IsEditEnabled = true;
+                                var itemPurchaseInvetoryInfo = db.Tbl_ItemInventory
+                                    .Where(
+                                    cc => cc.Pk_ItemId == item.Pk_ItemId
+                                    && cc.StockPointID == (int)StockPointEnum.Store
+                                    && cc.SiteId == SiteCode
+                                    && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                    || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                    (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
+                                && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                var itemPurchaseInvetoryInfo1 = db.Tbl_ItemInventory
+                                    .Where(
+                                    cc => cc.Pk_ItemId == item.Pk_ItemId - 1
+                                    && cc.StockPointID == (int)StockPointEnum.Store
+                                    && cc.SiteId == SiteCode
+                                    && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                    || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                    (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
+                                && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                var itemTransferredInfo = db.Tbl_ItemInventory
+                                    .Where(
+                                    cc => cc.Pk_ItemId == item.Pk_ItemId
+                                    && cc.StockPointID == (int)StockPointEnum.Store
+                                    && cc.SiteId == SiteCode
+                                    && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                    || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                    (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                                && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                var itemTransferredInfo1 = db.Tbl_ItemInventory
+                                    .Where(
+                                    cc => cc.Pk_ItemId == item.Pk_ItemId - 1
+                                    && cc.StockPointID == (int)StockPointEnum.Store
+                                    && cc.SiteId == SiteCode
+                                    && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                    || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                    (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                                && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                // Sold Quantity Of EOD
+                                var itemSoldInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.FrontOffice && cc.SiteId == SiteCode &&
+                                cc.SalesDocDetailID != null && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                var itemSoldInvetoryInfo1 = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId - 1 && cc.StockPointID == (int)StockPointEnum.FrontOffice && cc.SiteId == SiteCode &&
+                               cc.SalesDocDetailID != null && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity) + itemPhysicalInvetoryInfo1.Sum(ii => ii.Quantity);
+                                itemModel.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) + itemPurchaseInvetoryInfo1.Sum(pp => pp.InwardQuantity);// Purchased
+                                itemModel.TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity) + itemTransferredInfo1.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                                itemModel.SoldQuantity = itemSoldInvetoryInfo.Sum(ss => ss.OutwardQuantity) + itemSoldInvetoryInfo1.Sum(ss => ss.OutwardQuantity);//Sold
+                                                                                                                                                                  //if (itemInvetoryInfo.Count > 0)
+                                if (itemPhysicalInvetoryInfo.Count > 0 || itemPhysicalInvetoryInfo1.Count > 0)
+                                    itemModel.ItemQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(pp => pp.Quantity) + itemPhysicalInvetoryInfo1.Sum(pp => pp.Quantity); //itemInvetoryInfo.Sum(cc => cc.InwardQuantity) - itemInvetoryInfo.Sum(cc => cc.OutwardQuantity);
+                                else
+                                    itemModel.ItemQuantityForDayBefore = 0;
+                                itemModel.ActivatedLotteryQuantity = itemActivationInfo.Sum(cc => cc.InwardQuantity) + itemActivationInfo1.Sum(cc => cc.InwardQuantity);
+                                itemModel.BalanceQuantity = (itemModel.ItemQuantityForDayBefore + itemModel.ActivatedLotteryQuantity) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
+                                itemModel.ItemDifferenceQuantityForDayBefore = Math.Abs(itemModel.VoucherQuantity - itemModel.BalanceQuantity);
+                                itemModel.IsEditEnabled = item.IsEditEnabled;
+                            }
+                            else
+                            {
+                                var itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && cc.SiteId == SiteCode && (cc.StrSessionDate == vtDate)).ToList();
+                                var itemPhysicalInvetoryInfo = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
+                                && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                                && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
+
+                                item.IsEditEnabled = true;
+                                var itemPurchaseInvetoryInfo = db.Tbl_ItemInventory
+                                    .Where(
+                                    cc => cc.Pk_ItemId == item.Pk_ItemId
+                                    && cc.StockPointID == (int)StockPointEnum.Store
+                                    && cc.SiteId == SiteCode
+                                    && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                    || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                    (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
+                                && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+
+                                var itemTransferredInfo = db.Tbl_ItemInventory
+                                    .Where(
+                                    cc => cc.Pk_ItemId == item.Pk_ItemId
+                                    && cc.StockPointID == (int)StockPointEnum.Store
+                                    && cc.SiteId == SiteCode
+                                    && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                    || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                    (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                                && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+                                // Sold Quantity Of EOD
+                                var itemSoldInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.FrontOffice && cc.SiteId == SiteCode &&
+                                cc.SalesDocDetailID != null && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
+                                itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity);
+                                itemModel.PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity);// Purchased
+                                itemModel.TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                                itemModel.SoldQuantity = itemSoldInvetoryInfo.Sum(ss => ss.OutwardQuantity);//Sold
+                                                                                                            //if (itemInvetoryInfo.Count > 0)
+                                if (itemPhysicalInvetoryInfo.Count > 0)
+                                    itemModel.ItemQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(pp => pp.Quantity); //itemInvetoryInfo.Sum(cc => cc.InwardQuantity) - itemInvetoryInfo.Sum(cc => cc.OutwardQuantity);
+                                else
+                                    itemModel.ItemQuantityForDayBefore = 0;
+                                itemModel.ActivatedLotteryQuantity = itemActivationInfo.Sum(cc => cc.InwardQuantity);
+                                itemModel.BalanceQuantity = (itemModel.ItemQuantityForDayBefore + itemModel.ActivatedLotteryQuantity) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
+                                itemModel.ItemDifferenceQuantityForDayBefore = Math.Abs(itemModel.VoucherQuantity - itemModel.BalanceQuantity);
+                                itemModel.IsEditEnabled = item.IsEditEnabled;
+                            }
+                            if (item.Pk_ItemId != 29)
+                            {
+                                physicalInventoryModel.PhysicalInventoryVoucherItemList.Add(itemModel);
+                            }
+                        }
+                    //}
+                    return physicalInventoryModel;
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorMsg = ex.Message;
+                return new PhysicalInventoryModel();
+            }
         }
         #endregion
 

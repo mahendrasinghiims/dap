@@ -8,6 +8,7 @@ using System.Data;
 using System.Linq;
 using System.Web.UI;
 using PayrollDataAccess;
+using System.Configuration;
 namespace IMS.Common
 {
     public partial class Dashboard : System.Web.UI.Page
@@ -41,178 +42,186 @@ namespace IMS.Common
             //    txtdate.Text = Convert.ToDateTime(Session["EODDt"]).ToString("dd-MMM-yyyy");
             //}
             if (!IsPostBack)
-            {               
-                if (Session["EId"] != null)
+            {
+                if (Convert.ToBoolean(ConfigurationManager.AppSettings["IsDashbord"]))
                 {
-                    auditorPanel.Visible = false;
-                    Panel1.Visible = true;
-                    BindReturnedCashpayout();
-                    BindReturnedBankDrop();
-                    BindReturnPhysicalInventory();
-                    BindInvoiceInventory();
-                    BindDEOSales();
-                    BindOtherInventory();
-                    BindPaperStatus();
-                    BindReturnInventory();
-                    BindCreditInventory();
-                    DisplayLastEntry();
-                    if (Session["mRoleID"] != null)
+                    if (Session["EId"] != null)
                     {
-                        if (Session["mRoleID"].ToString().Trim() == "2" || (Session["stype"] != null && Session["stype"].ToString().Trim() == "2"))
+                        auditorPanel.Visible = false;
+                        Panel1.Visible = true;
+                        BindReturnedCashpayout();
+                        BindReturnedBankDrop();
+                        BindReturnPhysicalInventory();
+                        BindInvoiceInventory();
+                        BindDEOSales();
+                        BindOtherInventory();
+                        BindPaperStatus();
+                        BindReturnInventory();
+                        BindCreditInventory();
+                        DisplayLastEntry();
+                        if (Session["mRoleID"] != null)
                         {
-                            dvEOD.Style["display"] = "inline-block";
-                            dvEODLast.Style["display"] = "inline-block";
+                            if (Session["mRoleID"].ToString().Trim() == "2" || (Session["stype"] != null && Session["stype"].ToString().Trim() == "2"))
+                            {
+                                dvEOD.Style["display"] = "inline-block";
+                                dvEODLast.Style["display"] = "inline-block";
 
-                            dvDEOSalesEntry.Style["display"] = "none";
-                            dvDEOLastSalesEntry.Style["display"] = "none";
-                            dbind();
+                                dvDEOSalesEntry.Style["display"] = "none";
+                                dvDEOLastSalesEntry.Style["display"] = "none";
+                                dbind();
 
-                            ssvrPanel.Style["display"] = "none";
-                            gvDEAlert.Style["display"] = "inline-block";
-                            this.gvDEAlert.Visible = false;
-                            ssvrPanel.Visible = false;
+                                ssvrPanel.Style["display"] = "none";
+                                gvDEAlert.Style["display"] = "inline-block";
+                                this.gvDEAlert.Visible = false;
+                                ssvrPanel.Visible = false;
+                            }
+                            else
+                            {
+                                dvEOD.Style["display"] = "none";
+                                dvEODLast.Style["display"] = "none";
+                                this.gvDEAlert.Visible = true;
+                                ssvrPanel.Visible = true;
+                            }
+                        }
+                        if (Session["SiteInfo"].ToString().Length > 10)
+                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' AND [SiteCode] IN(" + Session["SiteInfo"].ToString() + ") ORDER BY [SiteName]", "SiteName", "SiteCode");
+                        else
+                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' AND [SiteCode] IN('" + Session["SiteInfo"].ToString() + "') ORDER BY [SiteName]", "SiteName", "SiteCode");
+                        ddlSite.SelectedValue = Session["SId"].ToString();
+                        if (ddlSite.Items.Count < 2)
+                        {
+                            ddlSite.Enabled = false;
                         }
                         else
                         {
-                            dvEOD.Style["display"] = "none";
-                            dvEODLast.Style["display"] = "none";
-                            this.gvDEAlert.Visible = true;
-                            ssvrPanel.Visible = true;
+                            ddlSite.Enabled = false;
                         }
-                    }
-                    if (Session["SiteInfo"].ToString().Length > 10)
-                        Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' AND [SiteCode] IN(" + Session["SiteInfo"].ToString() + ") ORDER BY [SiteName]", "SiteName", "SiteCode");
-                    else
-                        Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' AND [SiteCode] IN('" + Session["SiteInfo"].ToString() + "') ORDER BY [SiteName]", "SiteName", "SiteCode");
-                    ddlSite.SelectedValue = Session["SId"].ToString();
-                    if (ddlSite.Items.Count < 2)
-                    {
-                        ddlSite.Enabled = false;
-                    }
-                    else
-                    {
-                        ddlSite.Enabled = true;
-                    }
-                    ddlSite.SelectedValue.ToString();
-                    BindMonthlyFuelGrid();
-                    BindWeeklySale();
-                    BinSaleCount();
-                    if (Session["mRoleID"].ToString().Trim() == "1" || (Session["stype"] != null && Session["stype"].ToString() == "1"))
-                    {
-                        ssvrPanel.Style["display"] = "visible";
-                        DateTime date = DateTime.Now.Date;
-                        var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
-                        var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
-                        var result = new CommonProvider().GetSSVREODFileList(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString()).OrderByDescending(cc => cc.EODFileId).Take(31);
-                        gvDEAlert.DataSource = result;
-                        gvDEAlert.DataBind();
-                        dvDEOLastSalesEntry.Style["display"] = "inline-block";
-                        dvDEOSalesEntry.Style["display"] = "inline-block";
-                        dvDEOLastSalesEntry.Visible = dvDEOSalesEntry.Visible = txtDEOLastEntryDate.Visible = txtDEOEntryDate.Visible = true;
-                        DEODateBind();
-                        if (!string.IsNullOrWhiteSpace(txtDEOLastEntryDate.Text))
-                            _StrSessionEntryDate = txtDEOLastEntryDate.Text;
-                        pendingInvoices.Style["display"] = "block";
+                        ddlSite.SelectedValue.ToString();
+                        BindMonthlyFuelGrid();
+                        BindWeeklySale();
+                        BinSaleCount();
+                        if (Session["mRoleID"].ToString().Trim() == "1" || (Session["stype"] != null && Session["stype"].ToString() == "1"))
+                        {
+                            ssvrPanel.Style["display"] = "visible";
+                            DateTime date = DateTime.Now.Date;
+                            var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
+                            var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
+                            var result = new CommonProvider().GetSSVREODFileList(firstDayOfMonth, lastDayOfMonth, Session["SId"].ToString()).OrderByDescending(cc => cc.EODFileId).Take(31);
+                            gvDEAlert.DataSource = result;
+                            gvDEAlert.DataBind();
+                            dvDEOLastSalesEntry.Style["display"] = "inline-block";
+                            dvDEOSalesEntry.Style["display"] = "inline-block";
+                            dvDEOLastSalesEntry.Visible = dvDEOSalesEntry.Visible = txtDEOLastEntryDate.Visible = txtDEOEntryDate.Visible = true;
+                            DEODateBind();
+                            if (!string.IsNullOrWhiteSpace(txtDEOLastEntryDate.Text))
+                                _StrSessionEntryDate = txtDEOLastEntryDate.Text;
+                            pendingInvoices.Style["display"] = "block";
 
-                    }
-                    sql = "";
-                    sql = "SELECT [SettlementId]  FROM [tbl_SettlementAdvice] WHERE Status<>7 AND [SettlementDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "'";
-                    DataSet dsresign = db.ExecuteDataSet(CommandType.Text, sql);
-                    if (dsresign != null)
-                    {
-                        if (dsresign.Tables[0].Rows.Count > 0)
-                        {
-                            dvOk3.Style["display"] = "inline-block";
                         }
-                        else
+                        sql = "";
+                        sql = "SELECT [SettlementId]  FROM [tbl_SettlementAdvice] WHERE Status<>7 AND [SettlementDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "'";
+                        DataSet dsresign = db.ExecuteDataSet(CommandType.Text, sql);
+                        if (dsresign != null)
                         {
-                            dvOk3.Style["display"] = "none";
+                            if (dsresign.Tables[0].Rows.Count > 0)
+                            {
+                                dvOk3.Style["display"] = "inline-block";
+                            }
+                            else
+                            {
+                                dvOk3.Style["display"] = "none";
+                            }
+                            dsresign.Dispose(); dsresign.Clear(); dsresign = null;
                         }
-                        dsresign.Dispose(); dsresign.Clear(); dsresign = null;
-                    }
-                    //Fuel Survey
-                    if (!string.IsNullOrWhiteSpace(txtdate.Text))
-                        _sessionEntryDate = Convert.ToDateTime(txtdate.Text);
-                    BindFuelSurvey();
-                    if (!string.IsNullOrWhiteSpace(txtdate.Text))
-                    {
-                        lblFSDate.Text = txtdate.Text;
-                    }
-                    else
-                    {
-                        lblFSDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                    }
-                    //Bank Drops
-                    sql = "";
-                    sql = "SELECT [SaleLink] FROM [tbl_EODFile] WHERE [SaleType]='Bank Drops' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
-                    dsresign = db.ExecuteDataSet(CommandType.Text, sql);
-                    if (dsresign != null)
-                    {
-                        if (dsresign.Tables[0].Rows.Count > 0)
-                        {
-                            dvOk2.Style["display"] = "inline-block";
-                        }
-                        else
-                        {
-                            dvOk2.Style["display"] = "none";
-                        }
-                        dsresign.Dispose(); dsresign.Clear(); dsresign = null;
-                    }
-                    sql = "";
-
-                    sql = "SELECT [SaleLink]  FROM [tbl_EODFile] WHERE [SaleType]='CashPayout' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
-                    dsresign = db.ExecuteDataSet(CommandType.Text, sql);
-                    if (dsresign != null)
-                    {
-                        if (dsresign.Tables[0].Rows.Count > 0)
-                        {
-                            dvOk.Style["display"] = "inline-block";
-                        }
-                        else
-                        {
-                            dvOk.Style["display"] = "none";
-                        }
-                        dsresign.Dispose(); dsresign.Clear(); dsresign = null;
-                    }
-
-                    //appPending();
-                    if (Session["mRoleID"].ToString().Trim() == "2")
-                    {
+                        //Fuel Survey
                         if (!string.IsNullOrWhiteSpace(txtdate.Text))
                             _sessionEntryDate = Convert.ToDateTime(txtdate.Text);
-
-                        if (_MorningFuelSurvey > 0 && _EveningFuelSurvey > 0)
+                        BindFuelSurvey();
+                        if (!string.IsNullOrWhiteSpace(txtdate.Text))
                         {
-                            BindFuelSurvey();
+                            lblFSDate.Text = txtdate.Text;
                         }
                         else
                         {
-                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('\"Fuel Servey Not Added\" Please Do It On Piority.');", true);
-                            return;
+                            lblFSDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                         }
-                        if (Session["EODDt"] != null) { txtdate.Text = Session["EODDt"].ToString(); }
-                    }
+                        //Bank Drops
+                        sql = "";
+                        sql = "SELECT [SaleLink] FROM [tbl_EODFile] WHERE [SaleType]='Bank Drops' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
+                        dsresign = db.ExecuteDataSet(CommandType.Text, sql);
+                        if (dsresign != null)
+                        {
+                            if (dsresign.Tables[0].Rows.Count > 0)
+                            {
+                                dvOk2.Style["display"] = "inline-block";
+                            }
+                            else
+                            {
+                                dvOk2.Style["display"] = "none";
+                            }
+                            dsresign.Dispose(); dsresign.Clear(); dsresign = null;
+                        }
+                        sql = "";
 
-                    if (Session["mRoleID"].ToString().Trim() == "3")
-                    {
-                        auditorPanel.Visible = true;
-                        ssvrPanel.Visible = false;
-                        //Panel1.Visible = false;
-                        BindInvoices();
-                        dvEODLast.Visible = dvEOD.Visible = txtLastDate.Visible = txtdate.Visible = false;
-                    }
-                    if (Session["mRoleID"].ToString().Trim() == "1")
-                    {
-                        auditorPanel.Visible = true;
-                        BindInvoices();
-                        if (Session["DEODt"] != null) { txtDEOEntryDate.Text = Session["DEODt"].ToString(); }
-                        BindPendingInvoices();
-                    }
+                        sql = "SELECT [SaleLink]  FROM [tbl_EODFile] WHERE [SaleType]='CashPayout' AND [InitDate]='" + DateTime.Now.ToString("dd-MMM-yyyy") + "' AND SiteId='" + Session["SId"].ToString() + "'";
+                        dsresign = db.ExecuteDataSet(CommandType.Text, sql);
+                        if (dsresign != null)
+                        {
+                            if (dsresign.Tables[0].Rows.Count > 0)
+                            {
+                                dvOk.Style["display"] = "inline-block";
+                            }
+                            else
+                            {
+                                dvOk.Style["display"] = "none";
+                            }
+                            dsresign.Dispose(); dsresign.Clear(); dsresign = null;
+                        }
 
+                        //appPending();
+                        if (Session["mRoleID"].ToString().Trim() == "2")
+                        {
+                            if (Session["EODDt"] != null) { txtdate.Text = Session["EODDt"].ToString(); }
+                            if (!string.IsNullOrWhiteSpace(txtdate.Text))
+                                _sessionEntryDate = Convert.ToDateTime(txtdate.Text);
+
+                            if (_MorningFuelSurvey > 0 && _EveningFuelSurvey > 0)
+                            {
+                                BindFuelSurvey();
+                            }
+                            else
+                            {
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('\"Fuel Servey Not Added\" Please Do It On Piority.');", true);
+                                return;
+                            }
+
+                        }
+
+                        if (Session["mRoleID"].ToString().Trim() == "3")
+                        {
+                            auditorPanel.Visible = true;
+                            ssvrPanel.Visible = false;
+                            //Panel1.Visible = false;
+                            BindInvoices();
+                            dvEODLast.Visible = dvEOD.Visible = txtLastDate.Visible = txtdate.Visible = false;
+                        }
+                        if (Session["mRoleID"].ToString().Trim() == "1")
+                        {
+                            auditorPanel.Visible = true;
+                            BindInvoices();
+                            BindPendingInvoices();
+                        }
+
+                    }
+                    else
+                    {
+                        Response.Redirect("../default.aspx");
+                    }
                 }
                 else
                 {
-                    Response.Redirect("../default.aspx");
+                    dvDEOLastSalesEntry.Style["display"] = "block";
+                    dvDEOSalesEntry.Style["display"] = "block";
                 }
             }
 
@@ -480,11 +489,11 @@ namespace IMS.Common
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
             var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
             var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Fuel, Session["SId"].ToString());
-            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
+            var TobaccoList = new CommonProvider().GetDeoSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
             var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Lotto, Session["SId"].ToString());
             var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Milk, Session["SId"].ToString());
             var OtherList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Other, Session["SId"].ToString());
-            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, Session["SId"].ToString());
+            var TenderList = new CommonProvider().GetDeoTenderDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, Session["SId"].ToString());
             TotFuel = fuelList.Sum(cc => cc.TotalAmount);
             TotTobacco = TobaccoList.Sum(cc => cc.TotalAmount);
             TotMilk = MilkList.Sum(cc => cc.TotalAmount);
@@ -525,16 +534,18 @@ namespace IMS.Common
             var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
             var lastDayOfMonth = firstDayOfMonth.AddMonths(1).AddDays(-1);
             var fuelList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Fuel, Session["SId"].ToString());
-            var TobaccoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
+            var TobaccoList = new CommonProvider().GetDeoSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tobacco, Session["SId"].ToString());
             var LottoList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Lotto, Session["SId"].ToString());
             var MilkList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Milk, Session["SId"].ToString());
-            var TenderList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, Session["SId"].ToString());
-            decimal fuelAmount, tobaccoAmount, lottoAmount, milkAmount, tenderAmount = 0M;
+            var TenderList = new CommonProvider().GetDeoTenderDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Tender, Session["SId"].ToString());
+            var OtherList = new CommonProvider().GetSalesDocVoucherTotalAmount(firstDayOfMonth, lastDayOfMonth, ItemCategoryEnum.Other, Session["SId"].ToString());
+            decimal fuelAmount, tobaccoAmount, lottoAmount, milkAmount, tenderAmount = 0M,otherAmount=0M;
             fuelAmount = fuelList.Sum(cc => cc.TotalAmount);
             tobaccoAmount = TobaccoList.Sum(cc => cc.TotalAmount);
             lottoAmount = LottoList.Sum(cc => cc.TotalAmount);
             milkAmount = MilkList.Sum(cc => cc.TotalAmount);
             tenderAmount = TenderList.Sum(cc => cc.TotalAmount);
+            otherAmount = OtherList.Sum(cc=>cc.TotalAmount);
             if (fuelAmount > 0M)
                 lblFuelSaleAmount.Text = "$ " + fuelAmount.ToString("#.##");
             else
@@ -555,8 +566,13 @@ namespace IMS.Common
                 lblTenderSaleAmount.Text = "$ " + tenderAmount.ToString("#.##");
             else
                 lblTenderSaleAmount.Text = "$ " + "0";
-            lblGrandTotalOfSale.Text = "CAD " + (fuelAmount + tobaccoAmount + lottoAmount + milkAmount + tenderAmount).ToString("#.##");
-            lblOtherSaleAmount.Text = "$ 0";
+
+            if (otherAmount > 0M)
+                lblOtherSaleAmount.Text = "$ " + otherAmount.ToString("#.##");
+            else
+                lblOtherSaleAmount.Text = "$ " + "0";
+            lblGrandTotalOfSale.Text = "CAD " + (fuelAmount + tobaccoAmount + lottoAmount + milkAmount + tenderAmount+ otherAmount).ToString("#.##");
+            //lblOtherSaleAmount.Text = "$ 0";
             //gvFuel.DataSource = lst;
             //gvFuel.DataBind();
         }

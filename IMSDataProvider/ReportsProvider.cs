@@ -670,7 +670,7 @@ namespace IMSDataProvider
             return ExecuteSQLQueryToList<T>(_proc, sqlparams);
         }
         private List<T> ExecuteInventoryCommonReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "", string empId = "",
-                                                       DateTime? fromDate = null, DateTime? toDate = null,int ItemCategory=0) where T : class
+                                                       DateTime? fromDate = null, DateTime? toDate = null,int ItemCategory=0,int StockPointID=0,int subcategory=0) where T : class
         {
             var sqlparams = new SqlParameter[]{
                           new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
@@ -678,9 +678,11 @@ namespace IMSDataProvider
                           new SqlParameter {ParameterName="@EmployeeId",Value=empId},
                           new SqlParameter {ParameterName="@FromDate",Value=fromDate},
                           new SqlParameter {ParameterName="@ToDate",Value=toDate},
-                          new SqlParameter {ParameterName="@ItemCategory",Value=ItemCategory}
+                          new SqlParameter {ParameterName="@ItemCategory",Value=ItemCategory},
+                          new SqlParameter {ParameterName="@StockPointID",Value=StockPointID},
+                          new SqlParameter {ParameterName="@SubItemCategory",Value=subcategory}
                     };
-            var _proc = @"Get_InventoryReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@ItemCategory";
+            var _proc = @"Get_InventoryReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@ItemCategory,@StockPointID,@SubItemCategory";
             return ExecuteSQLQueryToList<T>(_proc, sqlparams);
         }
         #endregion
@@ -1649,7 +1651,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null,int ItemCategoryId=0)
+        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null,int ItemCategoryId=0,int StockPointID=0,int subcategory=0)
         {
             try
             {
@@ -1658,18 +1660,18 @@ namespace IMSDataProvider
                 // This code will get Inventory Monthly Report
                 if (reportType == ReportTypeEnum.InventoryMonthlyReport)
                 {
-                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
                     return result;
                 }
                 //Inventory Yearly Report
                 else if (reportType == ReportTypeEnum.InventoryYearlyReport)
                 {
-                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
                     return result;
                 }
                 else
                 // This code will get Inventory Daily Report
-                result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId);
+                result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
                 return result;
             }
             catch (Exception ex)
@@ -1751,6 +1753,131 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<BankReceiveReportModel>(); }
+        }
+        public List<BankRecReportModel> GetBankCashReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null, int id = 0)
+        {
+            try
+            {
+                var result = new List<BankRecReportModel>();
+                result = ExecuteBankCashReportProcedure<BankRecReportModel>(ReportTypeEnum.BankCashReport, siteCode, "", fromDate, toDate, id);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<BankRecReportModel>(); }
+        }
+        private List<T> ExecuteBankCashReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "", string empId = "",
+                                               DateTime? fromDate = null, DateTime? toDate = null, int id = 0) where T : class
+        {
+            var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode},
+                          new SqlParameter {ParameterName="@EmployeeId",Value=empId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate},
+                           new SqlParameter {ParameterName="@id",Value=id}
+                    };
+            var _proc = @"sp_BankCashReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@id";
+            return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+        }
+        public List<PnlReport> GetSitePnLReport(string siteCode, int year = 0, int month = 0)
+        {
+            try
+            {
+                var sqlparams = new SqlParameter[]
+                {
+                    new SqlParameter("@SiteCode", siteCode),
+                    new SqlParameter("@Year", year),
+                    new SqlParameter("@Month", month)
+                };
+
+                string _proc = "EXEC GetPnLReportData @SiteCode, @Year,@Month";
+
+                var result = ExecuteSQLQueryToList<PnlReport>(_proc, sqlparams);
+                return result ?? new List<PnlReport>();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+        public List<CreditCardRecReportModel> GetPendingCreditCardRecReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<CreditCardRecReportModel>();
+                result = ExecuteCommonReportProcedure<CreditCardRecReportModel>(ReportTypeEnum.PendingCreditCardRecReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CreditCardRecReportModel>(); }
+        }
+        public List<CreditCardRecReportModel> GetCreditCardRecReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<CreditCardRecReportModel>();
+                result = ExecuteCommonReportProcedure<CreditCardRecReportModel>(ReportTypeEnum.CreditCardRecReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<CreditCardRecReportModel>(); }
+        }
+        public List<BankRecReportModel> GetBankRecReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<BankRecReportModel>();
+                result = ExecuteCommonReportProcedure<BankRecReportModel>(ReportTypeEnum.BankCashReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<BankRecReportModel>(); }
+        }
+        public List<AccountModel> GetAccountDropdown(string siteCode)
+        {
+            try
+            {
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@SiteCode",Value=siteCode}
+                    };
+                var _proc = @"sp_GetAllAccountOpeningList @SiteCode";
+                var queryResult = ExecuteSQLQueryToList<AccountModel>(_proc, sqlparams);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<AccountModel>(); }
+        }
+        public List<BankRecReportModel> GetPendingBankRecReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            try
+            {
+                var result = new List<BankRecReportModel>();
+                result = ExecuteCommonReportProcedure<BankRecReportModel>(ReportTypeEnum.PendingBankRecReport, siteCode, "", fromDate, toDate);
+                return result;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<BankRecReportModel>(); }
+        }
+        public List<SiteCommonModel> GetSiteByEmployeeAttendance(int companyId = 0, int year = 0, int month = 0)
+        {
+            try
+            {
+
+                DateTime fromDate = new DateTime(Convert.ToInt32(year), Convert.ToInt32(month), 1);
+                int lastDay = DateTime.DaysInMonth(fromDate.Date.Year, fromDate.Date.Month);
+                DateTime toDate = new DateTime(fromDate.Year, fromDate.Month, lastDay);
+
+                var sqlparams = new SqlParameter[]{
+                          new SqlParameter {ParameterName="@PayrollCompanyId",Value=companyId},
+                          new SqlParameter {ParameterName="@FromDate",Value=fromDate},
+                          new SqlParameter {ParameterName="@ToDate",Value=toDate}
+                    };
+                var _proc = @"usp_GetSiteByCompanyIDWithAtte @PayrollCompanyId,@FromDate,@ToDate";
+                var queryResult = ExecuteSQLQueryToList<SiteCommonModel>(_proc, sqlparams);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SiteCommonModel>(); }
         }
     }
 }

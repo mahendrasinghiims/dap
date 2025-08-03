@@ -1,16 +1,26 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="CreditCard.aspx.cs" Inherits="IMS.EOD.CreditCard" %>
 
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        .auto-style1 {
+            position: relative;
+            display: table;
+            border-collapse: separate;
+            top: 1px;
+            left: 0px;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="content-wrapper" style="min-height: 560px;">
         <%-- <div class="box-header with-border">
             <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
+                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a></h5>
         </div>--%>
         <section class="content-header">
         <h1>
-            <a href="Dashboard.aspx">Welcome To Retail ERP</a>
+            <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
             <%--<small>Preview</small>--%>
         </h1>
         <ol class="breadcrumb">
@@ -28,26 +38,26 @@
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-4 col-md-offset-4">
-                                    <div class="input-group">
-                                        <%--<span class="input-group-addon">--%>
+                                    <%--<div class="input-group">
+                                        
                                         <table><tr><td><asp:RadioButton ID="rbActive" runat="server" GroupName="Act" CssClass="form-control" Text=" Active" Checked="true"></asp:RadioButton></td><td><asp:RadioButton ID="rbInActive" runat="server" GroupName="Act" CssClass="form-control" Text=" Inactive"></asp:RadioButton></td></tr></table>
                                             
-                                            <%--</span>--%>
-                                    </div>
+                                            
+                                    </div>--%>
                                 </div>
                             </div>
                             <div class="col-md-12" style="padding-top: 8px">
                                 <div class="col-md-4">
-                                    <div class="input-group">
+                                    <div class="auto-style1">
                                         <span class="input-group-addon">Company</span>
-                                    <asp:DropDownList ID="ddlCompany" runat="server" class="form-control">
+                                    <asp:DropDownList ID="ddlCompany" runat="server" class="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged">
                                     </asp:DropDownList>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="input-group">
                                         <span class="input-group-addon">Site</span>
-                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
+                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlSite_SelectedIndexChanged"></asp:DropDownList>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -203,5 +213,6 @@
 
         });
     </script>
+
 
 </asp:Content>

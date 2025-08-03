@@ -56,12 +56,15 @@ namespace IMS.PhysInventory
                     if (Session["EODDt"].ToString() != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }
+                    }                    
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                     }
-
+                    if (Request.QueryString["EODDt"] != null)
+                    {
+                        txtDate.Text = Request.QueryString["EODDt"].ToString();
+                    }
                     if (Session["SId"].ToString() != string.Empty)
                         siteId = Session["SId"].ToString();
 
@@ -109,6 +112,7 @@ namespace IMS.PhysInventory
                     TextBox txtFValueSold = (TextBox)gvFuel.FooterRow.FindControl("lblFValueSold");
                     TextBox txtSoldQuantity = (TextBox)gvFuel.FooterRow.FindControl("lblTSoldQuantity");
                     TextBox lblTLastDayInventory = (TextBox)gvFuel.FooterRow.FindControl("lblTLastDayInventory");
+                    TextBox lblTReceivedStock = (TextBox)gvFuel.FooterRow.FindControl("lblTReceivedStock");
                     TextBox lblTTransferredQuantity= (TextBox)gvFuel.FooterRow.FindControl("lblTTransferredQuantity");
                     if (dtCon.Rows[0][0].ToString() != "0")
                     {
@@ -126,6 +130,7 @@ namespace IMS.PhysInventory
                     txtSoldQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.SoldQuantity).ToString();
                     lblTLastDayInventory.Text= voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemPhysicalQuantityForDayBefore).ToString();
                     lblTTransferredQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
+                    lblTReceivedStock.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ReceivedStock).ToString();
                 }
                 if (voucherRecord.PhysicalInventoryVoucherDetailModelList.Count > 0)
                 {

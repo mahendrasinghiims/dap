@@ -90,7 +90,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="box-header with-border" style="color: #00C0EF">
-                                        <h3 class="box-title">Conversation On Skip Sales</h3>
+                                        <h3 class="box-title">Conversation On Uber Sales</h3>
                                     </div>
                                     <div style="height: 150px; width: 100%; overflow: scroll;">
                                         <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"

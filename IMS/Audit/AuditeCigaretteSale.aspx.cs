@@ -367,7 +367,7 @@ namespace IMS.Audit
                 salesDocVoucherModel.TotalAmount = salesDocVoucherModel.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount);
                 int screenMsgCode = new SalesDocProvider().SaveDocVoucher(salesDocVoucherModel, ItemCategoryEnum.ECigarette);
                 tran.Commit(); contran.Close();
-                btnUpdate.Enabled = false;
+                //btnUpdate.Enabled = false;
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
             }
             catch
@@ -462,6 +462,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('E-Cigarette sales is approved.');", true);
                 btnApproved.Visible = false;
+                btnForwardToManagement.Visible = false;
+                btnUpdate.Visible = false;
 
 
             }
@@ -496,7 +498,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('E-Cigarette sales is returned back to initiator.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
+                btnUpdate.Visible = false;
 
             }
             catch
@@ -522,7 +525,8 @@ namespace IMS.Audit
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('E-Cigarette sales is forward  to next level.');", true);
                 btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                btnForwardToManagement.Visible = false;
+                btnUpdate.Visible = false;
 
             }
             catch (Exception ex)

@@ -42,7 +42,8 @@
             function CalculateDiff() {
                 var Ftotal = 0; var totalReturn = 0;
                 var sumOfColumn12 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0;
-                $('table tr').each(function () {
+                var $table = $("#<%= gvFrontendTobaccoInventory.ClientID %>");
+                $table.find('tbody tr').each(function () {
                     var value = parseFloat($(this).find('td:eq(2)').text());
                     if (!isNaN(value)) {
                         sumOfColumn2 += value;
@@ -212,7 +213,7 @@
                                             <asp:Label ID="lblItemSubCategory" runat="server" Text='<%# Eval("SubCategory") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:Label ID="lblFT1" runat="server" Text="Running variance"></asp:Label>
+                                            <asp:Label ID="lblFT1" runat="server" Text="Total"></asp:Label>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Physical Inventory(Pcs)">

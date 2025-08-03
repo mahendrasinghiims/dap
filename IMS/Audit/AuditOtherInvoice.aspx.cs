@@ -214,7 +214,8 @@ namespace IMS.Audit
             InvoiceModel model = new InvoiceProvider().GetOtherInvoicesByInvoiceId(InvoiceId, Session["SId"].ToString());
             if (model != null)
             {
-                GetCurrentStatusOfTransaction(model.IsApproved);
+                if (model.AuditStatus == 1) { GetCurrentStatusOfTransaction(true); }
+                else { GetCurrentStatusOfTransaction(false); }
                 BindInvoiceDropdown();
                 txtInvDate.Text = model.InvoiceDate.ToString("dd-MMM-yyyy");
                 txtInvNo.Text = model.InvoiceNo;
@@ -244,7 +245,7 @@ namespace IMS.Audit
                 else if (_RoleId == "3")
                 {
 
-                    btnSubmit.Style["display"] = "none";
+                    //btnSubmit.Style["display"] = "none";
                     //btnUpdate.Style["display"] = "none";
                 }
                 if (Session["EId"].ToString() == model.InitiateBy)
@@ -491,7 +492,10 @@ namespace IMS.Audit
 
                     invoiceShortageDetailList = model.InvoiceModelList.Where(cc => cc.IsShortage).ToList();
                     //btnUpdate.Style["display"] = "inline-block";
-                    btnSubmit.Style["display"] = "none";
+                    if (_RoleId!= "3")
+                    {
+                        btnSubmit.Style["display"] = "none";
+                    }                    
                     if (Session["EId"].ToString() == model.InitiateBy)
                     {
                         //  btnDelete.Style["display"] = "inline-block";
@@ -559,6 +563,11 @@ namespace IMS.Audit
         }
         protected void btnApproved_Click(object sender, EventArgs e)
         {
+            if(ViewState["_InvoiceId"] is null)
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please select invoice then approved.');", true);
+                return;
+            }
             string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
             contran = new SqlConnection(cmg);
             contran.Open();
@@ -568,11 +577,11 @@ namespace IMS.Audit
 
                 if (Session["mRoleID"].ToString() == "3") // For Auditor Role
                 {
-                    sql = "update tbl_OtherInvoice set IsReturn=0,App1Comment='" + txtInit.Text + "', AuditStatus=3,Status=3,IsApproved=1,App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  InvoiceID=" + InvoiceId;
+                    sql = "update tbl_OtherInvoice set IsReturn=0,App1Comment='" + txtInit.Text + "', AuditStatus=3,Status=3,IsApproved=1,App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  InvoiceID=" + ViewState["_InvoiceId"];
                 }
                 else if (Session["mRoleID"].ToString() == "4")// for Management Role
                 {
-                    sql = "update tbl_OtherInvoice set IsReturn=0,App2Comment='" + txtInit.Text + "', AuditStatus=3,Status=3,IsApproved=1,App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  InvoiceID=" + InvoiceId;
+                    sql = "update tbl_OtherInvoice set IsReturn=0,App2Comment='" + txtInit.Text + "', AuditStatus=3,Status=3,IsApproved=1,App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "', ApprovedDate='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "' where  InvoiceID=" + ViewState["_InvoiceId"];
                 }
                 cmd = new SqlCommand(sql, contran);
                 cmd.Transaction = tran;
@@ -581,8 +590,7 @@ namespace IMS.Audit
 
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Invoice is approved.');", true);
-                btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                disable();
 
             }
             catch (Exception ex)
@@ -594,6 +602,11 @@ namespace IMS.Audit
         }
         protected void btnReturn_Click(object sender, EventArgs e)
         {
+            if (ViewState["_InvoiceId"] is null)
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please select invoice then return.');", true);
+                return;
+            }
             string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
             contran = new SqlConnection(cmg);
             contran.Open();
@@ -603,11 +616,11 @@ namespace IMS.Audit
 
                 if (Session["mRoleID"].ToString() == "3") // For Auditor Role
                 {
-                    sql = "update tbl_OtherInvoice set IsReturn=1,App1Comment='" + txtInit.Text.Trim() + "',App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',AuditStatus=1 where  InvoiceID='" + InvoiceId + "'";
+                    sql = "update tbl_OtherInvoice set IsReturn=1,App1Comment='" + txtInit.Text.Trim() + "',App1Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',AuditStatus=1 where  InvoiceID='" + ViewState["_InvoiceId"] + "'";
                 }
                 else if (Session["mRoleID"].ToString() == "4")// for Management Role
                 {
-                    sql = "update tbl_OtherInvoice set IsReturn=1,App2Comment='" + txtInit.Text.Trim() + "',App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',AuditStatus=1 where  InvoiceID='" + InvoiceId + "'";
+                    sql = "update tbl_OtherInvoice set IsReturn=1,App2Comment='" + txtInit.Text.Trim() + "',App2Date='" + System.DateTime.Now.ToString("yyyy-MM-dd") + "',AuditStatus=1 where  InvoiceID='" + ViewState["_InvoiceId"] + "'";
                 }
 
                 cmd = new SqlCommand(sql, contran);
@@ -616,8 +629,7 @@ namespace IMS.Audit
                 InsertConversation(0, "OCI", Session["EID"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Invoice is returned back to initiator.');", true);
-                btnApproved.Visible = false;
-                //btnReturn.Visible = false;
+                disable();
 
             }
             catch
@@ -641,7 +653,7 @@ namespace IMS.Audit
                     Remark = txtInit.Text;
                     sql = "";
                     //string str = "EXEC [dbo].[usp_GetCurrentStatusBankDrops]  " + _CashPayoutId + ",'" + dtFlow.Rows[0][0].ToString() + "' " + Convert.ToInt32(Session["EId"]) + "";
-                    sql = "EXEC [dbo].[usp_InsertConversation] " + InvoiceId + ",'" + Session["EId"].ToString() + "','" + dtFlow.Rows[0][0].ToString() + "','" + Remark + "','AI'";
+                    sql = "EXEC [dbo].[usp_InsertConversation] " + ViewState["_InvoiceId"] + ",'" + Session["EId"].ToString() + "','" + dtFlow.Rows[0][0].ToString() + "','" + Remark + "','AI'";
                     bool val = Query.ShowResult.DMLanguage(sql);
 
                 }
@@ -673,6 +685,11 @@ namespace IMS.Audit
         }
         protected void btnForwardToManagement_Click(object sender, EventArgs e)
         {
+            if (ViewState["_InvoiceId"] is null)
+            {
+                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Please select invoice then forward.');", true);
+                return;
+            }
             if (ddlForwardTo.SelectedIndex > 0 && txtInit.Text != "")
             {
                 string cmg = System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString();
@@ -682,15 +699,14 @@ namespace IMS.Audit
                 try
                 {
 
-                    sql = "update tbl_OtherInvoice set IsReturn=0,App1Comment='" + txtInit.Text + "', AuditStatus=2 where  InvoiceID=" + InvoiceId;
+                    sql = "update tbl_OtherInvoice set IsReturn=0,App1Comment='" + txtInit.Text + "', AuditStatus=2 where  InvoiceID=" + ViewState["_InvoiceId"];
                     cmd = new SqlCommand(sql, contran);
                     cmd.Transaction = tran;
                     cmd.ExecuteNonQuery();
                     InsertConversation(2, "OCI", Session["EID"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Invoice inventory is forward to next level.');", true);
-                    btnApproved.Visible = false;
-                    //btnReturn.Visible = false;
+                    disable();
 
                 }
                 catch (Exception ex)
@@ -789,6 +805,12 @@ namespace IMS.Audit
                 tran.Rollback();
                 contran.Close();
             }
+        }
+        private void disable()
+        {
+            btnApproved.Visible = false;
+            btnForwardToManagement.Visible = false;
+            btnSubmit.Visible = false;
         }
     }
 }

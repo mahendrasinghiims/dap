@@ -469,6 +469,110 @@
                 <br />
                 <br />
                 <br />
+
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <asp:Panel ID="Panel2" runat="server" class="form-control" Style="min-height: 200px;"
+                            GroupingText="Tobacco Front Varience Report ">
+                            <div class="table-responsive">
+                                <table class="table no-margin">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=23">Cigarette	</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=26">Chewing Tobacco	</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=27">Cigars		</a>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=28">Singles	</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;">
+                                                <a href="../PhysInventory/E-CigrateReport.aspx?CategoryId=7">E-Cigarette	</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </asp:Panel>
+                    </div>
+                     <div class="col-md-3">
+                        <asp:Panel ID="Panel4" runat="server" class="form-control" Style="min-height: 200px;"
+                            GroupingText="Tobacco Back Varience Report ">
+                            <div class="table-responsive">
+                                <table class="table no-margin">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=23">Cigarette	</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=26">Chewing Tobacco	</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=27">Cigars		</a>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=28">Singles	</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=7&SubCategortId=0">E-Cigarette	</a>
+                                            </td>
+                                        </tr>
+                                       <%-- <tr>
+                                            <td style="text-align: left;">
+                                                <a href="../PhysInventory/E-CigrateReport.aspx?CategoryId=7">E-Cigarette	</a>
+                                            </td>
+                                        </tr>--%>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </asp:Panel>
+                    </div>
+                    <div class="col-md-3">
+                        <asp:Panel ID="Panel3" runat="server" class="form-control" Style="min-height: 200px;"
+                            GroupingText="Lotto Front Varience Report ">
+                            <div class="table-responsive">
+                                <table class="table no-margin">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/LottoFrontReport.aspx">Lotto	</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </asp:Panel>
+                    </div>
+                    <div class="col-md-3">
+                        <asp:Panel ID="Panel5" runat="server" class="form-control" Style="min-height: 200px;"
+                            GroupingText="Lotto Back Varience Report ">
+                            <div class="table-responsive">
+                                <table class="table no-margin">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left;"><a href="../PhysInventory/LottoBackReport.aspx">Lotto	</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </asp:Panel>
+                    </div>
+                </div>
+
                 <div class="col-md-12">
                     <asp:Panel ID="pCSEx" runat="server" class="form-control" Style="min-height: 200px;"
                         GroupingText="Daily Sales">
@@ -1851,7 +1955,7 @@
                     element.addEventListener("click", validateDateInput);
                 });
             }
-            else {}
+            else { }
         });
     </script>
 </asp:Content>

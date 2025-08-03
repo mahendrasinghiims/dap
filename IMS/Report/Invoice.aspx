@@ -124,8 +124,11 @@
                             <div class="col-md-6" style="text-align:right"><asp:Label ID="lblDate" runat="server" Text="Date : "></asp:Label></div>--%>
                 </div>
                 <div class="col-md-12" style="padding-top: 8px;">
-                    <asp:Button ID="btnPrint" runat="server" Text="Print" OnClientClick="printGrid();" />
-                    <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" OnClick="btnExportToExcel_Click" />
+                    <div class="col-md-8" style="padding-top: 8px;"></div>
+                    <div class="col-md-4" style="padding-top: 8px;">
+                        <asp:Button ID="btnPrint" runat="server" Text="Print" OnClientClick="printGrid();" />
+                        <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" OnClick="btnExportToExcel_Click" />
+                    </div>
                 </div>
                 <div class="col-md-12" style="padding-top: 4px;">
                     <asp:GridView ID="GridView1" Width="1200px" Height="10px" ShowHeader="true" ShowFooter="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">

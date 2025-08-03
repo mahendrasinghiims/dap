@@ -55,8 +55,8 @@
 
 <body>
     <form id="frm" runat="server">
-
-
+        <h2>Session Cleared</h2>
+        <div style="display:none;">
         <h1 style="color: green">GeeksforGeeks
         </h1>
 
@@ -75,6 +75,7 @@
                 </Columns>
             </asp:GridView>
         </div>
+            </div>
     </form>
 
 </body>

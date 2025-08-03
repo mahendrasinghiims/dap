@@ -374,6 +374,14 @@ namespace IMSDataProvider
                 return id;
             }
         }
+        public decimal GetEodCashPayoutIdByDate(DateTime sessionEntryDate, string SiteCode)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                decimal id = db.tbl_EODCashOut.Where(cc => cc.TransactionDocDate == sessionEntryDate && cc.SiteId == SiteCode).Select(cc => cc.EODCashpayoutID).FirstOrDefault();
+                return id;
+            }
+        }
         #endregion
 
         #region [Get Cash Payout For Grid]
@@ -390,7 +398,7 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    CashPayoutModel result = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == eodCashPayoutId && cc.InitiateBy == loginId && cc.TransactionDocDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
+                    CashPayoutModel result = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == eodCashPayoutId && cc.TransactionDocDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new CashPayoutModel
                         {
                             EODCashpayoutId = cc.EODCashpayoutID,

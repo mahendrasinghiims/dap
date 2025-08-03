@@ -310,16 +310,10 @@ namespace IMS.Audit
         {
             string saleType = "Lotto";
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-
-            saleType = "EOD Reconciliation";
-            List<EODFileModel> resultSale = new SalesDocProvider().GetEodFileLinksBySurveyShift(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-
-            saleType = "Pay In Pay Out";
-            List<EODFileModel> resultPayout = new SalesDocProvider().GetEodFileLinksBySurveyShift(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-
-            var combined = result.Concat(resultSale).Concat(resultPayout);
-
-            dlImg.DataSource = combined;
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift("Merchandise Sales", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift("End Of Day Report", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            var newList = result.Concat(result1).Concat(result2);
+            dlImg.DataSource = newList;
             dlImg.DataBind();
         }
         public void BindUploadedEODfile()
@@ -467,6 +461,7 @@ namespace IMS.Audit
                 gvTLotto.DataSource = voucherRecord.SalesDocVoucherItemList.ToList();
                 gvTLotto.DataBind();
                 BindSalesDocVoucherDetais();
+                BindLottoGrid(Convert.ToDateTime(txtDate.Text));
                 //UpdateSalesStatus();
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Successfully saved !');", true);
                 tran.Commit(); contran.Close();
@@ -567,8 +562,10 @@ namespace IMS.Audit
                 InsertConversation(77, "ALS", Session["EId"].ToString()); //Forward to management
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Lotto sales is approved.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                
+                btnForwardToManagement.Visible = false;
+
 
             }
             catch (Exception ex)
@@ -602,8 +599,10 @@ namespace IMS.Audit
                 InsertConversation(0, "ALS", Session["EId"].ToString());
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Lotto sales is returned back to initiator.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                
+                btnForwardToManagement.Visible = false;
+
 
             }
             catch
@@ -746,8 +745,10 @@ namespace IMS.Audit
                 InsertConversation(1, "ALS", Session["EId"].ToString()); //Update by initiator
                 tran.Commit();
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Lotto sales is forward  to next level.');", true);
+                btnSubmit.Visible = false;
                 btnApproved.Visible = false;
-                
+                btnForwardToManagement.Visible = false;
+
 
             }
             catch (Exception ex)
@@ -854,8 +855,10 @@ namespace IMS.Audit
                     InsertConversation(2, "ALS", Session["EId"].ToString()); //Forward to management
                     tran.Commit();
                     ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Lotto sales is forward to next lavel.');", true);
+                    btnSubmit.Visible = false;
                     btnApproved.Visible = false;
-                    
+                    btnForwardToManagement.Visible = false;
+
 
                 }
                 catch (Exception ex)

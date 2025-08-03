@@ -22,11 +22,9 @@ namespace IMS.EOD
             {
                 Query.FillDDNon(ddlCompany, "SELECT PayrollCompanyId,PayrollCompanyName  FROM tbl_PayrollCompany", "PayrollCompanyName", "PayrollCompanyId");
                 ddlCompany.Items.Insert(0, new ListItem("---Select---", "0"));
-                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
                 Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + Session["SId"].ToString() + "' ORDER BY [BankName]", "BankName", "BankName");
                 ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
-                if(Session["CId"]!=null && Session["SId"] != null)
+                if (Session["CId"] != null && Session["SId"] != null)
                 {
                     ddlCompany.SelectedValue = Session["CId"].ToString();
                     ddlSite.SelectedValue = Session["SId"].ToString();
@@ -41,8 +39,8 @@ namespace IMS.EOD
         }
         private void BindGridview()
         {
-            ConsoTable = Query.ShowResult.FetchDataTable("SELECT [SNo],[dbo].[udf_Comp]([Companuy]) AS [CompanuyNm],[Companuy],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular] FROM [CreditCardMaster]");
-            if (ConsoTable != null)
+            ConsoTable = Query.ShowResult.FetchDataTable("SELECT [SNo],[dbo].[udf_Comp]([Companuy]) AS [CompanuyNm],[Companuy],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular] FROM [CreditCardMaster] WHERE Companuy='" + ddlCompany.SelectedValue + "' AND SiteId='" + ddlSite.SelectedValue + "'");
+            if (ConsoTable != null && ConsoTable.Rows.Count > 0)
             {
                 GridView1.DataSource = ConsoTable;
                 GridView1.DataBind();
@@ -69,7 +67,7 @@ namespace IMS.EOD
                         }
                     }
                 }
-                
+
             }
             else
             {
@@ -79,33 +77,43 @@ namespace IMS.EOD
         }
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if(ddlCompany.SelectedIndex>0 && ddlSite.SelectedIndex>0 && ddlBank.SelectedIndex>0 && txtCreditNm.Text.Trim()!="" && txtCreditNo.Text.Trim() != "")
+            if (ddlCompany.SelectedIndex > 0 && ddlSite.SelectedIndex > 0 && ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
             {
-                if (rbActive.Checked)
+                //if (rbActive.Checked)
+                //{
+                //    if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "',"+1+",'"+txtParticular.Text+"')"))
+                //    {
+                //        BindGridview();
+                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
+                //    }
+                //    else
+                //    {
+                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
+                //        return;
+                //    }
+                //}
+                //else
+                //{
+                //    if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "',"+0+",'"+txtParticular.Text+"')"))
+                //    {
+                //        BindGridview();
+                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
+                //    }
+                //    else
+                //    {
+                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
+                //        return;
+                //    }
+                //}
+                if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "'," + 0 + ",'" + txtParticular.Text + "')"))
                 {
-                    if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "',"+1+",'"+txtParticular.Text+"')"))
-                    {
-                        BindGridview();
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
-                    }
-                    else
-                    {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
-                        return;
-                    }
+                    BindGridview();
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
                 }
                 else
                 {
-                    if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "',"+0+",'"+txtParticular.Text+"')"))
-                    {
-                        BindGridview();
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
-                    }
-                    else
-                    {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
-                        return;
-                    }
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
+                    return;
                 }
             }
             else
@@ -117,7 +125,7 @@ namespace IMS.EOD
         [System.Web.Services.WebMethod]
         public static string DelCrCard(string eid)
         {
-            DataTable ConsoTable1 = Query.ShowResult.FetchDataTable("SELECT VoucherNo FROM [CreditCardExp] WHERE [CrCardSNo]='"+ eid + "'");
+            DataTable ConsoTable1 = Query.ShowResult.FetchDataTable("SELECT VoucherNo FROM [CreditCardExp] WHERE [CrCardSNo]='" + eid + "'");
             if (ConsoTable1 != null)
             {
                 if (ConsoTable1.Rows.Count > 0)
@@ -168,19 +176,21 @@ namespace IMS.EOD
         {
             ddlCompany.SelectedValue = (GridView1.SelectedRow.FindControl("hfgComp") as HiddenField).Value;
             ddlSite.SelectedValue = (GridView1.SelectedRow.FindControl("hfgSite") as HiddenField).Value;
+            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + ddlSite.SelectedValue + "' ORDER BY [BankName]", "BankName", "BankName");
+            ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
             ddlBank.SelectedValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField).Value;
             hfSNo.Value = (GridView1.SelectedRow.FindControl("hfgSNo") as HiddenField).Value;
             string hfStatus = (GridView1.SelectedRow.FindControl("hfgStatus") as HiddenField).Value;
-            if (hfStatus == "1")
-            {
-                rbActive.Checked = true;
-                rbInActive.Checked = false;
-            }
-            else
-            {
-                rbActive.Checked = false;
-                rbInActive.Checked = true;
-            }                
+            //if (hfStatus == "1")
+            //{
+            //    rbActive.Checked = true;
+            //    rbInActive.Checked = false;
+            //}
+            //else
+            //{
+            //    rbActive.Checked = false;
+            //    rbInActive.Checked = true;
+            //}                
             txtCreditNm.Text = (GridView1.SelectedRow.FindControl("lblCrCardNm") as Label).Text;
             txtCreditNo.Text = (GridView1.SelectedRow.FindControl("lblCrCardNo") as Label).Text;
             txtEDate.Text = (GridView1.SelectedRow.FindControl("lblExpDt") as Label).Text.Replace(" ", "-");
@@ -227,14 +237,14 @@ namespace IMS.EOD
         {
             if (ddlCompany.SelectedIndex > 0 && ddlSite.SelectedIndex > 0 && ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
             {
-                if (rbActive.Checked)
-                {
-                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='"+txtParticular.Text+"' WHERE [SNo]='" + hfSNo.Value+"'");
-                }
-                else
-                {
-                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='"+txtParticular.Text+"' WHERE [SNo]='" + hfSNo.Value + "'");
-                }
+                //if (rbActive.Checked)
+                //{
+                //    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='"+txtParticular.Text+"' WHERE [SNo]='" + hfSNo.Value+"'");
+                //}
+                //else
+                //{
+                //    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='"+txtParticular.Text+"' WHERE [SNo]='" + hfSNo.Value + "'");
+                //}
                 BindGridview();
                 enbText(); clearText();
                 btnSubmit.Style["display"] = "inline-block";
@@ -327,8 +337,21 @@ namespace IMS.EOD
             txtCreditNo.Text = "";
             txtEDate.Text = "";
             txtSecurityNo.Text = "";
-            rbActive.Checked = true;
-            rbInActive.Checked = false;
+            //rbActive.Checked = true;
+            //rbInActive.Checked = false;
+        }
+
+        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Query.FillDDNon(ddlSite, "EXEC usp_GetSiteByCompanyID '" + ddlCompany.SelectedValue + "'", "SiteName", "SiteCode");
+            ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+        }
+
+        protected void ddlSite_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            BindGridview();
+            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + ddlSite.SelectedValue + "' ORDER BY [BankName]", "BankName", "BankName");
+            ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
         }
     }
 }

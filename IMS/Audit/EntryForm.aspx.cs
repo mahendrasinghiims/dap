@@ -15,7 +15,7 @@ namespace IMS.Audit
         {
             var configuration = WebConfigurationManager.OpenWebConfiguration("~");
             var section = (ConnectionStringsSection)configuration.GetSection("connectionStrings");
-            section.ConnectionStrings["RetailERPEntities"].ConnectionString = "Data Source=...";
+            section.ConnectionStrings["RetailERPEntitiesPark"].ConnectionString = "Data Source=...";
             configuration.Save();
         }
     }

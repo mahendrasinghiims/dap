@@ -125,7 +125,7 @@
             <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
             </ItemTemplate>
             <FooterTemplate>
-            <asp:Label ID="lblFT" runat="server" Text="Running variance"></asp:Label>
+            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
             </FooterTemplate>
             </asp:TemplateField>
                   <asp:TemplateField HeaderText="Last Day Physical Inventory">

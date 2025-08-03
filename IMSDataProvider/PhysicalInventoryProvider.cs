@@ -1064,6 +1064,10 @@ namespace IMSDataProvider
                         physicalInventoryModel = new PhysicalInventoryModel();
                     foreach (var item in itemList)
                     {
+                        if(item.Pk_ItemId== 1 || item.Pk_ItemId == 2 || item.Pk_ItemId == 1)
+                        {
+
+                        }
                         ItemModel itemModel = new ItemModel();
                         itemModel.Pk_ItemId = item.Pk_ItemId;
                         itemModel.UOMId = item.UOMId;
@@ -1121,17 +1125,7 @@ namespace IMSDataProvider
                             && ((categoryId == (int)ItemCategoryEnum.Tobacco) ?
                             (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
                         && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
-                        /************************Child Item Purchase Qty********************/
-                         var itemPurchaseInvetoryInfoChild = db.Tbl_ItemInventory
-                            .Where(
-                            cc => cc.Pk_ItemId==item.Pk_ItemId
-                            && cc.StockPointID == (int)StockPointEnum.Store
-                            && cc.SiteId == SiteCode
-                            && ((categoryId == (int)ItemCategoryEnum.Tobacco) ?
-                            (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
-                        && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
-
-
+                                                 
                         /***********Transfer Info***********/
                         var itemTransferredInfo = db.Tbl_ItemInventory
                             .Where(

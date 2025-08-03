@@ -50,7 +50,7 @@ namespace IMS.EOD
                 {
                     if (Request.QueryString["VId"] == null)
                     {
-                        if (Session["mRoleID"].ToString().Trim() == "1") txtApp1.ReadOnly = false;
+                        if (Session["mRoleID"].ToString().Trim() == "1" || Session["mRoleID"].ToString().Trim()== "8") txtApp1.ReadOnly = false;
                         btnSubmit.Style["display"] = "inline-block";
                         btnApproved.Style["display"] = "none";
                         btnReturn.Style["display"] = "none";
@@ -111,7 +111,7 @@ namespace IMS.EOD
                         if (DataReader.Read())
                         {
                             Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [SiteCode]='" + DataReader["SiteId"].ToString().Trim() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
-                            if (DataReader["Status"].ToString().Trim() == "0" && DataReader["App1"].ToString().Trim() == Session["mRoleID"].ToString().Trim())
+                            if (DataReader["Status"].ToString().Trim() == "0" && (DataReader["App1"].ToString().Trim() == Session["mRoleID"].ToString().Trim()|| Session["mRoleID"].ToString().Trim()=="8"))
                             {
                                 txtApp1.ReadOnly = false;
                                 btnSubmit.Style["display"] = "none";
@@ -382,14 +382,16 @@ namespace IMS.EOD
                         txtFSoldQty.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
                         lblFSoldAmt.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount).ToString();
                         lblFBalanceStockAmt.Text = (Convert.ToDecimal(lblFBalanceStockAmt.Text) + Convert.ToDecimal(txtBalanceStockAmt.Text)).ToString();
-
-                        if (dtCon.Rows[0][0].ToString() != "0")
+                        if (Session["mRoleID"].ToString() != "8")
                         {
-                            ((TextBox)rw.FindControl("txtUsedOutside")).Enabled = false;
-                            ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
-                            ((TextBox)rw.FindControl("txtValueSold")).Enabled = false;
-                            ((TextBox)rw.FindControl("txtBalanceStockAmt")).Enabled = false;
-                            ((TextBox)rw.FindControl("txtUsedOutsideAmt")).Enabled = false;
+                            if (dtCon.Rows[0][0].ToString() != "0")
+                            {
+                                ((TextBox)rw.FindControl("txtUsedOutside")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtValueSold")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtBalanceStockAmt")).Enabled = false;
+                                ((TextBox)rw.FindControl("txtUsedOutsideAmt")).Enabled = false;
+                            }
                         }
                     }
                 }

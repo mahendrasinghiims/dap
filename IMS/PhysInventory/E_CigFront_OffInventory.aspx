@@ -4,26 +4,118 @@
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style>
+        /* Ensure table headers and cells are responsive */
+        .table-responsive .table th, .table-responsive .table td {
+            white-space: normal; /* Allow text wrapping for headers */
+            padding: 8px; /* Default padding */
+            text-align: right; /* Align numeric data */
+        }
+
+        .table-responsive .table th {
+            text-align: center; /* Center-align headers */
+            font-size: 13px; /* Default header font size */
+            line-height: 1.2; /* Support multi-line headers */
+            min-height: 60px; /* Ensure space for multi-line headers */
+        }
+
+        /* Highlighted row styles */
+        .highlight-row {
+            background-color: #ffcccc !important; /* Light red for txtVolume */
+        }
+
+        .highlight-row-return {
+            background-color: #8bc992 !important; /* Light green for txtReturnQuantity */
+        }
+
+        /* Adjust input sizes */
+        .form-control, .custom-select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Responsive adjustments for GridView footer */
+        .table .footer input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Style for DataList panel */
+        .data-list-panel {
+            overflow-x: auto;
+            max-height: 100px; /* Adjustable based on content */
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .table-responsive .table th, .table-responsive .table td {
+                font-size: 11px; /* Smaller font on tablets */
+                padding: 5px;
+            }
+
+            /* Hide less critical columns on mobile */
+            .table-responsive .table th:nth-child(4), /* Transferred Quantity */
+            .table-responsive .table td:nth-child(4),
+            .table-responsive .table th:nth-child(5), /* Sold Quantity */
+            .table-responsive .table td:nth-child(5) {
+                display: none;
+            }
+
+            .content-wrapper {
+                padding: 10px; /* Reduced padding */
+            }
+
+            .box-header h3 {
+                font-size: 1.5rem; /* Smaller header */
+            }
+
+            .form-group {
+                margin-bottom: 10px; /* Reduced spacing */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .table-responsive .table th, .table-responsive .table td {
+                font-size: 9px;
+                padding: 3px;
+            }
+
+            .table-responsive .table th {
+                min-height: 50px; /* Adjust for smaller screens */
+            }
+
+            /* Stack form elements vertically */
+            .col-xs-12 {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
 </asp:Content>
+
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
-    <script type="text/javascript">
+    <script>
         $(document).ready(function () {
             CalculateDiff();
-            $('.txtVolume').on('change', function (evt) {
-                debugger;
+
+            // Handle txtVolume change
+            $('.txtVolume').on('change', function () {
                 var balanceQty = 0.00;
-                var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
+                var Ftotal = 0.00;
+                var physicalQty = 0.00;
+                var differenceQty = 0.00;
+
                 $('.txtVolume').each(function () {
                     Ftotal = Number($(this).val()) + Ftotal;
                 });
+
                 var currow = $(this).closest('tr');
-                balanceQty = Number(currow.find('td:eq(6)').text());
+                balanceQty = Number(currow.find('td:eq(6)').text()); // Balance Quantity (column 6)
                 physicalQty = Number($(this).val());
                 differenceQty = physicalQty - balanceQty;
+
                 $('.txtFVolume').val(Ftotal.toFixed(3));
-                $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-                $(currow.find('td:eq(8)').html(differenceQty));
+                currow.find('td:eq(8)').html(differenceQty.toFixed(3)); // Difference Quantity (column 8)
 
                 var sumOfColumn8 = 0;
                 $('table tr').each(function () {
@@ -34,46 +126,45 @@
                 });
                 $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
             });
-            $('.txtReturnQuantity').on('change', function (evt) {
-                debugger;
+
+            // Handle txtReturnQuantity change
+            $('.txtReturnQuantity').on('change', function () {
                 var Ftotal = 0.00;
                 $('.txtReturnQuantity').each(function () {
                     Ftotal = Number($(this).val()) + Ftotal;
                 });
-                var currow = $(this).closest('tr');
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
         });
+
         function CalculateDiff() {
-            var FtotalDifferenceQty = 0; var Ftotal = 0; var totalReturn = 0;
-            var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0;
-            $('table tr').each(function () {
-                var value = parseFloat($(this).find('td:eq(8)').text());
-                if (!isNaN(value)) {
-                    sumOfColumn8 += value;
-                }
-                var value = parseFloat($(this).find('td:eq(2)').text());
-                if (!isNaN(value)) {
-                    sumOfColumn2 += value;
-                }
-                var value = parseFloat($(this).find('td:eq(3)').text());
-                if (!isNaN(value)) {
-                    sumOfColumn3 += value;
-                }
-                var value = parseFloat($(this).find('td:eq(4)').text());
-                if (!isNaN(value)) {
-                    sumOfColumn4 += value;
-                }
-                var value = parseFloat($(this).find('td:eq(6)').text());
-                if (!isNaN(value)) {
-                    sumOfColumn6 += value;
-                }
+            var Ftotal = 0;
+            var totalReturn = 0;
+            var sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0, sumOfColumn8 = 0;
+
+            $('#<%= gvFuel.ClientID %> tbody tr').each(function () {
+                var value = parseFloat($(this).find('td:eq(2)').text()); // Last Day Inventory
+                if (!isNaN(value)) sumOfColumn2 += value;
+
+                value = parseFloat($(this).find('td:eq(3)').text()); // Transferred Quantity
+                if (!isNaN(value)) sumOfColumn3 += value;
+
+                value = parseFloat($(this).find('td:eq(4)').text()); // Sold Quantity
+                if (!isNaN(value)) sumOfColumn4 += value;
+
+                value = parseFloat($(this).find('td:eq(6)').text()); // Balance Quantity
+                if (!isNaN(value)) sumOfColumn6 += value;
+
+                value = parseFloat($(this).find('td:eq(8)').text()); // Difference Quantity
+                if (!isNaN(value)) sumOfColumn8 += value;
             });
-            $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
-            //$('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
-            //$('.lblTransSoldQuantity').val(sumOfColumn3.toFixed(3));
-            //$('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
+
+            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            $('.lblTransferredQuantity').val(sumOfColumn3.toFixed(3));
+            $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
             $('.txtBalanceQuantity').val(sumOfColumn6.toFixed(3));
+            $('.txtFVolumeDiff').val(sumOfColumn8.toFixed(3));
+
             $('.txtVolume').each(function () {
                 Ftotal = Number($(this).val()) + Ftotal;
             });
@@ -84,120 +175,106 @@
             });
             $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
         }
-    </script>
-    <script type="text/javascript">
-        var GridId = "<%=gvFuel.ClientID %>";
-        var ScrollHeight = 300;
-        window.onload = function () {
+
+        // Responsive fixed header for GridView
+        function setupFixedHeader() {
+            var GridId = "<%=gvFuel.ClientID %>";
             var grid = document.getElementById(GridId);
-            var gridWidth = grid.offsetWidth;
-            var gridHeight = grid.offsetHeight;
-            var headerCellWidths = new Array();
-            for (var i = 0; i < grid.getElementsByTagName("TH").length; i++) {
-                headerCellWidths[i] = grid.getElementsByTagName("TH")[i].offsetWidth;
-            }
-            grid.parentNode.appendChild(document.createElement("div"));
-            var parentDiv = grid.parentNode;
+            if (!grid) return;
 
-            var table = document.createElement("table");
-            for (i = 0; i < grid.attributes.length; i++) {
-                if (grid.attributes[i].specified && grid.attributes[i].name != "id") {
-                    table.setAttribute(grid.attributes[i].name, grid.attributes[i].value);
-                }
-            }
-            table.style.cssText = grid.style.cssText;
-            table.style.width = gridWidth + "px";
-            table.appendChild(document.createElement("tbody"));
-            table.getElementsByTagName("tbody")[0].appendChild(grid.getElementsByTagName("TR")[0]);
-            var cells = table.getElementsByTagName("TH");
+            var $grid = $(grid);
+            var gridWidth = $grid.outerWidth();
+            var $headers = $grid.find('th');
+            var headerWidths = [];
 
-            var gridRow = grid.getElementsByTagName("TR")[0];
-            for (var i = 0; i < cells.length; i++) {
-                var width;
-                if (headerCellWidths[i] > gridRow.getElementsByTagName("TD")[i].offsetWidth) {
-                    width = headerCellWidths[i];
-                }
-                else {
-                    width = gridRow.getElementsByTagName("TD")[i].offsetWidth;
-                }
-                cells[i].style.width = parseInt(width - 3) + "px";
-                gridRow.getElementsByTagName("TD")[i].style.width = parseInt(width - 3) + "px";
-            }
-            parentDiv.removeChild(grid);
+            $headers.each(function () {
+                headerWidths.push($(this).outerWidth());
+            });
 
-            var dummyHeader = document.createElement("div");
-            dummyHeader.appendChild(table);
-            parentDiv.appendChild(dummyHeader);
-            var scrollableDiv = document.createElement("div");
-            if (parseInt(gridHeight) > ScrollHeight) {
-                gridWidth = parseInt(gridWidth) + 17;
-            }
-            scrollableDiv.style.cssText = "overflow:auto;height:" + ScrollHeight + "px;width:" + gridWidth + "px";
-            scrollableDiv.appendChild(grid);
-            parentDiv.appendChild(scrollableDiv);
+            var $parentDiv = $grid.parent();
+            $parentDiv.css('position', 'relative');
+
+            // Create fixed header
+            var $tableClone = $('<table>').addClass($grid.attr('class')).css({
+                'width': gridWidth,
+                'position': 'absolute',
+                'top': 0,
+                'left': 0,
+                'z-index': 10,
+                'background': '#fff',
+                'min-height': $grid.find('th').outerHeight() // Support multi-line headers
+            });
+
+            var $theadClone = $('<thead>').append($grid.find('tr:first').clone());
+            $tableClone.append($theadClone);
+            $parentDiv.prepend($tableClone);
+
+            // Adjust column widths
+            $theadClone.find('th').each(function (index) {
+                $(this).css('width', headerWidths[index]);
+            });
+
+            // Handle responsive resizing
+            $(window).resize(function () {
+                gridWidth = $grid.outerWidth();
+                $tableClone.css('width', gridWidth);
+                $headers.each(function (index) {
+                    var newWidth = $(this).outerWidth();
+                    $theadClone.find('th').eq(index).css('width', newWidth);
+                });
+            });
         }
-    </script>
-    <script type="text/javascript">
+
+        // Highlight row functions
         function highlightRow(element) {
-            // Get the parent row of the textbox
             var row = element.closest('tr');
-            // Check if the value is not empty
             if (element.value.trim() !== "") {
-                // Change the background color of the row
-                row.style.backgroundColor = "#ffcccc"; // Light red
+                row.classList.add('highlight-row');
             } else {
-                // Reset the background color if empty
-                row.style.backgroundColor = "";
+                row.classList.remove('highlight-row');
             }
         }
-        function highlightRowReturn(element) {
-            // Get the parent row of the textbox
-            var row = element.closest('tr');
-            // Check if the value is not empty
-            if (element.value.trim() !== "") {
-                // Change the background color of the row
-                row.style.backgroundColor = "#8bc992"; // Light red
-            } else {
-                // Reset the background color if empty
-                row.style.backgroundColor = "";
-            }
-        }
-</script>
-    <iframe width="174" height="189" name="gToday:normal:agenda.js" id="gToday:normal:agenda.js"
-        src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
-    <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
-    </asp:ScriptManager>--%>
 
-    <div class="content-wrapper" style="min-height: 560px;">
-        <%-- <div class="box-header with-border">
-            <h5 class="box-title">
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a></h5>
-        </div>--%>
+        function highlightRowReturn(element) {
+            var row = element.closest('tr');
+            if (element.value.trim() !== "") {
+                row.classList.add('highlight-row-return');
+            } else {
+                row.classList.remove('highlight-row-return');
+            }
+        }
+
+        // Initialize on page load
+        $(window).on('load', function () {
+            setupFixedHeader();
+        });
+    </script>
+
+    <div class="content-wrapper">
         <section class="content-header">
             <h1>
                 <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a>
-                <%--<small>Preview</small>--%>
             </h1>
             <ol class="breadcrumb">
-                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-                <%--<li><a href="#">Forms</a></li>--%>
+                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i> Home</a></li>
                 <li class="active">e-Cigarette Front Office Physical Inventory</li>
             </ol>
         </section>
+
         <section class="content">
             <div class="row">
-                <div class="col-md-12">
+                <div class="col-xs-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title">e-Cigarette Front Office Physical Inventory</h3>
-                            <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
-                                <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                            <asp:Panel ID="pnlImg" runat="server" CssClass="data-list-panel">
+                                <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table" CssClass="table table-bordered">
                                     <ItemTemplate>
-                                        <table class="table">
+                                        <table>
                                             <tr>
-                                                <td colspan="2">
+                                                <td>
                                                     <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
-                                                        <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                                        <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>' aria-label="Sale Link"></asp:Label>
                                                     </a>
                                                 </td>
                                             </tr>
@@ -206,162 +283,161 @@
                                 </asp:DataList>
                             </asp:Panel>
                         </div>
-                        <!-- /.box-header -->
-                        <div class="box-body">
 
-                            <div class="col-md-12">
-                                <div class="col-md-6">
-                                    <asp:Label ID="lblDocNo" runat="server" Text="Physical Inventory Doc Id : "></asp:Label>
-                                    <asp:TextBox ID="txtDocNo" runat="server" class="form-control" ReadOnly="true"></asp:TextBox>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="form-group">
+                                        <asp:Label ID="lblDocNo" runat="server" Text="Physical Inventory Doc Id : "></asp:Label>
+                                        <asp:TextBox ID="txtDocNo" runat="server" CssClass="form-control" ReadOnly="true" aria-label="Physical Inventory Document ID"></asp:TextBox>
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <asp:Label ID="lblDate" runat="server" Text="Date : "></asp:Label>
-
                                         <div class="input-group date">
                                             <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                             <asp:TextBox ID="txtDate" AutoCompleteType="Disabled" autocomplete="off" ReadOnly="true"
-                                                runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
-
+                                                runat="server" CssClass="form-control" AutoPostBack="True" ClientIDMode="Static" aria-label="Date"></asp:TextBox>
                                             <asp:HiddenField ID="pk_SalesDocId" runat="server"></asp:HiddenField>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-12">
 
-                                <div class="col-md-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Sub Category</span>
-                                        <asp:DropDownList ID="ddlSubCat" runat="server" class="select2 form-control custom-select"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ddlSubCat_SelectedIndexChanged">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Sub Category</label>
+                                        <asp:DropDownList ID="ddlSubCat" runat="server" CssClass="form-control select2"
+                                            AutoPostBack="true" OnSelectedIndexChanged="ddlSubCat_SelectedIndexChanged" aria-label="Sub Category">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="input-group">
-                                        <span class="input-group-addon">Sub Sub Category</span>
-                                        <asp:DropDownList ID="ddlSubSubCat" runat="server" class="select2 form-control custom-select"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ddlSubSubCat_SelectedIndexChanged">
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Sub Sub Category</label>
+                                        <asp:DropDownList ID="ddlSubSubCat" runat="server" CssClass="form-control select2"
+                                            AutoPostBack="true" OnSelectedIndexChanged="ddlSubSubCat_SelectedIndexChanged" aria-label="Sub Sub Category">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
                             </div>
-                            <br />
+
                             <hr />
-                            <div class="clearfix">&nbsp; </div>
 
+                            <div class="table-responsive">
+                                <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered table-hover" ShowFooter="true">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="SNo">
+                                            <ItemTemplate>
+                                                <asp:Label ID="Label1" runat="server" Text='<%#Container.DataItemIndex+1 %>' aria-label="Serial Number"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Item">
+                                            <ItemTemplate>
+                                                <asp:HiddenField ID="hdfItemId" runat="server" Value='<%# Eval("Pk_ItemId") %>'></asp:HiddenField>
+                                                <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>' aria-label="Item Name"></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:Label ID="lblFT" runat="server" Text="Running variance" aria-label="Running Variance"></asp:Label>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Last Day<br />Physical<br />Inventory<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblLastDayInventory" CssClass="lblLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemQuantityForDayBefore") %>' aria-label="Last Day Physical Inventory Packs"></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFLastDayInventory" runat="server" CssClass="lblLastDayInventory form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Last Day Physical Inventory Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Transferred<br />Quantity<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblTransferredQuantity" CssClass="lblTransferredQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>' aria-label="Transferred Quantity Packs"></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFTransferredQuantity" runat="server" CssClass="lblTransferredQuantity form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Transferred Quantity Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Sold<br />Quantity<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("SoldQuantity") %>' aria-label="Sold Quantity Packs"></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Sold Quantity Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Return<br />Quantity<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="txtReturnQuantity" runat="server" oninput="highlightRowReturn(this)" CssClass="txtReturnQuantity form-control" Text='<%# Eval("ReturnQuantity") %>' Style="text-align: right;" aria-label="Return Quantity Packs"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTReturnQty" runat="server" CssClass="txtFReturnQuantity form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Return Quantity Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Balance<br />Quantity<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>' aria-label="Balance Quantity Packs"></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTBalanceQuantity" runat="server" CssClass="txtBalanceQuantity form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Balance Quantity Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Quantity<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="txtVolume" runat="server" oninput="highlightRow(this)" CssClass="txtVolume form-control" Text='<%# Eval("VoucherQuantity") %>' Style="text-align: right;" aria-label="Quantity Packs"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Quantity Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Difference<br />Quantity<br />(Packs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>' aria-label="Difference Quantity Packs"></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFVolumeDiff" runat="server" CssClass="txtFVolumeDiff form-control footer" Text="0.00" Style="text-align: right;" Enabled="false" aria-label="Difference Quantity Packs Total"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </div>
 
-                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="SNo">
-                                        <ItemTemplate>
-                                            <asp:Label ID="Label1" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Item">
-                                        <ItemTemplate>
-                                            <asp:HiddenField ID="hdfItemId" runat="server" Value='<%# Eval("Pk_ItemId") %>'></asp:HiddenField>
-                                            <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:Label ID="lblFT" runat="server" Text="Running variance"></asp:Label>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Last Day Physical Inventory (Packs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblLastDayInventory" CssClass="lblLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemQuantityForDayBefore") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFLastDayInventory" runat="server" CssClass="lblLastDayInventory" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Transferred Quantity(Packs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblTransferredQuantity" CssClass="lblTransSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFTransferredQuantity" runat="server" CssClass="lblTransSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Sold Quantity(Packs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("SoldQuantity") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Return Quantity (Packs)">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="txtReturnQuantity" oninput="highlightRowReturn(this)" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtReturnQuantity" Text='<%# Eval("ReturnQuantity") %>' Width="100px"></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTReturnQty" runat="server" CssClass="txtFReturnQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Balance Quantity(Packs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblBalanceQuantity" CssClass="txtBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTBalanceQuantity" runat="server" CssClass="txtBalanceQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Quantity(Packs)">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="txtVolume" runat="server" oninput="highlightRow(this)" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Enabled='<%# Eval("IsEditEnabled") %>' Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Difference Quantity(Packs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblDifferenceQuantity" CssClass="lblDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFVolumeDiff" runat="server" CssClass="txtFVolumeDiff" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-
-                                </Columns>
-                            </asp:GridView>
-                            <div class="col-md-12">
-                                <div class="col-md-6">
-
+                            <div class="row">
+                                <div class="col-xs-12 col-md-6">
                                     <div id="dvApp" runat="server">
-                                        <div>
+                                        <div class="form-group">
                                             <asp:Label ID="lblInit" runat="server" Text="Store Supervisor"></asp:Label>
-                                            <asp:TextBox ID="txtInit" runat="server" class="form-control" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
+                                            <asp:TextBox ID="txtInit" runat="server" CssClass="form-control" TextMode="MultiLine" aria-label="Store Supervisor Comments"></asp:TextBox>
                                         </div>
-                                        <div>
+                                        <div class="form-group">
                                             <asp:Label ID="lblApp1" runat="server" Text="DEO"></asp:Label>
-                                            <asp:TextBox ID="txtApp1" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
+                                            <asp:TextBox ID="txtApp1" runat="server" CssClass="form-control" ReadOnly="true" TextMode="MultiLine" aria-label="DEO Comments"></asp:TextBox>
                                         </div>
-                                        <div>
+                                        <div class="form-group">
                                             <asp:Label ID="lblApp2" runat="server" Text="Audit"></asp:Label>
-                                            <asp:TextBox ID="txtApp2" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
+                                            <asp:TextBox ID="txtApp2" runat="server" CssClass="form-control" ReadOnly="true" TextMode="MultiLine" aria-label="Audit Comments"></asp:TextBox>
                                         </div>
-                                        <div>
+                                        <div class="form-group">
                                             <asp:Label ID="lblApp3" runat="server" Text="Management"></asp:Label>
-                                            <asp:TextBox ID="txtApp3" runat="server" class="form-control" ReadOnly="true" TextMode="MultiLine" Style="width: 450px"></asp:TextBox>
+                                            <asp:TextBox ID="txtApp3" runat="server" CssClass="form-control" ReadOnly="true" TextMode="MultiLine" aria-label="Management Comments"></asp:TextBox>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="box-body table-responsive no-padding">
-                                        <asp:GridView ID="gvUpload" runat="server" AutoGenerateColumns="false" class="table table-hover">
+                                <div class="col-xs-12 col-md-6">
+                                    <div class="table-responsive">
+                                        <asp:GridView ID="gvUpload" runat="server" AutoGenerateColumns="false" CssClass="table table-hover">
                                             <Columns>
                                                 <asp:TemplateField HeaderText="SNo.">
                                                     <ItemTemplate>
-                                                        <asp:Label ID="Label3" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                        <asp:Label ID="Label3" runat="server" Text='<%# Container.DataItemIndex+1 %>' aria-label="Serial Number"></asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="File Name">
                                                     <ItemTemplate>
                                                         <a id="fulink" href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
-                                                            <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label></a>
+                                                            <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("SaleLink") %>' aria-label="File Name"></asp:Label>
+                                                        </a>
                                                         <asp:HiddenField ID="hfUpload" runat="server" Value='<%# Eval("SaleLink") %>'></asp:HiddenField>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
@@ -370,37 +446,33 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
+
                         <div class="box-footer">
-                            <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary"
-                                Text="Save" OnClick="btnSubmit_Click" Style="display: none; width: 200px;"></asp:Button>
-                            <asp:Button ID="btnUpdate" runat="server" class="btn btn-info"
-                                Text="Update" OnClick="btnSubmit_Click" Style="display: none; width: 200px;"></asp:Button>
-                            <asp:Button ID="btnApproved" runat="server" class="btn btn-warning"
-                                Text="Approved" Style="display: none; width: 200px;"></asp:Button>&nbsp;&nbsp;
-                       
-                            <asp:Button ID="btnReturn" runat="server" class="btn btn-danger"
-                                Text="Return" Style="display: none; width: 200px;"></asp:Button>&nbsp;&nbsp;
-                            <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;"></asp:Label>
+                            <asp:Button ID="btnSubmit" runat="server" CssClass="btn btn-primary" Text="Save" OnClick="btnSubmit_Click" Style="display: none;" aria-label="Save Inventory"></asp:Button>
+                            <asp:Button ID="btnUpdate" runat="server" CssClass="btn btn-info" Text="Update" OnClick="btnSubmit_Click" Style="display: none;" aria-label="Update Inventory"></asp:Button>
+                            <asp:Button ID="btnApproved" runat="server" CssClass="btn btn-warning" Text="Approved" Style="display: none;" aria-label="Approve Inventory"></asp:Button>
+                            <asp:Button ID="btnReturn" runat="server" CssClass="btn btn-danger" Text="Return" Style="display: none;" aria-label="Return Inventory"></asp:Button>
+                            <asp:Label ID="lblMsg" runat="server" Style="font-weight: bold; color: Red;" aria-live="polite"></asp:Label>
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
     </div>
+
     <script>
         $(function () {
-            //Initialize Select2 Elements
-            $(".select2").select2();
+            // Initialize Select2
+            $(".select2").select2({
+                width: '100%' // Responsive width
+            });
 
-            //Date picker
-            //$('#txtDate').txtDate({
-            //    autoclose: true,
-            //    format: 'dd-M-yyyy'
-            //});
-
+            // Initialize datepicker (assumes Bootstrap Datepicker)
+            $('#txtDate').datepicker({
+                autoclose: true,
+                format: 'dd-M-yyyy'
+            });
         });
     </script>
 </asp:Content>

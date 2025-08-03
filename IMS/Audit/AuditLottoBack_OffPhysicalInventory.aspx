@@ -18,16 +18,16 @@
                     Ftotal = Number($(this).val()) + Ftotal;
                 });
                 var currow = $(this).closest('tr');
-                balanceQty = Number(currow.find('td:eq(6)').text());
+                balanceQty = Number(currow.find('td:eq(7)').text());
                 physicalQty = Number($(this).val());
                 differenceQty = physicalQty - balanceQty;
                 $('.txtFVolume').val(Ftotal.toFixed(3));
                 $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-                $(currow.find('td:eq(8)').html(differenceQty));
+                $(currow.find('td:eq(9)').html(differenceQty));
 
                 var sumOfColumn8 = 0;
                 $('table tr').each(function () {
-                    var value = parseFloat($(this).find('td:eq(8)').text());
+                    var value = parseFloat($(this).find('td:eq(9)').text());
                     if (!isNaN(value)) {
                         sumOfColumn8 += value;
                     }
@@ -46,9 +46,10 @@
             });
         });
         function CalculateDiff() {
-            var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0; var Ftotal = 0; var totalReturn = 0;
-            $('table tr').each(function () {
-                var value = parseFloat($(this).find('td:eq(8)').text());
+            var sumOfColumn8 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn5 = 0, sumOfColumn6 = 0, sumOfColumn7 = 0; var Ftotal = 0; var totalReturn = 0;
+            var $table = $("#<%= gvFuel.ClientID %>");
+            $table.find('tbody tr').each(function () {
+                var value = parseFloat($(this).find('td:eq(9)').text());
                 if (!isNaN(value)) {
                     sumOfColumn8 += value;
                 }
@@ -65,17 +66,25 @@
                 if (!isNaN(value)) {
                     sumOfColumn4 += value;
                 }
+                var value = parseFloat($(this).find('td:eq(5)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn5 += value;
+                }
                 var value = parseFloat($(this).find('td:eq(6)').text());
                 if (!isNaN(value)) {
                     sumOfColumn6 += value;
                 }
+                var value = parseFloat($(this).find('td:eq(7)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn7 += value;
+                }
             });
             $('.lblFDifferenceQuantity').val(sumOfColumn8.toFixed(3));
 
-            //$('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            $('.lblFReceivedQuantity').val(sumOfColumn5.toFixed(3));
             //$('.lblActivatedLotteryInventory').val(sumOfColumn3.toFixed(3));
             //$('.lblSoldQuantity').val(sumOfColumn4.toFixed(3));
-            $('.lblBalanceQuantity').val(sumOfColumn6.toFixed(3));
+            $('.lblBalanceQuantity').val(sumOfColumn7.toFixed(3));
 
             $('.txtVolume').each(function () {
                 Ftotal = Number($(this).val()) + Ftotal;
@@ -220,7 +229,7 @@
                                             <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:Label ID="lblFT" runat="server" Text="Running variance"></asp:Label>
+                                            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Physical Inventory">
@@ -247,13 +256,20 @@
                                             <asp:TextBox ID="lblFPurchasedQuantity" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-
                                     <asp:TemplateField HeaderText="Transferred Quantity">
                                         <ItemTemplate>
                                             <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
+                                        </FooterTemplate>
+                                    </asp:TemplateField>
+                                      <asp:TemplateField HeaderText="Received Quantity">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblReceivedQuantity" CssClass="lblReceivedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ReceivedStock") %>'></asp:Label>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFReceivedQuantity" runat="server" CssClass="lblReceivedQuantity" Text="0.00" Style="text-align: right;" Width="100px" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Return Quantity">

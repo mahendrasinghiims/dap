@@ -4,6 +4,122 @@
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gridview-table {
+            font-size: 1.5rem;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .gridview-table th, .gridview-table td {
+                padding: 0.5rem;
+                white-space: nowrap;
+                vertical-align: middle;
+                text-align: right;
+                border: 1px solid #dee2e6;
+            }
+
+            .gridview-table th {
+                background-color: #f8f9fa;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                font-weight: 600;
+            }
+
+                .gridview-table td:first-child, .gridview-table td:nth-child(2),
+                .gridview-table th:first-child, .gridview-table th:nth-child(2) {
+                    text-align: left; /* Align SNo and Item left */
+                }
+
+            .gridview-table .form-control {
+                font-size: 1.5rem;
+                height: calc(1.5em + 0.75rem);
+                padding: 0.25rem;
+                width: 100%;
+                max-width: 100px;
+                box-sizing: border-box;
+            }
+            /* Ensure headers align with zoom */
+            .gridview-table th, .gridview-table td {
+                min-width: 80px; /* Minimum width for alignment */
+                box-sizing: border-box;
+            }
+        /* Hide non-essential columns on smaller screens */
+        @media (max-width: 992px) {
+            .gridview-table th:nth-child(3), .gridview-table td:nth-child(3), /* Last Day Physical Inventory */
+            .gridview-table th:nth-child(4), .gridview-table td:nth-child(4), /* Stock Transferred */
+            .gridview-table th:nth-child(6), .gridview-table td:nth-child(6) /* Return Quantity */ {
+                display: none;
+            }
+
+            .gridview-table .form-control {
+                max-width: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gridview-table {
+                font-size: 0.8rem;
+            }
+
+                .gridview-table th, .gridview-table td {
+                    padding: 0.4rem;
+                    min-width: 60px;
+                }
+
+                .gridview-table .form-control {
+                    font-size: 0.8rem;
+                    max-width: 70px;
+                }
+        }
+
+        @media (max-width: 576px) {
+            .gridview-table {
+                font-size: 0.75rem;
+            }
+
+                .gridview-table th, .gridview-table td {
+                    padding: 0.3rem;
+                    min-width: 50px;
+                }
+
+                .gridview-table .form-control {
+                    font-size: 0.75rem;
+                    max-width: 60px;
+                }
+
+                .gridview-table th:nth-child(5), .gridview-table td:nth-child(5) /* Sold Quantity */ {
+                    display: none;
+                }
+        }
+        /* Accessibility */
+        .gridview-table th:focus, .gridview-table td:focus {
+            outline: 2px solid #007bff;
+            outline-offset: 2px;
+        }
+        /* Handle zoom scaling */
+        @media (min-resolution: 2dppx) {
+            .gridview-table th, .gridview-table td {
+                padding: calc(0.5rem * 0.8);
+            }
+
+            .gridview-table .form-control {
+                font-size: calc(0.9rem * 0.9);
+            }
+        }
+        /* Footer textbox styles */
+        .gridview-table tr:last-child .form-control {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
@@ -44,7 +160,8 @@
         function CalculateDiff() {
             var Ftotal = 0; var totalReturn = 0;
             var sumOfColumn12 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0;
-            $('table tr').each(function () {
+            var $table = $("#<%= gvFrontendTobaccoInventory.ClientID %>");
+            $table.find('tbody tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(2)').text());
                 if (!isNaN(value)) {
                     sumOfColumn2 += value;
@@ -235,93 +352,92 @@
                             <br />
                             <div class="clearfix">&nbsp; </div>
 
-                            <asp:GridView ID="gvFrontendTobaccoInventory" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="SNo">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Item">
-                                        <ItemTemplate>
-                                            <asp:HiddenField ID="hdfItemSubCategoryId" runat="server" Value='<%# Eval("SubCategoryId") %>'></asp:HiddenField>
-                                            <asp:Label ID="lblItemSubCategory" runat="server" Text='<%# Eval("SubCategory") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:Label ID="lblFT1" runat="server" Text="Running variance"></asp:Label>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Last Day Physical Inventory(Pcs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblTobaccoLastDayInventory" CssClass="lblTobaccoLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemQuantityForDayBefore") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFTobaccoLastDayInventory" runat="server" CssClass="lblTobaccoLastDayInventory" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Stock Transferred(Pcs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblTransferredQuantity" CssClass="lblTransferredQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFTransferredQuantity" runat="server" CssClass="lblTransferredQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-
-                                    <asp:TemplateField HeaderText="Sold Quantity(Pcs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("SoldQuantity") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Return Quantity (Pcs)">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="txtReturnQuantity" runat="server" oninput="highlightRowReturn(this)" Style="text-align: right; padding-right: 5px;" CssClass="txtReturnQuantity" Text='<%# Eval("ReturnQuantity") %>' Width="100px"></asp:TextBox>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblTReturnQty" runat="server" CssClass="txtFReturnQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Balance Quantity(Pcs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblBalanceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFBalanceQuantity" runat="server" CssClass="lblBalanceQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Physical Quantity(Pcs)">
-                                        <ItemTemplate>
-                                            <asp:TextBox ID="txtVolume" runat="server" oninput="highlightRow(this)" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
-                                            <%--<asp:FilteredTextBoxExtender ID="fteVolume" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>--%>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-
-                                    <asp:TemplateField HeaderText="Difference Quantity(Pcs)">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblTobaccoDifferenceQuantity" CssClass="lblTobaccoDifferenceQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFTobaccoDifferenceQuantity" runat="server" CssClass="lblFTobaccoDifferenceQuantity" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Last Day Difference Quantity(Pcs)" Visible="false">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblTobaccoDifferenceQuantityForFirstDat" CssClass="lblTobaccoDifferenceQuantityForFirstDat" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("Difference1") %>'></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="The Day Before Difference Quantity(Pcs)" Visible="false">
-                                        <ItemTemplate>
-                                            <asp:Label ID="lblTobaccoDifferenceQuantityTheDayBefore" CssClass="lblTobaccoDifferenceQuantityTheDayBefore" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("Difference2") %>'></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                            </asp:GridView>
+                             <div class="table-responsive" role="grid" aria-label="Tobacco Physical Inventory Grid">
+                                <asp:GridView ID="gvFrontendTobaccoInventory" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered gridview-table" OnRowCommand="gvStockTransferredItemDetails_RowCommand" ShowFooter="true">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="SNo" AccessibleHeaderText="Serial Number">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblSNo" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Item">
+                                            <ItemTemplate>
+                                                <asp:HiddenField ID="hdfItemSubCategoryId" runat="server" Value='<%# Eval("SubCategoryId") %>'></asp:HiddenField>
+                                                <asp:LinkButton ID="lnkStatus" runat="server" CommandName="Select" CommandArgument="<%#((GridViewRow)Container).RowIndex%>" Text='<%# Eval("SubCategory") %>'></asp:LinkButton>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:Label ID="lblFT1" runat="server" Text="Running variance"></asp:Label>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Last Day Physical Inventory (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblTobaccoLastDayInventory" CssClass="lblTobaccoLastDayInventory" runat="server" Text='<%# Eval("ItemQuantityForDayBefore") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFTobaccoLastDayInventory" runat="server" CssClass="lblTobaccoLastDayInventory form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Stock Transferred (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblTransferredQuantity" CssClass="lblTransferredQuantity" runat="server" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFTransferredQuantity" runat="server" CssClass="lblTransferredQuantity form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Sold Quantity (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Text='<%# Eval("SoldQuantity") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFSoldQuantity" runat="server" CssClass="lblSoldQuantity form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Return Quantity (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="txtReturnQuantity" runat="server" oninput="highlightRowReturn(this)" CssClass="txtReturnQuantity form-control" Text='<%# Eval("ReturnQuantity") %>' type="number" step="0.001" aria-label="Return Quantity"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblTReturnQty" runat="server" CssClass="txtFReturnQuantity form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Balance Quantity (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblBalanceQuantity" runat="server" Text='<%# Eval("BalanceQuantity") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFBalanceQuantity" runat="server" CssClass="lblBalanceQuantity form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Physical Quantity (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:TextBox ID="txtVolume" runat="server" oninput="highlightRow(this)" CssClass="txtVolume form-control" Text='<%# Eval("VoucherQuantity") %>' type="number" step="0.001" aria-label="Physical Quantity"></asp:TextBox>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Difference Quantity (Pcs)">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblTobaccoDifferenceQuantity" CssClass="lblTobaccoDifferenceQuantity" runat="server" Text='<%# Eval("ItemDifferenceQuantityForDayBefore") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="lblFTobaccoDifferenceQuantity" runat="server" CssClass="lblFTobaccoDifferenceQuantity form-control" Text="0.00" Enabled="false" aria-readonly="true"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Last Day Difference Quantity (Pcs)" Visible="false">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblTobaccoDifferenceQuantityForFirstDat" CssClass="lblTobaccoDifferenceQuantityForFirstDat" runat="server" Text='<%# Eval("Difference1") %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="The Day Before Difference Quantity (Pcs)" Visible="false">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblTobaccoDifferenceQuantityTheDayBefore" CssClass="lblTobaccoDifferenceQuantityTheDayBefore" runat="server" Text='<%# Eval("Difference2") %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </div>
 
                             <div class="col-md-12">
                                 <div class="col-md-6">

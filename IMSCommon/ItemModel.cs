@@ -106,5 +106,6 @@ namespace IMSCommon
         public int ParentItem { get; set; }
         public Boolean IsDeleted { get; set; }
         public DateTime DeletedDate { get; set; } 
+        public decimal ReceivedStock { get; set; }
     }
 }

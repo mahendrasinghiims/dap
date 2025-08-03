@@ -137,53 +137,81 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Stock In hand">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("StockInHand") %>' ReadOnly="true"></asp:TextBox>
+                                            <asp:TextBox ID="txtStockInhand" CssClass="txtStockInhand" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("StockInHand") %>' ReadOnly="true" Width="100px" Enabled="false"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteStockInhand" runat="server" TargetControlID="txtStockInhand" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblFStockInhand" runat="server" CssClass="txtFStockInhand" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                            <asp:TextBox ID="lblFStockInhand" runat="server" CssClass="txtFStockInhand" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Used Outside">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtUsedOutside" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("UsedOutsideQuantity") %>'></asp:TextBox>
+                                            <asp:TextBox ID="txtUsedOutside" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("UsedOutsideQuantity") %>' Width="100px"></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fteOutside1" runat="server" TargetControlID="txtUsedOutside" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Net Purchase Price">
+                                        <ItemTemplate>
+                                            <asp:TextBox ID="txtNetPurchasePrice" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("VoucherUnitPrice") %>' Width="100px" Enabled="false"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteNetPurchasePrice" runat="server" TargetControlID="txtNetPurchasePrice" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                     <asp:TemplateField HeaderText="Used Outside Amt">
+                                        <ItemTemplate>
+                                            <asp:TextBox ID="txtUsedOutsideAmt" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("UsedOutSideAmount") %>' Width="100px"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteUsedOutsideAmt" runat="server" TargetControlID="txtUsedOutsideAmt" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Sold Qty">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("VoucherQuantity") %>'></asp:TextBox>
-                                            <asp:FilteredTextBoxExtender ID="fte1" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                            <asp:TextBox ID="txtVolume" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="txtVolume" Text='<%# Eval("VoucherQuantity") %>' Width="100px"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteSoldQty" runat="server" TargetControlID="txtVolume" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                            <asp:TextBox ID="lblFVolume" runat="server" CssClass="txtFVolume" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
-
-                                    <asp:TemplateField HeaderText="Balance Stock" Visible="false">
+                                     <asp:TemplateField HeaderText="Sold Qty Amt">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>'></asp:TextBox>
-                                            <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                            <asp:TextBox ID="txtValueSold" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("VoucherNetAmount") %>' Width="100px"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="ftSoldAmnt" runat="server" TargetControlID="txtValueSold" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="lblFBalanceStock" runat="server" CssClass="txtFBalanceStock" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
+                                         <FooterTemplate>
+                                            <asp:TextBox ID="lblFValueSold" runat="server" CssClass="lblFValueSold" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
-                                    </asp:TemplateField>
-
-                                    <asp:TemplateField HeaderText="Sold Amnt." Visible="false">
+                                    </asp:TemplateField>                                   
+                                    <%--<asp:TemplateField HeaderText="Sold Amnt.">
                                         <ItemTemplate>
-                                            <asp:TextBox ID="txtValueSold" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="lblValueSold" Text='<%# Eval("VoucherNetAmount") %>'></asp:TextBox>
+                                            <asp:TextBox ID="txtSoldAmnt" runat="server" Style="text-align: right; padding-right: 5px;" CssClass="lblValueSold" Text='<%# Eval("VoucherNetAmount") %>'></asp:TextBox>
                                             <asp:FilteredTextBoxExtender ID="fte2" runat="server" TargetControlID="txtValueSold" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                         </ItemTemplate>
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFValueSold" runat="server" CssClass="lblFValueSold" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
+                                    </asp:TemplateField>--%>
+                                     <asp:TemplateField HeaderText="Balance Stock">
+                                        <ItemTemplate>
+                                            <asp:TextBox ID="txtBalanceStock" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceQuantity") %>' Width="100px" Enabled="false"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteBalanceStock" runat="server" TargetControlID="txtBalanceStock" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFBalanceStock" runat="server" CssClass="txtFBalanceStock" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Avg. Price" Visible="false">
+                                     <asp:TemplateField HeaderText="Balance Stock Amt">
+                                        <ItemTemplate>
+                                            <asp:TextBox ID="txtBalanceStockAmt" CssClass="txtBalanceStock" runat="server" Style="text-align: right; padding-right: 5px;" ReadOnly="true" Text='<%# Eval("BalanceStockAmount") %>' Width="100px" Enabled="false"></asp:TextBox>
+                                            <asp:FilteredTextBoxExtender ID="fteBalanceStockAmt" runat="server" TargetControlID="txtBalanceStockAmt" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:TextBox ID="lblFBalanceStockAmt" runat="server" CssClass="txtFBalanceStock" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                        </FooterTemplate>
+                                    </asp:TemplateField>
+                                    <%--<asp:TemplateField HeaderText="Avg. Price" Visible="false">
                                         <ItemTemplate>
                                             <asp:Label ID="lblSellPrice" runat="server" Text='<%# Eval("VoucherUnitPrice") %>' CssClass="lblSellPrice"></asp:Label>
                                         </ItemTemplate>
-                                    </asp:TemplateField>
+                                    </asp:TemplateField>--%>
                                 </Columns>
                             </asp:GridView>
                             <div class="col-md-12">

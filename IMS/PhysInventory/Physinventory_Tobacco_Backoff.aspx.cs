@@ -54,10 +54,14 @@ namespace IMS.PhysInventory
                     if (Session["EODDt"].ToString() != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }
+                    }                   
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                    }
+                    if (Request.QueryString["EODDt"] != null)
+                    {
+                        txtDate.Text = Request.QueryString["EODDt"].ToString();
                     }
 
                     if (Session["SId"].ToString() != string.Empty)
@@ -311,6 +315,24 @@ namespace IMS.PhysInventory
             int subSubCategoryId = 0;
             int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
             BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, 0, subSubCategoryId);
+        }
+        protected void gvFuel_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Invoice")
+            {
+                int index = Convert.ToInt32(e.CommandArgument);
+                GridViewRow row = gvFuel.Rows[index];
+                Label lblPurchasedQuantity = (Label)row.Cells[2].FindControl("lblPurchasedQuantity");
+                string date = txtDate.Text;
+                //Response.Redirect("../EOD/Invoice.aspx?date="+ date+"targe=_blank");
+                if (Convert.ToDecimal(lblPurchasedQuantity.Text) > 0)
+                {
+                    Session["EODDt"] = date;
+                    string url = $"../EOD/Invoice.aspx?d={Server.UrlEncode(date)}";
+                    string script = $"window.open('{url}', '_blank');";
+                    ClientScript.RegisterStartupScript(this.GetType(), "OpenNewTab", script, true);
+                }
+            }
         }
     }
 }

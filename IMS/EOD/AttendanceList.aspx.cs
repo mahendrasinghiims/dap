@@ -19,7 +19,7 @@ namespace IMS.EOD
             {
                 if (Session["VId"] != null)
                 {
-                    pnlDuty.Visible = false;
+                    //pnlDuty.Visible = false;
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                     Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [VendorId]='" + Session["VId"].ToString() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
                     ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
@@ -39,6 +39,9 @@ namespace IMS.EOD
                     ddlSite.Enabled = false;
                     DisableEnable();
                     DisplayContactInfo();
+                    txtDateTo.Text = Session["EODDt"].ToString();
+                    txtfromdate.Text = Session["EODDt"].ToString();
+                    //pnlDuty.Visible = true;
                     //gvbind();
                 }
                 else

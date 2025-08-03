@@ -44,10 +44,11 @@
                 $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
             });
         });
-        function CalculateDiff() {
+        function CalculateDiff1() {
             var Ftotal = 0; var totalReturn = 0;
             var sumOfColumn12 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn6 = 0, sumOfColumn7 = 0, sumOfColumn10 = 0;
-            $('table tr').each(function () {
+            var $table = $("#<%= gvFuel.ClientID %>");
+            $table.find('tbody tr').each(function () {
                 var value = parseFloat($(this).find('td:eq(12)').text());
                 if (!isNaN(value)) {
                     sumOfColumn12 += value;
@@ -81,22 +82,86 @@
             });
             $('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
 
-            $('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
+            //$('.lblLastDayInventory').val(sumOfColumn2.toFixed(3));
             $('.lblPurchasedQuantity').val(sumOfColumn3.toFixed(3));
             $('.lblSoldQuantity').val(sumOfColumn4.toFixed(3))
             $('.lblExternalStockTransfer').val(sumOfColumn6.toFixed(3))
             $('.lblExternalstockReceived').val(sumOfColumn7.toFixed(3))
             $('.lblBalanceQuantity').val(sumOfColumn10.toFixed(3))
 
+            $('.lblLastDayInventory').each(function () {
+                sumOfColumn2 = Number($(this).val()) + sumOfColumn2;
+            });
+            $('.lblFLastdayphyinv').val(sumOfColumn2.toFixed(3));
+
             $('.txtVolume').each(function () {
                 Ftotal = Number($(this).val()) + Ftotal;
             });
             $('.txtFVolume').val(Ftotal.toFixed(3));
 
+
             $('.txtReturnQuantity').each(function () {
                 totalReturn = Number($(this).val()) + totalReturn;
             });
             $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
+        }
+        function CalculateDiff() {
+            var Ftotal = 0, totalReturn = 0;
+            var sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0,
+                sumOfColumn6 = 0, sumOfColumn7 = 0, sumOfColumn10 = 0, sumOfColumn12 = 0;
+
+            // Target only the GridView table
+            var $table = $("#<%= gvFuel.ClientID %>");
+
+            $table.find('tbody tr').each(function () {
+                var value;
+
+                value = parseFloat($(this).find('.lblLastDayInventory').text());
+                if (!isNaN(value)) sumOfColumn2 += value;
+
+
+                var value = parseFloat($(this).find('td:eq(3)').text());
+                if (!isNaN(value)) {
+                    sumOfColumn3 += value;
+                }                
+
+                value = parseFloat($(this).find('.lblSoldQuantity').text());
+                if (!isNaN(value)) sumOfColumn4 += value;
+
+                value = parseFloat($(this).find('.lblExternalStockTransfer').text());
+                if (!isNaN(value)) sumOfColumn6 += value;
+
+                value = parseFloat($(this).find('.lblExternalstockReceived').text());
+                if (!isNaN(value)) sumOfColumn7 += value;
+
+                value = parseFloat($(this).find('.lblBalanceQuantity').text());
+                if (!isNaN(value)) sumOfColumn10 += value;
+
+                value = parseFloat($(this).find('.lblDifferenceQuantity').text());
+                if (!isNaN(value)) sumOfColumn12 += value;
+
+               
+            });
+
+            // Set calculated totals in the footer row
+            $table.find('.lblLastFDayInventory').val(sumOfColumn2.toFixed(3));
+            $table.find('.lblFPurchasedQuantity').val(sumOfColumn3.toFixed(3));
+            $table.find('.lblFSoldQuantity').val(sumOfColumn4.toFixed(3));
+            $table.find('.lblFExternalStockTransfer').val(sumOfColumn6.toFixed(3));
+            $table.find('.lblFExternalstockReceived').val(sumOfColumn7.toFixed(3));
+            $table.find('.lblTBalanceQuantity').val(sumOfColumn10.toFixed(3));
+            $table.find('.txtFVolumeDiff').val(sumOfColumn12.toFixed(3));
+
+            // Calculate totals for editable fields in the table
+            $table.find('.txtVolume').each(function () {
+                Ftotal += Number($(this).val()) || 0;
+            });
+            $table.find('.txtFVolume').val(Ftotal.toFixed(3));
+
+            $table.find('.txtReturnQuantity').each(function () {
+                totalReturn += Number($(this).val()) || 0;
+            });
+            $table.find('.txtFReturnQuantity').val(totalReturn.toFixed(3));
         }
     </script>
     <script type="text/javascript">
@@ -175,7 +240,7 @@
                             <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
                                     <ItemTemplate>
-                                        <table class="table">
+                                        <table class="table1">
                                             <tr>
                                                 <td colspan="2">
                                                     <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
@@ -235,7 +300,7 @@
                             <br />
                             <hr />
                             <div class="clearfix">&nbsp; </div>
-                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
+                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true"  OnRowCommand="gvFuel_RowCommand">
                                 <Columns>
                                     <asp:TemplateField HeaderText="SNo">
                                         <ItemTemplate>
@@ -248,7 +313,7 @@
                                             <asp:Label ID="lblFuelGrade" runat="server" Text='<%# Eval("Item") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:Label ID="lblFT" runat="server" Text="Running variance"></asp:Label>
+                                            <asp:Label ID="lblFT" runat="server" Text="Total"></asp:Label>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Last Day Physical Inventory (Packs)">
@@ -256,15 +321,16 @@
                                             <asp:Label ID="lblLastDayInventory" CssClass="lblLastDayInventory" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("ItemQuantityForDayBefore") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblFLastdayphyinv" runat="server" CssClass="lblLastDayInventory" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="lblFLastdayphyinv" runat="server" CssClass="lblLastFDayInventory" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Addition(Purchased Qty Packs)">
                                         <ItemTemplate>
-                                            <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>'></asp:Label>
+                                            <asp:Label ID="lblPurchasedQuantity" CssClass="lblPurchasedQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("PurchasedQuantity") %>' Visible="false"></asp:Label>
+                                            <asp:LinkButton ID="lnkInvoice" runat="server" CommandName="Invoice" CommandArgument="<%#((GridViewRow)Container).RowIndex%>" Text='<%# Eval("PurchasedQuantity") %>'></asp:LinkButton>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblFPurchaseQty" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="lblFPurchaseQty" runat="server" CssClass="lblFPurchasedQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transferred Quantity(Packs)">
@@ -272,7 +338,7 @@
                                             <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>
                                         </ItemTemplate>
                                         <FooterTemplate>
-                                            <asp:TextBox ID="lblFtransferdQty" runat="server" CssClass="lblSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
+                                            <asp:TextBox ID="lblFtransferdQty" runat="server" CssClass="lblFSoldQuantity" Text="0.00" Style="text-align: right;" Enabled="false" Width="100px"></asp:TextBox>
                                         </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transfered To">
@@ -357,7 +423,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="box-body table-responsive no-padding">
-                                        <asp:GridView ID="gvUpload" runat="server" AutoGenerateColumns="false" class="table table-hover">
+                                        <asp:GridView ID="gvUpload" runat="server" AutoGenerateColumns="false" class="table1 table-hover">
                                             <Columns>
                                                 <asp:TemplateField HeaderText="SNo.">
                                                     <ItemTemplate>
@@ -389,7 +455,7 @@
                                     </div>
                                     <div style="height: 150px; width: 100%; overflow: scroll;">
                                         <asp:GridView ID="gvConversation" runat="server" AutoGenerateColumns="false" ShowFooter="true"
-                                            class="table table-bordered" ShowHeader="true">
+                                            class="table1 table-bordered" ShowHeader="true">
                                             <Columns>
                                                 <asp:TemplateField HeaderText="SNo">
                                                     <ItemTemplate>
