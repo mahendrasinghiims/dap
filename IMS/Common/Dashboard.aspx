@@ -54,8 +54,9 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="hdnwork" runat="server" />
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
-    <div class="content-wrapper" style="height: 1200px;">
+    <div class="content-wrapper" style="height: 2500px;">
         <div class="box-header with-border">
             <section class="content-header">
                 <table>
@@ -344,8 +345,113 @@
                             </div>
                         </div>
                     </asp:Panel>
+                    <asp:Panel ID="pnlCreditStatus" runat="server" class="form-control" GroupingText="Credit Card Status">
+                        <div class="row">
+                            <!-- /.box-header -->
+                            <div class="box-body">
+                                <div class="table-responsive" style="height: 150px; overflow: scroll;">
+                                    <asp:GridView ID="gvCreditCardStatus" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered table-striped">
+                                        <Columns>
+                                            <asp:TemplateField HeaderText="SNo">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Credit Card">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblParticular" runat="server" Text='<%# Eval("Particular") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Year">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblYear" runat="server" Text='<%# Eval("Year") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Month">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblMonth" runat="server" Text='<%# Eval("MonthName") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Total Entries">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblTotalEntries" runat="server" Text='<%# Eval("TotalEntries") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Reconciled Entries">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblTotalEntries" runat="server" Text='<%# Eval("ReconciledEntries") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Reconcile Status">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblTotalEntries" runat="server" Text='<%# Eval("ReconcileStatus") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                        </Columns>
+                                    </asp:GridView>
+                                </div>
+                                <div class="col-md-12 text-right">
+                                    <%--<a href="PaperWorkStatus.aspx">Show All</a>--%>
+                                </div>
+                                <!-- /.table-responsive -->
+                            </div>
+                        </div>
+                    </asp:Panel>
+                    <asp:Panel ID="pnlBankReconsile" runat="server" class="form-control" GroupingText="Bank Reconciliation Status">
+                        <div class="row">
+                            <!-- /.box-header -->
+                            <div class="box-body">
+                                <div class="table-responsive" style="height: 150px; overflow: scroll;">
+                                    <asp:GridView ID="grvBankreconsile" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered table-striped">
+                                        <Columns>
+                                            <asp:TemplateField HeaderText="SNo">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Site Name">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblBank" runat="server" Text='<%# Eval("SiteName") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Bank Name">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblBank" runat="server" Text='<%# Eval("Bank") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Year">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblBYear" runat="server" Text='<%# Eval("Year") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Month">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblBMonth" runat="server" Text='<%# Eval("MonthName") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Total Entries">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblTotalUploaded" runat="server" Text='<%# Eval("TotalUploaded") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Reconciled Entries">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblBTotalEntries" runat="server" Text='<%# Eval("ReconciledEntries") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Reconcile Status">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblBTotalEntries" runat="server" Text='<%# Eval("ReconcileStatus") %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                        </Columns>
+                                    </asp:GridView>
+                                </div>
+                            </div>
+                        </div>
+                    </asp:Panel>
                 </div>
-                <div class="col-lg-12 col-xs-12">
+                <div class="col-md-12">
                     <asp:Panel ID="ssvrPanel" runat="server" GroupingText="Supervisor Entries" class="form-control" Style="min-height: 260px;">
                         <div class="small-box bg-green" style="height: 190px; overflow: scroll;">
                             <asp:GridView ID="gvDEAlert" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
@@ -456,124 +562,127 @@
                             </div>
                         </div>
                     </asp:Panel>
-                </div>
 
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
+                    <asp:Panel ID="Panel6" runat="server" GroupingText="Variance Report" class="form-control">
+                        <div class="col-md-3">
+                            <asp:Panel ID="Panel2" runat="server" class="form-control" Style="min-height: 200px;"
+                                GroupingText="Tobacco Front Varience Report ">
+                                <div class="table-responsive">
+                                    <table class="table no-margin">
+                                        <tbody>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=23">Cigarette	</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=26">Chewing Tobacco	</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=27">Cigars		</a>
+                                                </td>
 
-                <div class="col-md-12">
-                    <div class="col-md-3">
-                        <asp:Panel ID="Panel2" runat="server" class="form-control" Style="min-height: 200px;"
-                            GroupingText="Tobacco Front Varience Report ">
-                            <div class="table-responsive">
-                                <table class="table no-margin">
-                                    <tbody>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=23">Cigarette	</a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=26">Chewing Tobacco	</a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=27">Cigars		</a>
-                                            </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=28">Singles	</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;">
+                                                    <a href="../PhysInventory/E-CigrateReport.aspx?CategoryId=7">E-Cigarette	</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </asp:Panel>
+                        </div>
+                        <div class="col-md-3">
+                            <asp:Panel ID="Panel4" runat="server" class="form-control" Style="min-height: 200px;"
+                                GroupingText="Tobacco Back Varience Report ">
+                                <div class="table-responsive">
+                                    <table class="table no-margin">
+                                        <tbody>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=23">Cigarette	</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=26">Chewing Tobacco	</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=27">Cigars		</a>
+                                                </td>
 
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId=28">Singles	</a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;">
-                                                <a href="../PhysInventory/E-CigrateReport.aspx?CategoryId=7">E-Cigarette	</a>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </asp:Panel>
-                    </div>
-                     <div class="col-md-3">
-                        <asp:Panel ID="Panel4" runat="server" class="form-control" Style="min-height: 200px;"
-                            GroupingText="Tobacco Back Varience Report ">
-                            <div class="table-responsive">
-                                <table class="table no-margin">
-                                    <tbody>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=23">Cigarette	</a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=26">Chewing Tobacco	</a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=27">Cigars		</a>
-                                            </td>
-
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=28">Singles	</a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=7&SubCategortId=0">E-Cigarette	</a>
-                                            </td>
-                                        </tr>
-                                       <%-- <tr>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=28">Singles	</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=7&SubCategortId=0">E-Cigarette	</a>
+                                                </td>
+                                            </tr>
+                                            <%-- <tr>
                                             <td style="text-align: left;">
                                                 <a href="../PhysInventory/E-CigrateReport.aspx?CategoryId=7">E-Cigarette	</a>
                                             </td>
                                         </tr>--%>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </asp:Panel>
-                    </div>
-                    <div class="col-md-3">
-                        <asp:Panel ID="Panel3" runat="server" class="form-control" Style="min-height: 200px;"
-                            GroupingText="Lotto Front Varience Report ">
-                            <div class="table-responsive">
-                                <table class="table no-margin">
-                                    <tbody>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/LottoFrontReport.aspx">Lotto	</a>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </asp:Panel>
-                    </div>
-                    <div class="col-md-3">
-                        <asp:Panel ID="Panel5" runat="server" class="form-control" Style="min-height: 200px;"
-                            GroupingText="Lotto Back Varience Report ">
-                            <div class="table-responsive">
-                                <table class="table no-margin">
-                                    <tbody>
-                                        <tr>
-                                            <td style="text-align: left;"><a href="../PhysInventory/LottoBackReport.aspx">Lotto	</a>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </asp:Panel>
-                    </div>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </asp:Panel>
+                        </div>
+                        <div class="col-md-3">
+                            <asp:Panel ID="Panel3" runat="server" class="form-control" Style="min-height: 200px;"
+                                GroupingText="Lotto Front Varience Report ">
+                                <div class="table-responsive">
+                                    <table class="table no-margin">
+                                        <tbody>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/LottoFrontReport.aspx">Lotto	</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </asp:Panel>
+                        </div>
+                        <div class="col-md-3">
+                            <asp:Panel ID="Panel5" runat="server" class="form-control" Style="min-height: 200px;"
+                                GroupingText="Lotto Back Varience Report ">
+                                <div class="table-responsive">
+                                    <table class="table no-margin">
+                                        <tbody>
+                                            <tr>
+                                                <td style="text-align: left;"><a href="../PhysInventory/LottoBackReport.aspx">Lotto	</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </asp:Panel>
+                        </div>
+                    </asp:Panel>
+
                 </div>
 
-                <div class="col-md-12">
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+
+
+
+                <%--<div class="col-md-12">
                     <asp:Panel ID="pCSEx" runat="server" class="form-control" Style="min-height: 200px;"
                         GroupingText="Daily Sales">
                         <div class="row">
@@ -618,19 +727,11 @@
                                     <a href="../EOD/TenderStatus.aspx" class="small-box-footer">Tender Sale &nbsp;&nbsp;<asp:Label
                                         ID="lblTenderCount" runat="server"></asp:Label></a>
                                 </div>
-                            </div>
-
-                            <%--<div class="col-lg-3 col-xs-6">
-                            <!-- small box -->
-                            <div class="small-box bg-blue" style="text-align: center; height: 30px; width: 150px;">
-                                <a href="../EOD/InvoicesStatus.aspx" class="small-box-footer">Invoices &nbsp;&nbsp;<asp:Label
-                                    ID="lblInvoiceCount" runat="server" Text="(0)"></asp:Label></a>
-                            </div>
-                        </div>--%>
+                            </div>                            
                         </div>
 
                     </asp:Panel>
-                </div>
+                </div>--%>
                 <br />
                 <br />
                 <br />
@@ -683,7 +784,7 @@
                         </Columns>
                     </asp:GridView>
                 </div>
-                <div class="col-md-12">
+                <%--<div class="col-md-12">
                     <asp:Panel ID="pnlToday" runat="server" class="form-control" Style="min-height: 440px;">
                         <div class="row">
                             <div class="col-md-6">
@@ -705,21 +806,7 @@
                                 <div class="small-box bg-aqua">
                                     <a href="#" class="small-box-footer">Fuel Sale </a>
                                     <div class="inner" style="height: 120px; width: 130px; overflow: auto">
-                                        <%--<asp:GridView ID="gvFuel" runat="server" CssClass="table table-bordered" ShowHeader="true"
-                                       AutoGenerateColumns="false" Width="100%">
-                                        <Columns>
-                    <asp:TemplateField HeaderText="Item">
-                                    <ItemTemplate>
-                                        <asp:Label ID="lblItem" runat="server" ForeColor="White" Text='<%# Eval("Item") %>'></asp:Label>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                                <asp:TemplateField HeaderText="TotalAmount">
-                                    <ItemTemplate>
-                                        <asp:Label ID="lblVoucherNetAmount" ForeColor="White" runat="server" Text='<%# Eval("VoucherNetAmount") %>'></asp:Label>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                    </Columns>
-                                    </asp:GridView>--%>
+                                       
                                         <center>
                                             <asp:Label ID="lblFuelSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
                                         </center>
@@ -733,25 +820,19 @@
                                 <div class="small-box bg-green">
                                     <a href="#" class="small-box-footer">Tobacco Sale </a>
                                     <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        <%--<asp:GridView ID="gvTobacco" runat="server" ShowHeader="false" GridLines="Horizontal"
-                                        Width="100%">
-                                    </asp:GridView>--%>
+                                       
                                         <center>
                                             <asp:Label ID="lblTobaccoSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
                                         </center>
                                     </div>
-                                    <%--<div class="icon">
-              <i class="ion ion-bag"></i>
-            </div>--%>
+                                   
                                 </div>
                             </div>
                             <div class="col-lg-3 col-xs-6">
                                 <div class="small-box bg-red">
                                     <a href="#" class="small-box-footer">Lotto Sale </a>
                                     <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        <%--<asp:GridView ID="gvLotto" runat="server" ShowHeader="false" GridLines="Horizontal"
-                                        Width="100%">
-                                    </asp:GridView>--%>
+                                       
                                         <center>
                                             <asp:Label ID="lblLottoSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
                                         </center>
@@ -762,9 +843,7 @@
                                 <div class="small-box bg-orange">
                                     <a href="#" class="small-box-footer">Milk Sale </a>
                                     <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        <%--<asp:GridView ID="gvMilk" runat="server" ShowHeader="false" GridLines="Horizontal"
-                                        Width="100%">
-                                    </asp:GridView>--%>
+                                        
                                         <center>
                                             <asp:Label ID="lblMilkSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
                                         </center>
@@ -778,9 +857,7 @@
                                 <div class="small-box bg-yellow">
                                     <a href="#" class="small-box-footer">Other Sale </a>
                                     <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        <%--<asp:GridView ID="gvOther" runat="server" ShowHeader="false" GridLines="Horizontal"
-                                        Width="100%">
-                                    </asp:GridView>--%>
+                                      
                                         <center>
                                             <asp:Label ID="lblOtherSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
                                         </center>
@@ -792,9 +869,7 @@
                                 <div class="small-box bg-blue">
                                     <a href="#" class="small-box-footer">Tender Sale </a>
                                     <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        <%--<asp:GridView ID="gvTender" runat="server" ShowHeader="false" GridLines="Horizontal"
-                                        Width="100%">
-                                    </asp:GridView>--%>
+                                        
                                         <center>
                                             <asp:Label ID="lblTenderSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
                                         </center>
@@ -849,45 +924,11 @@
                                             </tr>
                                         </table>
                                     </div>
-                                    <%--<div class="icon">
-              <i class="ion ion-bag"></i>
-            </div>--%>
-                                    <%--<a href="../EOD/TenderStatus.aspx" class="small-box-footer" target="_blank">Tender Sale &nbsp;&nbsp;<asp:Label ID="Label32" runat="server" Text="(0)"></asp:Label></a>--%>
                                 </div>
                             </div>
                         </div>
                     </asp:Panel>
-                </div>
-                <div class="row">
-                    <%--<div class="col-lg-12 col-xs-12">
-                    <div class="small-box bg-green">
-                        <asp:GridView ID="gvDEAlert" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
-                            <Columns>
-                                <asp:TemplateField HeaderText="Date">
-                                    <ItemTemplate>
-                                        <asp:Label ID="lblAlertDate" runat="server" Text='<%# Eval("Date") %>'></asp:Label>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                                <asp:TemplateField HeaderText="Site">
-                                    <ItemTemplate>
-                                        <asp:Label ID="lblAlertSite" runat="server" Text='<%# Eval("Site") %>'></asp:Label>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                                <asp:TemplateField HeaderText="Fuel">
-                                    <ItemTemplate>
-                                        <asp:Label ID="lblAlertFuel" runat="server" Text='<%# Eval("Fuel") %>'></asp:Label>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                                <asp:TemplateField HeaderText="Merchandise">
-                                    <ItemTemplate>
-                                        <asp:Label ID="lblAlertMerchand" runat="server" Text='<%# Eval("Merchandise") %>'></asp:Label>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                            </Columns>
-                        </asp:GridView>
-                    </div>
                 </div>--%>
-                </div>
             </div>
             <div class="col-lg-4 col-xs-6">
                 <div class="row">
@@ -899,6 +940,9 @@
                                     AutoPostBack="True" OnSelectedIndexChanged="ddlSite_SelectedIndexChanged" Style="height: 35px; width: 100%">
                                 </asp:DropDownList>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <a href="SaleDashboard.aspx" class="btn btn-success">Sales Dsahbord</a>
                         </div>
                     </div>
                 </div>
@@ -912,15 +956,6 @@
                                 <div class="box-tools pull-right">
                                     <asp:Label ID="lblFSDate" runat="server"></asp:Label>
                                 </div>
-                                <br />
-                                <!-- <div class="row pull-right" style="margin-right:2px">
-                                <span>Our Fuel Price</span>:
-                                <asp:Label ID="lblOurFuelPrice" Text="0.00" runat="server" ></asp:Label><span>;</span>
-                                &nbsp;
-                                <span>Competitor Price</span>:
-                                <asp:Label ID="lblCompetitorPrice" Text="0.00" runat="server" ></asp:Label> 
-                                </div>-->
-
                             </div>
 
                             <!-- /.box-header -->
@@ -1031,6 +1066,7 @@
                                             </tr>
                                         </tbody>
                                     </table>
+
                                     <div class="col-md-12" id="rcp" runat="server">
                                         <h4 class="box-title">Returned Cashpayout</h4>
                                         <asp:GridView ID="gvRejectedCashPayout" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" BackColor="#ff9999">
@@ -1042,7 +1078,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href="../Audit/NewAuditCashPayout.aspx?vid=<%# Eval("EODCashpayoutId") %>"><%# Eval("TransactionDocId") %></a>
+                                                        <a class="no-date-check" href="../Audit/NewAuditCashPayout.aspx?vid=<%# Eval("EODCashpayoutId") %>"><%# Eval("TransactionDocId") %></a>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="Date">
@@ -1070,7 +1106,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href="../Audit/AuditBankDrops.aspx?vid=<%# Eval("BankDropId") %>"><%# Eval("SaleDocId") %></a>
+                                                        <a class="no-date-check" href="../Audit/AuditBankDrops.aspx?vid=<%# Eval("BankDropId") %>"><%# Eval("SaleDocId") %></a>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="Date">
@@ -1099,7 +1135,7 @@
                                                 <asp:TemplateField HeaderText="No">
                                                     <%--<a href="../Audit/AuditBankDrops.aspx?vid=<%# Eval("PhysicalInventoryID") %>"><%# Eval("SaleDocId") %></a>--%>
                                                     <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("Siteid") %>'>
+                                                        <a class="no-date-check" href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("Siteid") %>'>
                                                             <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("PhysicalInventoryDocNo") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
                                                         </a>
                                                     </ItemTemplate>
@@ -1263,36 +1299,6 @@
                                             </Columns>
                                         </asp:GridView>
                                     </div>
-                                    <%-- <div class="col-md-12" id="Div6" runat="server">
-                                        <h4 class="box-title">Fuel Sale</h4>
-                                        <asp:GridView ID="gvFuelSale" EmptyDataText="No record found." ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" BackColor="#ff9999">
-                                            <Columns>
-                                                <asp:TemplateField HeaderText="SNo">
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="No">
-                                                    <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
-                                                            <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("TransID") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
-                                                        </a>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Date">
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblAlertDate" runat="server" Text='<%# Eval("TransactionDocDate") %>'></asp:Label>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Site Name">
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblReceiptNo" runat="server" Text='<%# Eval("SiteName") %>'></asp:Label>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-
-                                            </Columns>
-                                        </asp:GridView>
-                                    </div>--%>
                                 </div>
                                 <!-- /.table-responsive -->
                             </div>
@@ -1302,16 +1308,13 @@
                         <!-- /.box -->
                     </div>
                 </div>
-                <div class="row">
+                <%-- <div class="row">
                     <div class="col-lg-12 col-xs-12">
                         <!-- TABLE: LATEST ORDERS -->
                         <div class="box box-info">
                             <div class="box-header with-border">
                                 <h5 class="box-title">Weekly Sales</h5>
-                                <div class="box-tools pull-right">
-                                    <%--<button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>--%>
+                                <div class="box-tools pull-right">                                   
                                 </div>
                             </div>
                             <!-- /.box-header -->
@@ -1327,82 +1330,51 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <%-- <tr>
-                                            <td style="text-align: left;">
-                                                Gross Fuel Sale Liters
-                                            </td>
-                                            <td style="text-align: right;">
-                                                <asp:Label ID="lblGrossFuelLtr" runat="server"></asp:Label>
-                                            </td>
-                                        </tr>--%>
-                                            <tr>
-                                                <td style="text-align: left;">Gross Fuel Sale ($)
-                                                </td>
-                                                <td style="text-align: right;">
-                                                    <asp:Label ID="lblGrossFuelDoll" runat="server"></asp:Label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="text-align: left;">Tobacco Gross Sale
-                                                </td>
-                                                <td style="text-align: right;">
-                                                    <asp:Label ID="lblTobaccoGross" runat="server"></asp:Label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="text-align: left;">Lotto Gross Sale
-                                                </td>
-                                                <td style="text-align: right;">
-                                                    <asp:Label ID="lblLottoGross" runat="server"></asp:Label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="text-align: left;">Milk Gross Sale
-                                                </td>
-                                                <td style="text-align: right;">
-                                                    <asp:Label ID="lblMilkGross" runat="server"></asp:Label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="text-align: left;">Tender Gross Sale
-                                                </td>
-                                                <td style="text-align: right;">
-                                                    <asp:Label ID="lblTendetGross" runat="server"></asp:Label>
-                                                </td>
-                                            </tr>
-                                            <%--<tr>
-                                            <td style="text-align: left;">
-                                                Phone/Gift Card Gross Sale
-                                            </td>
-                                            <td style="text-align: right;">
-                                                <asp:Label ID="lblPhoneGiftGross" runat="server"></asp:Label>
-                                            </td>
-                                        </tr>--%>
-                                            <%--<tr>
-                                            <td style="text-align: left;">
-                                                Other C-Store Gross Sale
-                                            </td>
-                                            <td style="text-align: right;">
-                                                <asp:Label ID="lblCStoreGross" runat="server"></asp:Label>
-                                            </td>
-                                        </tr>--%>
-                                        </tbody>
-                                    </table>
-                                    <%--<asp:GridView ID="gvPendingStatus" runat="server" class="table no-margin">
-              
-              </asp:GridView>--%>
-                                </div>
-                                <!-- /.table-responsive -->
-                            </div>
-                            <!-- /.box-body -->
-                            <%--<div class="box-footer clearfix">
-              <a href="javascript:void(0)" class="btn btn-sm btn-info btn-flat pull-left">Place New Order</a>
-              <a href="javascript:void(0)" class="btn btn-sm btn-default btn-flat pull-right">View All Orders</a>
-            </div>--%>
-                            <!-- /.box-footer -->
-                        </div>
+                                            
+                <tr>
+                    <td style="text-align: left;">Gross Fuel Sale ($)
+                    </td>
+                    <td style="text-align: right;">
+                        <asp:Label ID="lblGrossFuelDoll" runat="server"></asp:Label>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;">Tobacco Gross Sale
+                    </td>
+                    <td style="text-align: right;">
+                        <asp:Label ID="lblTobaccoGross" runat="server"></asp:Label>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;">Lotto Gross Sale
+                    </td>
+                    <td style="text-align: right;">
+                        <asp:Label ID="lblLottoGross" runat="server"></asp:Label>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;">Milk Gross Sale
+                    </td>
+                    <td style="text-align: right;">
+                        <asp:Label ID="lblMilkGross" runat="server"></asp:Label>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;">Tender Gross Sale
+                    </td>
+                    <td style="text-align: right;">
+                        <asp:Label ID="lblTendetGross" runat="server"></asp:Label>
+                    </td>
+                </tr>
+                </tbody>
+                                    </table>                                    
+            </div>
+            <!-- /.table-responsive -->
+    </div>
+
+    </div>
                         <!-- /.box -->
-                    </div>
+    </div>
                 </div>
                 <div class="box box-success">
                     <!-- /.box-header -->
@@ -1435,18 +1407,17 @@
                     </div>
                     <!-- /.box-body -->
                 </div>
+                --%>
                 <br />
                 <br />
 
 
                 <!-- /.box -->
                 <!-- BAR CHART -->
-                <div class="box box-success" style="display: none;">
+                <%--<div class="box box-success" style="display: none;">
                     <div class="box-header with-border">
                         <h3 class="box-title">Bar Chart of Sales</h3>
                         <div class="box-tools pull-right">
-                            <%--<button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>--%>
                         </div>
                         <div class="box-tools pull-right">
                             <button type="button" class="btn btn-box-tool" data-widget="collapse">
@@ -1463,7 +1434,7 @@
                         </div>
                     </div>
                     <!-- /.box-body -->
-                </div>
+                </div>--%>
                 <!-- /.box -->
             </div>
             <div class="row col-md-12" style="display: none;">
@@ -1660,7 +1631,7 @@
     <!-- AdminLTE for demo purposes -->
     <script src="../dist/js/demo.js"></script>
     <!-- page script -->
-    <script>
+    <%-- <script>
         $(function () {
 
             /* ChartJS
@@ -1803,7 +1774,7 @@
             barChart.Bar(barChartData, barChartOptions);
 
         });
-    </script>
+    </script>--%>
     <script>
         $(function () {
             //Initialize Select2 Elements
@@ -1857,6 +1828,67 @@
     <asp:ModalPopupExtender ID="mpeChange" runat="server" TargetControlID="hfChange" PopupControlID="pnlChangePwd" BackgroundCssClass="modelbackground">
     </asp:ModalPopupExtender>
     <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            var role = '<%= Session["mRoleID"].ToString() %>';
+
+            function isValidDate(dateString) {
+                const datePattern = /^\d{2}-[A-Za-z]{3}-\d{4}$/; // e.g. 30-Dec-2024
+                if (datePattern.test(dateString)) {
+                    const date = new Date(dateString);
+                    return !isNaN(date.getTime());
+                }
+
+                const standardDatePattern = /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/;
+                if (standardDatePattern.test(dateString)) {
+                    const date = new Date(dateString);
+                    return !isNaN(date.getTime());
+                }
+
+                return false;
+            }
+
+            function attachValidation(txtDateElement) {
+                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
+
+                clickableElements.forEach(function (element) {
+                    // Skip validation for:
+                    // - Links/buttons with class 'no-date-check'
+                    // - Links/buttons inside the gridview
+                    if (element.classList.contains('no-date-check') ||
+                        element.closest('#<%= gvReturnPhysicalInventory.ClientID %>')) {
+                    return;
+                }
+
+                element.addEventListener("click", function (event) {
+                    const dateValue = txtDateElement.value.trim();
+
+                    if (!dateValue) {
+                        alert("Please enter a date before proceeding.");
+                        event.preventDefault();
+                        return false;
+                    }
+
+                    if (!isValidDate(dateValue)) {
+                        alert("Please enter a valid date in the format DD-MMM-YYYY, YYYY-MM-DD, or MM/DD/YYYY.");
+                        event.preventDefault();
+                        return false;
+                    }
+                });
+            });
+            }
+
+            if (role === "1") {
+                const txtLastDate = document.getElementById('<%= txtDEOEntryDate.ClientID %>');
+            attachValidation(txtLastDate);
+        }
+        else if (role === "2") {
+            const txtLastDate = document.getElementById('<%= txtdate.ClientID %>');
+                attachValidation(txtLastDate);
+            }
+        });
+    </script>
+
+    <%--<script type="text/javascript">
         document.addEventListener("DOMContentLoaded", function () {
             var role = '<%= Session["mRoleID"].ToString() %>'
             if (role === "1") {
@@ -1957,5 +1989,5 @@
             }
             else { }
         });
-    </script>
+    </script>--%>
 </asp:Content>
