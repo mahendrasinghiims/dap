@@ -112,6 +112,16 @@ namespace IMS.EOD
                         { PopulateRacordByQueryString(); }
 
                     }
+                    else if (Request.QueryString["otherinvoiceid"] != null)
+                    {
+                        decimal id = 0M;
+                        decimal.TryParse(Request.QueryString["otherinvoiceid"], out id);
+                        ViewState["_InvoiceId"] = id;
+                        Session["SId"] = Request.QueryString["SId"];
+                        if (id > 0M)
+                        { PopulateRacordByQueryString(); }
+
+                    }
                     else if (Request.QueryString["date"] != null)
                     {
                         string date = Request.QueryString["date"].ToString();

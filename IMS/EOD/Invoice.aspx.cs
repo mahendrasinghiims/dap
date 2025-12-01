@@ -138,7 +138,7 @@ namespace IMS.EOD
                     }
                     else
                     {
-                        if (Session["EODDt"].ToString() != string.Empty)
+                        if (Session["EODDt"]!=null)
                             sessionEntryDate = Convert.ToDateTime(Session["EODDt"]);
                         else
                         {
@@ -181,14 +181,23 @@ namespace IMS.EOD
                     }
                 }
             }
+            else if (Session["mRoleID"].ToString() == "10"|| Session["mRoleID"].ToString() == "9")
+            {
+                form.Style["pointer-events"] = "none";
+            }
             else
-            { }
+            {
+
+            }
         }
         public void BindEODfile()
         {
             if (ViewState["_InvoiceId"] != null)
             {
-                sql = "EXEC [dbo].[usp_GetInvoiceFileList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Session["SId"].ToString() + "'";
+                if (Request.QueryString["SId"] != null)
+                    sql = "EXEC [dbo].[usp_GetInvoiceFileList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Request.QueryString["SId"].ToString() + "'";
+                else
+                    sql = "EXEC [dbo].[usp_GetInvoiceFileList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Session["SId"].ToString() + "'";
             }
             else
                 sql = "EXEC [dbo].[usp_GetInvoiceFileList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "',null,'" + Session["SId"].ToString() + "'";
@@ -204,7 +213,10 @@ namespace IMS.EOD
         {
             if (ViewState["_InvoiceId"] != null)
             {
-                sql = "EXEC [dbo].[usp_GetInvoiceItemSummary] '" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Session["SId"].ToString() + "'";
+                if (Request.QueryString["SId"] != null)
+                    sql = "EXEC [dbo].[usp_GetInvoiceItemSummary] '" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Request.QueryString["SId"].ToString() + "'";
+                else
+                    sql = "EXEC [dbo].[usp_GetInvoiceItemSummary] '" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Session["SId"].ToString() + "'";
             }
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0 && dt != null)
@@ -226,10 +238,18 @@ namespace IMS.EOD
             sql = "";
             if (ViewState["_InvoiceId"] != null)
             {
-                sql = "EXEC [dbo].[usp_GetInvoiceList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Session["SId"].ToString() + "'";
+                if (Request.QueryString["SId"] != null)
+                    sql = "EXEC [dbo].[usp_GetInvoiceList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Request.QueryString["SId"].ToString() + "'";
+                else
+                    sql = "EXEC [dbo].[usp_GetInvoiceList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToInt32(ViewState["_InvoiceId"].ToString()) + "','" + Session["SId"].ToString() + "'";
             }
             else
-                sql = "EXEC [dbo].[usp_GetInvoiceList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "',null,'" + Session["SId"].ToString() + "'";
+            {
+                if (Request.QueryString["SId"] != null)
+                    sql = "EXEC [dbo].[usp_GetInvoiceList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "',null,'" + Request.QueryString["SId"] + "'";
+                else
+                    sql = "EXEC [dbo].[usp_GetInvoiceList] 'Purchase/Invoice','" + Convert.ToDateTime(txtReceiptDate.Text).ToString("yyyy-MM-dd") + "',null,'" + Session["SId"].ToString() + "'";
+            }
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
@@ -383,10 +403,17 @@ namespace IMS.EOD
             string loginid = Session["EId"].ToString();
             string sessionDate = txtReceiptDate.Text.Trim();
             List<InvoiceModel> lstInvoices = new List<InvoiceModel>();
-            if (Session["mRoleID"].ToString() == "1")
-                lstInvoices = new InvoiceProvider().GetInvoicesByLoginIdandDate(loginid, Convert.ToDateTime(txtReceiptDate.Text), Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
+            if (Request.QueryString["VId"] != null && Request.QueryString["SId"] != null)
+            {
+                lstInvoices = new InvoiceProvider().GetInvoicesByInvoiceIdSite(Convert.ToDecimal(Request.QueryString["VId"]), Request.QueryString["SId"]);
+            }
             else
-                lstInvoices = new InvoiceProvider().GetInvoicesByDate(Convert.ToDateTime(txtReceiptDate.Text), Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
+            {
+                if (Session["mRoleID"].ToString() == "1")
+                    lstInvoices = new InvoiceProvider().GetInvoicesByLoginIdandDate(loginid, Convert.ToDateTime(txtReceiptDate.Text), Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
+                else
+                    lstInvoices = new InvoiceProvider().GetInvoicesByDate(Convert.ToDateTime(txtReceiptDate.Text), Session["SId"].ToString());//InvoiceProvider.GetInvoicesByLoginId(loginid, invoiceDate);
+            }
             gvInvoice.DataSource = lstInvoices;
             gvInvoice.DataBind();
 
@@ -665,7 +692,11 @@ namespace IMS.EOD
                 ViewState["_InvoiceId"] = InvoiceId;
                 BindInvoiceDropdown();
                 BindEODfile();
-                InvoiceModel model = new InvoiceProvider().GetInvoicesByInvoiceId(InvoiceId, Session["SId"].ToString());
+                InvoiceModel model;
+                if (Request.QueryString["SId"] != null)
+                    model = new InvoiceProvider().GetInvoicesByInvoiceId(InvoiceId, Request.QueryString["SId"].ToString());
+                else
+                    model = new InvoiceProvider().GetInvoicesByInvoiceId(InvoiceId, Session["SId"].ToString());
                 if (model != null)
                 {
                     if (model.Status == 1) { btnUpdate.Enabled = false; }

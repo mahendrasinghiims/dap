@@ -7,11 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace IMS.Report {
-    
-    
-    public partial class ItemInventoryReport {
-        
+namespace IMS.Report
+{
+
+
+    public partial class ItemInventoryReport
+    {
+
+        /// <summary>
+        /// ddlSite control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlSite;
+
         /// <summary>
         /// ddlCategory control.
         /// </summary>
@@ -20,7 +31,7 @@ namespace IMS.Report {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlCategory;
-        
+
         /// <summary>
         /// ddlSubCategory control.
         /// </summary>
@@ -29,7 +40,7 @@ namespace IMS.Report {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlSubCategory;
-        
+
         /// <summary>
         /// ddlItem control.
         /// </summary>
@@ -38,7 +49,7 @@ namespace IMS.Report {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlItem;
-        
+
         /// <summary>
         /// txtStartDate control.
         /// </summary>
@@ -47,7 +58,7 @@ namespace IMS.Report {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtStartDate;
-        
+
         /// <summary>
         /// txtEndtDate control.
         /// </summary>
@@ -56,7 +67,7 @@ namespace IMS.Report {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEndtDate;
-        
+
         /// <summary>
         /// btnView control.
         /// </summary>
@@ -65,7 +76,7 @@ namespace IMS.Report {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnView;
-        
+
         /// <summary>
         /// gvDetails control.
         /// </summary>

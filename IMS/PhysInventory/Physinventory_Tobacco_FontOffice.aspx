@@ -353,7 +353,7 @@
                             <div class="clearfix">&nbsp; </div>
 
                              <div class="table-responsive" role="grid" aria-label="Tobacco Physical Inventory Grid">
-                                <asp:GridView ID="gvFrontendTobaccoInventory" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered gridview-table" OnRowCommand="gvStockTransferredItemDetails_RowCommand" ShowFooter="true">
+                                <asp:GridView ID="gvFrontendTobaccoInventory" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered gridview-table table-hover" OnRowCommand="gvStockTransferredItemDetails_RowCommand" ShowFooter="true">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo" AccessibleHeaderText="Serial Number">
                                             <ItemTemplate>

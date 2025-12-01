@@ -45,6 +45,10 @@ namespace IMS.EOD
                     {
                         GetTenderDetails();
                     }
+                    if(Request.QueryString["tid"]!=null)
+                    {
+                        GetTenderDetails(Convert.ToDecimal(Request.QueryString["tid"]));
+                    }
                     bool shouldHideButton = true; // Replace with your condition
 
                     // Hide the button based on the condition
@@ -72,6 +76,10 @@ namespace IMS.EOD
                             if (tenderId > 0M)
                             {
                                 GetTenderDetails();
+                            }
+                            if (Request.QueryString["tid"] != null)
+                            {
+                                GetTenderDetails(Convert.ToDecimal(Request.QueryString["tid"]));
                             }
                         }
                         BindEODfile();
@@ -253,6 +261,48 @@ namespace IMS.EOD
         {
             ViewState["_parkTenderDetailId"] = new TenderProvider().GetParkTenderIdByDate(txtDate.Text, Session["SId"].ToString());
             decimal.TryParse(ViewState["_parkTenderDetailId"].ToString(), out decimal tenderId);
+            TenderDetailParkModel model = new TenderProvider().GetParkTenderDetailById(tenderId);
+            txtDate.Text = model.StrSessionDate;
+            txtSettlements.Text = model.Settlements.ToString();
+            txtTotalFuelVolumePDI.Text = model.TotalFuelVolume.ToString();
+            txtTotalFuelSalePDI.Text = model.TotalFuelSale.ToString();
+            txtTotalNonCash.Text = model.TotalNonCashTransaction.ToString();
+            txtGiftCardPDI.Text = model.GiftCardSale.ToString();
+            txtRentableSalesGMRent.Text = model.RentableSaleGMRent.ToString();
+            txtCigaretteGMRent.Text = model.CigaretteSale.ToString();
+            txtCarWashRent.Text = model.CarWashRent.ToString();
+            txtTotalGstpaidonRentable.Text = model.TotalGstPaidOnRentableSales.ToString();
+            txtSkipRent.Text = model.SkipRent.ToString();
+            txtSkipRentGst.Text = model.SkipRentGST.ToString();
+            txtUberEatsRent.Text = model.UberEatsRent.ToString();
+            txtUberEatsGst.Text = model.UberEatsGst.ToString();
+            txtDoordashRent.Text = model.DoordashRent.ToString();
+            txtSkipUberDoordashAdjustments.Text = model.SkipUberDoordashAdjustments.ToString();
+            txtGrandTotalGSTPaid.Text = model.GrandTotalGSTPaid.ToString();
+            txtFuelCommission.Text = model.FuelCommission.ToString();
+            txtGSTReceivedOnFuelcommission.Text = model.TotalGSTPaid.ToString();
+            txtSkipCstoreSaleandGstRefund.Text = model.SkipCstoreSaleandGstRefund.ToString();
+            txtDoordashCstoresaleandGstRefund.Text = model.DoordashCstoreSaleandGstRefund.ToString();
+            txUberCstoreSaleandGstRefund.Text = model.UberCstoreSaleandGstRefund.ToString();
+            txtSettlements.Text = model.Settlements.ToString();
+            txtEFTNotification.Text = model.EFTNotification.ToString();
+            txtOtherCharges.Text = model.OtherCharges.ToString();
+            txtOtherCredits.Text = model.OtherCredits.ToString();
+            txtDiffPOS.Text = model.DifferencePOS.ToString();
+            txtTotalDailyRent.Text = model.TotalDailyRent.ToString();
+            txtTotalDailyCredits.Text = model.TotalDailyCredits.ToString();
+            txtTotalDailyCharges.Text = model.TotalDailyCharges.ToString();
+            txtDiffSettlements.Text = model.DifferenceSettlements.ToString();
+            txtDiffEFTNotification.Text = model.DifferenceEFTNotifications.ToString();
+            txtDoordashRentGst.Text = model.DoordashRentGst.ToString();
+            txtTotalSettlement.Text = model.TotalSettlementfromPDI.ToString();
+            txtGSTReceivedOnFuelcommission.Text = model.GstReceivedOnFuelCommission.ToString();
+            txtInit.Text = model.Remark;
+            txtTotalPos.Text = model.TotalPOS.ToString();
+            txtJournieFuel.Text = model.JournieFuelMerchReimbursement.ToString();
+        }
+        void GetTenderDetails(decimal tenderId)
+        {            
             TenderDetailParkModel model = new TenderProvider().GetParkTenderDetailById(tenderId);
             txtDate.Text = model.StrSessionDate;
             txtSettlements.Text = model.Settlements.ToString();

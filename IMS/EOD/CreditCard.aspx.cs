@@ -20,26 +20,57 @@ namespace IMS.EOD
         {
             if (!IsPostBack)
             {
-                Query.FillDDNon(ddlCompany, "SELECT PayrollCompanyId,PayrollCompanyName  FROM tbl_PayrollCompany", "PayrollCompanyName", "PayrollCompanyId");
-                ddlCompany.Items.Insert(0, new ListItem("---Select---", "0"));
-                Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + Session["SId"].ToString() + "' ORDER BY [BankName]", "BankName", "BankName");
+                //Query.FillDDNon(ddlCompany, "SELECT PayrollCompanyId,PayrollCompanyName  FROM tbl_PayrollCompany", "PayrollCompanyName", "PayrollCompanyId");
+                //ddlCompany.Items.Insert(0, new ListItem("---Select---", "0"));
+                Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_CreditCardBank] ORDER BY [BankName]", "BankName", "BankId");
                 ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
-                if (Session["CId"] != null && Session["SId"] != null)
-                {
-                    ddlCompany.SelectedValue = Session["CId"].ToString();
-                    ddlSite.SelectedValue = Session["SId"].ToString();
-                }
-                else
-                {
-                    ddlCompany.SelectedIndex = 0;
-                    ddlSite.SelectedIndex = 0;
-                }
+
+                //Query.FillDDNon(ddlSite, "EXEC usp_GetSiteByCompanyID '0'", "SiteName", "SiteCode");
+                //ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+
+
+                //if (Session["CId"] != null && Session["SId"] != null)
+                //{
+                //    //ddlCompany.SelectedValue = Session["CId"].ToString();
+                //    ddlSite.SelectedValue = Session["SId"].ToString();
+                //}
+                //else
+                //{
+                //    //ddlCompany.SelectedIndex = 0;
+                //    ddlSite.SelectedIndex = 0;
+                //}
+                bindSite();
                 BindGridview();
             }
         }
+        private void bindSite()
+        {
+            DataTable siteData = Query.ShowResult.FetchDataTable("EXEC usp_GetSiteByCompanyID '0'");
+            chkSiteList.DataSource = siteData;
+            chkSiteList.DataTextField = "SiteName";
+            chkSiteList.DataValueField = "SiteCode";
+            chkSiteList.DataBind();
+        }
         private void BindGridview()
         {
-            ConsoTable = Query.ShowResult.FetchDataTable("SELECT [SNo],[dbo].[udf_Comp]([Companuy]) AS [CompanuyNm],[Companuy],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular] FROM [CreditCardMaster] WHERE Companuy='" + ddlCompany.SelectedValue + "' AND SiteId='" + ddlSite.SelectedValue + "'");
+            int status = 0;
+            string siteCode = "";
+            if (rbActive.Checked)
+            {
+                status = 1;
+            }
+            if (rbInActive.Checked)
+            {
+                status = 0;
+            }
+            //if (ddlSite.SelectedValue == "0")
+            //{
+            //    ConsoTable = Query.ShowResult.FetchDataTable("SELECT [SNo],[dbo].[udf_Comp]([Companuy]) AS [CompanuyNm],[Companuy],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],CASE WHEN [CardStatus]=0 then 'InActive' ELSE 'Active' END CardStatus,[Particular] FROM [CreditCardMaster] WHERE CardStatus='" + status + "'");
+            //}
+            //else
+            //{
+                ConsoTable = Query.ShowResult.FetchDataTable("SELECT [SNo],[dbo].[udf_Comp]([Companuy]) AS [CompanuyNm],[Companuy],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],CASE WHEN [CardStatus]=0 then 'InActive' ELSE 'Active' END CardStatus,[Particular] FROM [CreditCardMaster] WHERE CardStatus='" + status + "'");
+            //}
             if (ConsoTable != null && ConsoTable.Rows.Count > 0)
             {
                 GridView1.DataSource = ConsoTable;
@@ -75,38 +106,54 @@ namespace IMS.EOD
                 GridView1.DataBind();
             }
         }
+        private void FillSite(string creditCardNo)
+        {
+            // Get all site mappings for the given credit card number
+            ConsoTable = Query.ShowResult.FetchDataTable("SELECT SiteId FROM tbl_SiteCreditCardMapping WHERE CreditCardNo = '" + creditCardNo + "'");
+
+            if (ConsoTable != null && ConsoTable.Rows.Count > 0)
+            {
+                // Loop through all items in the checkbox list
+                foreach (ListItem item in chkSiteList.Items)
+                {
+                    // Set checked = true if the item's value (SiteId) exists in the fetched mapping table
+                    DataRow[] matchedRows = ConsoTable.Select("SiteId = '" + item.Value + "'");
+                    item.Selected = matchedRows.Length > 0;
+                }
+            }
+            else
+            {
+                // If no mapping found, make sure no item is selected
+                foreach (ListItem item in chkSiteList.Items)
+                {
+                    item.Selected = false;
+                }
+            }
+        }
+
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (ddlCompany.SelectedIndex > 0 && ddlSite.SelectedIndex > 0 && ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
+            if (ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
             {
-                //if (rbActive.Checked)
-                //{
-                //    if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "',"+1+",'"+txtParticular.Text+"')"))
-                //    {
-                //        BindGridview();
-                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
-                //    }
-                //    else
-                //    {
-                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
-                //        return;
-                //    }
-                //}
-                //else
-                //{
-                //    if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "',"+0+",'"+txtParticular.Text+"')"))
-                //    {
-                //        BindGridview();
-                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
-                //    }
-                //    else
-                //    {
-                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Error In Submit.');", true);
-                //        return;
-                //    }
-                //}
-                if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([Companuy],[SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) VALUES('" + ddlCompany.SelectedValue + "','" + ddlSite.SelectedValue + "','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "'," + 0 + ",'" + txtParticular.Text + "')"))
+                int status = 0;
+                if (rbActive.Checked)
                 {
+                    status = 1;
+                }
+                if (rbInActive.Checked)
+                {
+                    status = 0;
+                }
+                if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) " +
+                    "VALUES('0','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "'," + status + ",'" + txtParticular.Text + "')"))
+                {
+                    foreach (ListItem item in chkSiteList.Items)
+                    {
+                        if (item.Selected)
+                            Query.ShowResult.DMLanguage("INSERT INTO tbl_SiteCreditCardMapping (CreditCardNo, SiteId) VALUES ('" + txtCreditNo.Text + "', '" + item.Value + "')");
+
+                    }
+                    bindSite();
                     BindGridview();
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Create Successfully.');", true);
                 }
@@ -174,29 +221,29 @@ namespace IMS.EOD
 
         protected void GridView1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            ddlCompany.SelectedValue = (GridView1.SelectedRow.FindControl("hfgComp") as HiddenField).Value;
-            ddlSite.SelectedValue = (GridView1.SelectedRow.FindControl("hfgSite") as HiddenField).Value;
-            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + ddlSite.SelectedValue + "' ORDER BY [BankName]", "BankName", "BankName");
+            //ddlSite.SelectedValue = (GridView1.SelectedRow.FindControl("hfgSite") as HiddenField).Value;
+            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_CreditCardBank] ORDER BY [BankName]", "BankName", "BankId");
             ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
-            ddlBank.SelectedValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField).Value;
             hfSNo.Value = (GridView1.SelectedRow.FindControl("hfgSNo") as HiddenField).Value;
             string hfStatus = (GridView1.SelectedRow.FindControl("hfgStatus") as HiddenField).Value;
-            //if (hfStatus == "1")
-            //{
-            //    rbActive.Checked = true;
-            //    rbInActive.Checked = false;
-            //}
-            //else
-            //{
-            //    rbActive.Checked = false;
-            //    rbInActive.Checked = true;
-            //}                
+            if (hfStatus == "Active")
+            {
+                rbActive.Checked = true;
+                rbInActive.Checked = false;
+            }
+            else
+            {
+                rbActive.Checked = false;
+                rbInActive.Checked = true;
+            }
             txtCreditNm.Text = (GridView1.SelectedRow.FindControl("lblCrCardNm") as Label).Text;
             txtCreditNo.Text = (GridView1.SelectedRow.FindControl("lblCrCardNo") as Label).Text;
             txtEDate.Text = (GridView1.SelectedRow.FindControl("lblExpDt") as Label).Text.Replace(" ", "-");
             txtSecurityNo.Text = (GridView1.SelectedRow.FindControl("lblSCode") as Label).Text;
             txtParticular.Text = (GridView1.SelectedRow.FindControl("lblParticular") as Label).Text;
             disText();
+            FillSite(txtCreditNo.Text);
+            ddlBank.SelectedValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField).Value;
             btnSubmit.Style["display"] = "none";
             btnUpdate.Style["display"] = "inline-block";
             btnDelete.Style["display"] = "inline-block";
@@ -204,7 +251,7 @@ namespace IMS.EOD
         }
         protected void btnDelete_Click(object sender, EventArgs e)
         {
-            if (ddlCompany.SelectedIndex > 0 && ddlSite.SelectedIndex > 0 && ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
+            if ( ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
             {
                 DataTable ConsoTable1 = Query.ShowResult.FetchDataTable("SELECT VoucherNo FROM [CreditCardExp] WHERE [CrCardSNo]='" + hfSNo.Value + "'");
                 if (ConsoTable1 != null)
@@ -216,6 +263,7 @@ namespace IMS.EOD
                     else
                     {
                         Query.ShowResult.DMLanguage("DELETE FROM [CreditCardMaster] WHERE [SNo]='" + hfSNo.Value + "'");
+                        Query.ShowResult.DMLanguage("DELETE FROM [tbl_SiteCreditCardMapping] WHERE [CreditCardNo]='" + txtCreditNo.Text + "'");
                         BindGridview();
                         enbText(); clearText();
                         btnSubmit.Style["display"] = "inline-block";
@@ -235,100 +283,56 @@ namespace IMS.EOD
 
         protected void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (ddlCompany.SelectedIndex > 0 && ddlSite.SelectedIndex > 0 && ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
+            if (ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
             {
-                //if (rbActive.Checked)
-                //{
-                //    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='"+txtParticular.Text+"' WHERE [SNo]='" + hfSNo.Value+"'");
-                //}
-                //else
-                //{
-                //    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='"+txtParticular.Text+"' WHERE [SNo]='" + hfSNo.Value + "'");
-                //}
+                if (rbActive.Checked)
+                {
+                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='" + txtParticular.Text + "',ExpDate='"+txtEDate.Text+"',Bank='"+ddlBank.SelectedValue+"' WHERE [SNo]='" + hfSNo.Value + "'");
+                }
+                else
+                {
+                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='" + txtParticular.Text + "',ExpDate='" + txtEDate.Text + "',Bank='" + ddlBank.SelectedValue + "' WHERE [SNo]='" + hfSNo.Value + "'");
+                }
+                Query.ShowResult.DMLanguage("DELETE FROM [tbl_SiteCreditCardMapping] WHERE [CreditCardNo]='" + txtCreditNo.Text + "'");
+                foreach (ListItem item in chkSiteList.Items)
+                {
+                    if (item.Selected)
+                        Query.ShowResult.DMLanguage("INSERT INTO tbl_SiteCreditCardMapping (CreditCardNo, SiteId) VALUES ('" + txtCreditNo.Text + "', '" + item.Value + "')");
+
+                }
+                bindSite();
                 BindGridview();
                 enbText(); clearText();
                 btnSubmit.Style["display"] = "inline-block";
                 btnUpdate.Style["display"] = "none";
                 btnDelete.Style["display"] = "none";
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Update Successfully.');", true);
-
-                //DataTable ConsoTable1 = Query.ShowResult.FetchDataTable("SELECT VoucherNo FROM [CreditCardExp] WHERE [CrCardSNo]='" + hfSNo.Value + "'");
-                //if (ConsoTable1 != null)
-                //{
-                //    if (ConsoTable1.Rows.Count > 0)
-                //    {
-                //        if (rbActive.Checked)
-                //        {
-                //            Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CrCardNm]='" + txtCreditNm.Text + "',[CrCardNo]='" + txtCreditNo.Text + "',[ExpDate]='" + txtEDate.Text + "',[SCode]='" + txtSecurityNo.Text + "',[CardStatus]=1 WHERE [SNo]='" + hfSNo.Value + "'");
-                //            BindGridview();
-                //            btnSubmit.Style["display"] = "inline-block";
-                //            btnUpdate.Style["display"] = "none";
-                //            btnDelete.Style["display"] = "none";
-                //            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Update Successfully.');", true);
-                //        }
-                //        else
-                //        {
-                //            Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CrCardNm]='" + txtCreditNm.Text + "',[CrCardNo]='" + txtCreditNo.Text + "',[ExpDate]='" + txtEDate.Text + "',[SCode]='" + txtSecurityNo.Text + "',[CardStatus]=0 WHERE [SNo]='" + hfSNo.Value + "'");
-
-                //            BindGridview();
-                //            btnSubmit.Style["display"] = "inline-block";
-                //            btnUpdate.Style["display"] = "none";
-                //            btnDelete.Style["display"] = "none";
-                //            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Update Successfully.');", true);
-                //        }
-                //    }
-                //    else
-                //    {
-                //        if (rbActive.Checked) {
-                //            Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [ExpDate]='"+txtEDate.Text+"',[SCode]='"+txtSecurityNo.Text+"',[CardStatus]=1");
-                //        }
-                //        else
-                //        {
-                //            Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [ExpDate]='" + txtEDate.Text + "',[SCode]='" + txtSecurityNo.Text + "',[CardStatus]=0");
-                //        }
-                //        BindGridview();
-                //        btnSubmit.Style["display"] = "inline-block";
-                //        btnUpdate.Style["display"] = "none";
-                //        btnDelete.Style["display"] = "none";
-                //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Update Successfully.');", true);
-                //    }
-                //    ConsoTable1.Clear();
-                //    ConsoTable1.Dispose();
-                //}
             }
             else
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Mandatory Fields.');", true);
             }
-
         }
-        //protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        //{
-        //    if (ddlCompany.SelectedIndex > 0)
-        //    {
-
-        //    }
-        //}
         public void disText()
         {
-            ddlCompany.Enabled = false;
-            ddlSite.Enabled = false;
-            ddlBank.Enabled = false;
+            //ddlCompany.Enabled = false;
+            //ddlSite.Enabled = false;
+            //ddlBank.Enabled = false;
 
             txtCreditNm.ReadOnly = true;
             txtCreditNo.ReadOnly = true;
-            txtEDate.ReadOnly = true;
-            txtSecurityNo.ReadOnly = true;
+            //txtEDate.ReadOnly = true;
+            //txtSecurityNo.ReadOnly = true;
         }
         public void enbText()
         {
-            ddlCompany.Enabled = true;
-            ddlSite.Enabled = true;
-            ddlBank.Enabled = true;
-            txtCreditNm.ReadOnly = false;
-            txtCreditNo.ReadOnly = false;
-            txtEDate.ReadOnly = false;
-            txtSecurityNo.ReadOnly = false;
+            //ddlCompany.Enabled = true;
+            //ddlSite.Enabled = true;
+            //ddlBank.Enabled = true;
+            //txtCreditNm.ReadOnly = false;
+            //txtCreditNo.ReadOnly = false;
+            //txtEDate.ReadOnly = false;
+            //txtSecurityNo.ReadOnly = false;
         }
         public void clearText()
         {
@@ -337,21 +341,38 @@ namespace IMS.EOD
             txtCreditNo.Text = "";
             txtEDate.Text = "";
             txtSecurityNo.Text = "";
-            //rbActive.Checked = true;
-            //rbInActive.Checked = false;
+            rbActive.Checked = true;
+            rbInActive.Checked = false;
+            bindSite();
         }
 
-        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Query.FillDDNon(ddlSite, "EXEC usp_GetSiteByCompanyID '" + ddlCompany.SelectedValue + "'", "SiteName", "SiteCode");
-            ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
-        }
+        //protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
+        //{
 
-        protected void ddlSite_SelectedIndexChanged(object sender, EventArgs e)
+        //    DataTable siteData = Query.ShowResult.FetchDataTable("EXEC usp_GetSiteByCompanyID '" + ddlCompany.SelectedValue + "'");
+        //    chkSiteList.DataSource = siteData;
+        //    chkSiteList.DataTextField = "SiteName";
+        //    chkSiteList.DataValueField = "SiteCode";
+        //    chkSiteList.DataBind();
+        //    BindGridview();
+        //}
+
+        //protected void ddlSite_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //    BindGridview();
+        //    Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_CreditCardBank] where siteid='" + ddlSite.SelectedValue + "' ORDER BY [BankName]", "BankName", "BankId");
+        //    ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
+        //}
+
+
+        protected void rbActive_CheckedChanged(object sender, EventArgs e)
         {
             BindGridview();
-            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + ddlSite.SelectedValue + "' ORDER BY [BankName]", "BankName", "BankName");
-            ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
+        }
+
+        protected void rbInActive_CheckedChanged(object sender, EventArgs e)
+        {
+            BindGridview();
         }
     }
 }

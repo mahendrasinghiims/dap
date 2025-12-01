@@ -48,6 +48,12 @@
                     Ftotal2 = Number($(this).val()) + Ftotal2;
                 });
                 $('.lblFSoldAmt').val(Ftotal2.toFixed(2));
+
+                var Fexpiredqty = 0.00;
+                $('.txtFExpiredQty').each(function () {
+                    Fexpiredqty = Number($(this).val()) + Fexpiredqty;
+                });
+                $('.txtFExpiredQty').val(Fexpiredqty.toFixed(2));
             });
             $('.txtExpiredQty').on('change', function (evt) {
                 debugger

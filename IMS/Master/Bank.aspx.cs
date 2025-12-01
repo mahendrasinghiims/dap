@@ -62,7 +62,7 @@ namespace IMS.Master
                 DataReader.Close();
             }
             sql = "";
-            sql = "SELECT [SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address] FROM [tbl_Bank] WHERE [SiteId]='" + ddlSite.SelectedValue + "' ORDER BY [BankName]";
+            sql = "SELECT [SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address] FROM [tbl_Bank]  ORDER BY [BankName]";
             DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt != null)
             {
@@ -182,26 +182,6 @@ namespace IMS.Master
         {
             if (txtBankId.Text.Trim() != "" && txtBankNm.Text.Trim() != "")
             {
-                //sql = "";
-                //sql = "SELECT [BankId] FROM [tbl_Bank] WHERE [CategoryId]='" + txtCategoryId.Text + "'";
-                //if (DataReader != null) DataReader.Close();
-                //DataReader = db.ExecuteReader(CommandType.Text, sql);
-                //if (DataReader.Read())
-                //{
-                //    lblMsg.Text = "Please Delete SubCategory First...!";
-                //    DataReader.Close();
-                //    return;
-                //}
-                //sql = "";
-                //sql = "SELECT [Category] FROM [tbl_Item] WHERE [Category]='" + txtCategoryId.Text + "'";
-                //if (DataReader != null) DataReader.Close();
-                //DataReader = db.ExecuteReader(CommandType.Text, sql);
-                //if (DataReader.Read())
-                //{
-                //    lblMsg.Text = "Please Delete Item First...!";
-                //    DataReader.Close();
-                //    return;
-                //}
                 sql = "";
                 sql = "DELETE FROM [tbl_Bank] WHERE [BankId]='" + txtBankId.Text + "'";
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());

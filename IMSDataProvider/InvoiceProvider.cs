@@ -810,6 +810,74 @@ namespace IMSDataProvider
                 string errorMsg = ex.Message; return new List<InvoiceModel>();
             }
         }
+
+        public List<InvoiceModel> GetInvoicesByInvoiceIdSite(decimal InvoiceId, string SiteCode)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.InvoiceID == InvoiceId && cc.SiteId == SiteCode).ToList()
+                        .Select(cc => new InvoiceModel
+                        {
+                            InvoiceId = cc.InvoiceID,
+                            SNo = cc.SNo,
+                            CompanyId = cc.CompId,
+                            SiteId = cc.SiteId,
+                            ReceiptNo = cc.ReceiptNo,
+                            ReceiptDate = cc.ReceiptDate,
+                            StrReceiptDate = cc.StrReceiptDate,
+                            PONo = cc.PONo,
+                            PODate = cc.PODate ?? default(DateTime),
+                            InvoiceNo = cc.InvoiceNo,
+                            InvoiceDate = cc.InvoiceDate,
+                            StrInvoiceDate = cc.InvoiceDate.ToString("dd-MMM-yyyy"),
+                            DeliveryDocumentNo = cc.DlvDocNo,
+                            DeliveryDocumentDate = cc.DlvDocDate ?? default(DateTime),
+                            //VendorId = cc.VendorID,
+                            Vendor = cc.tbl_Vendor.VendorName,
+                            Address = cc.Address,
+                            InitiateBy = cc.InitiateBy,
+                            InitiateDate = cc.InitiateDate,
+                            SessionEntryDate = cc.EntryDate,
+                            InitiateComment = cc.InitiateComment,
+                            App1 = cc.App1,
+                            App2 = cc.App2,
+                            App3 = cc.App3,
+                            App4 = cc.App4,
+                            App5 = cc.App5,
+                            App1Date = cc.App1Date ?? default(DateTime),
+                            App2Date = cc.App2Date ?? default(DateTime),
+                            App3Date = cc.App3Date ?? default(DateTime),
+                            App4Date = cc.App4Date ?? default(DateTime),
+                            App5Date = cc.App5Date ?? default(DateTime),
+                            App1Comment = cc.App1Comment,
+                            App2Comment = cc.App2Comment,
+                            App3Comment = cc.App3Comment,
+                            App4Comment = cc.App4Comment,
+                            App5Comment = cc.App5Comment,
+                            PrintComment = cc.PrintComment,
+                            PrintDate = cc.PrintDate ?? default(DateTime),
+                            Status = cc.Status ?? 0,
+                            ClaimFormNo = cc.ClaimFormNo,
+                            CheckedBy = cc.CheckedBy,
+                            VerifiedBy = cc.VerifiedBy,
+                            InvoiceAmount = cc.InvoiceAmount,
+                            InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoiceTotalAmount = cc.InvoiceTotalAmount,
+                            IsCashPaid = cc.IsCashPaid,
+                            AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
+                            AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
+                        }).ToList();
+                    return result;
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorMsg = ex.Message; return new List<InvoiceModel>();
+            }
+        }
+
         #endregion
 
         #region [Get Invoices By InvoiceId]

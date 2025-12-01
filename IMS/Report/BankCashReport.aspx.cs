@@ -20,7 +20,7 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetBankRecReport(string isDaily, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null,string id="0")
+        public static string GetBankCashReport(string isDaily, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null,string id="0", string OpeningBalance = "0")
         {
             int ID = 0;
             if (string.IsNullOrEmpty(id))
@@ -29,7 +29,7 @@ namespace IMS.Report
             }
             else { ID = Convert.ToInt32(id); }
             ReportTypeEnum reportType = ReportTypeEnum.BankRecReport;
-            List<BankRecReportModel> result = report.GetBankCashReport(reportType, siteCode, fromDate, toDate, ID);
+            List<BankRecReportModel> result = report.GetBankCashReport(reportType, siteCode, fromDate, toDate, ID,OpeningBalance );
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

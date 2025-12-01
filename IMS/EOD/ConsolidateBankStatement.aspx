@@ -35,12 +35,19 @@
                                     <div class="form-group">
                                         <div class="input-group" style="z-index: 1;">
                                             <span class="input-group-addon">Site</span>
-                                            <asp:DropDownList ID="ddlSite" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="ddlSite" runat="server" Enabled="false" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlSite_SelectedIndexChanged"></asp:DropDownList>
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="col-md-2">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <div class="input-group" style="z-index: 1;">
+                                            <span class="input-group-addon">Bank</span>
+                                            <asp:DropDownList ID="ddlbank" runat="server" CssClass="form-control"></asp:DropDownList>
+                                        </div>
+                                    </div>
+                                </div>
+                                <%--<div class="col-md-2">
                                     <div class="form-group" style="z-index: 1;">
                                         <div class="input-group">
                                             <span class="input-group-addon">Type</span>
@@ -50,7 +57,7 @@
                                             </asp:DropDownList>
                                         </div>
                                     </div>
-                                </div>
+                                </div>--%>
 
 
                                 <div class="col-md-3">
@@ -84,6 +91,11 @@
                                     <div class="col-md-3">
                                         <asp:Button ID="btnSearch" runat="server" class="btn btn-primary"
                                             Text="Search" OnClick="btnSearch_Click"></asp:Button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="col-sm-10">
+                                            <a href="../Report/InvoiceRecReport.aspx" target="_blank">Invoice Recancilation Report</a>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="grid-container" style="width: 100%; max-height: 700px; overflow: auto; position: relative;">
@@ -249,7 +261,7 @@
                                 </div>
                                 <div>
                                     <div style="width: 100%; overflow: scroll; max-height: 700px">
-                                        <asp:GridView ID="gvRecon2" Width="600px" Height="150px" ShowHeader="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                                        <asp:GridView ID="gvRecon2" Width="600px" Height="150px" ShowHeader="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" OnRowDataBound="gvRecon2_RowDataBound">
                                             <EmptyDataTemplate>
                                                 <div class="text-center">No record found</div>
                                             </EmptyDataTemplate>
@@ -261,7 +273,6 @@
                                                 </asp:TemplateField>
                                                 <asp:BoundField HeaderText="Bank Name" DataField="Bank" />
                                                 <asp:BoundField HeaderText="Transaction Date" DataField="TransactionDate" />
-                                                <%--<asp:BoundField HeaderText="Description" DataField="Description" ControlStyle-Width="300px" />--%>
                                                 <asp:TemplateField HeaderText="Description" HeaderStyle-Width="200px">
                                                     <ItemTemplate>
                                                         <asp:TextBox ID="txtDesc" runat="server" Text='<%#Eval("Description")%>' TextMode="MultiLine" Width="200px"></asp:TextBox>
@@ -303,12 +314,9 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="Settlement">
                                                     <ItemTemplate>
-                                                        <%--<asp:Label ID="lblSettlement" runat="server" Text='<%# Eval("SattlementNo") %>'></asp:Label>--%>
-                                                        <a href='<%# String.Format("../EOD/TenderDetailsNew.aspx?tid={0}&dt={1}&sid={2}", Eval("SattlementNo"), Eval("TransactionDate"),Eval("SiteId")) %>' target="_blank">
-                                                            <%# Eval("SattlementNo") %>
-                                                        </a>
+                                                        <asp:PlaceHolder ID="phSettlementLinks" runat="server"></asp:PlaceHolder>
                                                     </ItemTemplate>
-                                                </asp:TemplateField>
+                                                </asp:TemplateField>                                                
                                                 <asp:TemplateField HeaderText="Direct Reconcile">
                                                     <ItemTemplate>
                                                         <asp:Label ID="lblReconcile" runat="server" Text='<%# Eval("DirConcile") %>'></asp:Label>
@@ -333,8 +341,8 @@
                                     <asp:Button ID="tblUpdate" runat="server" CssClass="btn btn-primary" Text="Update Records" OnClick="tblUpdate_Click"></asp:Button>
                                 </div>
                             </div>
-                            <div id="dialog" style="display: none; z-index: 2; background-color: lightblue;overflow:auto;">
-                                <table id="tbl_rpt" class="table scrolltable" >
+                            <div id="dialog" style="display: none; z-index: 2; background-color: lightblue; overflow: auto;">
+                                <table id="tbl_rpt" class="table scrolltable">
                                     <thead>
                                     </thead>
                                     <tbody>
@@ -387,7 +395,7 @@
             var eid = eids + "|" + frdt + "|" + todt + "|" + siteid;
             $.ajax({
                 type: "POST",
-                url: "/park/EOD/ConsolidateBankStatement.aspx/GetBankDrop",
+                url: "../EOD/ConsolidateBankStatement.aspx/GetBankDrop",
                 data: '{eid: "' + eid + '" }',
                 contentType: "application/json; charset=utf-8",
                 dataType: "Json",
@@ -399,7 +407,7 @@
                     var row1 = "";
                     var flag = 1;
                     for (var key in data) {
-                        row1 = "<tr><td><input type=checkbox id=chk1 ></td>";
+                        row1 = "<tr><td><input type=checkbox id=chk1 onclick='calculatebankAmount()'></td>";
                         var date = "";
                         var bankDropId = "";
                         for (var k in data[key]) {
@@ -412,7 +420,7 @@
                             }
                             if (k == "SaleDocDate") {
                                 // Create a hyperlink that opens in a new tab with both date and BankDropId
-                                var url = "/park/EOD/BankDrops.aspx?SId=" + sid + "&vid=" + encodeURIComponent(data[key]["BankDropID"]); // Replace with your actual URL
+                                var url = "../EOD/BankDrops.aspx?SId=" + sid + "&vid=" + encodeURIComponent(data[key]["BankDropID"]); // Replace with your actual URL
                                 row1 = row1 + '<td><a href="' + url + '" target="_blank">' + date + '</a></td>';
                             } else {
                                 row1 = row1 + '<td>' + data[key][k] + '</td>';
@@ -437,6 +445,10 @@
                         maxHeight: 400,
                         width: 720,
                         height: 400,
+                        create: function () {
+                            $(this).closest(".ui-dialog").find(".ui-dialog-buttonpane")
+                                .prepend('<div style="float:left; padding: 10px;" id=divbank>Total Amount: $<span id="lblBanktotalamount">0.00</span></div>');
+                        },
                         buttons: {
                             "Save": {
                                 text: 'Match',
@@ -462,7 +474,7 @@
                                     eids = eids + "|" + amt + "|" + bdid,
                                         $.ajax({
                                             type: "POST",
-                                            url: "/park/EOD/ConsolidateBankStatement.aspx/ConsoBankDrop",
+                                            url: "../EOD/ConsolidateBankStatement.aspx/ConsoBankDrop",
                                             data: '{eid: "' + eids + '" }',
                                             contentType: "application/json; charset=utf-8",
                                             dataType: "Json",
@@ -499,6 +511,17 @@
             });
         });
 
+        function calculatebankAmount() {
+            var amt = 0.00;
+            $("#divbank").show();
+            $("#tbl_rpt input[type=checkbox]:checked").each(function () {
+                var this_row = $(this).closest("tr")[0];
+                var _Amt = this_row.cells[4].innerHTML;
+                amt = parseFloat(amt) + parseFloat(_Amt);
+            });
+            $('#lblBanktotalamount').text(amt.toFixed(2));
+        }
+
         // Add a function to handle the date click event
         function handleDateClick(date) {
             // Add your logic here for what should happen when the date is clicked
@@ -520,7 +543,7 @@
             var eid = eids + "|" + frdt + "|" + todt + "|" + siteid;
             $.ajax({
                 type: "POST",
-                url: "/park/EOD/ConsolidateBankStatement.aspx/GetVendorPay",
+                url: "../EOD/ConsolidateBankStatement.aspx/GetVendorPay",
                 data: '{eid: "' + eid + '" }',
                 contentType: "application/json; charset=utf-8",
                 dataType: "Json",
@@ -533,12 +556,12 @@
                     row1 = "";
                     var flag = 1;
                     for (var key in data) {
-                        row1 = "<tr><td><input type=checkbox id=chk1 ></td>";
+                        row1 = "<tr><td><input type=checkbox id=chk1 onclick='calculateVendorAmount()' ></td>";
                         for (var k in data[key]) {
                             //row1 = row1 + '</td><td>' + data[key][k] + '</td>';
                             if (k === "InvoiceNo") {
                                 invoiceNo = data[key][k];
-                                var url = "/park/EOD/Invoice.aspx?SId=" + sid + "&VId=" + encodeURIComponent(data[key]["InvoiceID"]);
+                                var url = "../EOD/Invoice.aspx?SId=" + sid + "&VId=" + encodeURIComponent(data[key]["InvoiceID"]);
                                 row1 = row1 + '<td><a href="' + url + '" target="_blank">' + invoiceNo + '</a></td>';
                             } else if (k === "InvoiceId") {
                                 invoiceId = data[key][k];
@@ -563,6 +586,10 @@
                         maxHeight: 400,
                         width: 720,
                         height: 400,
+                        create: function () {
+                            $(this).closest(".ui-dialog").find(".ui-dialog-buttonpane")
+                                .prepend('<div style="float:left; padding: 10px;" id=vdivamt>Total Amount: $<span id="lblvtotalamount">0.00</span></div>');
+                        },
                         buttons: {
                             "Save": {
                                 text: 'Match',
@@ -599,7 +626,7 @@
                                     eids = eids + "|" + amt + "|" + bdid + "|" + bdid_Ret,
                                         $.ajax({
                                             type: "POST",
-                                            url: "/park/EOD/ConsolidateBankStatement.aspx/ConsoVendorPay",
+                                            url: "../EOD/ConsolidateBankStatement.aspx/ConsoVendorPay",
                                             data: '{eid: "' + eids + '" }',
                                             contentType: "application/json; charset=utf-8",
                                             dataType: "Json",
@@ -748,11 +775,12 @@
             var bdid = row.find("td").eq(8).find("span").eq(0).html();
             var invid = row.find("td").eq(9).find("span").eq(0).html();
             var invretid = row.find("td").eq(10).find("span").eq(0).html();
+            var settlementId = row.find("td").eq(14).find("a").map((i, a) => $(a).text()).get().join(", ");
             //var Crretid = row.find("td").eq(11).find("span").eq(0).html();
-            eid = eid + "|" + bdid + "|" + invid + "|" + invretid;// + "|" + Crretid;
+            eid = eid + "|" + bdid + "|" + invid + "|" + invretid + "|" + settlementId;
             $.ajax({
                 type: "POST",
-                url: "/park/EOD/ConsolidateBankStatement.aspx/DelBankDrop",
+                url: "../EOD/ConsolidateBankStatement.aspx/DelBankDrop",
                 data: '{eid: "' + eid + '" }',
                 contentType: "application/json; charset=utf-8",
                 dataType: "Json",
@@ -1224,7 +1252,7 @@
             var eid = eids + "|" + todt + "|" + sid;
             $.ajax({
                 type: "POST",
-                url: "/EOD/ConsolidateBankStatement.aspx/GetSattlement",
+                url: "/Park/EOD/ConsolidateBankStatement.aspx/GetSattlement",
                 data: '{eid: "' + eid + '" }',
                 contentType: "application/json; charset=utf-8",
                 dataType: "Json",
@@ -1240,8 +1268,23 @@
                     for (var key in data) {
                         row1 = "<tr><td><input type='checkbox' id='chk1' onclick='calculateAmount()'></td>";
                         for (var k in data[key]) {
+                            //if (k === "ParkTenderID") {
+                            //    let settlementLinks = '';
+                            //    let settlementNos = (data[key]["SattlementNo"]).split(',');
+                            //    settlementNos.forEach(function (no) {
+                            //        settlementLinks += '<a href="../EOD/TenderDetails_Park_PDI.aspx?tid=' + encodeURIComponent(no) +
+                            //            '&sid=' + encodeURIComponent(sid) +
+                            //            '&dt=' + encodeURIComponent(data[key]["SaleDocDate"]) +
+                            //            '" target="_blank" class="settlement-link" data-id="' + no + '">' + no + '</a><br />';
+                            //    });
+                            //    row1 = row1 + '<td style="text-align:center">' + settlementLinks + '</td>';
+                            //}
+                            //else {
+                            //    row1 = row1 + '<td>' + data[key][k] + '</td>';
+                            //}
+
                             if (k === "ParkTenderID") {
-                                var url = "/park/EOD/TenderDetails_Park_PDI.aspx?sid=" + sid + "&dt=" + encodeURIComponent(data[key]["ParkTenderID"]) + "&tid=" + encodeURIComponent(data[key]["ParkTenderID"]);
+                                var url = "../EOD/TenderDetails_Park_PDI.aspx?sid=" + sid + "&tid=" + encodeURIComponent(data[key]["ParkTenderID"]);
                                 row1 = row1 + '<td><a href="' + url + '" target="_blank">' + data[key]["ParkTenderID"] + '</a></td>';
                             }
                             else {
@@ -1250,6 +1293,15 @@
                         }
                         $('#tbl_rpt tbody').append(row1 + '</tr>');
                     }
+                    if ($('#searchInput').length === 0) {
+                        $('#tbl_rpt').before('<label for="Search">Search:</label><input type="text" id="searchInput" placeholder="Search for Particular..."></tr></td>');
+                    }
+                    $("#searchInput").off("keyup").on("keyup", function () {
+                        var value = $(this).val().toLowerCase();
+                        $("#tbl_rpt tbody tr").filter(function () {
+                            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                        });
+                    });
                     $("#dialog").dialog({
                         title: "Settlement Details",
                         maxWidth: 720,
@@ -1284,7 +1336,7 @@
                                     eids = eids + "|" + amt + "|" + bdid,
                                         $.ajax({
                                             type: "POST",
-                                            url: "/park/EOD/ConsolidateBankStatement.aspx/ConsoSattlement",
+                                            url: "/park/EOD/ConsolidateBankStatement.aspx/cc",
                                             data: JSON.stringify({ eid: eids }),
                                             contentType: "application/json; charset=utf-8",
                                             dataType: "Json",
@@ -1331,6 +1383,16 @@
                 amt = parseFloat(amt) + parseFloat(_Amt);
             });
             $('#lbltotalamount').text(amt.toFixed(2));
+        }
+        function calculateVendorAmount() {
+            var amt = 0.00;
+            $("#vdivamt").show();
+            $("#tbl_rpt input[type=checkbox]:checked").each(function () {
+                var this_row = $(this).closest("tr")[0];
+                var _Amt = this_row.cells[4].innerHTML;
+                amt = parseFloat(amt) + parseFloat(_Amt);
+            });
+            $('#lblvtotalamount').text(amt.toFixed(2));
         }
     </script>
     <script type="text/javascript">

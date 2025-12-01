@@ -13,6 +13,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using OfficeOpenXml;
+using System.ComponentModel;
 
 namespace IMS.EOD
 {
@@ -22,9 +23,11 @@ namespace IMS.EOD
         DataTable CSVTable = new DataTable();
         protected void Page_Load(object sender, EventArgs e)
         {
+
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
             if (!IsPostBack)
             {
+                //ExcelPackage.LicenseProvider.SetLicense(LicenseContext.NonCommercial);
                 Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
                 ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
                 ddlSite.SelectedValue = Session["SId"].ToString();
@@ -130,7 +133,8 @@ namespace IMS.EOD
                 //}
 
                 // Set the EPPlus license context to NonCommercial
-                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+                // Set license once, at application startup
+
 
                 if (FileUpload1.HasFile)
                 {
@@ -138,7 +142,7 @@ namespace IMS.EOD
                     {
                         string filePath = Path.Combine(Server.MapPath("~/FileUpload/BankDetail/"), FileUpload1.FileName);
                         FileUpload1.SaveAs(filePath);
-                        DataTable dt = ImportExcelToDataTable(filePath);
+                        DataTable dt = new DataTable();
                         if (dt != null && dt.Rows.Count > 0)
                         {
                             GridView1.DataSource = dt;
@@ -147,14 +151,14 @@ namespace IMS.EOD
                             lblMessage.ForeColor = System.Drawing.Color.Green;
                             for (int i = 0; i < dt.Rows.Count; i++)
                             {
-                                Query.ShowResult.DMLanguage("INSERT INTO [BankTransNew] (Date,Description,Debits_to_your_account,Credits_to_your_account,Balance,SiteId,Bank,FromDt,ToDt,TransactionType)VALUES('"+Convert.ToDateTime(dt.Rows[i]["Date"]).ToString("yyyy-MM-dd")+ "','" + dt.Rows[i]["Description"] + "'," + dt.Rows[i]["Debits_to_your_account"] + "," + dt.Rows[i]["Credits_to_your_account"] + "," + dt.Rows[i]["Balance"] + ",'" + ddlSite.SelectedValue + "','" + ddlBank.SelectedValue + "','"+Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd")+"','"+Convert.ToDateTime(txtToDate.Text).ToString("yyyy-MM-dd")+ "','BDropInv')");
+                                Query.ShowResult.DMLanguage("INSERT INTO [BankTransNew] (Date,Description,Debits_to_your_account,Credits_to_your_account,Balance,SiteId,Bank,FromDt,ToDt,TransactionType)VALUES('" + Convert.ToDateTime(dt.Rows[i]["Date"]).ToString("yyyy-MM-dd") + "','" + dt.Rows[i]["Description"] + "'," + dt.Rows[i]["Debits_to_your_account"] + "," + dt.Rows[i]["Credits_to_your_account"] + "," + dt.Rows[i]["Balance"] + ",'" + ddlSite.SelectedValue + "','" + ddlBank.SelectedValue + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("yyyy-MM-dd") + "','BDropInv')");
                             }
                         }
                         else
                         {
                             lblMessage.Text = "No data found in the Excel file.";
                         }
-                        
+
                     }
                     catch (Exception ex)
                     {
@@ -424,51 +428,8 @@ namespace IMS.EOD
         protected void ddlType_SelectedIndexChanged(object sender, EventArgs e)
         {
             //BindGridview();
-        }
-        private DataTable ImportExcelToDataTable(string filePath)
-        {
-            DataTable dt = new DataTable();
-
-            using (ExcelPackage package = new ExcelPackage(new FileInfo(filePath)))
-            {
-                if (package.Workbook.Worksheets.Count == 0)
-                {
-                    throw new Exception("The Excel file contains no worksheets.");
-                }
-
-                // Access the first worksheet
-                ExcelWorksheet worksheet = package.Workbook.Worksheets[0];
-
-                // Validate that the worksheet has data
-                if (worksheet.Dimension == null)
-                {
-                    throw new Exception("The selected worksheet is empty.");
-                }
-
-                int colCount = worksheet.Dimension.End.Column;
-                int rowCount = worksheet.Dimension.End.Row;
-
-                // Add columns
-                for (int col = 1; col <= colCount; col++)
-                {
-                    dt.Columns.Add(worksheet.Cells[1, col].Text);
-                }
-
-                // Add rows
-                for (int row = 2; row <= rowCount; row++)
-                {
-                    DataRow dr = dt.NewRow();
-                    for (int col = 1; col <= colCount; col++)
-                    {
-                        string Data=(worksheet.Cells[row, col].Text.Replace("$", "")).Replace(",","");
-                        if (Data == "") { Data = "0"; }
-                        dr[col - 1] = Data;
-                    }
-                    dt.Rows.Add(dr);
-                }
-            }
-            return dt;
-        }
+        }       
+        
     }
 }
 

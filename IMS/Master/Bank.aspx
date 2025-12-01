@@ -22,7 +22,7 @@
                     </div>
                     <form class="form-horizontal">
                     <div class="box-body">                    
-                        <div class="col-sm-4">
+                        <div class="col-sm-4" >
                             <div class="input-group">
                                 <span class="input-group-addon">Site Name</span>
                                 <asp:DropDownList ID="ddlSite" runat="server" class="select2 form-control custom-select"
@@ -59,13 +59,13 @@
                                 <asp:TextBox ID="txtAccountNo" runat="server" class="form-control"></asp:TextBox>
                             </div>
                         </div>
-                        <div class="col-sm-4">
+                        <div class="col-sm-4" style="display:none">
                             <div class="input-group">
                             <span class="input-group-addon">Transit No</span>
                                 <asp:TextBox ID="txtTransitNo" runat="server" class="form-control"></asp:TextBox>
                             </div>
                         </div>
-                        <div class="col-sm-4">
+                        <div class="col-sm-4" style="display:none">
                             <div class="input-group">
                                 <span class="input-group-addon">Branch No</span>
                                 <asp:TextBox ID="txtBranchNumber" runat="server" class="form-control"></asp:TextBox>

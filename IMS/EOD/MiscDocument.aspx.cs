@@ -88,8 +88,7 @@ namespace IMS.EOD
         protected void ddlSale_SelectedIndexChanged(object sender, EventArgs e)
         {
             FillGrid();
-        }
-        
+        }      
 
         protected void ddlType_SelectedIndexChanged(object sender, EventArgs e)
         {

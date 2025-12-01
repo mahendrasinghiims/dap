@@ -155,7 +155,7 @@
                                                     <th class="thead1">#</th>
                                                     <th class="thead1">Month</th>
                                                     <th class="thead1">Site</th>
-                                                    <th class="thead1">Payment By</th>
+                                                   <%-- <th class="thead1">Payment By</th>--%>
                                                     <th class="thead1">Sum Of Cash Recieved</th>
                                                     <th class="thead1">Sum Of Available Cash To Deposit In Bank</th>
                                                     <th class="thead1">Sum Of Actual Bank Deposit</th>
@@ -171,8 +171,8 @@
                                                     <th class="thead1">Sum Of Cash Paid To Management</th>
                                                     <th class="thead1">Sum Of Cash Short Added Change</th>
                                                     <th class="thead1">Sum Of Total Cash Internal Paid</th>
-                                                    <th class="thead1">Sum Of Cash Paid To Employee Name</th>
-                                                    <th class="thead1">Sum Of Cash Paid To Management Name</th>
+                                                   <%-- <th class="thead1">Sum Of Cash Paid To Employee Name</th>
+                                                    <th class="thead1">Sum Of Cash Paid To Management Name</th>--%>
                                                     <th class="thead1">Sum Of Gift Certificate($)</th>
                                                     <th class="thead1">Sum Of Grand Total Cash Paid</th>
                                                     <th class="thead1">Sum Of Cash On Hand</th>
@@ -184,7 +184,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
+                                                    <td colspan="3"><strong style="font-size: 18px; font-weight: 700">Total:</strong>  </td>
 
                                                     <td class="tableAmount">
                                                         <label id="lbl_MCashRecieved"></label>
@@ -231,12 +231,12 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_MTotalInternalCashPaid"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <%--<td class="tableAmount">
                                                         <label id="lbl_MCashPaidToEmmployeeName"></label>
                                                     </td>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MCashPaidToManagementName"></label>
-                                                    </td>
+                                                    </td>--%>
                                                     <td class="tableAmount">
                                                         <label id="lbl_MGiftCertificateUSDollar"></label>
                                                     </td>
@@ -572,7 +572,7 @@
                                             '<td>' + (index + 1) + '</td>' +
                                             '<td>' + item.MonthName + '</td>' +
                                             '<td>' + item.SiteName + '</td>' +
-                                            '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
+                                            /*'<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +*/
                                             '<td class="tableAmount CashRecieved">' + parseFloat(item.SumOfCashRecieved).toFixed(2) + '</td>' +
                                             '<td class="tableAmount AvailableCashToDepositInBank">' + parseFloat(item.SumOfAvailableCashToDepositInBank).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.SumOfActualBankDeposit).toFixed(2) + '</td>' +
@@ -588,10 +588,10 @@
                                             '<td class="tableAmount CashPaidToManagement">' + parseFloat(item.SumOfCashPaidToManagement).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashShortAddedChange">' + parseFloat(item.SumOfCashShortAddedChange).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalInternalCashPaid">' + parseFloat(item.SumOfTotalInternalCashPaid).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +
-                                            '<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
+                                            //'<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +
+                                            //'<td class="tableAmount CashPaidToManagementName">' + item.CashPaidToManagementName + '</td>' +
                                             '<td class="tableAmount GiftCertificateUSDollar">' + parseFloat(item.SumOfGiftCertificateUSDollar).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.GrandTotalCashPaid).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount GrandTotalCashPaid">' + parseFloat(item.SumOfGrandTotalCashPaid).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashOnHand">' + parseFloat(item.SumOfCashOnHand).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashReceivedRentOther">' + parseFloat(item.SumOfCashReceivedRentOther).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CarWash">' + parseFloat(item.SumOfCarWash).toFixed(2) + '</td>' +
@@ -623,7 +623,7 @@
                                     count = 0;
                                     reset();
                                     var row = '<tr>' +
-                                        '<td colspan="26" class="text-center"> NO RECORDS FOUND </td>' +
+                                        '<td colspan="25" class="text-center"> NO RECORDS FOUND </td>' +
                                         '</tr>';
                                     tblCashSettlementMonthlyReportBody.append(row);
                                 }

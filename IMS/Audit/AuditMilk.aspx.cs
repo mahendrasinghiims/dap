@@ -80,12 +80,15 @@ namespace IMS.Audit
                     {
                         TextBox txtFSoldQty = (TextBox)gvMilk.FooterRow.FindControl("txtFSoldQty");
                         TextBox lblFSoldAmt = (TextBox)gvMilk.FooterRow.FindControl("lblFSoldAmt");
+                        TextBox txtFExpiredQty = (TextBox)gvMilk.FooterRow.FindControl("txtFExpiredQty");
                         foreach (GridViewRow rw in gvMilk.Rows)
                         {
                             TextBox txtVolume = (TextBox)rw.FindControl("txtVolume");
                             TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
+                            TextBox txtExpiredQty = (TextBox)rw.FindControl("txtExpiredQty");
                             txtFSoldQty.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.Quantity).ToString();
                             lblFSoldAmt.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.NetAmount).ToString();
+                            txtFExpiredQty.Text = voucherRecord.SalesDocVoucherDetailModelList.Sum(cc => cc.ExpiredQty).ToString();
                         }
                     }
 

@@ -189,6 +189,7 @@ namespace IMSCommon
         CreditCardRecReport = 107,
         PendingCreditCardRecReport = 108,
         BankCashReport = 115,
+        CreditCardReport = 116,
     }
     public class SkipSaleReportModel
     {
@@ -666,6 +667,9 @@ namespace IMSCommon
         public string AccountNo { get; set; }
         public DateTime AccountOpeningDate { get; set; }
         public decimal AccountOpeningBalance { get; set; }
+        public string CrCardNm { get; set; }
+        public string CrCardNo { get; set; }
+        public string Particular { get; set; }
     }
     public class PnlReport
     {
@@ -680,6 +684,13 @@ namespace IMSCommon
         public decimal PnL { get; set; }
         public decimal VendorPayment { get; set; }
         public decimal CreditCardPayment { get; set; }
+        public decimal SettlementCredit { get; set; }
+        public decimal SettlementDebit { get; set; }
+        public decimal DirectReconsileDebit { get; set; }
+        public decimal DirectReconsileCredit { get; set; }
+        public decimal FromBank { get; set; }
+        public decimal ToBank { get; set; }
+
     }
     public class CreditCardRecReportModel
     {
@@ -719,5 +730,51 @@ namespace IMSCommon
         public string SattlementNo { get; set; }
         public string DirConcile { get; set; }
         public string InvoiceId { get; set; }
+    }
+    public class CreditCardReportModel
+    {
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+        public string SiteName { get; set; }
+        public string StrTransactionDate { get; set; }
+        public decimal usdReceive { get; set; }
+        public decimal usdDeposit { get; set; }
+        public decimal Balance { get; set; }
+        public string SiteCode { get; set; }
+
+        public DateTime TransactionDate { get; set; }
+        public string Description { get; set; }
+        public string VendorDesc { get; set; }
+        public decimal BDebit { get; set; }
+        public decimal BCredit { get; set; }
+        public string BCheque { get; set; }
+        public string SiteId { get; set; }
+        public string Bank { get; set; }
+        public DateTime FromDt { get; set; }
+        public DateTime ToDt { get; set; }
+        public DateTime CreateDt { get; set; }
+        public string BankTranSNo { get; set; }
+        public string BankDropId { get; set; }
+        public string BStatus { get; set; }
+        public decimal TotalAmt { get; set; }
+        public string TransactionType { get; set; }
+        public string CreditCardSNo { get; set; }
+        public string BankVoucherNo { get; set; }
+        public string FrBank { get; set; }
+        public string ToBank { get; set; }
+        public string ToSiteId { get; set; }
+        public string FrSiteId { get; set; }
+        public string CCSiteId { get; set; }
+        public string SattlementNo { get; set; }
+        public string DirConcile { get; set; }
+        public string InvoiceId { get; set; }
+        public decimal gstCollect { get; set; }
+        public decimal gstPaid { get; set; }
+        public decimal Diff { get; set; }
+        public decimal PrincipalBalanceAmount { get; set; }
+        public int CreditCardExp { get; set; }
+        public int CCBankPayment { get; set; }
+        public decimal CreditBalance { get; set; }
     }
 }

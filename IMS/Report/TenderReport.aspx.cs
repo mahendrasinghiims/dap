@@ -22,22 +22,22 @@ namespace IMS.Report
             {
                 Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
                 ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
-                if (Session["SId"].ToString() != string.Empty)
-                    ddlSite.SelectedValue = Session["SId"].ToString();
-                txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
-                if (!string.IsNullOrEmpty(txtDate.Text))
-                    ViewState["_tenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text, Session["SId"].ToString());
-                decimal.TryParse(ViewState["_tenderDetailId"].ToString(), out decimal tenderId);
-                if (tenderId > 0M)
-                    GetTenderDetails();
-                GetSalesData();
+                //if (Session["SId"].ToString() != string.Empty)
+                //    ddlSite.SelectedValue = Session["SId"].ToString();
+                //txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
+                //if (!string.IsNullOrEmpty(txtDate.Text))
+                //    ViewState["_tenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text, Session["SId"].ToString());
+                //decimal.TryParse(ViewState["_tenderDetailId"].ToString(), out decimal tenderId);
+                //if (tenderId > 0M)
+                //    GetTenderDetails();
+                //GetSalesData();
             }
         }
 
         protected void txtDate_TextChanged(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtDate.Text))
-                ViewState["_tenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text, Session["SId"].ToString());
+                ViewState["_tenderDetailId"] = new TenderProvider().GetTenderIdByDate(txtDate.Text, ddlSite.SelectedValue);
             decimal.TryParse(ViewState["_tenderDetailId"].ToString(), out decimal tenderId);
             if (tenderId > 0M)
                 GetTenderDetails();
@@ -46,7 +46,7 @@ namespace IMS.Report
         void GetTenderDetails()
         {
             decimal.TryParse(ViewState["_tenderDetailId"].ToString(), out decimal tenderDetailId);
-            TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderDetailId, Session["SId"].ToString());
+            TenderDetailModel model = new TenderProvider().GetTenderDetailById(tenderDetailId, ddlSite.SelectedValue);
             txtDocNo.Text = model.TenderDocNo;
             txtDate.Text = model.StrSessionDate;
             txtCStoreSale.Text = model.MerchandiseSale.ToString();
@@ -86,7 +86,7 @@ namespace IMS.Report
         void GetSalesData()
         {
             string sql = "";
-            sql = "EXEC [dbo].[usp_GetSalesData] '" + txtDate.Text + "','" + Session["SId"].ToString() + "'";
+            sql = "EXEC [dbo].[usp_GetSalesData] '" + txtDate.Text + "','" + ddlSite.SelectedValue + "'";
             DataSet ds = db.ExecuteDataSet(CommandType.Text, sql);
             if (ds.Tables[0].Rows.Count > 0)
             {

@@ -20,10 +20,10 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
         [WebMethod]
-        public static string GetPendingCreditCardRecReport(string isDaily, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
+        public static string GetPendingCreditCardRecReport(string CrCardNm, DateTime? fromDate = null, DateTime? toDate = null)
         {
             ReportTypeEnum reportType = ReportTypeEnum.BankRecReport;
-            List<CreditCardRecReportModel> result = report.GetPendingCreditCardRecReport(reportType, siteCode, fromDate, toDate);
+            List<CreditCardRecReportModel> result = report.GetPendingCreditCardRecReport(CrCardNm, fromDate, toDate);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
@@ -61,6 +61,15 @@ namespace IMS.Report
         public static string GetSiteByCompanyNameForDropdown(int companyName)
         {
             List<SiteCommonModel> result = report.GetSiteByCompanyId(companyName);
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            string jsonData = serializer.Serialize(result);
+            HttpContext.Current.Response.ContentType = "application/json";
+            return jsonData;
+        }
+        [WebMethod]
+        public static string GetAccountDropdown(string sitecode)
+        {
+            List<AccountModel> result = report.GetCreditCardDropdown(sitecode);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

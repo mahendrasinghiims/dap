@@ -328,7 +328,7 @@
                             <hr />
                             <div class="clearfix"> </div>
                             <div class="table-responsive" role="grid" aria-label="Physical Inventory Grid">
-                                <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered gridview-table" ShowFooter="true" OnRowCommand="gvFuel_RowCommand">
+                                <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered gridview-table table-hover" ShowFooter="true" OnRowCommand="gvFuel_RowCommand">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo" AccessibleHeaderText="Serial Number">
                                             <ItemTemplate>

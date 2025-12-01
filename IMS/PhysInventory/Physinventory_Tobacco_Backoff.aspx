@@ -227,7 +227,7 @@
                             <hr />
 
                             <div class="table-responsive">
-                                <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered" ShowFooter="true" OnRowCommand="gvFuel_RowCommand">
+                                <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered gridview-table table-hover" ShowFooter="true" OnRowCommand="gvFuel_RowCommand">
                                     <Columns>
                                         <asp:TemplateField HeaderText="SNo">
                                             <ItemTemplate>

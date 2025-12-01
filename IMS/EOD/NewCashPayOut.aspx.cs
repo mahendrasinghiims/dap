@@ -568,7 +568,7 @@ namespace IMS.EOD
                             model.CashPayoutManagementEmployeeList.Add(mgmtEmployee);
                         }
                     }
-                    model.CashPaidToStorePurchase = cashPaidToStorePurchase;
+                    //model.CashPaidToStorePurchase = cashPaidToStorePurchase;
                     model.CashPaidToEmployee = cashPaidToEmployee;
                     model.CashPaidToEmmployeeName = ddlThirdPartyEmp.SelectedValue.ToString();
                     model.CashPaidToManagement = cashPaidToManagement;

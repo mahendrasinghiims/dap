@@ -15,6 +15,12 @@
                     <div class="box-body">
                         <div class="col-sm-4">
                             <div class="input-group">
+                                <span class="input-group-addon">Site</span>
+                                <asp:DropDownList ID="ddlSite" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="input-group">
                                 <span class="input-group-addon">Category:</span>
                                 <asp:DropDownList ID="ddlCategory" CssClass="form-control" runat="server" AutoPostBack="true"
                                     OnSelectedIndexChanged="ddlCategory_SelectedIndexChanged">

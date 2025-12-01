@@ -105,10 +105,7 @@
                             <div class="row">
                                 <div class="col-sm-3">
                                     <h3 class="box-title" style="padding: 4%;">Pending CreditCard Reconcile Report</h3>
-                                </div>
-                                <div class="col-sm-1">
-                                    <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Day Wise" data-off="Month Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
-                                </div>
+                                </div>                                
                                 <div class="col-sm-8" style="float: right">
                                     <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
                                     <span style="width: 5px; float: right">&nbsp; </span>
@@ -120,29 +117,13 @@
                             <div class="col-md-12">
 
                                 <div class="row mb-3">
-                                    <br />
+                                    <br />            
                                     <div class="row mb-3 col-sm-4">
-                                        <label for="Company" title="Company" style="padding: 5px"
-                                            class="col-sm-2 col-form-label col-form-label-sm">
-                                            Company</label>
+                                        <label for="Site" title="Account" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Credit Card</label>
                                         <div class="col-sm-10">
-                                            <select class="form-control" id="ddlCompany">
-                                            </select>
+                                            <select class="form-control" id="ddlaccount"></select>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlSite" onchange="bindTable()"></select>
-                                        </div>
-                                    </div>
-
-                                    <%--<div class="row mb-3 col-sm-4">
-                                        <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlMonth"></select>
-                                        </div>
-                                    </div>--%>
                                     <div class="row mb-3 col-sm-4">
                                         <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
                                         <div class="col-sm-10">
@@ -207,15 +188,9 @@
             Balance: 0
         };
         $(document).ready(function () {
-            reset();
-            showHideTables();
+            reset();           
             getCurrentMonthDateRange();
-            getSiteList();
-            getCompantList();
-            $('#ddlCompany').change(function () {
-                getSiteByCompany();
-            });
-            toggle_Report();
+            getSiteAccountList();                     
             $('#ddlMonth').change(function () {
                 var selectedMonth = parseInt($("#ddlMonth").val(), 10);
                 var currentYear = (new Date()).getFullYear();
@@ -285,15 +260,13 @@
             var day = String(date.getDate()).padStart(2, '0');
             return `${day}-${monthAbbreviation}-${year}`;
         }
-        function bindTable() {
-            let isChecked = $("#chkToggle").is(':checked');
+        function bindTable() {           
             reset();
-            var siteId = $("#ddlSite").val() || "";
+            var CrCardNm = $('#ddlaccount option:selected').val() || "0";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
-            var dataToSend = {
-                isDaily: isChecked,
-                siteCode: siteId,
+            var dataToSend = {                
+                CrCardNm: CrCardNm,
                 fromDate: fromDate,
                 toDate: toDate
             };
@@ -314,6 +287,7 @@
                             if (data.length > 0) {
                                 count = data.length;
                                 $.each(data, function (index, item) {
+                                    debugger;
                                     var row = '<tr>' +
                                         '<td style="text-align: center;">' + (index + 1) + '</td>' +
                                         '<td style="text-align:center">' + item.StrTransactionDate + '</td>' +
@@ -389,75 +363,15 @@
                     console.log('Error:', error);
                 }
             });
-        }
-        function toggle_Report() {
-            tblMonthlyReportBody.empty();
-            tblDailyReportBody.empty();
-            reset();
-            showHideTables()
-            if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {
-                bindTable();
-            }
-        }
-
-        function showHideTables() {
-
-            let isChecked = $("#chkToggle").is(':checked');
-            if (isChecked) {
-                tblMonthlyReport.hide();
-                tblDailyReport.show();
-
-            } else {
-                tblDailyReport.hide();
-                tblMonthlyReport.show();
-            }
-        }
-        function getCompantList() {
-            $.ajax({
-                type: 'POST',
-                url: 'PendingCreditCardRecReport.aspx/GetCompanyForDropdown',
-                data: {},
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (response) {
-                    if (response != null && response.d != null) {
-                        var data = response.d;
-                        data = $.parseJSON(data);
-                        if (data.length > 0) {
-                            populateCompanyDropdown(data);
-                        }
-                        else {
-                        }
-                    }
-                },
-                error: function (error) {
-                    console.log('Error:', error);
-                }
-            });
-        }
-        function populateCompanyDropdown(data) {
-            const dropdown = $('#ddlCompany');
-            dropdown.empty();
-            dropdown.append($('<option>', {
-                value: 0,
-                text: 'Select an option'
-            }));
-            $.each(data, function (index, item) {
-                dropdown.append($('<option>', {
-                    value: item.PayrollCompanyId,
-                    text: item.PayrollCompanyName
-                }));
-            });
-        }
-
-        function getSiteByCompany() {
+        }       
+               
+        function getSiteAccountList() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').val() || 0
+                sitecode: "0"
             };
             $.ajax({
                 type: 'POST',
-                url: 'PendingCreditCardRecReport.aspx/GetSiteByCompanyNameForDropdown',
+                url: 'PendingCreditCardRecReport.aspx/GetAccountDropdown',
                 data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
@@ -467,10 +381,10 @@
                         var data = response.d;
                         data = $.parseJSON(data);
                         if (data.length > 0) {
-                            populateSiteDropdown(data);
+                            populateAccountDropdown(data);
                         }
                         else {
-                            const dropdown = $('#ddlSite');
+                            const dropdown = $('#ddlaccount');
                             dropdown.empty();
                             dropdown.append($('<option>', {
                                 value: '',
@@ -484,8 +398,8 @@
                 }
             });
         }
-        function populateSiteDropdown(data) {
-            const dropdown = $('#ddlSite');
+        function populateAccountDropdown(data) {
+            const dropdown = $('#ddlaccount');
             dropdown.empty();
 
             // If data is not null, populate the dropdown
@@ -497,8 +411,8 @@
 
                 $.each(data, function (index, item) {
                     dropdown.append($('<option>', {
-                        value: item.SiteId != null ? item.SiteId : item.SiteCode,
-                        text: item.SiteName
+                        value: item.CrCardNo != null ? item.CrCardNo : item.CrCardNo,
+                        text: item.Particular
                     }));
                 });
             } else {

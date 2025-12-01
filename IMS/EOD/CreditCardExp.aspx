@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="CreditCardExp.aspx.cs" Inherits="IMS.EOD.CreditCardExp" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -22,45 +23,45 @@
                             <div class="col-md-4">
                                 <div class="input-group date">
                                     <span class="input-group-addon">Voucher Date</span>
-                                    <asp:TextBox ID="txtDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" ReadOnly="true" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
+                                    <asp:TextBox ID="txtDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                 </div>
                             </div>
                             <div class="col-md-4">
-                                        <div class="input-group date">                                            
+                                <div class="input-group date">
                                     <span class="input-group-addon">Trans. Date</span>
                                     <asp:TextBox ID="txtTransDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
-                                        </div>
-                                    </div>
-                            </div>
-                            <div class="col-md-12" style="padding-top:4px;">
-                            <div class="col-md-4">
-                                <div class="input-group">
-                                    <span class="input-group-addon"><i>Site</i></span>
-                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlSite_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-md-12" style="padding-top: 4px;">
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Credit Card</i></span>
                                     <asp:DropDownList ID="ddlCrCard" runat="server" class="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlCrCard_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
                             </div>
-                                 <div class="col-md-4">
+                            <%-- <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i>Site</i></span>
+                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control" ></asp:DropDownList>
+                                </div>
+                            </div>--%>
+                            <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Credit Card No</i></span>
                                     <asp:TextBox ID="txtCrCardNo" runat="server" class="form-control" ReadOnly="true"></asp:TextBox>
                                 </div>
-                            </div>                                                           
-                                </div>
-                                <div class="col-md-12" style="padding-top:4px;">
-                                    <div class="col-md-4">
+                            </div>
+                        </div>
+                        <div class="col-md-12" style="padding-top: 4px;">
+                            <div class="col-md-4">
                                 <div class="input-group">
-                                    <span class="input-group-addon"><i>Vendor</i></span>
+                                    <span class="input-group-addon"><i>Local Vendor</i></span>
                                     <asp:DropDownList ID="ddlVendor" runat="server" class="form-control"></asp:DropDownList>
                                 </div>
-                            </div> 
+                            </div>
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Vendor Doc. No</i></span>
@@ -70,31 +71,31 @@
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Trans. Amount</i></span>
-                                    <asp:TextBox ID="txtTransAmount" runat="server" class="form-control" Text="0.00" style="text-align:right;padding-right:10px;" AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="txtTransAmount" runat="server" class="form-control" Text="0.00" Style="text-align: right; padding-right: 10px;" AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12" style="padding-top:4px;">
+                        <div class="col-md-12" style="padding-top: 4px;">
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>GST</i></span>
-                                    <asp:TextBox ID="txtGST" runat="server" class="form-control" Text="0.00" style="text-align:right;padding-right:10px;" AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="txtGST" runat="server" class="form-control" Text="0.00" Style="text-align: right; padding-right: 10px;" AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>PST</i></span>
-                                    <asp:TextBox ID="txtPST" runat="server" class="form-control" Text="0.00" style="text-align:right;padding-right:10px;" AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="txtPST" runat="server" class="form-control" Text="0.00" Style="text-align: right; padding-right: 10px;" AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Net Amount</i></span>
-                                    <asp:TextBox ID="txtNetAmt" runat="server" class="form-control" Text="0.00" style="text-align:right;padding-right:10px;" ReadOnly="true"></asp:TextBox>
+                                    <asp:TextBox ID="txtNetAmt" runat="server" class="form-control" Text="0.00" Style="text-align: right; padding-right: 10px;" ReadOnly="true"></asp:TextBox>
                                 </div>
-                            </div>                            
+                            </div>
                         </div>
-                        <div class="col-md-12" style="padding-top:4px;">
+                        <div class="col-md-12" style="padding-top: 4px;">
                             <div class="col-md-12">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Particular</i></span>
@@ -102,7 +103,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12" style="padding-top:4px;">
+                        <div class="col-md-12" style="padding-top: 4px;">
                             <div class="col-md-12">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Upload File</i></span>
@@ -110,12 +111,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12" style="padding-top:8px;">
+                        <div class="col-md-12" style="padding-top: 8px;">
                             <div class="col-md-12">
                                 <asp:HiddenField ID="hfSNo" runat="server"></asp:HiddenField>
-                                <asp:Button ID="btnCreate" runat="server" Text="Create Expense" OnClick="btnCreate_Click" CssClass="btn btn-primary"  />
-                                <asp:Button ID="btnUpdate" runat="server" Text="Update Card" OnClick="btnUpdate_Click" CssClass="btn btn-success" style="display:none;"/>
-                                <asp:Button ID="btnDelete" runat="server" Text="Delete Card" OnClick="btnDelete_Click" CssClass="btn btn-danger" style="display:none;" OnClientClick="return confirm('Are You Sure Want To Delete The Record...!');"/>
+                                <asp:Button ID="btnCreate" runat="server" Text="Create Expense" OnClick="btnCreate_Click" CssClass="btn btn-primary" />
+                                <asp:Button ID="btnUpdate" runat="server" Text="Update Card" OnClick="btnUpdate_Click" CssClass="btn btn-success" Style="display: none;" />
+                                <asp:Button ID="btnDelete" runat="server" Text="Delete Card" OnClick="btnDelete_Click" CssClass="btn btn-danger" Style="display: none;" OnClientClick="return confirm('Are You Sure Want To Delete The Record...!');" />
                             </div>
                         </div>
                         <br />
@@ -124,7 +125,7 @@
                     <div class="box-body">
                         <div class="col-md-12">
                             <asp:GridView ID="gvCrCard" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered"
-                                 ShowFooter="true" AutoGenerateSelectButton="True" OnSelectedIndexChanged="gvCrCard_SelectedIndexChanged">
+                                ShowFooter="true" AutoGenerateSelectButton="True" OnSelectedIndexChanged="gvCrCard_SelectedIndexChanged" OnRowDataBound="gvVendor_RowDataBound">
                                 <HeaderStyle BackColor="#DEB886" HorizontalAlign="Center" />
                                 <Columns>
                                     <asp:TemplateField HeaderText="Site" HeaderStyle-HorizontalAlign="Center">
@@ -135,6 +136,7 @@
                                             <asp:HiddenField ID="hfgSNo" runat="server" Value='<%# Eval("SNo") %>'></asp:HiddenField>
                                             <asp:HiddenField ID="hfgVNo" runat="server" Value='<%# Eval("VoucherNo") %>'></asp:HiddenField>
                                             <asp:HiddenField ID="hfgVDate" runat="server" Value='<%# Eval("VoucherDate") %>'></asp:HiddenField>
+                                            <asp:HiddenField ID="hfglink" runat="server" Value='<%# Eval("EXPLink") %>'></asp:HiddenField>
                                         </ItemTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transaction Date" HeaderStyle-HorizontalAlign="Center">
@@ -153,6 +155,11 @@
                                             <asp:Label ID="lblgCrCardNo" runat="server" Text='<%# Eval("CrCardNo") %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Card Name" HeaderStyle-HorizontalAlign="Center">
+                                        <ItemTemplate>
+                                            <asp:Label ID="lblgCrCardName" runat="server" Text='<%# Eval("CreditCardName") %>'></asp:Label>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Vendor" HeaderStyle-HorizontalAlign="Center">
                                         <ItemTemplate>
                                             <asp:Label ID="lblgVendor" runat="server" Text='<%# Eval("Vendor") %>'></asp:Label>
@@ -167,21 +174,33 @@
                                         <ItemTemplate>
                                             <asp:Label ID="lblgAmt" runat="server" Text='<%# Eval("TransAmt") %>' Style="text-align: right;"></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:Label ID="lblTotalAmount" runat="server" Font-Bold="true"></asp:Label>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="GST" HeaderStyle-HorizontalAlign="Center">
                                         <ItemTemplate>
                                             <asp:Label ID="lblgGst" runat="server" Text='<%# Eval("GST") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:Label ID="lblTotalGST" runat="server" Font-Bold="true"></asp:Label>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="PST" HeaderStyle-HorizontalAlign="Center">
                                         <ItemTemplate>
                                             <asp:Label ID="lblgPst" runat="server" Text='<%# Eval("PST") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:Label ID="lblTotalPST" runat="server" Font-Bold="true"></asp:Label>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Net Amtount" HeaderStyle-HorizontalAlign="Center">
                                         <ItemTemplate>
                                             <asp:Label ID="lblgNetAmt" runat="server" Text='<%# Eval("NetAmt") %>'></asp:Label>
                                         </ItemTemplate>
+                                        <FooterTemplate>
+                                            <asp:Label ID="lblTotalNetAmount" runat="server" Font-Bold="true"></asp:Label>
+                                        </FooterTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Particular" HeaderStyle-HorizontalAlign="Center">
                                         <ItemTemplate>
@@ -191,14 +210,13 @@
                                     <asp:TemplateField HeaderText="Uploaded File" HeaderStyle-HorizontalAlign="Center">
                                         <ItemTemplate>
                                             <a id="fulink" href='../../FileUpload/<%# Eval("EXPLink") %>' target="_blank">
-                                            <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("VoucherNo") %>'></asp:Label></a>
+                                                <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("VoucherNo") %>'></asp:Label></a>
                                         </ItemTemplate>
                                     </asp:TemplateField>
                                 </Columns>
                             </asp:GridView>
                         </div>
                     </div>
-
 
                 </div>
             </div>
@@ -213,24 +231,6 @@
             GSTAmt = GSTAmt != "" ? GSTAmt : 0;
             PSTAmt = PSTAmt != "" ? PSTAmt : 0;
             $('#txtNetAmt').val(trnsAmt + GSTAmt + PSTAmt);
-
-            //$.ajax({
-            //    type: "POST",
-            //    url: "/EOD/CreditCardExp.aspx/GetAmt",
-            //    data: '{trnsAmt: "' + trnsAmt + '",GSTAmt:"' + GSTAmt + '",PSTAmt:"' + PSTAmt +'" }',
-            //    contentType: "application/json; charset=utf-8",
-            //    dataType: "Json",
-            //    success: function (response) {
-            //        $('#txtNetAmt').val(txtVal);
-            //        location.reload();
-            //    },
-            //    failure: function (response) {
-            //        alert(response.responseText);
-            //    },
-            //    error: function (response) {
-            //        alert(response.responseText);
-            //    }
-            //});
 
         });
         $(function () {

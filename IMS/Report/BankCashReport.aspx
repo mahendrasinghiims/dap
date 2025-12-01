@@ -154,9 +154,21 @@
                                             <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
                                         </div>
                                     </div>
+                                     <div class="row mb-3 col-sm-4">  
+                                         <label for="To" title="Opening Bal" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Opening Bal</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control form-control-sm" id="txtOpeningBal" value="0"  />
+                                        </div>
+                                    </div>
+                                      <div class="row mb-6 col-sm-4"></div>
                                     <div class="row mb-3 col-sm-4">
                                         <div class="col-sm-10">
                                             <input type="button" title="Search" id="btnSearch" onclick=" bindTable()" class="btn btn-primary" value="Search" />
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-sm-4">
+                                        <div class="col-sm-10">
+                                            <a href="InvoiceRecReport.aspx">Invoice Recancilation Report</a>
                                         </div>
                                     </div>
                                 </div>
@@ -294,23 +306,26 @@
             return `${day}-${monthAbbreviation}-${year}`;
         }
         function bindTable() {
+           
             let isChecked = $("#chkToggle").is(':checked');
             reset();
             var siteId = $("#ddlSite").val() || "";
             var fromDate = $("#fm_Datepicker").val();
             var toDate = $("#to_Datepicker").val();
             var id = $("#ddlaccount").val();            
+            var OpeningBalance = $("#txtOpeningBal").val();
             var dataToSend = {
                 isDaily: isChecked,
                 siteCode: siteId,
                 fromDate: fromDate,
                 toDate: toDate,
-                id: id
+                id: id,
+                OpeningBalance: OpeningBalance
             };
             if (fromDate !== "" && toDate !== "") {
                 $.ajax({
                     type: 'POST',
-                    url: 'BankCashReport.aspx/GetBankRecReport',
+                    url: 'BankCashReport.aspx/GetBankCashReport',
                     data: JSON.stringify(dataToSend),
                     contentType: 'application/json; charset=utf-8',
                     dataType: 'json',
@@ -323,7 +338,44 @@
                             data = $.parseJSON(data);
                             if (data.length > 0) {
                                 count = data.length;
+                                var totalBCredit = 0, totalGstCollect = 0, totalGstPaid = 0, totalBDebit = 0;
+                                var totalBalance = 0, totalPrincipalBalanceAmount = 0, totalDiff = 0;
                                 $.each(data, function (index, item) {
+                                    let settlementLinks = '';
+                                    let settlementNos = item.SattlementNo.split(',');
+                                    settlementNos.forEach(function (no) {
+                                        settlementLinks += '<a href="../EOD/TenderDetails_Park_PDI.aspx?tid=' + encodeURIComponent(no) +
+                                            '&sid=' + encodeURIComponent(item.SiteId) +
+                                            '&dt=' + encodeURIComponent(item.StrTransactionDate) +
+                                            '" target="_blank" class="settlement-link" data-id="' + no + '">' + no + '</a><br />';
+                                    });
+
+                                    let invoiceLinks = '';
+                                    let invoiceIds = item.InvoiceId.split(',');
+                                    invoiceIds.forEach(function (no) {
+                                        invoiceLinks += '<a href="../EOD/Invoice.aspx?VId=' + encodeURIComponent(no) +
+                                            '&sid=' + encodeURIComponent(item.SiteId) +
+                                            '&EODDt=' + encodeURIComponent(item.StrTransactionDate) +
+                                            '" target="_blank" class="invoice-link" data-id="' + no + '">' + no + '</a><br />';
+                                    });
+
+                                    let bankDropLinks = '';
+                                    let BankDropNos = item.BankDropId.split(',');
+                                    BankDropNos.forEach(function (no) {
+                                        bankDropLinks += '<a href="../EOD/BankDrops.aspx?vid=' + encodeURIComponent(no) +
+                                            '&sid=' + encodeURIComponent(item.SiteId) +
+                                            '&EODDt=' + encodeURIComponent(item.StrTransactionDate) +
+                                            '" target="_blank" class="bankDrop-link" data-id="' + no + '">' + no + '</a><br />';
+                                    });
+
+                                    totalBCredit += parseFloat(item.BCredit) || 0;
+                                    totalGstCollect += parseFloat(item.gstCollect) || 0;
+                                    totalGstPaid += parseFloat(item.gstPaid) || 0;
+                                    totalBDebit += parseFloat(item.BDebit) || 0;
+                                    totalBalance += parseFloat(item.Balance) || 0;
+                                    totalPrincipalBalanceAmount += parseFloat(item.PrincipalBalanceAmount) || 0;
+                                    totalDiff += parseFloat(item.Diff) || 0;
+
                                     var row = '<tr>' +
                                         '<td style="text-align: center;">' + (index + 1) + '</td>' +
                                         '<td style="text-align:center">' + item.StrTransactionDate + '</td>' +
@@ -336,13 +388,31 @@
                                         '<td style="text-align: center;">' + item.Balance + '</td>' +
                                         '<td style="text-align: center;">' + item.PrincipalBalanceAmount + '</td>' +
                                         '<td style="text-align: center;">' + item.Diff + '</td>' +
-                                        '<td style="text-align:center"><a id="aid" href="../EOD/BankDrops.aspx?vid=' + item.BankDropId + '&SId=' + item.SiteId + '" target="_blank">' + item.BankDropId + '</a></td>' +
-                                        '<td style="text-align:center"><a href="../EOD/Invoice.aspx?EODDt=' + item.StrTransactionDate + '&VId=' + item.InvoiceId + '&SId=' + item.SiteId + '" target="_blank">' + item.InvoiceId + '</a></td>' +
-                                        '<td style="text-align:center"><a id="aid" href="../EOD/TenderDetailsNew.aspx?tid=' + item.SattlementNo + '&sid=' + item.SiteId + '&dt=' + item.StrTransactionDate + '" target="_blank">' + item.SattlementNo + '</a></td>' +
+                                        //'<td style="text-align:center"><a id="aid" href="../park/EOD/BankDrops.aspx?vid=' + item.BankDropId + '&SId=' + item.SiteId + '" target="_blank">' + item.BankDropId + '</a></td>' +
+                                        '<td style="text-align:center">' + bankDropLinks + '</td>' +
+                                        '<td style="text-align:center">' + invoiceLinks + '</td>' +
+                                        //'<td style="text-align:center"><a href="../park/EOD/Invoice.aspx?EODDt=' + item.StrTransactionDate + '&VId=' + item.InvoiceId + '&SId=' + item.SiteId + '" target="_blank">' + item.InvoiceId + '</a></td>' +
+                                        //'<td style="text-align:center"><a id="aid" href="../park/EOD/TenderDetails_Park_PDI.aspx?tid=' + item.SattlementNo + '&sid=' + item.SiteId + '&dt=' + item.StrTransactionDate + '" target="_blank">' + item.SattlementNo + '</a></td>' +
+                                        //'<td style="text-align:center">' +'<a href="../park/EOD/TenderDetails_Park_PDI.aspx?tid=' + item.SattlementNo +'&sid=' + item.SiteId +'&dt=' + item.StrTransactionDate +'" target="_blank" class="settlement-link" data-id="' + item.SattlementNo + '">' +
+                                        '<td style="text-align:center">' + settlementLinks + '</td>'+                                       
+                                        
                                         '<td style="text-align: center;">' + item.DirConcile + '</td>' +
                                         '</tr>';
                                     tblDailyReportBody.append(row);
                                 });
+                                var totalRow = '<tr style="font-weight:bold; background-color:#f0f0f0;">' +
+                                    '<td colspan="4" style="text-align:right">TOTAL</td>' +
+                                    '<td>' + totalBCredit.toFixed(2) + '</td>' +
+                                    '<td>' + totalGstCollect.toFixed(2) + '</td>' +
+                                    '<td>' + totalGstPaid.toFixed(2) + '</td>' +
+                                    '<td>' + totalBDebit.toFixed(2) + '</td>' +
+                                    '<td>' + totalBalance.toFixed(2) + '</td>' +
+                                    '<td>' + totalPrincipalBalanceAmount.toFixed(2) + '</td>' +
+                                    '<td>' + totalDiff.toFixed(2) + '</td>' +
+                                    '<td colspan="4"></td>' + // Adjust colspan depending on total column count
+                                    '</tr>';
+
+                                tblDailyReportBody.append(totalRow);
                             }
                             else {
                                 count = 0;
@@ -583,5 +653,23 @@
                 }));
             }
         }
+        $(document).on('click', '.settlement-link', function (e) {
+            var settlementNo = $(this).data('id');  // gets the data-id value
+            console.log("Clicked Settlement No:", settlementNo);
+
+            // Optionally you can store, alert, or send it to an API
+        });
+        $(document).on('click', '.invoice-link', function (e) {
+            var invoiceId = $(this).data('id');  // gets the data-id value
+            console.log("Clicked Invoice No:", invoiceId);
+
+            // Optionally you can store, alert, or send it to an API
+        });
+        $(document).on('click', '.bankDrop-link', function (e) {
+            var bankDropId = $(this).data('id');  // gets the data-id value
+            console.log("Clicked bankDrop No:", bankDropId);
+
+            // Optionally you can store, alert, or send it to an API
+        });
     </script>
 </asp:Content>

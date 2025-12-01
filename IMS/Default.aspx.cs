@@ -76,7 +76,6 @@ namespace IMS
                                 if (dt.Rows[0]["RoleId"].ToString() == "1" || dt.Rows[0]["RoleId"].ToString() == "3" || dt.Rows[0]["RoleId"].ToString() == "4" || dt.Rows[0]["RoleId"].ToString() == "8")
                                 {
                                     Server.Transfer("Site.aspx");
-                                    //Response.Redirect("Common/ChatServer.aspx?rs=1");
                                 }
                                 else
                                     Response.Redirect("Common/ChatServer.aspx?rs=1");

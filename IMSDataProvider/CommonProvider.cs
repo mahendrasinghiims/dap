@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data.Objects;
 using System.Linq;
 
+
 namespace IMSDataProvider
 {
     public class CommonProvider
@@ -133,6 +134,7 @@ namespace IMSDataProvider
             }
             catch (Exception ex)
             {
+                
                 string errorMsg = ex.Message;
                 return new List<SalesDocVoucherModel>();
             }

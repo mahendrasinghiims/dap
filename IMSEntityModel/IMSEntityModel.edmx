@@ -29,6 +29,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.BankTrans' does not have a pr
           <Property Name="TransactionType" Type="varchar" MaxLength="50" />
           <Property Name="CustomerRefNo" Type="varchar" MaxLength="50" />
           <Property Name="BankRefNo" Type="varchar" MaxLength="50" />
+          <Property Name="PrincipalBalanceAmount" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.BankTranSave' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -353,13 +354,6 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.FormulaMaster' does not have 
           <Property Name="FormID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="FormName" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'RetailERPDb_Park.dbo.M_SalaryInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="M_SalaryInfo">
-          <Property Name="ID" Type="int" />
-          <Property Name="SalaryType" Type="varchar" MaxLength="50" />
-          <Property Name="SalaryDay" Type="int" />
-        </EntityType>-->
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.MasterControl' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="MasterControl">
@@ -768,6 +762,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_BankMaster' does not have
           <Property Name="IsApproved" Type="bit" Nullable="false" />
           <Property Name="ReturnedDate" Type="datetime" />
           <Property Name="IsReturn" Type="bit" Nullable="false" />
+          <Property Name="Remark" Type="varchar" MaxLength="1000" />
         </EntityType>
         <EntityType Name="tbl_Category">
           <Key>
@@ -1121,6 +1116,14 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_CrCardPay' does not have 
           <Property Name="Difference" Type="decimal" Precision="18" Scale="2" />
           <Property Name="EntryDate" Type="datetime" />
           <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="InitiateBy" Type="varchar" MaxLength="50" />
+          <Property Name="App1" Type="varchar" MaxLength="50" />
+          <Property Name="App2" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="int" />
+          <Property Name="IsReturned" Type="bit" />
+          <Property Name="IsApproved" Type="bit" />
+          <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="SaleDocDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_DutyRoster' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1691,6 +1694,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_EODdetail' does not have 
           <Property Name="FileGroup" Type="int" />
           <Property Name="FileGroupNumber" Type="varchar" MaxLength="50" />
           <Property Name="InvoiceType" Type="varchar" MaxLength="50" />
+          <Property Name="GeneralComment" Type="varchar" MaxLength="1000" />
+          <Property Name="DocDirect" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_EODFuel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -2395,6 +2400,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_InventoryDetail' does not
           <Property Name="EODFileID" Type="varchar" MaxLength="50" />
           <Property Name="ReconcileStatus" Type="int" />
           <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="GeneralComment" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="Tbl_InvoiceDetail">
           <Key>
@@ -2678,6 +2684,36 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_LoanDisbursment' does not
           <Property Name="ReturnEndDt" Type="datetime" />
           <Property Name="InitBy" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="InitDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_LocalVendor">
+          <Key>
+            <PropertyRef Name="VendorID" />
+          </Key>
+          <Property Name="VendorID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SNo" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="VendorCode" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="VendorName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="GSTNo" Type="varchar" MaxLength="20" />
+          <Property Name="PANNo" Type="varchar" MaxLength="20" />
+          <Property Name="TINNo" Type="varchar" MaxLength="20" />
+          <Property Name="VendorAdd" Type="text" />
+          <Property Name="MOPID" Type="int" Nullable="false" />
+          <Property Name="MOP" Type="nvarchar" MaxLength="50" />
+          <Property Name="Country" Type="varchar" MaxLength="80" />
+          <Property Name="State" Type="varchar" MaxLength="80" />
+          <Property Name="City" Type="varchar" MaxLength="80" />
+          <Property Name="Pin" Type="varchar" MaxLength="20" />
+          <Property Name="ContactNo1" Type="varchar" MaxLength="20" />
+          <Property Name="ContactNo2" Type="varchar" MaxLength="20" />
+          <Property Name="EmailId" Type="varchar" MaxLength="50" />
+          <Property Name="Website" Type="varchar" MaxLength="50" />
+          <Property Name="AccountNo" Type="varchar" MaxLength="50" />
+          <Property Name="SalesRep" Type="varchar" MaxLength="50" />
+          <Property Name="SalesRepContNo" Type="varchar" MaxLength="20" />
+          <Property Name="UserId" Type="varchar" MaxLength="50" />
+          <Property Name="UserPwd" Type="varchar" MaxLength="50" />
+          <Property Name="CompId" Type="varchar" MaxLength="20" />
+          <Property Name="SiteId" Type="varchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="Tbl_LottoActivation">
           <Key>
@@ -3430,6 +3466,10 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_ShiftMaster' does not hav
           <Property Name="ContacntNo1" Type="varchar" MaxLength="100" />
           <Property Name="Supervisor2" Type="varchar" MaxLength="100" />
           <Property Name="ContacntNo2" Type="varchar" MaxLength="100" />
+          <Property Name="DailyOtHours" Type="int" />
+          <Property Name="WeeklyOtHours" Type="int" />
+          <Property Name="SiteWorkingHours" Type="int" />
+          <Property Name="PayrollCompanyId" Type="int" />
         </EntityType>
         <EntityType Name="tbl_SiteDoc">
           <Key>
@@ -3604,6 +3644,14 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_StatPay' does not have a 
           <Property Name="Difference" Type="decimal" Precision="18" Scale="2" />
           <Property Name="EntryDate" Type="datetime" />
           <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="InitiateBy" Type="varchar" MaxLength="50" />
+          <Property Name="App1" Type="varchar" MaxLength="50" />
+          <Property Name="App2" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="int" />
+          <Property Name="IsReturned" Type="bit" />
+          <Property Name="IsApproved" Type="bit" />
+          <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="SaleDocDate" Type="datetime" />
         </EntityType>
         <EntityType Name="tbl_UnwantedFunction">
           <Key>
@@ -3676,6 +3724,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_UOM' does not have a prim
           <Property Name="EntryDate" Type="datetime" />
           <Property Name="TransactionDate" Type="datetime" />
           <Property Name="Remark" Type="varchar" MaxLength="1000" />
+          <Property Name="USDStatus" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="tbl_User">
           <Key>
@@ -3743,6 +3792,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_VendorPayment' does not h
           <Property Name="InvNo" Type="varchar" MaxLength="150" />
           <Property Name="CreateDt" Type="datetime" />
           <Property Name="EXPLink" Type="varchar" MaxLength="200" />
+          <Property Name="ReconcileStatus" Type="int" />
+          <Property Name="NetAmount" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Tbl_VoucherType">
           <Key>
@@ -3953,6 +4004,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tblFuelEOD' does not have a p
           <Property Name="IsReturned" Type="bit" />
           <Property Name="IsApproved" Type="bit" />
           <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="ReconcileStatus" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -4751,6 +4803,10 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
         </Function>
         <Function Name="sp_GetBankTrans" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="TYPE_NAME" Type="nvarchar" Mode="In" />
+          <Parameter Name="BankName" Type="varchar" Mode="In" />
+          <Parameter Name="FromDate" Type="datetime" Mode="In" />
+          <Parameter Name="ToDate" Type="datetime" Mode="In" />
+          <Parameter Name="SiteId" Type="varchar" Mode="In" />
         </Function>
         <Function Name="sp_GetCommonData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ProcId" Type="int" Mode="In" />
@@ -4763,6 +4819,9 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
         </Function>
         <Function Name="sp_GetCreditCard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="TYPE_NAME" Type="nvarchar" Mode="In" />
+          <Parameter Name="FromDate" Type="datetime" Mode="In" />
+          <Parameter Name="ToDate" Type="datetime" Mode="In" />
+          <Parameter Name="SiteId" Type="varchar" Mode="In" />
         </Function>
         <Function Name="sp_GetEmployee" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="sp_GetPhoneCardVoucherDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -4977,9 +5036,13 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
         </Function>
         <Function Name="usp_GetAuditPaperStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
+          <Parameter Name="DateFrom" Type="datetime" Mode="In" />
+          <Parameter Name="DateTo" Type="datetime" Mode="In" />
         </Function>
         <Function Name="usp_GetAuditPaperStatusList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
+          <Parameter Name="DateFrom" Type="datetime" Mode="In" />
+          <Parameter Name="DateTo" Type="datetime" Mode="In" />
         </Function>
         <Function Name="Usp_GetAuditReturnInvoiceFile" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
@@ -5175,6 +5238,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="ItemCategoryID" Type="varchar" Mode="In" />
           <Parameter Name="SubCategoryID" Type="varchar" Mode="In" />
           <Parameter Name="SubSubCategoryId" Type="varchar" Mode="In" />
+          <Parameter Name="Status" Type="int" Mode="In" />
         </Function>
         <Function Name="usp_GetItemPhysicalStock" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ItemCategoryID" Type="int" Mode="In" />
@@ -5377,6 +5441,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
           <Parameter Name="ItemCategoryID" Type="int" Mode="In" />
           <Parameter Name="ItemSubCategoryID" Type="int" Mode="In" />
+          <Parameter Name="DateFrom" Type="datetime" Mode="In" />
+          <Parameter Name="DateTo" Type="datetime" Mode="In" />
         </Function>
         <Function Name="usp_GetTobaccoSalefromTobacco" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SaleDocDate" Type="datetime" Mode="In" />
@@ -5415,6 +5481,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="Balance" Type="decimal" Mode="In" />
           <Parameter Name="Remark" Type="varchar" Mode="In" />
           <Parameter Name="TransactionDate" Type="datetime" Mode="In" />
+          <Parameter Name="USDStatus" Type="varchar" Mode="In" />
         </Function>
         <Function Name="usp_insertCarwash" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ItemSalePos" Type="decimal" Mode="In" />
@@ -5447,14 +5514,9 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="TotalCarWashSale" Type="decimal" Mode="In" />
           <Parameter Name="InitiateBy" Type="varchar" Mode="In" />
           <Parameter Name="InitiateDate" Type="datetime" Mode="In" />
-          <Parameter Name="InitiateComment" Type="nvarchar" Mode="In" />
           <Parameter Name="App1" Type="varchar" Mode="In" />
           <Parameter Name="App2" Type="varchar" Mode="In" />
-          <Parameter Name="Status" Type="int" Mode="In" />
-          <Parameter Name="ApprovedDate" Type="datetime" Mode="In" />
-          <Parameter Name="IsApproved" Type="bit" Mode="In" />
-          <Parameter Name="ReturnedDate" Type="datetime" Mode="In" />
-          <Parameter Name="IsReturn" Type="bit" Mode="In" />
+          <Parameter Name="Remark" Type="varchar" Mode="In" />
         </Function>
         <Function Name="usp_InsertCashPayoutLedgerTransaction" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="EmployeeAmount" Type="decimal" Mode="In" />
@@ -5559,6 +5621,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="TotalRefund" Type="decimal" Mode="In" />
           <Parameter Name="Difference" Type="decimal" Mode="In" />
           <Parameter Name="TransactionDate" Type="datetime" Mode="In" />
+          <Parameter Name="InitiateBy" Type="varchar" Mode="In" />
         </Function>
         <Function Name="usp_InsertEmpAudit" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
@@ -5710,6 +5773,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="ContacntNo1" Type="varchar" Mode="In" />
           <Parameter Name="Supervisor2" Type="varchar" Mode="In" />
           <Parameter Name="ContacntNo2" Type="varchar" Mode="In" />
+          <Parameter Name="SiteWorkingHours" Type="int" Mode="In" />
         </Function>
         <Function Name="usp_InsertSkipSale" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SiteCode" Type="varchar" Mode="In" />
@@ -5746,6 +5810,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="TotalRefund" Type="decimal" Mode="In" />
           <Parameter Name="Difference" Type="decimal" Mode="In" />
           <Parameter Name="TransactionDate" Type="datetime" Mode="In" />
+          <Parameter Name="InitiateBy" Type="varchar" Mode="In" />
         </Function>
         <Function Name="usp_insertUnwantedFunction" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="TransactionDate" Type="datetime" Mode="In" />
@@ -5864,14 +5929,15 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <Parameter Name="ExtraProvincialRegistered" Type="varchar" Mode="In" />
           <Parameter Name="ProvinceName" Type="varchar" Mode="In" />
           <Parameter Name="PSTNumber" Type="varchar" Mode="In" />
-          <Parameter Name="OpeningTime" Type="time" Mode="In" />
-          <Parameter Name="ClosingTime" Type="time" Mode="In" />
+          <Parameter Name="OpeningTime" Type="varchar" Mode="In" />
+          <Parameter Name="ClosingTime" Type="varchar" Mode="In" />
           <Parameter Name="VendorId" Type="varchar" Mode="In" />
           <Parameter Name="EmailPassword" Type="nvarchar" Mode="In" />
           <Parameter Name="Supervisor1" Type="varchar" Mode="In" />
           <Parameter Name="ContacntNo1" Type="varchar" Mode="In" />
           <Parameter Name="Supervisor2" Type="varchar" Mode="In" />
           <Parameter Name="ContacntNo2" Type="varchar" Mode="In" />
+          <Parameter Name="SiteWorkingHours" Type="int" Mode="In" />
         </Function>
         <EntityContainer Name="RetailERPModelStoreContainer">
           <EntitySet Name="DEOSaleDocVoucher" EntityType="Self.DEOSaleDocVoucher" Schema="dbo" store:Type="Tables" />
@@ -5937,6 +6003,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
           <EntitySet Name="Tbl_Ledger" EntityType="Self.Tbl_Ledger" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_LedgerMaping" EntityType="Self.tbl_LedgerMaping" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_LedgerTransaction" EntityType="Self.Tbl_LedgerTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_LocalVendor" EntityType="Self.tbl_LocalVendor" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_LottoActivation" EntityType="Self.Tbl_LottoActivation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_LottoReturn" EntityType="Self.Tbl_LottoReturn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tbl_OnlineLottoSale" EntityType="Self.Tbl_OnlineLottoSale" Schema="dbo" store:Type="Tables" />
@@ -5997,7 +6064,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
 [BankTrans].[AccountNo] AS [AccountNo], 
 [BankTrans].[TransactionType] AS [TransactionType], 
 [BankTrans].[CustomerRefNo] AS [CustomerRefNo], 
-[BankTrans].[BankRefNo] AS [BankRefNo]
+[BankTrans].[BankRefNo] AS [BankRefNo], 
+[BankTrans].[PrincipalBalanceAmount] AS [PrincipalBalanceAmount]
 FROM [dbo].[BankTrans] AS [BankTrans]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="BankTranSave" EntityType="Self.BankTranSave" store:Type="Tables" store:Schema="dbo">
@@ -7160,7 +7228,9 @@ FROM [dbo].[tbl_UOM] AS [tbl_UOM]</DefiningQuery>
 [tbl_VendorPayment].[Particular] AS [Particular], 
 [tbl_VendorPayment].[InvNo] AS [InvNo], 
 [tbl_VendorPayment].[CreateDt] AS [CreateDt], 
-[tbl_VendorPayment].[EXPLink] AS [EXPLink]
+[tbl_VendorPayment].[EXPLink] AS [EXPLink], 
+[tbl_VendorPayment].[ReconcileStatus] AS [ReconcileStatus], 
+[tbl_VendorPayment].[NetAmount] AS [NetAmount]
 FROM [dbo].[tbl_VendorPayment] AS [tbl_VendorPayment]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="tblFuelEOD" EntityType="Self.tblFuelEOD" store:Type="Tables" store:Schema="dbo">
@@ -7680,6 +7750,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="ContacntNo1" Mode="In" Type="String" />
             <Parameter Name="Supervisor2" Mode="In" Type="String" />
             <Parameter Name="ContacntNo2" Mode="In" Type="String" />
+            <Parameter Name="SiteWorkingHours" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="usp_UpdateSiteMaster">
             <Parameter Name="SiteCode" Mode="In" Type="String" />
@@ -7699,23 +7770,28 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="ExtraProvincialRegistered" Mode="In" Type="String" />
             <Parameter Name="ProvinceName" Mode="In" Type="String" />
             <Parameter Name="PSTNumber" Mode="In" Type="String" />
-            <Parameter Name="OpeningTime" Mode="In" Type="Time" />
-            <Parameter Name="ClosingTime" Mode="In" Type="Time" />
+            <Parameter Name="OpeningTime" Mode="In" Type="String" />
+            <Parameter Name="ClosingTime" Mode="In" Type="String" />
             <Parameter Name="VendorId" Mode="In" Type="String" />
             <Parameter Name="EmailPassword" Mode="In" Type="String" />
             <Parameter Name="Supervisor1" Mode="In" Type="String" />
             <Parameter Name="ContacntNo1" Mode="In" Type="String" />
             <Parameter Name="Supervisor2" Mode="In" Type="String" />
             <Parameter Name="ContacntNo2" Mode="In" Type="String" />
+            <Parameter Name="SiteWorkingHours" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="usp_DeleteInvoice">
           <Parameter Name="InvoiceID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="usp_GetAuditPaperStatus" >
           <Parameter Name="SiteCode" Mode="In" Type="String" />
+            <Parameter Name="DateFrom" Mode="In" Type="DateTime" />
+            <Parameter Name="DateTo" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="usp_GetAuditPaperStatusList" >
           <Parameter Name="SiteCode" Mode="In" Type="String" />
+            <Parameter Name="DateFrom" Mode="In" Type="DateTime" />
+            <Parameter Name="DateTo" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="usp_GetFuelInvoiceByEntryDate">
             <Parameter Name="EntryDate" Mode="In" Type="DateTime" />
@@ -8003,9 +8079,16 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           </FunctionImport>
           <FunctionImport Name="sp_GetBankTrans" ReturnType="Collection(RetailERPModel.sp_GetBankTrans_Result)">
           <Parameter Name="TYPE_NAME" Mode="In" Type="String" />
+            <Parameter Name="BankName" Mode="In" Type="String" />
+            <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+            <Parameter Name="SiteId" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="sp_GetCreditCard" ReturnType="Collection(RetailERPModel.sp_GetCreditCard_Result)">
           <Parameter Name="TYPE_NAME" Mode="In" Type="String" />
+            <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+            <Parameter Name="SiteId" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="sp_GetVendorPay" ReturnType="Collection(RetailERPModel.sp_GetVendorPay_Result)" />
           <FunctionImport Name="spGetBankDetailList" ReturnType="Collection(RetailERPModel.spGetBankDetailList_Result)">
@@ -8083,6 +8166,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="ItemCategoryID" Mode="In" Type="String" />
             <Parameter Name="SubCategoryID" Mode="In" Type="String" />
             <Parameter Name="SubSubCategoryId" Mode="In" Type="String" />
+            <Parameter Name="Status" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="usp_GetitemTransferDetails">
             <Parameter Name="stocktransferVoucherDate" Mode="In" Type="DateTime" />
@@ -8144,6 +8228,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="SiteCode" Mode="In" Type="String" />
             <Parameter Name="ItemCategoryID" Mode="In" Type="Int32" />
             <Parameter Name="ItemSubCategoryID" Mode="In" Type="Int32" />
+            <Parameter Name="DateFrom" Mode="In" Type="DateTime" />
+            <Parameter Name="DateTo" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="USP_GetVendor" ReturnType="Collection(RetailERPModel.USP_GetVendor_Result)">
           <Parameter Name="SiteId" Mode="In" Type="String" />
@@ -8279,14 +8365,9 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="TotalCarWashSale" Mode="In" Type="Decimal" />
             <Parameter Name="InitiateBy" Mode="In" Type="String" />
             <Parameter Name="InitiateDate" Mode="In" Type="DateTime" />
-            <Parameter Name="InitiateComment" Mode="In" Type="String" />
             <Parameter Name="App1" Mode="In" Type="String" />
             <Parameter Name="App2" Mode="In" Type="String" />
-            <Parameter Name="Status" Mode="In" Type="Int32" />
-            <Parameter Name="ApprovedDate" Mode="In" Type="DateTime" />
-            <Parameter Name="IsApproved" Mode="In" Type="Boolean" />
-            <Parameter Name="ReturnedDate" Mode="In" Type="DateTime" />
-            <Parameter Name="IsReturn" Mode="In" Type="Boolean" />
+            <Parameter Name="Remark" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_InsertCstoreConsolidate">
             <Parameter Name="CompId" Mode="In" Type="String" />
@@ -8838,6 +8919,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="TotalRefund" Mode="In" Type="Decimal" />
             <Parameter Name="Difference" Mode="In" Type="Decimal" />
             <Parameter Name="TransactionDate" Mode="In" Type="DateTime" />
+            <Parameter Name="InitiateBy" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_InsertUberSale">
             <Parameter Name="SiteCode" Mode="In" Type="String" />
@@ -8847,6 +8929,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="TotalRefund" Mode="In" Type="Decimal" />
             <Parameter Name="Difference" Mode="In" Type="Decimal" />
             <Parameter Name="TransactionDate" Mode="In" Type="DateTime" />
+            <Parameter Name="InitiateBy" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_insertUnwantedFunction">
             <Parameter Name="TransactionDate" Mode="In" Type="DateTime" />
@@ -8929,10 +9012,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="Date" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="usp_GetSiteByCompanyID" ReturnType="Collection(RetailERPModel.usp_GetSiteByCompanyID_Result)">
-            <Parameter Name="PayrollCompanyId" Mode="In" Type="Int32" />
+          <Parameter Name="PayrollCompanyId" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="usp_GetSiteByEmp" ReturnType="Collection(RetailERPModel.usp_GetSiteByEmp_Result)">
-            <Parameter Name="PayrollCompanyId" Mode="In" Type="String" />
+          <Parameter Name="PayrollCompanyId" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_getusdReceive" ReturnType="Collection(RetailERPModel.usp_getusdReceive_Result)">
             <Parameter Name="SiteCode" Mode="In" Type="String" />
@@ -8945,7 +9028,9 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             <Parameter Name="Balance" Mode="In" Type="Decimal" />
             <Parameter Name="Remark" Mode="In" Type="String" />
             <Parameter Name="TransactionDate" Mode="In" Type="DateTime" />
+            <Parameter Name="USDStatus" Mode="In" Type="String" />
           </FunctionImport>
+          <EntitySet Name="tbl_LocalVendor" EntityType="RetailERPModel.tbl_LocalVendor" />
           </EntityContainer>
         <ComplexType Name="spGetUOMName_Result">
           <Property Type="Decimal" Name="CompoundValue" Nullable="true" Precision="18" Scale="2" />
@@ -10406,6 +10491,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="IsApproved" Type="Boolean" Nullable="false" />
           <Property Name="ReturnedDate" Type="DateTime" Precision="3" />
           <Property Name="IsReturn" Type="Boolean" Nullable="false" />
+          <Property Name="Remark" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="tbl_Category">
           <Key>
@@ -10716,6 +10802,14 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="EntryDate" Type="DateTime" Precision="3" />
           <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="InitiateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="IsReturned" Type="Boolean" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+          <Property Name="SaleDocDate" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="tbl_Employee">
           <Key>
@@ -10896,6 +10990,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="FileGroupNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="InvoiceType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODFile" ToRole="tbl_EODCashOut" />
+          <Property Name="GeneralComment" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="DocDirect" Type="Int32" />
         </EntityType>
         <EntityType Name="Tbl_FrontOfficePhysicalInventory">
           <Key>
@@ -11105,6 +11201,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <NavigationProperty Name="tbl_Vendor" Relationship="RetailERPModel.FK_tbl_Invoice_tbl_Vendor" FromRole="tbl_Invoice" ToRole="tbl_Vendor" />
           <NavigationProperty Name="Tbl_InvoiceDetail" Relationship="RetailERPModel.FK_Tbl_InvoiceDetail_tbl_Invoice" FromRole="tbl_Invoice" ToRole="Tbl_InvoiceDetail" />
           <NavigationProperty Name="Tbl_InvoiceDetailTwo" Relationship="RetailERPModel.FK_Tbl_InvoiceDetail_tbl_InvoiceTwo" FromRole="tbl_Invoice" ToRole="Tbl_InvoiceDetailTwo" />
+          <Property Name="GeneralComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Tbl_InvoiceDetail">
           <Key>
@@ -11960,6 +12057,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="ContacntNo1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="Supervisor2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ContacntNo2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DailyOtHours" Type="Int32" />
+          <Property Name="WeeklyOtHours" Type="Int32" />
+          <Property Name="SiteWorkingHours" Type="Int32" />
+          <Property Name="PayrollCompanyId" Type="Int32" />
         </EntityType>
         <EntityType Name="tbl_SiteDoc">
           <Key>
@@ -12077,6 +12178,14 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="EntryDate" Type="DateTime" Precision="3" />
           <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="InitiateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="IsReturned" Type="Boolean" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+          <Property Name="SaleDocDate" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="tbl_UnwantedFunction">
           <Key>
@@ -12365,6 +12474,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="IsReturned" Type="Boolean" />
           <Property Name="IsApproved" Type="Boolean" />
           <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReconcileStatus" Type="Int32" />
         </EntityType>
         <EntityType Name="BankTran">
           <Key>
@@ -12388,6 +12498,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="TransactionType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="CustomerRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="BankRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PrincipalBalanceAmount" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="BankTranSave">
           <Key>
@@ -13831,6 +13942,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="InvNo" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="CreateDt" Type="DateTime" Precision="3" />
           <Property Name="EXPLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ReconcileStatus" Type="Int32" />
+          <Property Name="NetAmount" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="tblFuelEOD">
           <Key>
@@ -14748,6 +14861,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="EntryDate" Type="DateTime" Precision="3" />
           <Property Name="TransactionDate" Type="DateTime" Precision="3" />
           <Property Name="Remark" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="USDStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="tbl_ReceivePaymentType">
           <Key>
@@ -14883,6 +14997,36 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Type="DateTime" Name="TransactionDocDate" Nullable="false" Precision="23" />
           <Property Type="Decimal" Name="TotalBalance" Nullable="true" Precision="18" Scale="2" />
         </ComplexType>
+        <EntityType Name="tbl_LocalVendor">
+          <Key>
+            <PropertyRef Name="VendorID" />
+          </Key>
+          <Property Name="VendorID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SNo" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="VendorCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="VendorName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GSTNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PANNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TINNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="VendorAdd" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="MOPID" Type="Int32" Nullable="false" />
+          <Property Name="MOP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Country" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="State" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Pin" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ContactNo1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ContactNo2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmailId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Website" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SalesRep" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SalesRepContNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserPwd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CompId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -16657,6 +16801,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_CarWash">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_CarWash">
               <MappingFragment StoreEntitySet="tbl_CarWash">
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
                 <ScalarProperty Name="IsReturn" ColumnName="IsReturn" />
                 <ScalarProperty Name="ReturnedDate" ColumnName="ReturnedDate" />
                 <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
@@ -17007,6 +17152,14 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_DoordashSale">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_DoordashSale">
               <MappingFragment StoreEntitySet="tbl_DoordashSale">
+                <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="App2" ColumnName="App2" />
+                <ScalarProperty Name="App1" ColumnName="App1" />
+                <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
                 <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
                 <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
                 <ScalarProperty Name="Difference" ColumnName="Difference" />
@@ -17171,6 +17324,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_EODFile">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_EODFile">
               <MappingFragment StoreEntitySet="tbl_EODFile">
+                <ScalarProperty Name="DocDirect" ColumnName="DocDirect" />
+                <ScalarProperty Name="GeneralComment" ColumnName="GeneralComment" />
                 <ScalarProperty Name="InvoiceType" ColumnName="InvoiceType" />
                 <ScalarProperty Name="FileGroupNumber" ColumnName="FileGroupNumber" />
                 <ScalarProperty Name="FileGroup" ColumnName="FileGroup" />
@@ -17341,6 +17496,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_Invoice">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_Invoice">
               <MappingFragment StoreEntitySet="tbl_Invoice">
+                <ScalarProperty Name="GeneralComment" ColumnName="GeneralComment" />
                 <ScalarProperty Name="Remark" ColumnName="Remark" />
                 <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
                 <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
@@ -18199,6 +18355,10 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_Site">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_Site">
               <MappingFragment StoreEntitySet="tbl_Site">
+                <ScalarProperty Name="PayrollCompanyId" ColumnName="PayrollCompanyId" />
+                <ScalarProperty Name="SiteWorkingHours" ColumnName="SiteWorkingHours" />
+                <ScalarProperty Name="WeeklyOtHours" ColumnName="WeeklyOtHours" />
+                <ScalarProperty Name="DailyOtHours" ColumnName="DailyOtHours" />
                 <ScalarProperty Name="ContacntNo2" ColumnName="ContacntNo2" />
                 <ScalarProperty Name="Supervisor2" ColumnName="Supervisor2" />
                 <ScalarProperty Name="ContacntNo1" ColumnName="ContacntNo1" />
@@ -18336,6 +18496,14 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_UberSale">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_UberSale">
               <MappingFragment StoreEntitySet="tbl_UberSale">
+                <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="App2" ColumnName="App2" />
+                <ScalarProperty Name="App1" ColumnName="App1" />
+                <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
                 <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
                 <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
                 <ScalarProperty Name="Difference" ColumnName="Difference" />
@@ -18588,6 +18756,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="TenderDetailsParks">
             <EntityTypeMapping TypeName="RetailERPModel.TenderDetailsPark">
               <MappingFragment StoreEntitySet="TenderDetailsPark">
+                <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
                 <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
                 <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
                 <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
@@ -18642,6 +18811,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="BankTrans">
             <EntityTypeMapping TypeName="RetailERPModel.BankTran">
               <MappingFragment StoreEntitySet="BankTrans">
+                <ScalarProperty Name="PrincipalBalanceAmount" ColumnName="PrincipalBalanceAmount" />
                 <ScalarProperty Name="BankRefNo" ColumnName="BankRefNo" />
                 <ScalarProperty Name="CustomerRefNo" ColumnName="CustomerRefNo" />
                 <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
@@ -19927,6 +20097,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_VendorPayment">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_VendorPayment">
               <MappingFragment StoreEntitySet="tbl_VendorPayment">
+                <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+                <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
                 <ScalarProperty Name="EXPLink" ColumnName="EXPLink" />
                 <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
                 <ScalarProperty Name="InvNo" ColumnName="InvNo" />
@@ -20201,6 +20373,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_usdReceive">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_usdReceive">
               <MappingFragment StoreEntitySet="tbl_usdReceive">
+                <ScalarProperty Name="USDStatus" ColumnName="USDStatus" />
                 <ScalarProperty Name="Remark" ColumnName="Remark" />
                 <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
                 <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
@@ -20318,6 +20491,37 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
             </ResultMapping>
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="usp_Insert_Update_usd_receive" FunctionName="RetailERPModel.Store.usp_Insert_Update_usd_receive" />
+          <EntitySetMapping Name="tbl_LocalVendor">
+            <EntityTypeMapping TypeName="RetailERPModel.tbl_LocalVendor">
+              <MappingFragment StoreEntitySet="tbl_LocalVendor">
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="UserPwd" ColumnName="UserPwd" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="SalesRepContNo" ColumnName="SalesRepContNo" />
+                <ScalarProperty Name="SalesRep" ColumnName="SalesRep" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="ContactNo2" ColumnName="ContactNo2" />
+                <ScalarProperty Name="ContactNo1" ColumnName="ContactNo1" />
+                <ScalarProperty Name="Pin" ColumnName="Pin" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="MOP" ColumnName="MOP" />
+                <ScalarProperty Name="MOPID" ColumnName="MOPID" />
+                <ScalarProperty Name="VendorAdd" ColumnName="VendorAdd" />
+                <ScalarProperty Name="TINNo" ColumnName="TINNo" />
+                <ScalarProperty Name="PANNo" ColumnName="PANNo" />
+                <ScalarProperty Name="GSTNo" ColumnName="GSTNo" />
+                <ScalarProperty Name="VendorName" ColumnName="VendorName" />
+                <ScalarProperty Name="VendorCode" ColumnName="VendorCode" />
+                <ScalarProperty Name="SNo" ColumnName="SNo" />
+                <ScalarProperty Name="VendorID" ColumnName="VendorID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

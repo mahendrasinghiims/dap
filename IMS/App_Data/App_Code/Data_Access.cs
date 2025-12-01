@@ -45,21 +45,42 @@ namespace Data_Access
             cmd1 = new SqlCommand();
             cmd1.Connection = con;
         }
+        //public DataTable FetchDataTable(string sql)
+        //{
+        //    cmd.CommandText = sql;
+        //    dt = new DataTable();
+        //    try
+        //    {
+        //        da.MissingSchemaAction = MissingSchemaAction.AddWithKey;
+        //        da.Fill(dt);
+        //        return (dt);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LogError(ex);
+        //        return dt;
+        //    }
+        //}
         public DataTable FetchDataTable(string sql)
         {
-            cmd.CommandText = sql;
-            dt = new DataTable();
-            try
+            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
             {
-                da.MissingSchemaAction = MissingSchemaAction.AddWithKey;
-                da.Fill(dt);
-                return (dt);
-            }
-            catch(Exception ex)
-            {
+                DataTable dt = new DataTable();
+                try
+                {
+                    con.Open();
+                    da.Fill(dt);
+                }
+                catch (Exception ex)
+                {
+                    LogError(ex);
+                }
                 return dt;
             }
         }
+
         bool OpenCon()
         {
             try
@@ -68,8 +89,9 @@ namespace Data_Access
                     con.Open();
                 return true;
             }
-            catch
+            catch (Exception ex)
             {
+                LogError(ex);
                 return false;
 
             }
@@ -101,6 +123,7 @@ namespace Data_Access
             }
             catch (Exception err)
             {
+                LogError(err);
                 return false;
             }
         }
@@ -202,7 +225,7 @@ namespace Data_Access
             }
             catch (Exception ex)
             {
-                // HttpContext.Current.Response.Write(ex.ToString());
+
             }
             finally
             {
@@ -386,30 +409,102 @@ namespace Data_Access
                 }
             }
         }
-        public SqlDataReader DataReaderCommand(string qry)
+        public DataTable DataReaderCommand(string qry)
         {
-            if (!OpenCon()) return null;
-            cmd1.CommandText = qry;
-            SqlDataReader dr = null;
-            dr = cmd1.ExecuteReader();
-            return dr;
-        }
-        public DataSet FetchDataSet(string sql)
-        {
-            cmd.CommandText = sql;
-            DataSet ds = new DataSet();
-            try
+            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(qry, con))
             {
-                da.MissingSchemaAction = MissingSchemaAction.AddWithKey;
-                da.Fill(ds);
-                return (ds);
-            }
-            catch
-            {
-                return null;
+                DataTable dt = new DataTable();
+                try
+                {
+                    con.Open();
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        dt.Load(dr);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LogError(ex);
+                }
+                return dt;
             }
         }
 
+        //public SqlDataReader DataReaderCommand(string qry)
+        //{
+        //    if (!OpenCon()) return null;
+        //    cmd1.CommandText = qry;
+        //    SqlDataReader dr = null;
+        //    dr = cmd1.ExecuteReader();
+        //    return dr;
+        //}
+        //public DataSet FetchDataSet(string sql)
+        //{
+        //    cmd.CommandText = sql;
+        //    DataSet ds = new DataSet();
+        //    try
+        //    {
+        //        da.MissingSchemaAction = MissingSchemaAction.AddWithKey;
+        //        da.Fill(ds);
+        //        return (ds);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LogError(ex);
+        //        return null;
+        //    }
+        //}
+        public DataSet FetchDataSet(string sql)
+        {
+            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+            {
+                DataSet ds = new DataSet();
+                try
+                {
+                    con.Open();
+                    da.Fill(ds);
+                }
+                catch (Exception ex)
+                {
+                    LogError(ex);
+                }
+                return ds;
+            }
+        }
+
+        public void LogError(Exception ex)
+        {
+            try
+            {
+                // Path to store log file (App_Data is recommended)
+                string logFilePath = HttpContext.Current.Server.MapPath("~/App_Data/ErrorLog.txt");
+
+                // Ensure directory exists
+                Directory.CreateDirectory(Path.GetDirectoryName(logFilePath));
+
+                using (StreamWriter writer = new StreamWriter(logFilePath, true))
+                {
+                    writer.WriteLine("---------------------------------------------------------");
+                    writer.WriteLine("Date/Time: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                    writer.WriteLine("Message: " + ex.Message);
+                    writer.WriteLine("Source: " + ex.Source);
+                    writer.WriteLine("StackTrace: " + ex.StackTrace);
+                    if (ex.InnerException != null)
+                    {
+                        writer.WriteLine("Inner Exception: " + ex.InnerException.Message);
+                    }
+                    writer.WriteLine("---------------------------------------------------------");
+                    writer.WriteLine();
+                }
+            }
+            catch
+            {
+                // If logging fails, do nothing (avoid recursive errors)
+            }
+        }
     }
 }
 

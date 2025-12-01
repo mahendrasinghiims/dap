@@ -53,7 +53,7 @@
                             <br />
                             <hr />
                             <div class="clearfix">&nbsp; </div>
-                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered" ShowFooter="true">
+                            <asp:GridView ID="gvFuel" runat="server" AutoGenerateColumns="false" class="table table-bordered gridview-table table-hover" ShowFooter="true">
                                 <Columns>
                                     <asp:TemplateField HeaderText="SNo">
                                         <ItemTemplate>

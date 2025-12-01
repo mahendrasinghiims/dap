@@ -179,7 +179,7 @@
                                                 <td></td>
                                                 <td></td>
                                                 <td colspan="4">Credit</td>
-                                                <td colspan="5">Debit</td>
+                                                <td colspan="6">Debit</td>
                                             </tr>
                                             <tr>
                                                 <th>Month</th>
@@ -192,6 +192,7 @@
                                                 <th>Credit card payments</th>
                                                 <th>Settlement (Debit)</th>
                                                 <th>Direct Reconcile (Debit) </th>
+                                                <th>Account transfers (To Bank)</th>
                                                 <th>PnL</th>
                                             </tr>
                                         </thead>
@@ -301,75 +302,7 @@
                     text: item.SiteName
                 }));
             });
-        }
-        function loadPnLReport1() {
-            var sitecode = $("#ddlSite").val();
-            var year = $("#yearDropdown").val();
-            var month = $("#ddlMonth").val();
-            var dataToSend = {
-                siteCode: sitecode,
-                year: parseInt(year),
-                month: parseInt(month)
-            };
-
-            $.ajax({
-                type: 'POST',
-                url: 'SitePnLReport.aspx/GetPnlReport',
-                data: JSON.stringify(dataToSend),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
-                async: true,
-                success: function (data) {
-                    var tbody = $('#pnlReportTable tbody');
-                    tbody.empty(); // Clear old rows
-
-                    // Parse the JSON string returned by the WebMethod
-                    var parsedData = JSON.parse(data.d);
-
-                    // If parsedData is an array (multiple months), loop through it
-                    if (Array.isArray(parsedData)) {
-                        $.each(parsedData, function (i, item) {
-                            var row = '<tr>' +
-                                '<td>' + item.MonthName + '</td>' +
-                                '<td>' + item.SalePos + '</td>' +
-                                '<td>' + item.BankDeposit + '</td>' +
-                                '<td>' + item.FromBank + '</td>' +
-                                '<td>' + item.SettlementCredit + '</td>' +
-                                '<td>' + item.DirectReconsileCredit + '</td>' +
-                                '<td>' + item.VendorPayment + '</td>' +
-                                '<td>' + item.CreditCardPayment + '</td>' +
-                                '<td>' + item.SettlementDebit + '</td>' +
-                                '<td>' + item.DirectReconsileDebit + '</td>' +
-                                '<td>' + item.PnL + '</td>' +
-                                '</tr>';
-                            tbody.append(row);
-                            count++;
-                        });
-                    } else {
-                        // Single object
-                        var row = '<tr>' +
-                            '<td>' + parsedData.MonthName + '</td>' +
-                            '<td>' + parsedData.SalePos + '</td>' +
-                            '<td>' + parsedData.BankDeposit + '</td>' +
-                            '<td>' + parsedData.FromBank + '</td>' +
-                            '<td>' + parsedData.SettlementCredit + '</td>' +
-                            '<td>' + parsedData.DirectReconsileCredit + '</td>' +
-                            '<td>' + parsedData.VendorPayment + '</td>' +
-                            '<td>' + parsedData.CreditCardPayment + '</td>' +
-                            '<td>' + parsedData.SettlementDebit + '</td>' +
-                            '<td>' + parsedData.DirectReconsileDebit + '</td>' +
-                            '<td>' + parsedData.PnL + '</td>' +
-                            '</tr>';
-                        tbody.append(row);
-                        count++;
-                    }
-                },
-                error: function (err) {
-                    alert("Failed to load report data.");
-                    console.log(err);
-                }
-            });
-        }
+        }       
         function loadPnLReport() {
             debugger;
             var sitecode = $("#ddlSite").val();
@@ -395,7 +328,7 @@
                     var parsedData = JSON.parse(data.d);
 
                     // Totals
-                    var totalSalePos = 0, totalBankDeposit = 0, totalFromBank = 0, totalSettlementCredit = 0, totalDirectReconsileCredit = 0;
+                    var totalSalePos = 0, totalBankDeposit = 0, totalFromBank = 0, totalToBank = 0, totalSettlementCredit = 0, totalDirectReconsileCredit = 0;
                     var totalVendorPayment = 0, totalCreditCardPayment = 0, totalSettlementDebit = 0, totalDirectReconsileDebit = 0;
                     var totalPnL = 0;
 
@@ -411,6 +344,7 @@
                             '<td>' + item.CreditCardPayment + '</td>' +
                             '<td>' + item.SettlementDebit + '</td>' +
                             '<td>' + item.DirectReconsileDebit + '</td>' +
+                            '<td>' + item.ToBank + '</td>' +
                             '<td>' + item.PnL + '</td>' +
                             '</tr>';
                         tbody.append(row);
@@ -426,7 +360,7 @@
                         totalCreditCardPayment += parseFloat(item.CreditCardPayment) || 0;
                         totalSettlementDebit += parseFloat(item.SettlementDebit) || 0;
                         totalDirectReconsileDebit += parseFloat(item.DirectReconsileDebit) || 0;
-
+                        totalToBank += parseFloat(item.ToBank) || 0;
                         totalPnL += parseFloat(item.PnL) || 0;
                         count++;
                     }
@@ -441,7 +375,7 @@
 
                     // Calculate Total Credit and Total Debit
                     var totalCredit = totalBankDeposit + totalFromBank + totalSettlementCredit + totalDirectReconsileCredit;
-                    var totalDebit = totalVendorPayment + totalCreditCardPayment + totalSettlementDebit + totalDirectReconsileDebit;
+                    var totalDebit = totalVendorPayment + totalCreditCardPayment + totalSettlementDebit + totalDirectReconsileDebit + totalToBank;
                     var balance = totalCredit - totalDebit;
 
                     // Add Total Row
@@ -456,12 +390,13 @@
                         '<td>' + totalCreditCardPayment.toFixed(2) + '</td>' +
                         '<td>' + totalSettlementDebit.toFixed(2) + '</td>' +
                         '<td>' + totalDirectReconsileDebit.toFixed(2) + '</td>' +
+                        '<td>' + totalToBank.toFixed(2) + '</td>' +
                         '<td>' + totalPnL.toFixed(2) + '</td>' +
                         '</tr>';
 
                     // Add Balance Row
                     var balanceRow = '<tr style="font-weight:bold; background-color:#d0ffd0;">' +
-                        '<td colspan="11" style="text-align:right;">Total Credit: ' + totalCredit.toFixed(2) +
+                        '<td colspan="12" style="text-align:right;">Total Credit: ' + totalCredit.toFixed(2) +
                         ' - Total Debit: ' + totalDebit.toFixed(2) +
                         ' = Balance: ' + balance.toFixed(2) + '</td>' +
                         '</tr>';

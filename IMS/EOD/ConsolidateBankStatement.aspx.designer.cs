@@ -24,13 +24,13 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.DropDownList ddlSite;
 
         /// <summary>
-        /// ddlType control.
+        /// ddlbank control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlType;
+        protected global::System.Web.UI.WebControls.DropDownList ddlbank;
 
         /// <summary>
         /// txtDate control.

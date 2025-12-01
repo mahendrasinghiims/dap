@@ -8,10 +8,6 @@
         src="../CalenderDate/ipopeng.htm" scrolling="no" frameborder="0" style="visibility: visible; z-index: 999; position: absolute; top: -500px; left: -500px;"></iframe>
 
     <div class="content-wrapper" style="min-height: 560px;">
-        <%-- <div class="box-header with-border">
-            <h5 class="box-title">
-                <a href="../Common/Dashboard.aspx">Welcome To Retail ERP</a></h5>
-        </div>--%>
         <section class="content-header">
             <h1>
                 <a href="Dashboard.aspx">Welcome To Retail ERP</a>
@@ -34,28 +30,19 @@
                         <!-- /.box-header -->
                         <div class="box-body">
                             <div class="col-md-12">
-                                <%--      <div class="card-header bg-primary text-uppercase text-white">
-                <h5>Import Excel File</h5>
-            </div>--%>
-                                <div class="col-md-4">
+                                <%--<div class="col-md-4">
                                     <div class="form-group">
                                         <div class="input-group">
                                             <span class="input-group-addon">Site</span>
                                             <asp:DropDownList ID="ddlSite" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
                                         </div>
                                     </div>
-                                </div>
+                                </div>--%>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <div class="input-group">
                                             <span class="input-group-addon">Credit Card</span>
                                             <asp:DropDownList ID="ddlType" runat="server" CssClass="form-control" OnSelectedIndexChanged="ddlType_SelectedIndexChanged" AutoPostBack="true">
-                                                <%--<asp:ListItem Text="---Select---" Value="0"></asp:ListItem>
-                                                <asp:ListItem Text="ATB" Value="ATB"></asp:ListItem>
-                                                <asp:ListItem Text="CIBC" Value="CIBC"></asp:ListItem>
-                                                <asp:ListItem Text="PC" Value="PC"></asp:ListItem>
-                                                <asp:ListItem Text="RBC" Value="RBC"></asp:ListItem>
-                                                <asp:ListItem Text="Wallmart" Value="Wallmart"></asp:ListItem>--%>
                                             </asp:DropDownList>
                                         </div>
                                     </div>
@@ -63,32 +50,41 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Bank</span>
+                                            <span class="input-group-addon">Bank Account No</span>
                                             <asp:DropDownList ID="ddlBank" runat="server" CssClass="form-control">
-                                                <%--<asp:ListItem Text="---Select---" Value="0"></asp:ListItem>
-                                                <asp:ListItem Text="ATB" Value="ATB"></asp:ListItem>
-                                                <asp:ListItem Text="CIBC" Value="CIBC"></asp:ListItem>
-                                                <asp:ListItem Text="PC" Value="PC"></asp:ListItem>
-                                                <asp:ListItem Text="RBC" Value="RBC"></asp:ListItem>
-                                                <asp:ListItem Text="Wallmart" Value="Wallmart"></asp:ListItem>--%>
                                             </asp:DropDownList>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="input-group date">
-                                        <span class="input-group-addon">From Date</span>
+                                        <span class="input-group-addon">Statement From Date</span>
                                         <asp:TextBox ID="txtDate" AutoCompleteType="Disabled" autocomplete="off" runat="server" class="form-control pull-right" ClientIDMode="Static"></asp:TextBox>
+                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <div class="input-group date">
+                                        <span class="input-group-addon">Statement To Date</span>
+                                        <asp:TextBox ID="txtToDate" runat="server" class="form-control pull-right"
+                                            ClientIDMode="Static" AutoCompleteType="Disabled" autocomplete="off">
+                                        </asp:TextBox>
                                         <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="input-group date">
-                                        <span class="input-group-addon">To Date</span>
-                                        <asp:TextBox ID="txtToDate" runat="server" class="form-control pull-right"
-                                            ClientIDMode="Static" AutoCompleteType="Disabled" autocomplete="off">
+                                        <span class="input-group-addon">Credit Balance</span>
+                                        <asp:TextBox ID="txtCreditBalance" runat="server" class="form-control pull-right"
+                                            Text="0">
                                         </asp:TextBox>
-                                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
                                     </div>
                                 </div>
                                 <div class="col-md-12" style="padding-top: 8px;">
@@ -99,6 +95,10 @@
                                         &nbsp;&nbsp;&nbsp;&nbsp;
                 <asp:Button Style="margin-bottom: 10px;" ID="btnClear" runat="server" CssClass="btn btn-danger" Text="Clear Records" OnClick="btnClear_Click" OnClientClick="return confirm('Are You Sure Want To Remove The Records ?');" />
                                         <asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;
+                                        <button style="margin-bottom: 10px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModalStatement">
+                                            <i class="fa fa-upload"></i>Upload Statement File  
+                                        </button>
                                         <div class="modal fade" id="myModal">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
@@ -133,10 +133,43 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="modal fade" id="myModalStatement">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h4 class="modal-title">Upload Statement File</h4>
+                                                        <button type="button" class="close" data-dismiss="modal">×</button>
+
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Choose pdf file</label>
+                                                                    <div class="input-group">
+                                                                        <div class="custom-file">
+                                                                            <asp:FileUpload ID="fileUploadStatement" runat="server" />
+                                                                        </div>
+                                                                        <label id="filenames"></label>
+                                                                        <div class="input-group-append">
+                                                                            <asp:Button ID="btnUploadStatement" runat="server" CssClass="btn btn-outline-primary btn-danger" Text="Upload" OnClick="btnUploadStatement_Click" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div style="width: 100%; overflow: scroll; max-height: 700px">
-                                    <asp:GridView ID="GridView1" Width="600px" Height="150px" ShowHeader="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                                    <asp:GridView ID="GridView1" Width="100%" Height="150px" ShowHeader="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
                                         <EmptyDataTemplate>
                                             <div class="text-center">No record found</div>
                                         </EmptyDataTemplate>
@@ -153,14 +186,17 @@
                                             <asp:BoundField HeaderText="Debit" DataField="BDebit" />
                                             <asp:BoundField HeaderText="Credit" DataField="BCredit" />
                                             <asp:BoundField HeaderText="Cheque No" DataField="BCheque" />
+                                            <asp:BoundField HeaderText="Account No" DataField="AccountNo" />
+                                            <asp:BoundField HeaderText="Bank Ref No" DataField="BankRefNo" />
+                                            <asp:BoundField HeaderText="USDReceive" DataField="USDReceive" />
                                         </Columns>
                                     </asp:GridView>
                                 </div>
                             </div>
-                        </div>
                     </div>
-
                 </div>
+
+            </div>
         </section>
     </div>
     <script type="text/javascript">

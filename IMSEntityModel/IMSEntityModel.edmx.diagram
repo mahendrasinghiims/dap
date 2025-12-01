@@ -4,10 +4,11 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="3436dd6274344cdcbf2e24903a2516d7" Name="Diagram1" ZoomLevel="25">
+      <Diagram DiagramId="3436dd6274344cdcbf2e24903a2516d7" Name="Diagram1" ZoomLevel="11">
         <EntityTypeShape EntityType="RetailERPModel.tbl_EODCashOut" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="RetailERPModel.Tbl_EODCashReceivedEmployee" Width="1.5" PointX="3" PointY="5.625" />
         <AssociationConnector Association="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" />
+        <EntityTypeShape EntityType="RetailERPModel.tbl_LocalVendor" Width="1.5" PointX="5.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

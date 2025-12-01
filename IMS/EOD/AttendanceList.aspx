@@ -7,7 +7,7 @@
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>--%>
-    <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
+    <div class="content-wrapper" style="min-height: 560px;" >
         <section class="content-header">
             <h1>
                 <a href="Dashboard.aspx">Welcome To Payroll Management System</a>
@@ -128,7 +128,7 @@
                                     </Columns>
                                 </asp:GridView>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-12" id="form" runat="server">
                                 <div class="h3">New User List Via Update Duty Roster</div>
                                 <%--------------------------------Updated From Update Rster- New user----------------%>
                                 <asp:GridView ID="gvNewUser" runat="server" AutoGenerateColumns="false"

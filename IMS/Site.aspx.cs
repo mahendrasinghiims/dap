@@ -76,7 +76,6 @@ namespace IMS
                 Response.Redirect("Common/ChatServer.aspx?rs=1");
                 //Response.Redirect("Common/Dashboard.aspx?path1=&path=");
             }
-
         }
     }
 }

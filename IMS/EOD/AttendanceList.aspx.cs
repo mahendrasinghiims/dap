@@ -183,7 +183,7 @@ namespace IMS.EOD
             }
             else
             {
-                gvAtten.DataSource = gvAtten.EmptyDataText;
+                gvAtten.DataSource =null;
                 gvAtten.DataBind();
             }
 
@@ -434,7 +434,7 @@ namespace IMS.EOD
                 gvDetail.DataBind();
             }
         }
-        protected void txtInTime_TextChanged(object sender, EventArgs e)
+        protected void txtInTime_TextChanged1(object sender, EventArgs e)
         {
             //TimeSpan duration = DateTime.Parse(endTime).Subtract(DateTime.Parse(startTime));
             TextBox tb = (TextBox)sender;
@@ -547,6 +547,43 @@ namespace IMS.EOD
             //    }
             //}
         }
+
+        protected void txtInTime_TextChanged(object sender, EventArgs e)
+        {
+            TextBox tb = (TextBox)sender;
+            GridViewRow gvr = (GridViewRow)tb.Parent.Parent;
+            int rowindex = gvr.RowIndex;
+
+            TextBox txtInTime = (TextBox)gvAtten.Rows[rowindex].FindControl("txtInTime");
+            TextBox txtOutTime = (TextBox)gvAtten.Rows[rowindex].FindControl("txtOutTime");
+            TextBox txtHrs = (TextBox)gvAtten.Rows[rowindex].FindControl("txtHrs");
+
+            if (!string.IsNullOrWhiteSpace(txtInTime.Text) && !string.IsNullOrWhiteSpace(txtOutTime.Text))
+            {
+                try
+                {
+                    // Parse using 12-hour format with AM/PM
+                    DateTime inTime = DateTime.ParseExact(txtInTime.Text.Trim(), "hh:mm tt", null);
+                    DateTime outTime = DateTime.ParseExact(txtOutTime.Text.Trim(), "hh:mm tt", null);
+
+                    // If OutTime < InTime → means it crossed midnight, so add a day
+                    if (outTime < inTime)
+                    {
+                        outTime = outTime.AddDays(1);
+                    }
+
+                    TimeSpan diff = outTime - inTime;
+
+                    // Display as Hours.Minutes
+                    txtHrs.Text = $"{(int)diff.TotalHours}.{diff.Minutes:00}";
+                }
+                catch
+                {
+                    txtHrs.Text = "Invalid Time";
+                }
+            }
+        }
+
 
         protected void btnView_Click(object sender, EventArgs e)
         {
@@ -666,6 +703,43 @@ namespace IMS.EOD
         }
 
         protected void txtOutTime_TextChanged(object sender, EventArgs e)
+        {
+            TextBox tb = (TextBox)sender;
+            GridViewRow gvr = (GridViewRow)tb.Parent.Parent;
+            int rowindex = gvr.RowIndex;
+
+            TextBox txtInTime = (TextBox)gvAtten.Rows[rowindex].FindControl("txtInTime");
+            TextBox txtOutTime = (TextBox)gvAtten.Rows[rowindex].FindControl("txtOutTime");
+            TextBox txtHrs = (TextBox)gvAtten.Rows[rowindex].FindControl("txtHrs");
+
+            if (!string.IsNullOrWhiteSpace(txtInTime.Text) && !string.IsNullOrWhiteSpace(txtOutTime.Text))
+            {
+                try
+                {
+                    // Parse using 12-hour format with AM/PM
+                    DateTime inTime = DateTime.ParseExact(txtInTime.Text.Trim(), "hh:mm tt", null);
+                    DateTime outTime = DateTime.ParseExact(txtOutTime.Text.Trim(), "hh:mm tt", null);
+
+                    // If OutTime is smaller (like crossing midnight), add a day
+                    if (outTime < inTime)
+                    {
+                        outTime = outTime.AddDays(1);
+                    }
+
+                    TimeSpan diff = outTime - inTime;
+
+                    // Store result as hours.minutes
+                    txtHrs.Text = $"{(int)diff.TotalHours}.{diff.Minutes:00}";
+                }
+                catch
+                {
+                    txtHrs.Text = "Invalid Time";
+                }
+            }
+        }
+
+
+        protected void txtOutTime_TextChanged1(object sender, EventArgs e)
         {
             TextBox tb = (TextBox)sender;
             GridViewRow gvr = (GridViewRow)tb.Parent.Parent;

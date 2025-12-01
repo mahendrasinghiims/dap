@@ -26,32 +26,57 @@ namespace IMS.EOD
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                 if (!IsPostBack)
                 {
-                    if (Session["EODDt"] != null || Session["DEODt"] != null)
+                    DateTime date = new DateTime();
+                    if (Request.QueryString["returninvoiceId"] != null)
                     {
-                        Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                        BindGridview();
-                        fillDrop();
+                        if (Request.QueryString["SId"] != null && Session["SId"] == null || Session["SId"].ToString() == "0") { Session["SId"] = Request.QueryString["SId"]; }
+                        sql = "EXEC [dbo].[usp_GetReturnInvoiceDetails] '" + Request.QueryString["returninvoiceId"] + "'";
+                        DataTable dt = Query.ShowResult.FetchDataTable(sql);
+                        if (dt.Rows.Count > 0)
+                        {
+                            Session["EODDt"] = dt.Rows[0]["InvoiceDate"].ToString();
+                            BindGridview();
+                            fillDrop();
+                            txtInvNo.Text = dt.Rows[0]["InvoiceNo"].ToString();
+                            txtInvDate.Text = dt.Rows[0]["InvoiceDate"].ToString();
+                            txtInvAmt.Text = dt.Rows[0]["InvoiceAmount"].ToString();
+                            txtInvGSTAmt.Text = dt.Rows[0]["InvoiceGST"].ToString();
+                            txtTotalInvAmount.Text = dt.Rows[0]["TotalInvoiceAmount"].ToString();
+                            ddlInvoiceList.SelectedValue = dt.Rows[0]["EODFileID"].ToString();
+                            date = Convert.ToDateTime(dt.Rows[0]["InvoiceDate"].ToString());
+                           
+                        }
                     }
                     else
                     {
-                        ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('please select the date from dashboard !');", true);
+                        if (Session["EODDt"] != null || Session["DEODt"] != null)
+                        {
+                            Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+                            BindGridview();
+                            fillDrop();
+                        }
+                        else
+                        {
+                            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('please select the date from dashboard !');", true);
+                        }
+
+                        if (Session["EODDt"] != null)
+                        {
+                            date = Convert.ToDateTime(Session["EODDt"]);
+                        }
+                        if (Session["DEODt"] != null)
+                        {
+                            date = Convert.ToDateTime(Session["DEODt"]);
+                        }
                     }
-                    DisableEnable();
+                    DisableEnable(date);
                 }
             }
             else { Response.Redirect("../default.aspx"); }
         }
-        private void DisableEnable()
+        private void DisableEnable(DateTime dt)
         {
-            DateTime dt=new DateTime();
-            if (Session["EODDt"] != null)
-            {
-                dt = Convert.ToDateTime(Session["EODDt"]);
-            }
-            if (Session["DEODt"] != null)
-            {
-                dt = Convert.ToDateTime(Session["DEODt"]);
-            }
+            
             DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + dt + "','" + Session["SId"].ToString() + "'");
             if (dtCon.Rows[0][0].ToString() != "0")
             {

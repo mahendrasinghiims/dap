@@ -54,7 +54,7 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:HiddenField ID="hdnwork" runat="server" />
+    <asp:HiddenField ID="hdnwork" runat="server" Value="0" />
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <div class="content-wrapper" style="height: 2500px;">
         <div class="box-header with-border">
@@ -942,7 +942,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <a href="SaleDashboard.aspx" class="btn btn-success">Sales Dsahbord</a>
+                            <a href="SaleDashboard.aspx" class="btn btn-success">Sales Dashbord</a>
                         </div>
                     </div>
                 </div>
@@ -1165,7 +1165,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>&vid=<%# Eval("InvoiceID") %>&Date=<%# Eval("StrTransactionDocDate") %>&Siteid=<%# Eval("SiteId") %>&EODFileID=<%# Eval("EODFileID") %>'>
+                                                        <a class="no-date-check" href='<%#Eval("Url") %>&vid=<%# Eval("InvoiceID") %>&Date=<%# Eval("StrTransactionDocDate") %>&Siteid=<%# Eval("SiteId") %>&EODFileID=<%# Eval("EODFileID") %>'>
                                                             <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("ReceiptNo") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
                                                         </a>
                                                     </ItemTemplate>
@@ -1194,7 +1194,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
+                                                        <a class="no-date-check" href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
                                                             <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("TransID") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
                                                         </a>
                                                     </ItemTemplate>
@@ -1220,7 +1220,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteId") %>'>
+                                                        <a class="no-date-check" href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteId") %>'>
                                                             <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("SaleDocNo") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
                                                         </a>
                                                     </ItemTemplate>
@@ -1235,7 +1235,7 @@
                                                         <asp:Label ID="lblReceiptNo" runat="server" Text='<%# Eval("SiteName") %>'></asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-
+                                                <asp:BoundField HeaderText="ItemCategoryName" DataField="ItemCategoryName" />
                                             </Columns>
                                         </asp:GridView>
                                     </div>
@@ -1250,7 +1250,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
+                                                        <a class="no-date-check" href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
                                                             <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("TransID") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
                                                         </a>
                                                     </ItemTemplate>
@@ -1280,7 +1280,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="No">
                                                     <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
+                                                        <a class="no-date-check" href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("SiteCode") %>'>
                                                             <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("TransID") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
                                                         </a>
                                                     </ItemTemplate>
@@ -1877,6 +1877,23 @@
             });
             }
 
+            function restrictForRole3() {
+                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
+
+                clickableElements.forEach(function (element) {
+                    // Allow only elements with .no-date-check
+                    if (!element.classList.contains('no-date-check')) {
+                        if (($("#ContentPlaceHolder1_hdnwork").val()) != "0") {
+                            element.addEventListener("click", function (event) {
+                                event.preventDefault();
+                                alert("Please clear the pending workflows and then process the data for the next date.");
+                                return false;
+                            });
+                        }
+                    }
+                });
+            }
+
             if (role === "1") {
                 const txtLastDate = document.getElementById('<%= txtDEOEntryDate.ClientID %>');
             attachValidation(txtLastDate);
@@ -1884,6 +1901,9 @@
         else if (role === "2") {
             const txtLastDate = document.getElementById('<%= txtdate.ClientID %>');
                 attachValidation(txtLastDate);
+            }
+            else if (role === "3") {
+                restrictForRole3();
             }
         });
     </script>

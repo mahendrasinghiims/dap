@@ -38,7 +38,7 @@ namespace IMS.Controls
 
                 if (!IsPostBack)
                 {
-                    if (Session["SId"]!= "" && Session["SId"] != null)
+                    if (Session["SId"] != "" && Session["SId"] != null)
                     {
                         lblUser.Text = Session["EmpNm"].ToString();
                         lblVendor.Text = Session["VName"].ToString();
@@ -68,29 +68,59 @@ namespace IMS.Controls
                             {
                                 if (rw["Parent_component_id"].ToString().Trim() != "32")
                                 {
-                                    objstr.Append("<li class=\"treeview\"><a href=\"#\"><i class=\"fa fa-dashboard\"></i><span>" + rw["COMPONENT_NAME"].ToString() + "</span><span class=\"pull-right-container\"><i class=\"fa fa-angle-left pull-right\"></i></span></a><ul class=\"treeview-menu\">");//                    <li class=\"header\">" + rw["COMPONENT_NAME"].ToString() + "</li>
-                                    if (Session["stype"] != null)
+                                    if (rw["Parent_component_id"].ToString().Trim() == "23")
                                     {
-                                        subhdr = Query.ShowResult.FetchDataTable("SELECT A.[Parent_component_id],A.[COMPONENT_ID],B.[COMPONENT_NAME],B.[DEFAULT_VIEW],B.[LEVEL] FROM ROLE_PRIVILEGE A LEFT OUTER JOIN COMPONENT B ON A.[Parent_component_id]=B.[PARENT_COMPONENT_ID] AND A.[COMPONENT_ID]=B.[COMPONENT_ID] WHERE A.[ROLE_ID]='" + Session["stype"].ToString() + "' AND A.[Parent_component_id]='" + rw["Parent_component_id"].ToString() + "' AND B.CompId='" + Session["VId"].ToString() + "' ORDER BY B.[ORDER_BY]");
-                                    }
-                                    else { subhdr = Query.ShowResult.FetchDataTable("SELECT A.[Parent_component_id],A.[COMPONENT_ID],B.[COMPONENT_NAME],B.[DEFAULT_VIEW],B.[LEVEL] FROM ROLE_PRIVILEGE A LEFT OUTER JOIN COMPONENT B ON A.[Parent_component_id]=B.[PARENT_COMPONENT_ID] AND A.[COMPONENT_ID]=B.[COMPONENT_ID] WHERE A.[ROLE_ID]='" + Session["mRoleID"].ToString() + "' AND A.[Parent_component_id]='" + rw["Parent_component_id"].ToString() + "' AND B.CompId='" + Session["VId"].ToString() + "' ORDER BY B.[ORDER_BY]"); }
-                                    if (subhdr != null)
-                                    {
-                                        foreach (DataRow rw2 in subhdr.Rows)
+                                        objstr.Append("<li class=\"treeview\"><a class='no-date-check ' href=\"#\"><i class=\"fa fa-dashboard\"></i><span>" + rw["COMPONENT_NAME"].ToString() + "</span><span class=\"pull-right-container\"><i class=\"fa fa-angle-left pull-right\"></i></span></a><ul class=\"treeview-menu\">");//                    <li class=\"header\">" + rw["COMPONENT_NAME"].ToString() + "</li>
+                                        if (Session["stype"] != null)
                                         {
-                                            if (rw2["DEFAULT_VIEW"].ToString().Trim() != "")
-                                            {
-                                                if (_lbl.Trim() != rw2["LEVEL"].ToString().Trim())
-                                                {
-                                                    //objstr.Append("<hr/>");
-                                                    _lbl = rw2["LEVEL"].ToString();
-                                                }
-                                                objstr.Append("<li><a href=\"" + rw2["DEFAULT_VIEW"].ToString() + "\"><i class=\"fa fa-dashboard\"></i> <span>" + rw2["COMPONENT_NAME"].ToString() + "</span></a></li>");
-                                            }
-
+                                            subhdr = Query.ShowResult.FetchDataTable("SELECT A.[Parent_component_id],A.[COMPONENT_ID],B.[COMPONENT_NAME],B.[DEFAULT_VIEW],B.[LEVEL] FROM ROLE_PRIVILEGE A LEFT OUTER JOIN COMPONENT B ON A.[Parent_component_id]=B.[PARENT_COMPONENT_ID] AND A.[COMPONENT_ID]=B.[COMPONENT_ID] WHERE A.[ROLE_ID]='" + Session["stype"].ToString() + "' AND A.[Parent_component_id]='" + rw["Parent_component_id"].ToString() + "' AND B.CompId='" + Session["VId"].ToString() + "' ORDER BY B.[ORDER_BY]");
                                         }
-                                        objstr.Append("</ul></li>");
-                                        subhdr.Dispose(); subhdr.Clear(); subhdr = null;
+                                        else { subhdr = Query.ShowResult.FetchDataTable("SELECT A.[Parent_component_id],A.[COMPONENT_ID],B.[COMPONENT_NAME],B.[DEFAULT_VIEW],B.[LEVEL] FROM ROLE_PRIVILEGE A LEFT OUTER JOIN COMPONENT B ON A.[Parent_component_id]=B.[PARENT_COMPONENT_ID] AND A.[COMPONENT_ID]=B.[COMPONENT_ID] WHERE A.[ROLE_ID]='" + Session["mRoleID"].ToString() + "' AND A.[Parent_component_id]='" + rw["Parent_component_id"].ToString() + "' AND B.CompId='" + Session["VId"].ToString() + "' ORDER BY B.[ORDER_BY]"); }
+                                        if (subhdr != null)
+                                        {
+                                            foreach (DataRow rw2 in subhdr.Rows)
+                                            {
+                                                if (rw2["DEFAULT_VIEW"].ToString().Trim() != "")
+                                                {
+                                                    if (_lbl.Trim() != rw2["LEVEL"].ToString().Trim())
+                                                    {
+                                                        //objstr.Append("<hr/>");
+                                                        _lbl = rw2["LEVEL"].ToString();
+                                                    }
+                                                    objstr.Append("<li><a class='no-date-check' href=\"" + rw2["DEFAULT_VIEW"].ToString() + "\"><i class=\"no-date-check fa fa-dashboard\"></i> <span>" + rw2["COMPONENT_NAME"].ToString() + "</span></a></li>");
+                                                }
+
+                                            }
+                                            objstr.Append("</ul></li>");
+                                            subhdr.Dispose(); subhdr.Clear(); subhdr = null;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        objstr.Append("<li class=\"treeview\"><a href=\"#\"><i class=\"fa fa-dashboard\"></i><span>" + rw["COMPONENT_NAME"].ToString() + "</span><span class=\"pull-right-container\"><i class=\"fa fa-angle-left pull-right\"></i></span></a><ul class=\"treeview-menu\">");//                    <li class=\"header\">" + rw["COMPONENT_NAME"].ToString() + "</li>
+                                        if (Session["stype"] != null)
+                                        {
+                                            subhdr = Query.ShowResult.FetchDataTable("SELECT A.[Parent_component_id],A.[COMPONENT_ID],B.[COMPONENT_NAME],B.[DEFAULT_VIEW],B.[LEVEL] FROM ROLE_PRIVILEGE A LEFT OUTER JOIN COMPONENT B ON A.[Parent_component_id]=B.[PARENT_COMPONENT_ID] AND A.[COMPONENT_ID]=B.[COMPONENT_ID] WHERE A.[ROLE_ID]='" + Session["stype"].ToString() + "' AND A.[Parent_component_id]='" + rw["Parent_component_id"].ToString() + "' AND B.CompId='" + Session["VId"].ToString() + "' ORDER BY B.[ORDER_BY]");
+                                        }
+                                        else { subhdr = Query.ShowResult.FetchDataTable("SELECT A.[Parent_component_id],A.[COMPONENT_ID],B.[COMPONENT_NAME],B.[DEFAULT_VIEW],B.[LEVEL] FROM ROLE_PRIVILEGE A LEFT OUTER JOIN COMPONENT B ON A.[Parent_component_id]=B.[PARENT_COMPONENT_ID] AND A.[COMPONENT_ID]=B.[COMPONENT_ID] WHERE A.[ROLE_ID]='" + Session["mRoleID"].ToString() + "' AND A.[Parent_component_id]='" + rw["Parent_component_id"].ToString() + "' AND B.CompId='" + Session["VId"].ToString() + "' ORDER BY B.[ORDER_BY]"); }
+                                        if (subhdr != null)
+                                        {
+                                            foreach (DataRow rw2 in subhdr.Rows)
+                                            {
+                                                if (rw2["DEFAULT_VIEW"].ToString().Trim() != "")
+                                                {
+                                                    if (_lbl.Trim() != rw2["LEVEL"].ToString().Trim())
+                                                    {
+                                                        //objstr.Append("<hr/>");
+                                                        _lbl = rw2["LEVEL"].ToString();
+                                                    }
+                                                    objstr.Append("<li><a href=\"" + rw2["DEFAULT_VIEW"].ToString() + "\"><i class=\"fa fa-dashboard\"></i> <span>" + rw2["COMPONENT_NAME"].ToString() + "</span></a></li>");
+                                                }
+
+                                            }
+                                            objstr.Append("</ul></li>");
+                                            subhdr.Dispose(); subhdr.Clear(); subhdr = null;
+                                        }
                                     }
                                 }
                             }
@@ -119,16 +149,17 @@ namespace IMS.Controls
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Helpers.Logger.LogError(ex, "MasterPage");
                 Response.Redirect("../default.aspx");
             }
 
         }
         protected void lnkLogout_Click(object sender, EventArgs e)
         {
-            string query = "EXEC usp_InsertEmpAudit '" + Session["SId"].ToString() + "','" + Session["EId"].ToString() + "','Update'";
-            Query.ShowResult.FetchDataTable(query);
+            //string query = "EXEC usp_InsertEmpAudit '" + Session["SId"].ToString() + "','" + Session["EId"].ToString() + "','Update'";
+            //Query.ShowResult.FetchDataTable(query);
             Session.RemoveAll();
             Session.Abandon();
             Response.Redirect("../default.aspx");

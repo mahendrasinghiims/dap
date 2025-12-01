@@ -44,21 +44,41 @@ namespace PayrollDataAccess
             cmd1 = new SqlCommand();
             cmd1.Connection = con;
         }
+        //public DataTable FetchDataTable(string sql)
+        //{
+        //    cmd.CommandText = sql;
+        //    dt = new DataTable();
+        //    try
+        //    {
+        //        da.MissingSchemaAction = MissingSchemaAction.AddWithKey;
+        //        da.Fill(dt);
+        //        return (dt);
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        return dt;
+        //    }
+        //}
         public DataTable FetchDataTable(string sql)
         {
-            cmd.CommandText = sql;
-            dt = new DataTable();
-            try
+            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["payrollPark"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
             {
-                da.MissingSchemaAction = MissingSchemaAction.AddWithKey;
-                da.Fill(dt);
-                return (dt);
-            }
-            catch(Exception ex)
-            {
+                DataTable dt = new DataTable();
+                try
+                {
+                    con.Open();
+                    da.Fill(dt);
+                }
+                catch (Exception ex)
+                {
+
+                }
                 return dt;
             }
         }
+
         bool OpenCon()
         {
             try

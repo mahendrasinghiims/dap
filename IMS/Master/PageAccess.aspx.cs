@@ -44,7 +44,7 @@ namespace IMS.Master
                         try
                         {
                             btn = new Button();
-                            sql = "SELECT [DesignationId],[DesignationName] FROM [tbl_Designation] UNION SELECT '0' [DesignationId],'---Select---' [DesignationName] FROM [tbl_Designation] ORDER BY DesignationName";
+                            sql = "SELECT RoleId AS [DesignationId],RoleName AS[DesignationName] FROM tbl_Role UNION SELECT '0' [DesignationId],'---Select---' [DesignationName] FROM [tbl_Designation] ORDER BY DesignationName";
                             objPopUpDS = db.ExecuteDataSet(CommandType.Text, sql);
                             if (objPopUpDS.Tables[0].Rows.Count > 0)
                             {

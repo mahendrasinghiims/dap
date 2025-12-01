@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Security;
@@ -24,8 +25,10 @@ namespace IMS
 
         void Application_Error(object sender, EventArgs e)
         {
-            // Code that runs when an unhandled error occurs
-
+            Exception ex = Server.GetLastError(); // Get the exception
+            Helpers.Logger.LogMessage(ex.Message, "Error Message");
+            Helpers.Logger.LogMessage(ex.StackTrace, "Error StackTrace");
+            //LogError(ex); // Call custom logger
         }
 
         void Session_Start(object sender, EventArgs e)
@@ -42,6 +45,37 @@ namespace IMS
             // or SQLServer, the event is not raised.
 
         }
+        //private void LogError(Exception ex)
+        //{
+        //    try
+        //    {
+        //        // Path to store log file (App_Data is recommended)
+        //        string logFilePath = HttpContext.Current.Server.MapPath("~/App_Data/ErrorLog.txt");
+
+        //        // Ensure directory exists
+        //        Directory.CreateDirectory(Path.GetDirectoryName(logFilePath));
+
+        //        using (StreamWriter writer = new StreamWriter(logFilePath, true))
+        //        {
+        //            writer.WriteLine("---------------------------------------------------------");
+        //            writer.WriteLine("Date/Time: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        //            writer.WriteLine("Message: " + ex.Message);
+        //            writer.WriteLine("Source: " + ex.Source);
+        //            writer.WriteLine("StackTrace: " + ex.StackTrace);
+        //            if (ex.InnerException != null)
+        //            {
+        //                writer.WriteLine("Inner Exception: " + ex.InnerException.Message);
+        //            }
+        //            writer.WriteLine("---------------------------------------------------------");
+        //            writer.WriteLine();
+        //        }
+        //    }
+        //    catch
+        //    {
+        //        // If logging fails, do nothing (avoid recursive errors)
+        //    }
+        //}
+
 
     }
 }

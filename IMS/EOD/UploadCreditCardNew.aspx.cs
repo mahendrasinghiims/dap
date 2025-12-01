@@ -74,7 +74,7 @@ namespace IMS.EOD
 
         protected void btnUpload_Click(object sender, EventArgs e)
         {
-            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            
 
             if (FileUpload1.HasFile)
             {

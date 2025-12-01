@@ -1,4 +1,5 @@
-﻿using IMS.Helper;
+﻿using Data_Access;
+using IMS.Helper;
 using IMSCommon;
 using IMSDataProvider;
 using System;
@@ -23,8 +24,9 @@ namespace IMS.Report
         /// </summary>
         private void OnLoadEvents()
         {
-            txtStartDate.Text = (new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1)).ToString("d-M-yyyy");
-            txtEndtDate.Text = DateTime.Now.ToString("d-M-yyyy");
+            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+            //txtStartDate.Text = (new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1)).ToString("d-M-yyyy");
+            //txtEndtDate.Text = DateTime.Now.ToString("d-M-yyyy");
             BindItemCategory();
             BindItemSubCategory();
             BindItems();
@@ -37,7 +39,7 @@ namespace IMS.Report
         /// </summary>
         private void BindItems()
         {
-            List<ItemModel> result = new ProductItemProvider().GetItemListWithInventoryManagedForDropdown(0);
+            List<ItemModel> result = new ProductItemProvider().GetItemListWithInventoryManagedForDropdown(Convert.ToInt32(ddlCategory.SelectedValue),Convert.ToInt32(ddlSubCategory.SelectedValue));
             result.Insert(0, new ItemModel
             { Pk_ItemId = 0, Item = "<-Select->" });
             CommonFunctions.BindDropDownGeneric(result, "Pk_ItemId", "Item", ddlItem);
@@ -84,6 +86,7 @@ namespace IMS.Report
             subCatList.Insert(0, new ItemCategoryModel
             { ItemSubCategoryId = 0, ItemSubCategoryName = "<-Select->" });
             CommonFunctions.BindDropDownGeneric(subCatList, "ItemSubCategoryId", "ItemSubCategoryName", ddlSubCategory);
+            BindItems();
         }
         #endregion
 
@@ -96,17 +99,24 @@ namespace IMS.Report
         /// <param name="e"></param>
         protected void btnView_Click(object sender, EventArgs e)
         {
-            DateTime startDate = new DateTime();
-            DateTime endDate = new DateTime();
-            DateTime.TryParse(txtStartDate.Text, out startDate);
-            DateTime.TryParse(txtEndtDate.Text, out endDate);
-            decimal.TryParse(ddlItem.SelectedValue, out decimal pkItemId);
+            if (txtStartDate.Text != "" || txtEndtDate.Text != "")
+            {
+                DateTime startDate = new DateTime();
+                DateTime endDate = new DateTime();
+                DateTime.TryParse(txtStartDate.Text, out startDate);
+                DateTime.TryParse(txtEndtDate.Text, out endDate);
+                decimal.TryParse(ddlItem.SelectedValue, out decimal pkItemId);
 
-            // Getting Report Records
-            var result = new ReportsProvider().GetItemInventoryReport(startDate, endDate, pkItemId,Session["SId"].ToString());
+                // Getting Report Records
+                var result = new ReportsProvider().GetItemInventoryReport(startDate, endDate, pkItemId, ddlSite.SelectedValue);
 
-            // Binding Report Records Into GridView
-            CommonFunctions.BindGridViewGeneric(result, gvDetails);
+                // Binding Report Records Into GridView
+                CommonFunctions.BindGridViewGeneric(result, gvDetails);
+            }
+            else
+            {
+                System.Web.UI.ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please select start date and end date!');", true);
+            }
         }
         #endregion
     }

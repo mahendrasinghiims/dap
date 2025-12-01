@@ -33,15 +33,12 @@
                         </div>
                         <!-- /.box-header -->
                         <div class="box-body">
-                            <div class="col-md-12">
-                                <%--      <div class="card-header bg-primary text-uppercase text-white">
-                <h5>Import Excel File</h5>
-            </div>--%>
+                            <div class="col-md-12">                               
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <div class="input-group">
                                             <span class="input-group-addon">Site</span>
-                                            <asp:DropDownList ID="ddlSite" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="ddlSite" runat="server" Enabled="false" CssClass="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlSite_SelectedIndexChanged"></asp:DropDownList>
                                         </div>
                                     </div>
                                 </div>
@@ -147,6 +144,7 @@
                                             <asp:BoundField HeaderText="Debit" DataField="BDebit" />
                                             <asp:BoundField HeaderText="Credit" DataField="BCredit" />
                                             <asp:BoundField HeaderText="Cheque No" DataField="BCheque" />
+                                            <%--<asp:BoundField HeaderText="Balance" DataField="Balance" />--%>
                                         </Columns>
                                     </asp:GridView>
                                 </div>

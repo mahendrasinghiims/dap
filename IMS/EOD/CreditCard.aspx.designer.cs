@@ -15,22 +15,22 @@ namespace IMS.EOD
     {
 
         /// <summary>
-        /// ddlCompany control.
+        /// rbActive control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlCompany;
+        protected global::System.Web.UI.WebControls.RadioButton rbActive;
 
         /// <summary>
-        /// ddlSite control.
+        /// rbInActive control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlSite;
+        protected global::System.Web.UI.WebControls.RadioButton rbInActive;
 
         /// <summary>
         /// txtCreditNm control.
@@ -85,6 +85,15 @@ namespace IMS.EOD
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtParticular;
+
+        /// <summary>
+        /// chkSiteList control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBoxList chkSiteList;
 
         /// <summary>
         /// hfSNo control.
