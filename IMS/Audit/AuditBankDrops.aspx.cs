@@ -151,7 +151,7 @@ namespace IMS.Audit
                 }
                 //txtCashPaidToEmp.Text = result.CashPaidToEmp.ToString();
                 //ddlThirdPartyEmp.SelectedValue = result.CashPaidToEmpNm;
-                txtInit.Text = result.InitiateComment;
+                txtInit.Text = result.InitiateComment.Replace("'","");
                 //txtApp1.Text = result.App1Comment;
                 //txtApp2.Text = result.App2Comment;
                 
@@ -199,7 +199,7 @@ namespace IMS.Audit
                 }
                 //txtCashPaidToEmp.Text = result.CashPaidToEmp.ToString();
                 //ddlThirdPartyEmp.SelectedValue = result.CashPaidToEmpNm;
-                txtInit.Text = result.InitiateComment;
+                txtInit.Text = result.InitiateComment.Replace("'","");
                 //txtApp1.Text = result.App1Comment;
                 //txtApp2.Text = result.App2Comment;
                 
@@ -807,7 +807,7 @@ namespace IMS.Audit
                 bankDropModel.SiteId = Session["SId"].ToString(); 
                 if (lstCashPayoutDetailModels.Count > 0)
                     bankDropModel.CashPaidToEmp = lstCashPayoutDetailModels.Sum(cc => cc.CashPaidAmount);
-                bankDropModel.InitiateComment = txtInit.Text.Trim();
+                bankDropModel.InitiateComment = txtInit.Text.Trim().Replace("'","");
                 bankDropModel.InitiateBy = Session["EId"].ToString();
                 bankDropModel.InitiateDate = DateTime.Now;
                 if (Session["mRoleID"].ToString() == "3")

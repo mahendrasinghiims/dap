@@ -1336,7 +1336,7 @@
                                     eids = eids + "|" + amt + "|" + bdid,
                                         $.ajax({
                                             type: "POST",
-                                            url: "/park/EOD/ConsolidateBankStatement.aspx/cc",
+                                            url: "/park/EOD/ConsolidateBankStatement.aspx/ConsoSattlement",
                                             data: JSON.stringify({ eid: eids }),
                                             contentType: "application/json; charset=utf-8",
                                             dataType: "Json",

@@ -743,7 +743,15 @@
                     for (var key in data) {
                         row1 = "<tr>";
                         for (var k in data[key]) {
-                            row1 = row1 + '</td><td>' + data[key][k] + '</td>';
+                            //row1 = row1 + '</td><td>' + data[key][k] + '</td>';
+                            if (k === "SNo") {
+                                invoiceNo = data[key][k];
+                                var url = "../EOD/CreditCardExp.aspx?SId=0&VId=" + encodeURIComponent(data[key]["SNo"]);
+                                row1 = row1 + '<td><a href="' + url + '" target="_blank">' + invoiceNo + '</a></td>';
+                            }
+                            else {
+                                row1 = row1 + '<td>' + data[key][k] + '</td>';
+                            }
                         }
                         $('#tbl_rpt tbody').append(row1 + '</tr>');
                     }
@@ -876,7 +884,15 @@
                     for (var key in data) {
                         row1 = "<tr>";
                         for (var k in data[key]) {
-                            row1 = row1 + '</td><td>' + data[key][k] + '</td>';
+                            //row1 = row1 + '</td><td>' + data[key][k] + '</td>';
+                            if (k === "SNo") {
+                                invoiceNo = data[key][k];
+                                var url = "../EOD/CreditCardPayment.aspx?SId=0&VId=" + encodeURIComponent(data[key]["SNo"]);
+                                row1 = row1 + '<td><a href="' + url + '" target="_blank">' + invoiceNo + '</a></td>';
+                            }
+                            else {
+                                row1 = row1 + '<td>' + data[key][k] + '</td>';
+                            }
                         }
                         $('#tbl_rpt tbody').append(row1 + '</tr>');
                     }

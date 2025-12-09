@@ -573,7 +573,7 @@ namespace IMS.EOD
                 //cmd.CommandType = CommandType.StoredProcedure;
                 con.Open();
                 StringBuilder strBuilder = new StringBuilder();
-                strBuilder.Append("SELECT convert(varchar(15),[VoucherDate],106) AS [TransDate],[CrCard],'' AS [CrCardNo],[Particular] AS [Vendor],[Amount] AS [NetAmt],[SNo] FROM [tbl_CrCardPay] WHERE [SNo] IN('" + eid.Replace(",", "','") + "')");
+                strBuilder.Append("SELECT convert(varchar(15),CR.VoucherDate,106) AS [TransDate],CR.CrCard,cm.Particular AS [CrCardNo],CR.Particular AS [Vendor],CR.Amount AS [NetAmt],CR.SNo,CR.SiteId FROM [tbl_CrCardPay] CR INNER JOIN CreditCardMaster CM ON CR.CrCard=cm.CrCardNO WHERE CR.SNo IN('" + eid.Replace(",", "','") + "')");
                 string sqlQuery = strBuilder.ToString();
                 using (SqlCommand command = new SqlCommand(sqlQuery, con))
                 {

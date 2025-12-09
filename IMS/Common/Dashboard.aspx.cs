@@ -108,7 +108,7 @@ namespace IMS.Common
                             {
                                 ddlSite.Enabled = false;
                             }
-                            ddlSite.SelectedValue.ToString();                            
+                            ddlSite.SelectedValue.ToString();
                             if (Session["mRoleID"].ToString().Trim() == "1" || (Session["stype"] != null && Session["stype"].ToString() == "1"))
                             {
                                 ssvrPanel.Style["display"] = "visible";
@@ -139,7 +139,7 @@ namespace IMS.Common
                             {
                                 lblFSDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                             }
-                           
+
                             if (Session["mRoleID"].ToString().Trim() == "2")
                             {
                                 if (Session["EODDt"] != null) { txtdate.Text = Session["EODDt"].ToString(); }
@@ -1167,7 +1167,7 @@ namespace IMS.Common
                     return;
                 }
                 txtDEOEntryDate.BorderColor = System.Drawing.Color.DimGray;
-                lblFSDate.Text = txtDEOEntryDate.Text;                
+                lblFSDate.Text = txtDEOEntryDate.Text;
                 try
                 {
                     DataTable dtssvr = Query.ShowResult.FetchDataTable("SELECT SaleDate FROM tbl_ConsolidateFile WHERE [CompId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND SaleDate='" + txtDEOEntryDate.Text.Trim() + "'");
@@ -1245,18 +1245,22 @@ namespace IMS.Common
         {
             if (txtdate.Text.Trim() != "")
             {
-                if (Convert.ToInt32(hdnwork.Value) > 0)
-                {
-                    txtdate.Text = "";
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please clear the pending workflows and then process the data for the next date.');", true);
-                    return;
-                }
                 lblFSDate.Text = txtdate.Text;
                 //Session["EODDt"] = txtdate.Text;
                 DataTable dtPreviousDate = Query.ShowResult.FetchDataTable("SELECT top 1 SaleDocDate FROM tbl_ConsolidateFile  WHERE [CompId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' ORDER BY SaleDocDate DESC");
                 if (dtPreviousDate.Rows.Count > 0)
                 {
                     DateTime dtprevious = Convert.ToDateTime(dtPreviousDate.Rows[0]["SaleDocDate"].ToString()).AddDays(1);
+                    DateTime dtlastentry = Convert.ToDateTime(dtPreviousDate.Rows[0]["SaleDocDate"].ToString());
+                    if (Convert.ToDateTime(txtdate.Text.Trim()) > dtlastentry)
+                    {
+                        if (Convert.ToInt32(hdnwork.Value) > 0)
+                        {
+                            txtdate.Text = "";
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please clear the pending workflows and then process the data for the next date.');", true);
+                            return;
+                        }
+                    }
                     if (Convert.ToDateTime(txtdate.Text.Trim()) <= dtprevious)
                     {
                         txtdate.BorderColor = System.Drawing.Color.DimGray;

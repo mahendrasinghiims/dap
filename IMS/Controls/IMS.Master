@@ -126,8 +126,8 @@
                                         <div class="pull-right  no-date-check">                                            
                                             <asp:LinkButton ID="lnkLogout" runat="server" Text="Sign out" OnClick="lnkLogout_Click" CausesValidation="false" class="btn btn-default btn-flat  no-date-check"></asp:LinkButton>
                                         </div>
-                                        <div class="pull-left">
-                                            <a href="../WebForm1.aspx" target="_blank" class="btn btn-default btn-flat">Clear Session</a>
+                                        <div class="pull-left no-date-check">
+                                            <a href="../Common/ChangePassword.aspx" class="btn btn-default btn-flat no-date-check">Change Password</a>
                                         </div>
                                     </li>
                                 </ul>

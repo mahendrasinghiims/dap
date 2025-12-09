@@ -89,7 +89,9 @@ namespace IMS.EOD
         {
             if (Request.QueryString["SId"] != null && Request.QueryString["VId"] != null)
             {
-                dtCard = Query.ShowResult.FetchDataTable("SELECT [SNo],[Company],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[VoucherNo],CONVERT(VARCHAR(20),[VoucherDate],106) AS [VoucherDate],CONVERT(VARCHAR(20),[TransDate],106) AS [TransDate],[CrCardNm],[CrCardNo],[dbo].[udf_LocalVendor]([Vendor]) AS [Vendor],[Vendor] AS [Vendors],[VendorDocNo],[TransAmt],[GST],[PST],[NetAmt],[Particular],[CreateDt],[CardStatus],[ReconcileStatus],[EXPLink] FROM [CreditCardExp] WHERE SIteId='" + Request.QueryString["SId"] + "' and SNo='" + Request.QueryString["VId"] + "' Order By TransDate DESC ");
+                dtCard = Query.ShowResult.FetchDataTable("SELECT cc.[SNo],cc.[Company],[dbo].[udf_Site](cc.[SiteId]) AS [SiteId],cc.[SiteId] AS [SiteIds],[VoucherNo],CONVERT(VARCHAR(20),[VoucherDate],106) AS [VoucherDate],CONVERT(VARCHAR(20),[TransDate],106) AS [TransDate],cc.[CrCardNm],cc.[CrCardNo],[dbo].[udf_LocalVendor]([Vendor]) AS [Vendor],[Vendor] AS [Vendors],[VendorDocNo],[TransAmt],[GST],[PST],[NetAmt],cc.[Particular],cc.[CreateDt],cc.[CardStatus],[ReconcileStatus],[EXPLink],cm.Particular as CreditCardName FROM [CreditCardExp] cc Inner join CreditcardMaster cm ON cc.CrCardNo=cm.CrCardNo  WHERE cc.SIteId='" + Request.QueryString["SId"] + "' and cc.SNo='" + Request.QueryString["VId"] + "' Order By cc.TransDate DESC ");
+                gvCrCard.DataSource = dtCard;
+                gvCrCard.DataBind();
                 btnUpdate.Visible = false;
                 btnDelete.Visible = false;
             }
