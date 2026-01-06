@@ -221,8 +221,7 @@
                                                     <i class="fa fa-edit" style="margin-right: 5px;" id="iDiReconcile"></i>
                                                     <asp:Label ID="lblDiReconcile" runat="server"></asp:Label>
                                                 </ItemTemplate>
-                                            </asp:TemplateField>
-
+                                            </asp:TemplateField>                                            
                                             <asp:TemplateField HeaderText="Reconcile Amount" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Right">
                                                 <HeaderStyle Width="130px" />
                                                 <ItemStyle Width="130px" />
@@ -237,6 +236,14 @@
                                                 <ItemStyle Width="50px" />
                                                 <ItemTemplate>
                                                     <asp:Label ID="hfSNo" runat="server" Text='<%# Eval("SNo") %>' ForeColor="White"></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Disputed Transaction" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center">
+                                                <HeaderStyle Width="120px" />
+                                                <ItemStyle Width="120px" />
+                                                <ItemTemplate>
+                                                    <i class="fa fa-edit" style="margin-right: 5px;" id="iDisputedTrans"></i>
+                                                    <asp:Label ID="lblDisputedTrans" runat="server"></asp:Label>
                                                 </ItemTemplate>
                                             </asp:TemplateField>
                                         </Columns>
@@ -321,7 +328,7 @@
                                                     <ItemTemplate>
                                                         <asp:Label ID="lblReconcile" runat="server" Text='<%# Eval("DirConcile") %>'></asp:Label>
                                                     </ItemTemplate>
-                                                </asp:TemplateField>
+                                                </asp:TemplateField>                                                
                                                 <asp:BoundField HeaderText="Reconcile Amount" DataField="TotalAmt" />
                                                 <asp:TemplateField HeaderText="Action">
                                                     <ItemTemplate>
@@ -1226,6 +1233,31 @@
             $.ajax({
                 type: "POST",
                 url: "/park/EOD/ConsolidateBankStatement.aspx/DiReconcile",
+                data: '{eid: "' + eid + '" }',
+                contentType: "application/json; charset=utf-8",
+                dataType: "Json",
+                success: function (response) {
+                    //$("#dialog").dialog("close");
+                    alert('This Record Successfully Reconciled');
+                    location.reload();
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        });
+        $(document).on("click", "[id*=iDisputedTrans]", function (ele) {
+            var row = $(this).closest("tr");
+            if ($("#divamt").length) {
+                $("#divamt").hide();
+            }
+            var eid = row.find("td").eq(16).find("span").eq(0).html();
+            $.ajax({
+                type: "POST",
+                url: "../EOD/ConsolidateBankStatement.aspx/DisputedTrans",
                 data: '{eid: "' + eid + '" }',
                 contentType: "application/json; charset=utf-8",
                 dataType: "Json",

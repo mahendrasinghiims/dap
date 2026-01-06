@@ -1023,6 +1023,60 @@ namespace IMS.EOD
         }
 
         [System.Web.Services.WebMethod]
+        public static string DisputedTrans(string eid)
+        {
+            //string[] _employeeId = eid.Split('|');
+            string _msg = "";
+            //string _BankDropId = "";
+            DataTable dt = new DataTable();
+            dt = Query.ShowResult.FetchDataTable("SELECT [SNo],[TotalAmt],[ToBank],[FrBank],[ToSiteId],[FrSiteId] FROM [BankTranSave] WHERE [BankTranSNo]='" + eid + "'");
+            if (dt != null)
+            {
+                if (dt.Rows.Count > 0)
+                {
+                    _msg = "This Record Already Reconciled...!";
+
+                }
+                else
+                {
+                    dt.Clear();
+                    dt = Query.ShowResult.FetchDataTable("SELECT [TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[TransactionType],CASE WHEN [BDebit]>0 THEN [BDebit] ELSE [BCredit] END AS [ReConAmt] FROM [BankTrans] WHERE [SNo]='" + eid + "'");
+                    if (Query.ShowResult.DMLanguage("INSERT INTO [BankTranSave]([TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt],[BankTranSNo],[DirConcile],[BStatus],[TotalAmt],[TransactionType]) VALUES('" + Convert.ToDateTime(dt.Rows[0]["TransactionDate"].ToString()).ToString("dd-MMM-yyyy") + "','" + dt.Rows[0]["Description"].ToString() + "','" + dt.Rows[0]["VendorDesc"].ToString() + "','" + dt.Rows[0]["BDebit"].ToString() + "','" + dt.Rows[0]["BCredit"].ToString() + "','" + dt.Rows[0]["BCheque"].ToString() + "','" + dt.Rows[0]["SiteId"].ToString() + "','" + dt.Rows[0]["Bank"].ToString() + "','" + Convert.ToDateTime(dt.Rows[0]["FromDt"].ToString()).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(dt.Rows[0]["ToDt"].ToString()).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(dt.Rows[0]["CreateDt"].ToString()).ToString("dd-MMM-yyyy") + "','" + eid + "','" + "Disputed Reconciled" + "','" + "1" + "','" + dt.Rows[0]["ReConAmt"].ToString() + "','" + dt.Rows[0]["TransactionType"].ToString() + "')"))
+                    {
+                        _msg = "This Record Reconcile Successfully...!";
+                        //ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('This Record Reconcile Successfully...!');", true);
+                    }
+                    else
+                    {
+                        _msg = "Some Problem On Our End...!";
+                        //ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Some Problem On Our End...!');", true);
+                    }
+                }
+            }
+
+            JavaScriptSerializer jsSerializer = new JavaScriptSerializer();
+            List<Dictionary<string, object>> parentRow = new List<Dictionary<string, object>>();
+            Dictionary<string, object> childRow;
+            dt.Clear();
+            dt = Query.ShowResult.FetchDataTable("SELECT[SNo],[TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[SiteId],[Bank],[FromDt],[ToDt],[CreateDt] FROM [BankTrans] WHERE [SNo] NOT IN(SELECT [BankTranSNo] FROM [BankTranSave])");
+            if (dt != null)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    childRow = new Dictionary<string, object>();
+                    foreach (DataColumn col in dt.Columns)
+                    {
+                        childRow.Add(col.ColumnName.Trim(), row[col].ToString().Trim());
+                    }
+                    parentRow.Add(childRow);
+                }
+                dt.Clear();
+                dt.Dispose();
+            }
+            return jsSerializer.Serialize(parentRow);
+        }
+
+        [System.Web.Services.WebMethod]
         public static string GetSattlement(string eid)
         {
 

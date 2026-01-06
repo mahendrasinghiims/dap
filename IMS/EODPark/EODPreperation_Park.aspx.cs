@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Data;
 using System.IO;
+using System.Threading.Tasks;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -100,863 +101,601 @@ namespace IMS.EOD.Park
 
             return namesTable;
         }
-        protected void btnSaleAttach_Click(object sender, EventArgs e)
+        protected async void btnSaleAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvSale.FooterRow.FindControl("fuSale");
             TextBox txtDesc = (TextBox)gvSale.FooterRow.FindControl("txtSaleDesc");
             DropDownList ddlSale = (DropDownList)gvSale.FooterRow.FindControl("ddlSale");
-            if (fu != null)
-            {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                string _shift = "";
-                if (fu.PostedFile != null)
-                {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
-                    {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
 
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Sale'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        if (ddlSale.SelectedValue == "Shift Report")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_EOD_Shift_Report" + Path.GetExtension(fileName);// DateTime.Now.ToString("dd-MMM-yyyy")
-                                            _shift = "Shift Report";
-                                        }
-                                        else if (ddlSale.SelectedValue == "Merchandise Sales")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Merchandise_Sales" + Path.GetExtension(fileName);
-                                            _shift = "Merchandise Sales";
-                                        }
-                                        else if (ddlSale.SelectedValue == "Day Sheet Report")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Day_Sheet_Report" + Path.GetExtension(fileName);
-                                            _shift = "Day Sheet Report";
-                                        }
-                                        else if (ddlSale.SelectedValue == "End Of Day Report")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_End_Of_Day_Report" + Path.GetExtension(fileName);
-                                            _shift = "End Of Day Report";
-                                        }
-                                        else if (ddlSale.SelectedValue == "CarWash")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_CarWash_" + Path.GetExtension(fileName);
-                                            _shift = "CarWash";
-                                        }
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_EOD_Shift_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        if (ddlSale.SelectedValue == "Shift Report")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_EOD_Shift_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                            _shift = "Shift Report";
-                                        }
-                                        else if (ddlSale.SelectedValue == "Merchandise Sales")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Merchandise_Sales" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                            _shift = "Merchandise Sales";
-                                        }
-                                        else if (ddlSale.SelectedValue == "Day Sheet Report")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Day_Sheet_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                            _shift = "Day Sheet Report";
-                                        }
-                                        else if (ddlSale.SelectedValue == "End Of Day Report")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_End_Of_Day_Report" + Path.GetExtension(fileName);
-                                            _shift = "End Of Day Report";
-                                        }
-                                        else if (ddlSale.SelectedValue == "CarWash")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_CarWash_" + Path.GetExtension(fileName);
-                                            _shift = "CarWash";
-                                        }
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "SLHSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('Sale','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + _shift + "','"+txtfuelAmt.Text+"','"+ txtTotalSaleAmt.Text+ "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Sale'");
-                                if (srch != null)
-                                {
-                                    gvSale.DataSource = srch;
-                                    gvSale.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvSale"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                ddlSale.SelectedValue,
+                txtDatePark.Text.Trim()
+            );
+
+            try
+            {
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Sale", this, ddlSale.SelectedValue, txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Sale'");
+                if (srch != null)
+                {
+                    gvSale.DataSource = srch;
+                    gvSale.DataBind();
+                    if (srch.Rows.Count > 0)
+                    {
+                        ViewState["_gvSale"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnAttachSurvey_Click(object sender, EventArgs e)
+        protected async void btnAttachSurvey_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvFuelSurvey.FooterRow.FindControl("fuFuel");
             TextBox txtDesc = (TextBox)gvFuelSurvey.FooterRow.FindControl("txtSDesc");
             DropDownList ddlSurvey = (DropDownList)gvFuelSurvey.FooterRow.FindControl("ddlSurvey");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Fuel Survey",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Fuel Survey", this, ddlSurvey.SelectedValue, txtDesc.Text.Trim());
+
+                // Update record with GeneralComment, FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [GeneralComment]='" + txtGeneralComment.Text.Replace("'", "''") + "',[FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel Survey'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvFuelSurvey.DataSource = srch;
+                    gvFuelSurvey.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel Survey'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Fuel_Survey" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Fuel_Survey" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "FSL"+DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],GeneralComment,FuelSale,CStore) VALUES('Fuel Survey','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlSurvey.SelectedValue + "','" + txtGeneralComment.Text + "','"+txtfuelAmt.Text+"','"+txtTotalSaleAmt.Text+"')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel Survey'");
-                                if (srch != null)
-                                {
-                                    gvFuelSurvey.DataSource = srch;
-                                    gvFuelSurvey.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvFuelSurvey"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                //Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvFuelSurvey"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnAttach_Click(object sender, EventArgs e)
+        protected async void btnAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvFuelSale.FooterRow.FindControl("fuFuel");
             TextBox txtDesc = (TextBox)gvFuelSale.FooterRow.FindControl("txtDesc");
             DropDownList ddlFSale = (DropDownList)gvFuelSale.FooterRow.FindControl("ddlFSale");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                ddlFSale.SelectedValue,
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Fuel", this, ddlFSale.SelectedValue, txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvFuelSale.DataSource = srch;
+                    gvFuelSale.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        if (ddlFSale.SelectedValue == "Veeder Root Report")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Veeder_Root_Report" + Path.GetExtension(fileName);
-                                        else if (ddlFSale.SelectedValue == "PDI - Fuel Tank Reading")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Fuel_Tank_Reading " + Path.GetExtension(fileName);
-                                        else if (ddlFSale.SelectedValue == "Fuel Delivery")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Fuel_Delivery" + Path.GetExtension(fileName);
-                                        else if (ddlFSale.SelectedValue == "Fuel Sale Report")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Fuel_Sale_Report" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        if (ddlFSale.SelectedValue == "Veeder Root Report")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Veeder_Root_Report" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        else if (ddlFSale.SelectedValue == "PDI - Fuel Tank Reading")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Fuel_Tank_Reading" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        else if (ddlFSale.SelectedValue == "Fuel Delivery")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Fuel_Delivery" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        else if (ddlFSale.SelectedValue == "Fuel Sale Report")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Fuel_Sale_Report" + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "FSL"+DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Fuel','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Fuel'");
-                                if (srch != null)
-                                {
-                                    gvFuelSale.DataSource = srch;
-                                    gvFuelSale.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvFuelSale"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                //Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvFuelSale"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnTAttach_Click(object sender, EventArgs e)
+        protected async void btnTAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvTobacco.FooterRow.FindControl("fuTobacco");
             TextBox txtDesc = (TextBox)gvTobacco.FooterRow.FindControl("txtTDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Tobacco Sale",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Tobacco", this, "Tobacco Sale", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Tobacco'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvTobacco.DataSource = srch;
+                    gvTobacco.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Tobacco'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Tobacco_Sale" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Tobacco_Sale" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "TSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Tobacco','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Tobacco'");
-                                if (srch != null)
-                                {
-                                    gvTobacco.DataSource = srch;
-                                    gvTobacco.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvTobacco"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                //Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvTobacco"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnLottoAttach_Click(object sender, EventArgs e)
+        protected async void btnLottoAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvLotto.FooterRow.FindControl("fuLotto");
             TextBox txtDesc = (TextBox)gvLotto.FooterRow.FindControl("txtLottoDesc");
             DropDownList ddlLSale = (DropDownList)gvLotto.FooterRow.FindControl("ddlLSale");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                ddlLSale.SelectedValue,
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Lotto", this, ddlLSale.SelectedValue, txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Lotto'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvLotto.DataSource = srch;
+                    gvLotto.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Lotto'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_" + (ddlLSale.SelectedValue).Replace(" ", "_") + "_" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_" + (ddlLSale.SelectedValue).Replace(" ", "_") + "_" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "LTSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],SurveyShift,FuelSale,CStore) VALUES('Lotto','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlLSale.SelectedValue + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Lotto'");
-                                if (srch != null)
-                                {
-                                    gvLotto.DataSource = srch;
-                                    gvLotto.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvLotto"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                //Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvLotto"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnMilkAttach_Click(object sender, EventArgs e)
+        protected async void btnMilkAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvMilk.FooterRow.FindControl("fuMilk");
             TextBox txtDesc = (TextBox)gvMilk.FooterRow.FindControl("txtMilkDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Milk Sale",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Milk", this, "Milk Sale", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Milk'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvMilk.DataSource = srch;
+                    gvMilk.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Milk'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Milk_Sale" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Milk_Sale" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "MLKSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Milk','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Milk'");
-                                if (srch != null)
-                                {
-                                    gvMilk.DataSource = srch;
-                                    gvMilk.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvMilk"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                //Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvMilk"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnWWFAttach_Click(object sender, EventArgs e)
+        protected async void btnWWFAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvWWF.FooterRow.FindControl("fuWWF");
             TextBox txtDesc = (TextBox)gvWWF.FooterRow.FindControl("txtWWFDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "WWF Sale",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "WWF", this, "WWF Sale", txtDesc.Text.Trim());
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='WWF'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvWWF.DataSource = srch;
+                    gvWWF.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='WWF'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_WWF_Sale" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_WWF_Sale" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "WWFSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='WWF'");
-                                if (srch != null)
-                                {
-                                    gvWWF.DataSource = srch;
-                                    gvWWF.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvWWF"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                //Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvWWF"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnGCAttach_Click(object sender, EventArgs e)
+        protected async void btnGCAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvGiftCard.FooterRow.FindControl("fuGC");
             TextBox txtDesc = (TextBox)gvGiftCard.FooterRow.FindControl("txtGCDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Gift Card",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Gift Card", this, "Gift Card", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Gift Card'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvGiftCard.DataSource = srch;
+                    gvGiftCard.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Gift Card'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Gift_Card" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Gift_Card" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "GCSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Gift Card','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Gift Card'");
-                                if (srch != null)
-                                {
-                                    gvGiftCard.DataSource = srch;
-                                    gvGiftCard.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvGiftCard"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvGiftCard"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnPCAttach_Click(object sender, EventArgs e)
+        protected async void btnPCAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvPhoneCard.FooterRow.FindControl("fuPC");
             TextBox txtDesc = (TextBox)gvPhoneCard.FooterRow.FindControl("txtPCDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Phone Card",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Phone Card", this, "Phone Card", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Phone Card'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvPhoneCard.DataSource = srch;
+                    gvPhoneCard.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Phone Card'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = txtDatePark.Text.Trim() + "_Phone_Card" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = txtDatePark.Text.Trim() + "_Phone_Card" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "PCSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Phone Card','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Phone Card'");
-                                if (srch != null)
-                                {
-                                    gvPhoneCard.DataSource = srch;
-                                    gvPhoneCard.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvPhoneCard"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvPhoneCard"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnMiscAttach_Click(object sender, EventArgs e)
+        protected async void btnMiscAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvMisc.FooterRow.FindControl("fuMisc");
             TextBox txtDesc = (TextBox)gvMisc.FooterRow.FindControl("txtMiscDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Misc",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Misc", this, "Misc", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Misc'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvMisc.DataSource = srch;
+                    gvMisc.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Misc'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_MISC" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_MISC" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "MISCSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Misc','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Misc'");
-                                if (srch != null)
-                                {
-                                    gvMisc.DataSource = srch;
-                                    gvMisc.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvMisc"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvMisc"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnSkipSaleAttach_Click(object sender, EventArgs e)
+        protected async void btnSkipSaleAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvSkipSale.FooterRow.FindControl("fuSkipSale");
             TextBox txtDesc = (TextBox)gvSkipSale.FooterRow.FindControl("txtSkipSaleDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Skip Sale Report",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "SkipSale", this, "Skip Sale Report", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='SkipSale'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvSkipSale.DataSource = srch;
+                    gvSkipSale.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='SkipSale'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_SKIP_SALE_REPORT" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_SKIP_SALE_REPORT" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "MISCSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('SkipSale','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='SkipSale'");
-                                if (srch != null)
-                                {
-                                    gvSkipSale.DataSource = srch;
-                                    gvSkipSale.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvSkipSale"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvSkipSale"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnBullaochAttach_Click(object sender, EventArgs e)
+        protected async void btnBullaochAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvBullaoch.FooterRow.FindControl("fuBullaoch");
             TextBox txtDesc = (TextBox)gvBullaoch.FooterRow.FindControl("txtBullaochDesc");
             DropDownList ddlBulloachSale = (DropDownList)gvBullaoch.FooterRow.FindControl("ddlBulloachSale");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                ddlBulloachSale.SelectedValue,
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Bulloach", this, ddlBulloachSale.SelectedValue, txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bulloach'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvBullaoch.DataSource = srch;
+                    gvBullaoch.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bulloach'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        if (ddlBulloachSale.SelectedValue == "PDI - Bulloach Components")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Bulloach_Components" + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI - Bulloach Sales Summary")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Bulloach_Sales_Summary" + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI - Skip the Dishes")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Skip_the_Dishes" + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI – Calculations")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Calculations" + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI – Other")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Other" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        if (ddlBulloachSale.SelectedValue == "PDI - Bulloach Components")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Bulloach_Components" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI - Bulloach Sales Summary")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Bulloach_Sales_Summary" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI - Skip the Dishes")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Skip_the_Dishes" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI – Calculations")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Calculations" + Path.GetExtension(fileName);
-                                        else if (ddlBulloachSale.SelectedValue == "PDI – Other")
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_PDI_Other" + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "MISCSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Bulloach','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bulloach'");
-                                if (srch != null)
-                                {
-                                    gvBullaoch.DataSource = srch;
-                                    gvBullaoch.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvBullaoch"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvBullaoch"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnInvAttach_Click(object sender, EventArgs e)
+        protected async void btnInvAttach_Click(object sender, EventArgs e)
         {
             Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvInv.FooterRow.FindControl("fuInv");
             TextBox txtDesc = (TextBox)gvInv.FooterRow.FindControl("txtInvDesc");
             TextBox txtFileGroup = (TextBox)gvInv.FooterRow.FindControl("txtFileGroup");
             DropDownList ddlInvoiceType = (DropDownList)gvInv.FooterRow.FindControl("ddlInvoiceType");
-            CheckBoxList chkInvoiceType = (CheckBoxList)gvInv.FooterRow.FindControl("chkInvoiceType");
 
-            string str = "";
+            // Handle FileGroup logic
             if (Session["FileGroup"] != null)
             {
-                if (txtFileGroup.Text != "")
+                if (!string.IsNullOrEmpty(txtFileGroup.Text))
                 {
                     if (Convert.ToInt32(Session["FileGroup"]) != Convert.ToInt32(txtFileGroup.Text))
                     {
@@ -967,117 +706,81 @@ namespace IMS.EOD.Park
             }
             else
             {
-                if (txtFileGroup.Text != null && txtFileGroup.Text != "")
+                if (!string.IsNullOrEmpty(txtFileGroup.Text))
                 {
                     Session["FileGroup"] = txtFileGroup.Text;
                     Session["FileGroupnumber"] = DateTime.Now.ToString("yyyyMMddHHmmssfff");
                 }
             }
 
-            if (fu != null)
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string saleTypeForFileName = ddlInvoiceType.SelectedValue == "Purchase/Invoice" ? "Purchase/Invoice" : 
+                                         ddlInvoiceType.SelectedValue == "ReturnInvoice" ? "Return Credit Invoice" :
+                                         ddlInvoiceType.SelectedValue == "OtherInvoice" ? "Other Credit/Return Non Claim Invoice" : ddlInvoiceType.SelectedValue;
+            
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                saleTypeForFileName,
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, ddlInvoiceType.SelectedValue, this, ddlInvoiceType.SelectedItem.Text, txtDesc.Text.Trim());
+
+                // Update record with FileGroup, FileGroupNumber, FuelSale, CStore
+                string saleLink = "FileUpload/" + generatedName;
+                string updateSql = "";
+                if (Session["FileGroupnumber"] != null && !string.IsNullOrEmpty(txtFileGroup.Text))
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    updateSql = "UPDATE [tbl_EODFile] SET [FileGroup]=" + txtFileGroup.Text + ",[FileGroupNumber]='" + Session["FileGroupnumber"].ToString() + "',[FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'";
+                }
+                else
+                {
+                    updateSql = "UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'";
+                }
+                Query.ShowResult.DMLanguage(updateSql);
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Purchase/Invoice','ReturnInvoice','OtherInvoice')");
+                if (srch != null)
+                {
+                    gvInv.DataSource = srch;
+                    gvInv.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT TOP(1) [EODFileID] FROM [tbl_EODFile] ORDER BY EODFileID DESC");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        if (ddlInvoiceType.SelectedValue == "Purchase/Invoice")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Purchases_Invoices" + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlInvoiceType.SelectedValue == "CreditInvoice")
-                                        { file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Credit_Invoice" + Path.GetExtension(fileName); }
-                                        else if (ddlInvoiceType.SelectedValue == "ReturnInvoice")
-                                        { file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Return_Invoice" + Path.GetExtension(fileName); }
-                                        else if (ddlInvoiceType.SelectedValue == "OtherInvoice")
-                                        { file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Other_Invoice" + Path.GetExtension(fileName); }
-                                    }
-                                    else
-                                    {
-                                        if (ddlInvoiceType.SelectedValue == "Purchase/Invoice")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Purchases_Invoices" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlInvoiceType.SelectedValue == "CreditInvoice")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Credit_Invoice" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlInvoiceType.SelectedValue == "ReturnInvoice")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Return_Invoice" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlInvoiceType.SelectedValue == "OtherInvoice")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Other_Invoice" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "INVSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                if (Session["FileGroupnumber"] != null && txtFileGroup.Text != "")
-                                {
-
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[FileGroup],[FileGroupNumber],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "'," + txtFileGroup.Text + ",'" + Session["FileGroupnumber"].ToString() + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-
-
-                                }
-                                else
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Purchase/Invoice','ReturnInvoice','OtherInvoice')");
-                                if (srch != null)
-                                {
-                                    gvInv.DataSource = srch;
-                                    gvInv.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvInv"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvInv"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnCreditInvAttach_Click(object sender, EventArgs e)
+        protected async void btnCreditInvAttach_Click(object sender, EventArgs e)
         {
             Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvCreditInv.FooterRow.FindControl("fuCreInv");
             TextBox txtDesc = (TextBox)gvCreditInv.FooterRow.FindControl("txtInvDesc");
             TextBox txtFileGroup = (TextBox)gvCreditInv.FooterRow.FindControl("txtFileGroup");
             DropDownList ddlInvoiceType = (DropDownList)gvCreditInv.FooterRow.FindControl("ddlInvoiceType");
-            CheckBoxList chkInvoiceType = (CheckBoxList)gvCreditInv.FooterRow.FindControl("chkInvoiceType");
 
-            string str = "";
+            // Handle FileGroup logic
             if (Session["FileGroup"] != null)
             {
-                if (txtFileGroup.Text != "")
+                if (!string.IsNullOrEmpty(txtFileGroup.Text))
                 {
                     if (Convert.ToInt32(Session["FileGroup"]) != Convert.ToInt32(txtFileGroup.Text))
                     {
@@ -1088,145 +791,105 @@ namespace IMS.EOD.Park
             }
             else
             {
-                if (txtFileGroup.Text != null && txtFileGroup.Text != "")
+                if (!string.IsNullOrEmpty(txtFileGroup.Text))
                 {
                     Session["FileGroup"] = txtFileGroup.Text;
                     Session["FileGroupnumber"] = DateTime.Now.ToString("yyyyMMddHHmmssfff");
                 }
             }
 
-            if (fu != null)
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Credit Claim invoice",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, ddlInvoiceType.SelectedValue, this, ddlInvoiceType.SelectedItem.Text, txtDesc.Text.Trim());
+
+                // Update record with FileGroup, FileGroupNumber, FuelSale, CStore
+                string saleLink = "FileUpload/" + generatedName;
+                string updateSql = "";
+                if (Session["FileGroupnumber"] != null && !string.IsNullOrEmpty(txtFileGroup.Text))
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    updateSql = "UPDATE [tbl_EODFile] SET [FileGroup]=" + txtFileGroup.Text + ",[FileGroupNumber]='" + Session["FileGroupnumber"].ToString() + "',[FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'";
+                }
+                else
+                {
+                    updateSql = "UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'";
+                }
+                Query.ShowResult.DMLanguage(updateSql);
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('CreditInvoice')");
+                if (srch != null)
+                {
+                    gvCreditInv.DataSource = srch;
+                    gvCreditInv.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT TOP(1) [EODFileID] FROM [tbl_EODFile] ORDER BY EODFileID DESC");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        if (ddlInvoiceType.SelectedValue == "CreditInvoice")
-                                        { file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Credit_Invoice" + Path.GetExtension(fileName); }
-
-                                    }
-                                    else
-                                    {
-                                        if (ddlInvoiceType.SelectedValue == "CreditInvoice")
-                                        {
-                                            file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Credit_Invoice" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "INVSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                if (Session["FileGroupnumber"] != null && txtFileGroup.Text != "")
-                                {
-
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[FileGroup],[FileGroupNumber],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "'," + txtFileGroup.Text + ",'" + Session["FileGroupnumber"].ToString() + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-
-
-                                }
-                                else
-                                    Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('" + ddlInvoiceType.SelectedValue + "','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlInvoiceType.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('CreditInvoice')");
-                                if (srch != null)
-                                {
-                                    gvCreditInv.DataSource = srch;
-                                    gvCreditInv.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvCreditInv"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvCreditInv"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
-        protected void btnBDAttach_Click(object sender, EventArgs e)
+        protected async void btnBDAttach_Click(object sender, EventArgs e)
         {
-            if (txtDatePark.Text.Trim() == "") { ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please Enter Date...!');", true); return; }
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvBankDrops.FooterRow.FindControl("fuBD");
             TextBox txtDesc = (TextBox)gvBankDrops.FooterRow.FindControl("txtBDDesc");
-            if (fu != null)
+
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                "Bank Drops",
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Bank Drops", this, "Bank Drops", txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bank Drops'");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvBankDrops.DataSource = srch;
+                    gvBankDrops.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT [SaleLink] FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bank Drops'");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Bank_Drops" + Path.GetExtension(fileName);
-                                    }
-                                    else
-                                    {
-                                        file = Session["Sid"] + "/" + txtDatePark.Text.Trim() + "_Bank_Drops" + (srchdt.Rows.Count + 1) + Path.GetExtension(fileName);
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                //file = "BDSL" + DateTime.Now.ToString("yyMMddhhmmss") + "_" + fileName;
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],FuelSale,CStore) VALUES('Bank Drops','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType]='Bank Drops'");
-                                if (srch != null)
-                                {
-                                    gvBankDrops.DataSource = srch;
-                                    gvBankDrops.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvBankDrops"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                //lblMsg.Text = "File Attached!!";
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvBankDrops"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
         protected void btnSubmit_Click(object sender, EventArgs e)
@@ -2155,86 +1818,53 @@ namespace IMS.EOD.Park
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please upload file!');", true);
             }
         }
-        protected void btnPhysiaclCounting_Click(object sender, EventArgs e)
+        protected async void btnPhysiaclCounting_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtDatePark.Text))
+            {
+                OneDriveApiUploader.Alert(this, "Please Enter Date...!");
+                return;
+            }
+
             FileUpload fu = (FileUpload)gvPhysical.FooterRow.FindControl("fuPhysical");
             TextBox txtDesc = (TextBox)gvPhysical.FooterRow.FindControl("txtPhysiaclDesc");
             DropDownList ddlShift = (DropDownList)gvPhysical.FooterRow.FindControl("ddlShift");
 
-            if (fu != null)
+            if (fu == null || !fu.HasFile) return;
+
+            string originalName = Path.GetFileName(fu.PostedFile.FileName);
+            string generatedName = OneDriveApiUploader.GenerateFileName(
+                Session["SId"]?.ToString() ?? Session["Sid"]?.ToString(),
+                Session["EId"]?.ToString() ?? Session["Eid"]?.ToString(),
+                Session["VId"]?.ToString(),
+                originalName,
+                ddlShift.SelectedValue,
+                txtDatePark.Text.Trim()
+            );
+
+            try
             {
-                string filePath = null;
-                string file = "";
-                string fileName = null;
-                if (fu.PostedFile != null)
+                await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Physical", this, ddlShift.SelectedValue, txtDesc.Text.Trim());
+
+                // Update record with FuelSale and CStore
+                string saleLink = "FileUpload/" + generatedName;
+                Query.ShowResult.DMLanguage("UPDATE [tbl_EODFile] SET [FuelSale]='" + txtfuelAmt.Text + "',[CStore]='" + txtTotalSaleAmt.Text + "' WHERE [SaleLink]='" + saleLink + "' AND [InitBy]='" + Session["EId"].ToString() + "' AND [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' AND [InitDate]='" + txtDatePark.Text + "'");
+
+                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Physical')");
+                if (srch != null)
                 {
-                    if (fu.PostedFile.FileName != "" && fu.PostedFile.FileName != null)
+                    gvPhysical.DataSource = srch;
+                    gvPhysical.DataBind();
+                    if (srch.Rows.Count > 0)
                     {
-                        string imgType = fu.PostedFile.ContentType;
-                        string imgName = fu.PostedFile.FileName.ToString();
-                        if (imgName != "" && fu.PostedFile.FileName != null)
-                        {
-                            if (imgType.Trim() == "image/jpeg" || imgType.Trim() == "image/jpg" || imgType.Trim() == "image/pjpeg" || imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || imgType.Trim() == "application/vnd.ms-excel" || imgType.Trim() == "application/pdf" || imgType.Trim() == "image/png" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || imgType.Trim() == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")//imgType.Trim() == "application/msword" || imgType.Trim() == "text/plain" || 
-                            {
-                                fileName = fu.PostedFile.FileName.ToString().Substring(fu.PostedFile.FileName.ToString().LastIndexOf("\\") + 1);
-                                DataTable srchdt = Query.ShowResult.FetchDataTable("SELECT TOP(1) [EODFileID] FROM [tbl_EODFile] ORDER BY EODFileID DESC");
-                                if (srchdt != null)
-                                {
-                                    if (srchdt.Rows.Count == 0)
-                                    {
-                                        if (ddlShift.SelectedValue == "Purchase/Invoice")
-                                        {
-                                            file = txtDatePark.Text.Trim() + "_Purchases_Invoices" + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlShift.SelectedValue == "Shift1")
-                                        { file = txtDatePark.Text.Trim() + "_Shift_1_" + Path.GetExtension(fileName); }
-                                        else if (ddlShift.SelectedValue == "Shift2")
-                                        { file = txtDatePark.Text.Trim() + "_Shift_2_" + Path.GetExtension(fileName); }
-                                        else if (ddlShift.SelectedValue == "Shift3")
-                                        { file = txtDatePark.Text.Trim() + "_Shift_3_" + Path.GetExtension(fileName); }
-                                    }
-                                    else
-                                    {
-                                        if (ddlShift.SelectedValue == "Shift1")
-                                        {
-                                            file = txtDatePark.Text.Trim() + "_Shift_1_" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlShift.SelectedValue == "Shift2")
-                                        {
-                                            file = txtDatePark.Text.Trim() + "_Shift_2_" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                        else if (ddlShift.SelectedValue == "Shift3")
-                                        {
-                                            file = txtDatePark.Text.Trim() + "_Shift_3_" + (Convert.ToInt32(srchdt.Rows[0][0].ToString()) + 1) + Path.GetExtension(fileName);
-                                        }
-                                    }
-                                    srchdt.Dispose(); srchdt.Clear(); srchdt = null;
-                                }
-                                filePath = Path.Combine(Server.MapPath("/FileUpload/".Trim()), file);
-                                if (File.Exists(filePath))
-                                    File.Delete(filePath);
-                                fu.PostedFile.SaveAs(filePath);
-                                Query.ShowResult.DMLanguage("INSERT INTO [tbl_EODFile]([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],FuelSale,CStore) VALUES('Physical','" + file + "','" + imgName + "','" + txtDesc.Text.Trim().Replace("'", "''") + "','" + Session["EId"].ToString() + "','" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDatePark.Text + "','" + ddlShift.SelectedItem + "','" + txtfuelAmt.Text + "','" + txtTotalSaleAmt.Text + "')");
-                                DataTable srch = Query.ShowResult.FetchDataTable("SELECT * FROM [tbl_EODFile] WHERE [InitBy]='" + Session["EId"].ToString() + "' And [VendorId]='" + Session["VId"].ToString() + "' And [SiteId]='" + Session["SId"].ToString() + "' And [InitDate]='" + txtDatePark.Text + "' AND [SaleType] IN('Physical')");
-                                if (srch != null)
-                                {
-                                    gvPhysical.DataSource = srch;
-                                    gvPhysical.DataBind();
-                                    if (srch.Rows.Count > 0)
-                                    {
-                                        ViewState["_gvInv"] = "1";
-                                    }
-                                    srch.Dispose(); srch.Clear(); srch = null;
-                                }
-                                Session["imagename"] = file;
-                            }
-                        }
+                        ViewState["_gvPhysical"] = "1";
                     }
+                    srch.Dispose(); srch.Clear(); srch = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                //lblMsg.Text = "Please Browse the File...!";
+                OneDriveApiUploader.Alert(this, ex.Message);
             }
         }
 

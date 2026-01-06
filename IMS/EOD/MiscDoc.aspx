@@ -100,7 +100,7 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Physical File Name">
                                             <ItemTemplate>
-                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                     <asp:Label ID="lblMiscPhyName" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label></a>
                                             </ItemTemplate>
                                         </asp:TemplateField>

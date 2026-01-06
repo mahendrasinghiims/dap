@@ -88,7 +88,7 @@
                                             <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 60px; overflow:auto;">
                                                 <asp:DataList ID="dlImg" runat="server" RepeatColumns="4">
                                                     <ItemTemplate>
-                                                        <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                        <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                             <%--<asp:Image ID="imgCashReceived" runat="server" ImageUrl="~/images/m.jpg"></asp:Image>--%>
                                                             <asp:Label ID="Label1" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
                                                         </a>

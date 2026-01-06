@@ -61,7 +61,7 @@
                                         <asp:BoundField HeaderText="Claim InvoiceDate" DataField="ClaimInvoiceDate" />
                                         <asp:TemplateField HeaderText="Physical File Name">
                                             <ItemTemplate>
-                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                     <asp:Label ID="lblSalePhyName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label></a>
                                             </ItemTemplate>
                                         </asp:TemplateField>

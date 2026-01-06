@@ -3,6 +3,10 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace IMS.Mobile
 {
@@ -50,16 +54,17 @@ namespace IMS.Mobile
                             file = (txtSno.Text).Replace("/", " ") + "_" + imgName;
 
                             //  Save to FileUpload/CPayments folder
-                            string uploadFolder = Server.MapPath("~/FileUpload/CPayments/");
-                            if (!Directory.Exists(uploadFolder))
-                                Directory.CreateDirectory(uploadFolder);
+                            //string uploadFolder = Server.MapPath("~/FileUpload/CPayments/");
+                            //if (!Directory.Exists(uploadFolder))
+                            //    Directory.CreateDirectory(uploadFolder);
 
-                            filePath = Path.Combine(uploadFolder, file);
+                            //filePath = Path.Combine(uploadFolder, file);
 
-                            if (File.Exists(filePath))
-                                File.Delete(filePath);
+                            //if (File.Exists(filePath))
+                            //    File.Delete(filePath);
 
-                            flUploadImage.SaveAs(filePath);
+                            //flUploadImage.SaveAs(filePath);
+                            UploadAndSaveAsync(flUploadImage, fileName, imgName, "", this, "", "");
                             fileName = file;
                         }
                         else
@@ -162,5 +167,50 @@ namespace IMS.Mobile
             Session.Abandon();
             Response.Redirect("default.aspx");
         }
+        public static async Task<string> UploadAndSaveAsync(
+            FileUpload fileUpload,
+            string generatedFileName,
+            string originalFileName,
+            string saleType,
+            Page page,
+            string shift = null,
+            string description = "")
+        {
+            if (fileUpload == null) throw new ArgumentNullException(nameof(fileUpload));
+            if (!fileUpload.HasFile) throw new ArgumentException("No file selected for upload.");
+            if (page == null) throw new ArgumentNullException(nameof(page));
+            //if (string.IsNullOrWhiteSpace(saleType)) throw new ArgumentException("SaleType is required.", nameof(saleType));
+
+            string webUrl = null;
+            string saleLink = "FileUpload/CPayments/" + generatedFileName;
+
+            try
+            {
+                // === STEP 1: Upload to API ===
+                webUrl = await OneDriveApiUploader.UploadFileToApiAsync(fileUpload, generatedFileName);
+                if (string.IsNullOrEmpty(webUrl))
+                    throw new Exception("API returned empty URL.");
+
+
+
+                return webUrl;
+            }
+            catch (HttpRequestException httpEx)
+            {
+                //LogError(page, "Network/HTTP Error during upload", httpEx);
+                throw new Exception($"Upload failed: Network issue. {httpEx.Message}");
+            }
+            catch (TaskCanceledException tcEx) when (tcEx.InnerException is TimeoutException)
+            {
+                //LogError(page, "Upload timeout", tcEx);
+                throw new Exception("Upload timed out. Please try again.");
+            }
+            catch (Exception ex)
+            {
+                //LogError(page, "Upload failed", ex);
+                throw new Exception($"Upload failed: {ex.Message}");
+            }
+        }
     }
 }
+

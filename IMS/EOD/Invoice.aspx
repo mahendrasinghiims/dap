@@ -31,7 +31,8 @@
                                                 <table class="table" style="width: 100%">
                                                     <tr>
                                                         <td style="width: 100%">
-                                                            <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                            <%--<a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">--%>
+                                                            <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                                 <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
                                                             </a>
                                                         </td>

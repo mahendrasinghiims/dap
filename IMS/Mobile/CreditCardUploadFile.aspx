@@ -53,7 +53,7 @@
 
                                 <asp:TemplateField HeaderText="Uploaded File" HeaderStyle-HorizontalAlign="Center">
                                     <ItemTemplate>
-                                        <a id="fulink" href='../FileUpload/CPayments/<%# Eval("ExpLink") %>' target="_blank">
+                                         <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("ExpLink").ToString()) %>' target="_blank">
                                             <asp:Label ID="lblFileName" runat="server" Text='<%# Eval("ExpLink") %>'></asp:Label>
                                         </a>
                                     </ItemTemplate>

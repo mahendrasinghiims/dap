@@ -372,7 +372,7 @@
                                 <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 60px; overflow: auto;">
                                     <asp:DataList ID="dlImg" runat="server" RepeatColumns="4">
                                         <ItemTemplate>
-                                            <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                            <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                 <asp:Label ID="Label1" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
                                             </a>
                                         </ItemTemplate>
@@ -485,7 +485,7 @@
                                             </asp:TemplateField>
                                             <asp:TemplateField HeaderText="Physical File Name">
                                                 <ItemTemplate>
-                                                    <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                   <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                         <asp:Label ID="lblInvPhyName" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label></a>
                                                 </ItemTemplate>
 
