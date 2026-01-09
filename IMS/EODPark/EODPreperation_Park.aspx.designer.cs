@@ -357,6 +357,24 @@ namespace IMS.EOD.Park
         protected global::System.Web.UI.WebControls.GridView gvMisc;
 
         /// <summary>
+        /// cbEFT control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox cbEFT;
+
+        /// <summary>
+        /// gvEFT control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvEFT;
+
+        /// <summary>
         /// CheckBox2 control.
         /// </summary>
         /// <remarks>

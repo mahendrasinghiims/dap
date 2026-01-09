@@ -25,7 +25,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pCS3" runat="server" class="form-control" Style="height: 330px; overflow: auto;">
-                                        <asp:GridView ID="gvCS3" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvCS3" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" Width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -56,8 +56,8 @@
                                     <span><b>Bank Drops Amount</b></span>
                                 </div>
                                 <div class="col-md-12">
-                                    <asp:Panel ID="pCS2" runat="server" class="form-control" Style="height: 259px; overflow: auto;">
-                                        <asp:GridView ID="gvCS2" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                    <asp:Panel ID="pCS2" runat="server" class="form-control" Style="height: 259px; width:100%; overflow: auto;">
+                                        <asp:GridView ID="gvCS2" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -89,8 +89,8 @@
                                     <span><b>Misc Document</b></span>
                                 </div>
                                 <div class="col-md-12">
-                                    <asp:Panel ID="pnlMiscDocument" runat="server" class="form-control" Style="height: 200px; overflow: auto;">
-                                        <asp:GridView ID="gvMiscDocument" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                    <asp:Panel ID="pnlMiscDocument" runat="server" class="form-control" Style="height: 200px; width:100%; overflow: auto;">
+                                        <asp:GridView ID="gvMiscDocument" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -118,11 +118,46 @@
 
                             <div class="col-md-6">
                                 <div class="col-md-12" style="text-align: center;">
+                                    <span><b>Physical Inventory</b></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <asp:Panel ID="pnlPysicalInventory" runat="server" class="form-control" Style="height: 550px; width:100%; overflow: auto;">
+                                        <asp:GridView ID="gvPhysicalInventory" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
+                                            <RowStyle Height="35" />
+                                            <HeaderStyle Height="40" />
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="&nbsp;&nbsp;EOD" HeaderStyle-Width="90"> 
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblDocNm3" runat="server" Text='<%# Eval("TransactionDocDate") %>' Style="padding-left: 5px;"></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="&nbsp;&nbsp;Site Name" HeaderStyle-Width="100">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblSiteName3" runat="server" Text='<%# Eval("SiteName") %>' Style="padding-left: 5px;"></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField HeaderText="Item Category" DataField="ItemCategoryName" ItemStyle-Width="100" />
+                                                <asp:BoundField HeaderText="Stock Name" DataField="StockPointName" HeaderStyle-Width="100" />
+                                                <asp:TemplateField HeaderText="&nbsp;&nbsp;Status" HeaderStyle-Width="100">
+                                                    <ItemTemplate>
+                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("Siteid") %>'>
+                                                            <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("Status") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
+                                                        </a>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+
+                                            </Columns>
+                                        </asp:GridView>
+                                    </asp:Panel>
+                                </div>
+                                <br />
+                                <br />
+                                <div class="col-md-12" style="text-align: center;">
                                     <span><b>Invoices</b></span>
                                 </div>
                                 <div class="col-md-12">
-                                    <asp:Panel ID="pnlInvoiceList" runat="server" class="form-control" Style="height: 150px; overflow: auto;">
-                                        <asp:GridView ID="gvInvoiceList" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                    <asp:Panel ID="pnlInvoiceList" runat="server" class="form-control" Style="height: 10px;width:100%; overflow: auto;">
+                                        <asp:GridView ID="gvInvoiceList" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -152,48 +187,13 @@
                                 </div>
                                 <br />
                                 <br />
-                                <div class="col-md-12" style="text-align: center;">
-                                    <span><b>Physical Inventory</b></span>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <asp:Panel ID="pnlPysicalInventory" runat="server" class="form-control" Style="height: 330px; overflow: auto;">
-                                        <asp:GridView ID="gvPhysicalInventory" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
-                                            <RowStyle Height="35" />
-                                            <HeaderStyle Height="40" />
-                                            <Columns>
-                                                <asp:TemplateField HeaderText="&nbsp;&nbsp;EOD" HeaderStyle-Width="90">
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblDocNm3" runat="server" Text='<%# Eval("TransactionDocDate") %>' Style="padding-left: 5px;"></asp:Label>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="&nbsp;&nbsp;Site Name" HeaderStyle-Width="100">
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblSiteName3" runat="server" Text='<%# Eval("SiteName") %>' Style="padding-left: 5px;"></asp:Label>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:BoundField HeaderText="Item Category" DataField="ItemCategoryName" />
-                                                <asp:BoundField HeaderText="Stock Name" DataField="StockPointName" />
-                                                <asp:TemplateField HeaderText="&nbsp;&nbsp;Status" HeaderStyle-Width="100">
-                                                    <ItemTemplate>
-                                                        <a href='<%#Eval("Url") %>?vid=<%# Eval("TransID") %>&Date=<%# Eval("TransactionDocDate") %>&Siteid=<%# Eval("Siteid") %>'>
-                                                            <asp:Label ID="lblDocFile3" runat="server" Text='<%# Eval("Status") %>' Style="padding-left: 5px; height: 20px;"></asp:Label>
-                                                        </a>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-
-                                            </Columns>
-                                        </asp:GridView>
-                                    </asp:Panel>
-                                </div>
-                                <br />
-                                <br />
+                                
                                 <div class="col-md-12" style="text-align: center;">
                                     <span><b>Other Inventory</b></span>
                                 </div>
                                 <div class="col-md-12">
-                                    <asp:Panel ID="pnlOtherInventory" runat="server" class="form-control" Style="height: 200px; overflow: auto;">
-                                        <asp:GridView ID="gvOtherInventory" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                    <asp:Panel ID="pnlOtherInventory" runat="server" class="form-control" Style="height: 10px;width:100%; overflow: auto;">
+                                        <asp:GridView ID="gvOtherInventory" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>

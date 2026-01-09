@@ -966,6 +966,59 @@
                             </div>
                         </div>
                         <div class="col-md-12">
+                            <div class="box box-warning">
+                                <div class="box-header with-border" style="color: #F39C12">
+                                    <h3 class="box-title">
+                                        <b>EFT Notification</b></h3>
+                                    &nbsp;&nbsp;<asp:CheckBox ID="cbEFT" runat="server" Text=" No Sale"></asp:CheckBox>
+                                </div>                                
+                                <asp:GridView ID="gvEFT" runat="server" AutoGenerateColumns="false" ShowFooter="true"
+                                    class="table table-bordered" ShowHeader="true" OnRowCommand="gveft_RowCommand">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="SNo">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lbleftSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="EOD File Name">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lbleftFName" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Physical File Name">
+                                            <ItemTemplate>
+                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                    <asp:Label ID="lbleftPhyName" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
+                                                </a>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:FileUpload ID="fueft" runat="server" class="form-control" Style="padding: 0px 0px 0px 0px;" />
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Remarks">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lbleftDesc" runat="server" Text='<%# Eval("Description") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="txteftDesc" runat="server" class="form-control"></asp:TextBox>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Action">
+                                            <ItemTemplate>
+                                                <asp:Button ID="btneftDel" runat="server" Text="X" class="btn-danger" CommandName="MeftDelete" CommandArgument='<%# Container.DataItemIndex %>' OnClientClick="return confirm('Are You Sure want to delete File?')" />
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:Button ID="btneftAttach" runat="server" Text="Attach" class="btn btn-warning"
+                                                    OnClick="btneftAttach_Click" />
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
                             <div class="box box-default">
                                 <div class="box-header with-border">
                                     <h3 class="box-title">

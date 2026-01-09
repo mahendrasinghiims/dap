@@ -25,7 +25,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pCS3" runat="server" class="form-control" Style="height: 330px; overflow: auto;">
-                                        <asp:GridView ID="gvCS3" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvCS3" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -62,7 +62,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pCS2" runat="server" class="form-control" Style="height: 259px; overflow: auto;">
-                                        <asp:GridView ID="gvOtherSales" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvOtherSales" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -103,7 +103,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pnlPysicalInventory" runat="server" class="form-control" Style="height: 330px; overflow: auto">
-                                        <asp:GridView ID="gvTender" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvTender" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -140,7 +140,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pnlOtherInventory" runat="server" class="form-control" Style="height: 259px; overflow: auto;">
-                                        <asp:GridView ID="gvsattlement" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvsattlement" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -177,7 +177,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pnlInvoice" runat="server" class="form-control" Style="height: 259px; overflow: auto">
-                                        <asp:GridView ID="gvInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -218,7 +218,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="pnlFuelInvoice" runat="server" class="form-control" Style="height: 259px; overflow: auto">
-                                        <asp:GridView ID="gvFuelInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvFuelInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -258,7 +258,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="Panel1" runat="server" class="form-control" Style="height: 259px; overflow: auto">
-                                        <asp:GridView ID="gvReturnInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvReturnInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>
@@ -327,7 +327,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <asp:Panel ID="Panel2" runat="server" class="form-control" Style="height: 259px; overflow: auto">
-                                        <asp:GridView ID="gvCreditInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered">
+                                        <asp:GridView ID="gvCreditInvoice" runat="server" AutoGenerateColumns="false" CssClass="table-bordered" width="100%">
                                             <RowStyle Height="35" />
                                             <HeaderStyle Height="40" />
                                             <Columns>

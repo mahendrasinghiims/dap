@@ -27,20 +27,23 @@ namespace IMS.Audit
                     db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                     if (!IsPostBack)
                     {
-                        Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                        sql = "";
-                        sql = "EXEC [dbo].[usp_GetAuditStatusForDEO]'"+ Session["SId"].ToString()+ "'";
-                        DataSet ds = Query.ShowResult.FetchDataSet(sql);
-                        BindSales(ds.Tables[0]);
-                        BindTenderSales(ds.Tables[1]);
-                        BindOtherSales(ds.Tables[2]);                        
-                        BindInvoices(ds.Tables[3]);
-                        BindFuelInvoices(ds.Tables[4]);
-                        BindSettlement(ds.Tables[5]);                        
-                        BindReturnInvoices(ds.Tables[6]);
-                        BindCreditInvoice(ds.Tables[7]);
-                        BindOtherCreditinvoice(ds.Tables[8]);
-                        Session["AuditType"] = "deo";
+                        if (Session["SId"] != null)
+                        {
+                            Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+                            sql = "";
+                            sql = "EXEC [dbo].[usp_GetAuditStatusForDEO]'" + Session["SId"].ToString() + "'";
+                            DataSet ds = Query.ShowResult.FetchDataSet(sql);
+                            BindSales(ds.Tables[0]);
+                            BindTenderSales(ds.Tables[1]);
+                            BindOtherSales(ds.Tables[2]);
+                            BindInvoices(ds.Tables[3]);
+                            BindFuelInvoices(ds.Tables[4]);
+                            BindSettlement(ds.Tables[5]);
+                            BindReturnInvoices(ds.Tables[6]);
+                            BindCreditInvoice(ds.Tables[7]);
+                            BindOtherCreditinvoice(ds.Tables[8]);
+                            Session["AuditType"] = "deo";
+                        }
                     }
                 }
                 else

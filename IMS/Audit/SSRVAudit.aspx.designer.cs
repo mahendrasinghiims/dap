@@ -78,24 +78,6 @@ namespace IMS.Audit
         protected global::System.Web.UI.WebControls.GridView gvMiscDocument;
 
         /// <summary>
-        /// pnlInvoiceList control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlInvoiceList;
-
-        /// <summary>
-        /// gvInvoiceList control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvInvoiceList;
-
-        /// <summary>
         /// pnlPysicalInventory control.
         /// </summary>
         /// <remarks>
@@ -112,6 +94,24 @@ namespace IMS.Audit
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvPhysicalInventory;
+
+        /// <summary>
+        /// pnlInvoiceList control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlInvoiceList;
+
+        /// <summary>
+        /// gvInvoiceList control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvInvoiceList;
 
         /// <summary>
         /// pnlOtherInventory control.

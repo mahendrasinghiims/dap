@@ -658,6 +658,7 @@ namespace IMSCommon
         public decimal gstPaid { get; set; }
         public decimal Diff { get; set; }
         public decimal PrincipalBalanceAmount { get; set; }
+        public decimal SetDiff { get; set; }
 
     }
     public class AccountModel
