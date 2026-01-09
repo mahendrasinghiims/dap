@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="MiscDocument.aspx.cs" Inherits="IMS.EOD.MiscDocument" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="MiscDocument.aspx.cs" Inherits="IMS.EOD.MiscDocument" Async="true" %>
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -75,15 +75,14 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Physical File Name">
                                             <ItemTemplate>
-                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
-                                                    <asp:Label ID="lblMiscPhyName" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label></a>
+                                                <%-- <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">                                                   
+
+                                                </a>--%>
+                                                <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
+                                                    <asp:Label ID="lblMiscPhyName" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
+                                                </a>
                                             </ItemTemplate>
                                         </asp:TemplateField>
-                                        <%-- <asp:TemplateField HeaderText="Remarks">
-                                            <ItemTemplate>
-                                                <asp:Label ID="lblMiscDesc" runat="server" Text='<%# Eval("Description") %>'></asp:Label>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>--%>
                                         <asp:TemplateField HeaderText="Action">
                                             <ItemTemplate>
                                                 <asp:Button ID="btnSaleDel" runat="server" Text="X" class="btn-danger" CommandName="CMDSaleDelete" CommandArgument='<%# Container.DataItemIndex %>' OnClientClick="return confirm('Are You Sure want to delete File?')" />

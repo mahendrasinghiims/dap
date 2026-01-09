@@ -273,7 +273,7 @@
                                         <table>
                                             <tr>
                                                 <td>
-                                                    <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                    <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                         <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>' aria-label="Sale Link"></asp:Label>
                                                     </a>
                                                 </td>
