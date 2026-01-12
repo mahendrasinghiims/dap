@@ -20,9 +20,11 @@
                 physicalQty = Number($(this).val());
                 differenceQty = physicalQty - balanceQty;
                 $('.txtFVolume').val(Ftotal.toFixed(3));
-                $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-                $(currow.find('td:eq(7)').html(differenceQty));
+                currow.find('.lblDifferenceQuantity').text(differenceQty.toFixed(3));
+                if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors(currow);
             });
+
+            if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors();
         });
     </script>
 

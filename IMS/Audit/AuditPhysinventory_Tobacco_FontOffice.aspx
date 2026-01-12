@@ -9,6 +9,7 @@
     <script>
         $(document).ready(function () {
             CalculateDiff();
+            if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors();
             $('.txtVolume').on('change', function (evt) {
                 debugger;
                 var balanceQty = 0.00;
@@ -25,6 +26,7 @@
 
                 $('#lblTobaccoDifferenceQuantity').val(differenceQty.toFixed(3));
                 $(currow.find('td:eq(8) span').html(differenceQty));
+                if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors(currow);
                 $('.lblTobaccoDifferenceQuantity').each(function (index, element) {
                     FtotalDifferenceQty = Number(element.innerHTML) + FtotalDifferenceQty;
                 });

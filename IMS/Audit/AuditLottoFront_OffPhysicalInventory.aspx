@@ -9,6 +9,7 @@
    <script>
        $(document).ready(function () {
            CalculateDiff();
+           if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors();
            $('.txtVolume').on('change', function (evt) {
                debugger;
                var balanceQty = 0.00;
@@ -21,8 +22,8 @@
                physicalQty = Number($(this).val());
                differenceQty = physicalQty - balanceQty;
                $('.txtFVolume').val(Ftotal.toFixed(3));
-               $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-               $(currow.find('td:eq(9)').html(differenceQty));
+               currow.find('.lblDifferenceQuantity').text(differenceQty.toFixed(3));
+               if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors(currow);
 
                var sumOfColumn8 = 0;
                $('table tr').each(function () {

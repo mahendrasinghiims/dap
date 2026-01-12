@@ -342,6 +342,7 @@
                                 count = data.length;
                                 var totalBCredit = 0, totalGstCollect = 0, totalGstPaid = 0, totalBDebit = 0;
                                 var totalBalance = 0, totalPrincipalBalanceAmount = 0, totalDiff = 0;
+                                var totalSettleAmt = 0, totalInflowTotSettlDiff = 0;
                                 $.each(data, function (index, item) {
                                     let settlementLinks = '';
                                     let settlementNos = item.SattlementNo.split(',');
@@ -377,6 +378,8 @@
                                     totalBalance += parseFloat(item.Balance) || 0;
                                     totalPrincipalBalanceAmount += parseFloat(item.PrincipalBalanceAmount) || 0;
                                     totalDiff += parseFloat(item.Diff) || 0;
+                                    totalSettleAmt += parseFloat(item.TotalAmt) || 0;
+                                    totalInflowTotSettlDiff += parseFloat(item.SetDiff) || 0;
 
                                     var row = '<tr>' +
                                         '<td style="text-align: center;">' + (index + 1) + '</td>' +
@@ -397,8 +400,8 @@
                                         //'<td style="text-align:center"><a id="aid" href="../park/EOD/TenderDetails_Park_PDI.aspx?tid=' + item.SattlementNo + '&sid=' + item.SiteId + '&dt=' + item.StrTransactionDate + '" target="_blank">' + item.SattlementNo + '</a></td>' +
                                         //'<td style="text-align:center">' +'<a href="../park/EOD/TenderDetails_Park_PDI.aspx?tid=' + item.SattlementNo +'&sid=' + item.SiteId +'&dt=' + item.StrTransactionDate +'" target="_blank" class="settlement-link" data-id="' + item.SattlementNo + '">' +
                                         '<td style="text-align:center">' + settlementLinks + '</td>'+                                       
-                                        '<td style="text-align: center;">' + item.TotalAmt + '</td>' +
-                                        '<td style="text-align: center;">' + item.SetDiff + '</td>' +
+                                        '<td style="text-align: center;">' + (parseFloat(item.TotalAmt) || 0).toFixed(2) + '</td>' +
+                                        '<td style="text-align: center;">' + (parseFloat(item.SetDiff) || 0).toFixed(2) + '</td>' +
                                         '<td style="text-align: center;">' + item.DirConcile + '</td>' +
                                         '</tr>';
                                     tblDailyReportBody.append(row);
@@ -412,7 +415,10 @@
                                     '<td>' + totalBalance.toFixed(2) + '</td>' +
                                     '<td>' + totalPrincipalBalanceAmount.toFixed(2) + '</td>' +
                                     '<td>' + totalDiff.toFixed(2) + '</td>' +
-                                    '<td colspan="6"></td>' + // Adjust colspan depending on total column count
+                                    '<td colspan="3"></td>' + // BankDropId / InvoiceId / SattlementNo (non-numeric)
+                                    '<td>' + totalSettleAmt.toFixed(2) + '</td>' + // Sattle Amt
+                                    '<td>' + totalInflowTotSettlDiff.toFixed(2) + '</td>' + // Diff(Inflow-Tot Settl)
+                                    '<td></td>' + // DirConcile
                                     '</tr>';
 
                                 tblDailyReportBody.append(totalRow);

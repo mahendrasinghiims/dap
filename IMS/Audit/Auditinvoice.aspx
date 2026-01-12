@@ -333,7 +333,7 @@
                                             <asp:BoundField DataField="GST" HeaderText="GST" ItemStyle-Width="90" ItemStyle-HorizontalAlign="Right" />
                                             <asp:BoundField DataField="TotalAmount" HeaderText="Total Amount" ItemStyle-Width="90" ItemStyle-HorizontalAlign="Right" />
                                             <asp:BoundField DataField="RecievedQty" HeaderText="Recieved Quantity" ItemStyle-Width="90" ItemStyle-HorizontalAlign="Right" />
-                                            <asp:BoundField DataField="DifferenceQty" HeaderText="Difference" ItemStyle-Width="90" ItemStyle-HorizontalAlign="Right" />
+                                            <asp:BoundField DataField="DifferenceQty" HeaderText="Difference" ItemStyle-Width="90" ItemStyle-HorizontalAlign="Right" ItemStyle-CssClass="diffQtyCell" />
 
                                         </Columns>
                                     </asp:GridView>

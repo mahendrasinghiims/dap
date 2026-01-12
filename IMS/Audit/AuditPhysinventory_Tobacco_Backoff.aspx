@@ -9,6 +9,7 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 CalculateDiff();
+                applyDifferenceColors();
                 $('.txtVolume').on('change', function (evt) {
                     var balanceQty = 0.00;
                     var Ftotal = 0.00; var physicalQty = 0.00; var differenceQty = 0.00;
@@ -20,8 +21,9 @@
                     physicalQty = Number($(this).val());
                     differenceQty = physicalQty - balanceQty;
                     $('.txtFVolume').val(Ftotal.toFixed(3));
-                    $('#lblDifferenceQuantity').val(differenceQty.toFixed(3));
-                    $(currow.find('td:eq(12)').html(differenceQty));
+                    // Update only the current row's Difference label (GridView generates unique client IDs)
+                    currow.find('.lblDifferenceQuantity').text(differenceQty.toFixed(3));
+                    applyDifferenceColors(currow);
 
 
                     var sumOfColumn12 = 0;
@@ -42,6 +44,26 @@
                     $('.txtFReturnQuantity').val(Ftotal.toFixed(3));
                 });
             });
+
+            // If Difference Quantity != 0 => make it red; else keep default styling.
+            // Pass a row to update only that row; omit to update all rows.
+            function applyDifferenceColors($row) {
+                var $table = $("#<%= gvFuel.ClientID %>");
+                var $rows = $row ? $row : $table.find('tbody tr');
+                var eps = 0.0005; // treat very small values as 0 due to rounding
+                $rows.each(function () {
+                    var $r = $(this);
+                    var $diff = $r.find('.lblDifferenceQuantity');
+                    if ($diff.length === 0) return;
+
+                    var v = parseFloat(($diff.text() || '').toString().replace(/,/g, ''));
+                    if (!isNaN(v) && Math.abs(v) > eps) {
+                        $diff.addClass('diff-nonzero');
+                    } else {
+                        $diff.removeClass('diff-nonzero');
+                    }
+                });
+            }
             function CalculateDiff() {
                 var Ftotal = 0; var totalReturn = 0;
                 var sumOfColumn12 = 0, sumOfColumn2 = 0, sumOfColumn3 = 0, sumOfColumn4 = 0, sumOfColumn5 = 0, sumOfColumn7 = 0, sumOfColumn10 = 0;
@@ -96,6 +118,12 @@
                 $('.txtFReturnQuantity').val(totalReturn.toFixed(3));
             }
         </script>
+        <style type="text/css">
+            .diff-nonzero {
+                color: #d9534f !important; /* bootstrap-ish red */
+                font-weight: 700;
+            }
+        </style>
         <script type = "text/javascript">
             var GridId = "<%=gvFuel.ClientID %>";
             var ScrollHeight = 300;
@@ -213,11 +241,7 @@
                                             <asp:HiddenField ID="pk_SalesDocId" runat="server"></asp:HiddenField>
                                         </div>
                                     </div>
-                                </div>
-                                <%--<div class="col-md-4">
-            <asp:Label ID="Label2" runat="server" Text="Site : "></asp:Label>
-            <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
-            </div>--%>
+                                </div>                               
                             </div>
 
                             <div class="col-md-12">

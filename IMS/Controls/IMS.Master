@@ -41,6 +41,12 @@
             font-size: 10pt;
         }
 
+        /* Audit: highlight non-zero difference quantities */
+        .diff-nonzero {
+            color: #d9534f !important; /* bootstrap-ish red */
+            font-weight: 700;
+        }
+
         .GridPager a, .GridPager span {
             display: block;
             height: 20px;
@@ -404,6 +410,47 @@
         <!-- AdminLTE for demo purposes -->
         <script src="../dist/js/demo.js" type="text/javascript"></script>
         <script src="../plugins/iCheck/icheck.min.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            (function (window, $) {
+                if (!$) return;
+
+                function parseNumber(text) {
+                    var t = (text || '').toString().replace(/,/g, '').trim();
+                    if (t === '') return NaN;
+                    return parseFloat(t);
+                }
+
+                // Call from any Audit page: applyAuditDiffQtyColors(); or applyAuditDiffQtyColors(rowElement)
+                window.applyAuditDiffQtyColors = function (root) {
+                    var $root = root ? $(root) : $(document);
+                    var eps = 0.0005; // treat tiny values as 0 (rounding)
+
+                    $root.find('.lblDifferenceQuantity, .lblTobaccoDifferenceQuantity, .diffQtyCell').each(function () {
+                        var $el = $(this);
+                        var v = parseNumber($el.text());
+                        if (!isNaN(v) && Math.abs(v) > eps) {
+                            $el.addClass('diff-nonzero');
+                        } else {
+                            $el.removeClass('diff-nonzero');
+                        }
+                    });
+                };
+
+                $(function () {
+                    window.applyAuditDiffQtyColors();
+
+                    // Re-apply after UpdatePanel / async postbacks (AutoPostBack controls, partial refreshes)
+                    if (window.Sys && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+                        try {
+                            var prm = Sys.WebForms.PageRequestManager.getInstance();
+                            prm.add_endRequest(function () {
+                                window.applyAuditDiffQtyColors();
+                            });
+                        } catch (e) { /* ignore */ }
+                    }
+                });
+            })(window, window.jQuery);
+        </script>
         <script>
             $(function () {
                 //Initialize Select2 Elements
@@ -469,6 +516,9 @@
                 $(".timepicker").timepicker({
                     showInputs: false
                 });
+
+                // Ensure non-zero difference quantities are highlighted on load (Audit pages)
+                if (window.applyAuditDiffQtyColors) window.applyAuditDiffQtyColors();
             });
 
         </script>
