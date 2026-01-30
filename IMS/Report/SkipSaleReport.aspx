@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="SkipSaleReport.aspx.cs" Inherits="IMS.Report.SkipSaleReport" %>
+<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="SkipSaleReport.aspx.cs" Inherits="IMS.Report.SkipSaleReport" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
@@ -190,13 +190,13 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MSkipSaleFromPortal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_MSkipSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MSkipSettlement"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_MDiffSettlement"></label>
                                                 </td>
                                             </tr>
@@ -230,13 +230,13 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_SkipSaleFromPortal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_SkipSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_SkipSettlement"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_DiffSettlement"></label>
                                                 </td>
                                             </tr>
@@ -409,9 +409,9 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfSkipSalefromReconcillation).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfSkipSaleFromPortal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SumOfSkipSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfSkipSaleDiff).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfSkipSettlement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SumOfDiffSettlement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfDiffSettlement).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblSkipMonthlyReportBody.append(row);
                                     });
@@ -464,9 +464,9 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SkipSalefromReconcillation).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SkipSaleFromPortal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SkipSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SkipSaleDiff).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SkipSettlement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DiffSettlement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DiffSettlement).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblSkipDailyReportBody.append(row);
                                     });
@@ -659,7 +659,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="EmployeePayment.aspx.cs" Inherits="IMS.Report.EmployeePayment" %>
+<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="EmployeePayment.aspx.cs" Inherits="IMS.Report.EmployeePayment" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -653,7 +653,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

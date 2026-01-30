@@ -38,7 +38,7 @@ namespace IMS
             string saleType,
             Page page,
             string shift = null,
-            string description = "DirectFile")
+            string description = "DirectFile", string EFTDate = "")
         {
             if (fileUpload == null) throw new ArgumentNullException(nameof(fileUpload));
             if (!fileUpload.HasFile) throw new ArgumentException("No file selected for upload.");
@@ -61,8 +61,8 @@ namespace IMS
                     page.Session["EId"]?.ToString(),
                     page.Session["VId"]?.ToString(),
                     page.Session["SId"]?.ToString(),
-                    GetInitDate(page),
-                    shift ?? ""
+                    GetInitDate(page, saleType),
+                    shift ?? "", EFTDate
                 ));
 
                 return webUrl;
@@ -114,14 +114,14 @@ namespace IMS
 
         private static void InsertIntoDatabase(
             string saleType, string saleLink, string physicalName, string description,
-            string initBy, string vendorId, string siteId, string initDate, string surveyShift)
+            string initBy, string vendorId, string siteId, string initDate, string surveyShift, string EFTDate = "")
         {
             // Use parameterized query via raw SQL string (safe because values are escaped)
             string sql = new StringBuilder()
                 .Append("INSERT INTO [tbl_EODFile] ")
-                .Append("([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],DocDirect) ")
+                .Append("([SaleType],[SaleLink],[PhysicalName],[Description],[InitBy],[VendorId],[SiteId],[InitDate],[SurveyShift],DocDirect,EFTDate) ")
                 .Append("VALUES ")
-                .Append("(@SaleType, @SaleLink, @PhysicalName, @Description, @InitBy, @VendorId, @SiteId, @InitDate, @SurveyShift, 1)")
+                .Append("(@SaleType, @SaleLink, @PhysicalName, @Description, @InitBy, @VendorId, @SiteId, @InitDate, @SurveyShift, 1,@EFTDate)")
                 .ToString();
 
             // Build safe parameter list
@@ -135,7 +135,8 @@ namespace IMS
                 new SqlParameter("@VendorId", vendorId ?? (object)DBNull.Value),
                 new SqlParameter("@SiteId", siteId ?? (object)DBNull.Value),
                 new SqlParameter("@InitDate", initDate ?? (object)DBNull.Value),
-                new SqlParameter("@SurveyShift", surveyShift ?? (object)DBNull.Value)
+                new SqlParameter("@SurveyShift", surveyShift ?? (object)DBNull.Value),
+                new SqlParameter("@EFTDate", EFTDate ?? (object)DBNull.Value)
             };
 
             // Your Query class doesn't support parameters → we build safe string
@@ -148,7 +149,8 @@ namespace IMS
                 .Replace("@VendorId", $"'{EscapeSql(vendorId)}'")
                 .Replace("@SiteId", $"'{EscapeSql(siteId)}'")
                 .Replace("@InitDate", $"'{EscapeSql(initDate)}'")
-                .Replace("@SurveyShift", $"'{EscapeSql(surveyShift)}'");
+                .Replace("@SurveyShift", $"'{EscapeSql(surveyShift)}'")
+                .Replace("@EFTDate", $"'{EscapeSql(EFTDate)}'");
 
             bool success = Query.ShowResult.DMLanguage(safeSql);
             if (!success)
@@ -173,14 +175,21 @@ namespace IMS
                 ? txtDate.Text.Trim()
                 : DateTime.Today.ToString("dd-MMM-yyyy");
         }
-        private static string GetInitDate(Page page)
+        private static string GetInitDate(Page page, string saleType)
         {
             // Step 1: Find the ContentPlaceHolder
             var cph = page.Master.FindControl("ContentPlaceHolder1");
             if (cph == null) return DateTime.Today.ToString("dd-MMM-yyyy");
 
             // Step 2: Find your textbox inside the CPH
+
             var txtDate = cph.FindControl("txtDatePark") as TextBox;
+
+            if (string.IsNullOrWhiteSpace(txtDate?.Text))
+            {
+                // Step 2: Find your textbox inside the CPH
+                txtDate = cph.FindControl("txtDate") as TextBox;
+            }
 
             // Step 3: Return default if empty
             return !string.IsNullOrWhiteSpace(txtDate?.Text)
@@ -212,7 +221,10 @@ namespace IMS
         {
             if (string.IsNullOrWhiteSpace(siteId) || string.IsNullOrWhiteSpace(dateString))
                 throw new ArgumentException("SiteId and Date are required.");
-
+            if (string.IsNullOrEmpty(saleType))
+            {
+                saleType = "Sale";
+            }
             string extension = Path.GetExtension(originalFileName) ?? "";
             string reportName = GetReportNameFromSaleType(saleType);
 
@@ -221,7 +233,7 @@ namespace IMS
                 SELECT COUNT(*) FROM [tbl_EODFile] 
                 WHERE [SiteId] = '{EscapeSql(siteId)}' 
                   AND [InitDate] = '{EscapeSql(dateString)}' 
-                  AND [SaleType] = 'Sale'";
+                  AND [SaleType] = '{EscapeSql(saleType)}'";
 
             DataTable dt = Query.ShowResult.FetchDataTable(countQuery);
             int count = dt?.Rows[0][0] is DBNull ? 0 : Convert.ToInt32(dt.Rows[0][0]);

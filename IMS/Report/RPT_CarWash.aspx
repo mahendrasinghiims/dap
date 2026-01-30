@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="RPT_CarWash.aspx.cs" Inherits="IMS.Report.RPT_CarWash" %>
+<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="RPT_CarWash.aspx.cs" Inherits="IMS.Report.RPT_CarWash" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -230,7 +230,7 @@
                                                 <td class="tableAmount tb_Col">
                                                     <label id="lbl_MTotal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_MSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_Col">
@@ -242,7 +242,7 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MCanadianCash"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_MDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
@@ -257,7 +257,7 @@
                                                 <td class="tableAmount tb_Col">
                                                     <label id="lbl_MTotalCoins"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_MCashDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
@@ -266,7 +266,7 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MAccupumpCashIncomeIncludeDummy"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_MDiffCashAccuVSActual"></label>
                                                 </td>
 
@@ -276,7 +276,7 @@
                                                  <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MCarwashRentCalculation"></label>
                                                 </td>
-                                                 <td class="tableAmount tb_ColDiff">
+                                                 <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_MCarwashDiffLast"></label>
                                                 </td>
                                                  <td class="tableAmount tb_Col">
@@ -360,7 +360,7 @@
                                                 <td class="tableAmount tb_Col">
                                                     <label id="lbl_Total"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_SaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_Col">
@@ -372,7 +372,7 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_CanadianCash"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_Diff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
@@ -387,7 +387,7 @@
                                                 <td class="tableAmount tb_Col">
                                                     <label id="lbl_TotalCoins"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_CashDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
@@ -396,7 +396,7 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_AccupumpCashIncomeIncludeDummy"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColDiff">
+                                                <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_DiffCashAccuVSActual"></label>
                                                 </td>
 
@@ -406,7 +406,7 @@
                                                  <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_CarwashRentCalculation"></label>
                                                 </td>
-                                                 <td class="tableAmount tb_ColDiff">
+                                                 <td class="tableAmount tb_ColDiff report-diff">
                                                     <label id="lbl_CarwashDiffLast"></label>
                                                 </td>
                                                  <td class="tableAmount tb_Col">
@@ -666,26 +666,26 @@
                                             '<td class="tableAmount">' + parseFloat(item.SumOfOneMinCarWash).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfGSTOnOneMinCarWash).toFixed(2) + '</td>' +
                                             '<td class="tableAmount tb_Col">' + parseFloat(item.SumOfTotal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount tb_ColDiff">' + parseFloat(item.SumOfSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount tb_ColDiff report-diff">' + parseFloat(item.SumOfSaleDiff).toFixed(2) + '</td>' +
 
                                             '<td class="tableAmount tb_Col">' + parseFloat(item.SumOfTotalPos).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfTapWashPayment).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfCanadianCash).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount tb_ColDiff">' + item.SumOfDiff + '</td>' +
+                                            '<td class="tableAmount tb_ColDiff report-diff">' + item.SumOfDiff + '</td>' +
 
                                             '<td class="tableAmount">' + item.SumOfDummyCoinSold + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfCarWashMoneyCoins).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfDummyCoins).toFixed(2) + '</td>' +
                                             '<td class="tableAmount tb_Col">' + parseFloat(item.SumOfTotalCoins).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount tb_ColDiff">' + parseFloat(item.SumOfCashDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount tb_ColDiff report-diff">' + parseFloat(item.SumOfCashDiff).toFixed(2) + '</td>' +
 
                                             '<td class="tableAmount">' + parseFloat(item.SumOfAccupumpTapWash).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfAccupumpCashIncomeIncludeDummy).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount tb_ColDiff">' + parseFloat(item.SumOfDiffCashAccuVSActual).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount tb_ColDiff report-diff">' + parseFloat(item.SumOfDiffCashAccuVSActual).toFixed(2) + '</td>' +
 
                                             '<td class="tableAmount">' + parseFloat(item.SumOfCarwasRentPDI).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfCarwashRentCalculation).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount tb_ColDiff">' + parseFloat(item.SumOfCarwashDiffLast).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount tb_ColDiff report-diff">' + parseFloat(item.SumOfCarwashDiffLast).toFixed(2) + '</td>' +
                                             '<td class="tableAmount tb_Col">' + parseFloat(item.SumOfTotalCarWashSale).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblCarWashDetailedMonthlyReportBody.append(row);
@@ -1137,7 +1137,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

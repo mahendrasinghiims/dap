@@ -208,6 +208,7 @@ namespace IMS.EOD
                 pnl9.Visible = false;
                 pnl10.Visible = true;
             }
+            FillGrid();
         }
         protected async void btnSaleAttach_Click(object sender, EventArgs e)
         {
@@ -221,7 +222,7 @@ namespace IMS.EOD
             if (!fu.HasFile) return;
 
             string originalName = Path.GetFileName(fu.PostedFile.FileName);
-            string generatedName = OneDriveApiUploader.GenerateFileName(Session["Sid"].ToString(), Session["Eid"].ToString(), Session["VId"].ToString(), originalName, ddlSale.SelectedValue, txtDate.Text.Trim());
+            string generatedName = OneDriveApiUploader.GenerateFileName(Session["Sid"].ToString(), Session["Eid"].ToString(), Session["VId"].ToString(), originalName, "Sale", txtDate.Text.Trim());
 
             try
             {
@@ -309,6 +310,7 @@ namespace IMS.EOD
             string baseName = ddlFSale.SelectedValue.Replace(" ", "_");
             string generatedName = $"{Session["SId"]}/{txtDate.Text.Trim()}_{baseName}{Path.GetExtension(originalName)}";
 
+
             await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Fuel", this, ddlFSale.SelectedValue);
             FillGrid();
         }
@@ -367,7 +369,7 @@ namespace IMS.EOD
 
             string originalName = Path.GetFileName(fu.PostedFile.FileName);
             string baseName = ddlFSale.SelectedValue.Replace(" ", "_");
-            string generatedName = $"{Session["SId"]}/{txtDate.Text.Trim()}_Tobacco_Sale{Path.GetExtension(fu.PostedFile.FileName)}";
+            string generatedName = $"{Session["SId"]}/{txtDate.Text.Trim()}_{baseName}{Path.GetExtension(fu.PostedFile.FileName)}";
             await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Tobacco", this, ddlFSale.SelectedValue);
             FillGrid();
         }
@@ -731,9 +733,9 @@ namespace IMS.EOD
             //    //lblMsg.Text = "Please Browse the File...!";
             //}
             string originalName = Path.GetFileName(fu.PostedFile.FileName);
-            string baseName = "_MISC";
-            string generatedName = $"{Session["SId"]}/{txtDate.Text.Trim()}_{baseName}{Path.GetExtension(originalName)}";
-
+            string baseName = "MISC";
+            //string generatedName = $"{Session["SId"]}/{txtDate.Text.Trim()}_{baseName}{Path.GetExtension(originalName)}";
+            string generatedName = OneDriveApiUploader.GenerateFileName(Session["Sid"].ToString(), Session["Eid"].ToString(), Session["VId"].ToString(), originalName, "MISC", txtDate.Text.Trim());
             await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Misc", this, baseName);
             FillGrid();
         }
@@ -987,6 +989,11 @@ namespace IMS.EOD
             Query.ShowResult.DMLanguage("UPDATE tbl_EODFile SET DocDirect=2 WHERE DocDirect=1 and Siteid='" + Session["SId"].ToString() + "' AND initDate='" + txtDate.Text + "'");
             ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Document saved successfully');", true);
             return;
+        }
+
+        protected void txtDate_TextChanged(object sender, EventArgs e)
+        {
+            FillGrid();
         }
     }
 }

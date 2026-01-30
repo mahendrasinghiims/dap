@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="ElectronicSettlement.aspx.cs" Inherits="IMS.Report.ElectronicSettlement" %>
+<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="ElectronicSettlement.aspx.cs" Inherits="IMS.Report.ElectronicSettlement" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
@@ -40,15 +40,25 @@
             border-top: 0px !important;
         }
 
+        /* Scroll container (like BankCashReport): gives vertical + horizontal scroll */
         .div1 {
-            height: 450px;
-            overflow: auto
+            max-height: 450px;
+            overflow: auto;
         }
 
-        table th {
+        /* Keep header visible while scrolling inside .div1 */
+        .div1 thead th {
             position: -webkit-sticky;
             position: sticky;
             top: 0;
+            z-index: 10;
+            background-color: #3c8dbc; /* match .thead1 */
+        }
+
+        /* Prevent header/data wrapping so horizontal scrollbar appears when needed */
+        .div1 table th,
+        .div1 table td {
+            white-space: nowrap;
         }
 
 
@@ -69,6 +79,13 @@
 
         .tableAmount {
             text-align: right; /* Set the alignment to right */
+        }
+
+        /* ElectronicSettlement: any negative numeric value should be red */
+        .neg-value,
+        .neg-value * {
+            color: red !important;
+            font-weight: 700;
         }
     </style>
 </asp:Content>
@@ -147,7 +164,7 @@
                                     </div>
                                 </div>
                                 <br />
-                                <div class="table-responsive">
+                                <div class="div1 table-responsive">
                                     <div id="tbl_Month" class="tbl_Months">
                                         <table id="tblElectronicSettlementMonthlyReport" class="tableMonthly table1 table table-striped table-hover table-bordered1 border-1 ">
                                             <thead>
@@ -223,7 +240,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_MGiftCardSale"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_MDifferencePOS"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -301,10 +318,10 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_MSettlements"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_MDifferenceSettlements"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_MDifferenceEFTNotifications"></label>
                                                     </td>
                                                 </tr>
@@ -385,7 +402,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_GiftCardSale"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_DifferencePOS"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -463,10 +480,10 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_Settlements"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_DifferenceSettlements"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_DifferenceEFTNotifications"></label>
                                                     </td>
                                                 </tr>
@@ -507,7 +524,6 @@
             DoordashRent: 0,
             DoordashRentGst: 0,
             SkipUberDoordashAdjustments: 0,
-            FuelCommission: 0,
             GstReceivedOnFuelCommission: 0,
             SkipCstoreSaleandGstRefund: 0,
             DoordashCstoreSaleandGstRefund: 0,
@@ -745,7 +761,7 @@
                                             '<td class="tableAmount TotalFuelSale">' + parseFloat(item.SumOfTotalFuelSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalNonCashTransaction">' + parseFloat(item.SumOfTotalNonCashTransaction).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GiftCardSale">' + parseFloat(item.SumOfGiftCardSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferencePOS">' + parseFloat(item.SumOfDifferencePOS).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff DifferencePOS">' + parseFloat(item.SumOfDifferencePOS).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRent">' + parseFloat(item.SumOfSkipRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRentGST">' + parseFloat(item.SumOfSkipRentGST).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashRent">' + parseFloat(item.SumOfDoordashRent).toFixed(2) + '</td>' +
@@ -771,8 +787,8 @@
                                             '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.SumOfTotalDailyCharges).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.SumOfTotalDailyCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount Settlements">' + parseFloat(item.SumOfSettlements).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferenceSettlements">' + parseFloat(item.SumOfDifferenceSettlements).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferenceEFTNotifications">' + parseFloat(item.SumOfDifferenceEFTNotifications).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff DifferenceSettlements">' + parseFloat(item.SumOfDifferenceSettlements).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff DifferenceEFTNotifications">' + parseFloat(item.SumOfDifferenceEFTNotifications).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblElectronicSettlementMonthlyReportBody.append(row);
                                     });
@@ -812,6 +828,9 @@
                                     $("#lbl_MDifferenceSettlements").text(GlbReport.SumOfDifferenceSettlements.toFixed(2));
                                     $("#lbl_MDifferenceEFTNotifications").text(GlbReport.SumOfDifferenceEFTNotifications.toFixed(2));
                                     $("#lbl_MGrandTotalGSTPaid").text(GlbReport.SumOfGrandTotalGSTPaid.toFixed(2));
+
+                                    // Highlight ANY negative numeric values across the whole table (rows + footer)
+                                    applyElectronicSettlementNegativeColors(tblElectronicSettlementMonthlyReport[0]);
                                 }
                                 else {
                                     count = 0;
@@ -865,7 +884,7 @@
                                         GlbReport.DoordashRent = parseFloat(GlbReport.DoordashRent) + parseFloat(item.DoordashRent);
                                         GlbReport.DoordashRentGst = parseFloat(GlbReport.DoordashRentGst) + parseFloat(item.DoordashRentGst);
                                         GlbReport.SkipUberDoordashAdjustments = parseFloat(GlbReport.SkipUberDoordashAdjustments) + parseFloat(item.SkipUberDoordashAdjustments);
-                                        GlbReport.FuelCommission = parseFloat(GlbReport.FuelCommission) + parseFloat(item.FuelCommission);
+                                        // FuelCommission was being added twice -> totals were wrong (double)
                                         GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
                                         GlbReport.SkipCstoreSaleandGstRefund = parseFloat(GlbReport.SkipCstoreSaleandGstRefund) + parseFloat(item.SkipCstoreSaleandGstRefundVal);
                                         GlbReport.DoordashCstoreSaleandGstRefund = parseFloat(GlbReport.DoordashCstoreSaleandGstRefund) + parseFloat(item.DoordashCstoreSaleandGstRefund);
@@ -899,7 +918,7 @@
                                             '<td class="tableAmount TotalFuelSale">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalNonCashTransaction">' + parseFloat(item.TotalNonCashTransaction).toFixed(2) + '</td>' +
                                             '<td class="tableAmount GiftCardSale">' + parseFloat(item.GiftCardSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferencePOS">' + parseFloat(item.DifferencePOS).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff DifferencePOS">' + parseFloat(item.DifferencePOS).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRent">' + parseFloat(item.SkipRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount SkipRentGST">' + parseFloat(item.SkipRentGstVal).toFixed(2) + '</td>' +
                                             '<td class="tableAmount DoordashRent">' + parseFloat(item.DoordashRent).toFixed(2) + '</td>' +
@@ -920,13 +939,16 @@
                                             '<td class="tableAmount OtherCharges">' + parseFloat(item.OtherCharges).toFixed(2) + '</td>' +
                                             '<td class="tableAmount OtherCredits">' + parseFloat(item.OtherCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalSettlementfromPDI">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
+                                            //'<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount EFTNotification">' + '<a href="../EOD/TenderDetails_Park_PDI.aspx?sid=' + encodeURIComponent(item.SiteCode) +
+                                            '&dt=' + encodeURIComponent(item.StrSessionDate) +
+                                            '" target="_blank" class="settlement-link">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</a></td>' +
                                             '<td class="tableAmount TotalDailyRent">' + parseFloat(item.TotalDailyRent).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.TotalDailyCharges).toFixed(2) + '</td>' +
                                             '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.TotalDailyCredits).toFixed(2) + '</td>' +
                                             '<td class="tableAmount Settlements">' + parseFloat(item.Settlements).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferenceSettlements">' + parseFloat(item.DifferenceSettlements).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount DifferenceEFTNotifications">' + parseFloat(item.DifferenceEFTNotifications).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff DifferenceSettlements">' + parseFloat(item.DifferenceSettlements).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff DifferenceEFTNotifications">' + parseFloat(item.DifferenceEFTNotifications).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblElectronicSettlementDailyReportBody.append(row);
                                     });
@@ -966,6 +988,9 @@
                                     $("#lbl_DifferenceSettlements").text(GlbReport.DifferenceSettlements.toFixed(2));
                                     $("#lbl_DifferenceEFTNotifications").text(GlbReport.DifferenceEFTNotifications.toFixed(2));
                                     $("#lbl_GrandTotalGSTPaid").text(GlbReport.GrandTotalGSTPaid.toFixed(2));
+
+                                    // Highlight ANY negative numeric values across the whole table (rows + footer)
+                                    applyElectronicSettlementNegativeColors(tblElectronicSettlementDailyReport[0]);
                                 }
                                 else {
                                     count = 0;
@@ -1093,7 +1118,6 @@
                 DoordashRent: 0,
                 DoordashRentGst: 0,
                 SkipUberDoordashAdjustments: 0,
-                FuelCommission: 0,
                 GstReceivedOnFuelCommission: 0,
                 SkipCstoreSaleandGstRefund: 0,
                 DoordashCstoreSaleandGstRefund: 0,
@@ -1152,6 +1176,49 @@
                 SumOfDifferenceEFTNotifications: 0,
                 SumOfGrandTotalGSTPaid: 0,
             };
+        }
+
+        function applyElectronicSettlementNegativeColors(root) {
+            try {
+                var $root = root ? $(root) : $(document);
+                var eps = 0.0005;
+
+                function parseNumber(text) {
+                    var t = (text || '').toString();
+                    t = t.replace(/\u00A0/g, ' '); // NBSP
+                    t = t.replace(/,/g, '').trim();
+                    if (t === '') return NaN;
+                    // Support accounting format: (123.45)
+                    var isParenNeg = /^\s*\(.*\)\s*$/.test(t);
+                    if (isParenNeg) t = t.replace(/^\s*\(|\)\s*$/g, '').trim();
+                    var m = t.match(/-?\d+(\.\d+)?/);
+                    var v = m ? parseFloat(m[0]) : NaN;
+                    if (isNaN(v)) return v;
+                    if (isParenNeg) return -Math.abs(v);
+                    return v;
+                }
+
+                function getTextOrValue($el) {
+                    if (!$el || $el.length === 0) return '';
+                    var tag = (($el[0].tagName || '') + '').toLowerCase();
+                    if (tag === 'input' || tag === 'textarea' || tag === 'select') return ($el.val() || '').toString();
+                    // Common in footers: <td><label>...</label></td>
+                    var $inner = $el.find('input,textarea,select,label,a').first();
+                    if ($inner.length) {
+                        if ($inner.is('input,textarea,select')) return ($inner.val() || '').toString();
+                        return ($inner.text() || '').toString();
+                    }
+                    return ($el.text() || '').toString();
+                }
+
+                // Only scan numeric columns: .tableAmount (covers both body + footer totals)
+                $root.find('td.tableAmount, th.tableAmount').each(function () {
+                    var $cell = $(this);
+                    var v = parseNumber(getTextOrValue($cell));
+                    if (!isNaN(v) && v < -eps) $cell.addClass('neg-value');
+                    else $cell.removeClass('neg-value');
+                });
+            } catch (e) { /* ignore */ }
         }
         function getSiteList() {
             $.ajax({
@@ -1279,7 +1346,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

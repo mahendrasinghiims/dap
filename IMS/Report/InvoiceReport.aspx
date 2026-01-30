@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="InvoiceReport.aspx.cs" Inherits="IMS.Report.InvoiceReport" %>
+<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="InvoiceReport.aspx.cs" Inherits="IMS.Report.InvoiceReport" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
@@ -163,10 +163,10 @@
                                         <tfoot>
                                             <tr>
                                                 <td colspan="4" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lblM_InvoiceAmount"></label>
                                                 </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lblM_GST"></label>
                                                 </td>
                                             </tr>
@@ -192,13 +192,13 @@
                                         <tfoot>
                                             <tr>
                                                 <td colspan="5" style="text-align: center"><strong style="font-size: 18px; font-weight: 700;">Total:</strong>  </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lbl_InvoiceAmount"></label>
                                                 </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lbl_GST"></label>
                                                 </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lbl_Total"></label>
                                                 </td>
                                             </tr>
@@ -362,14 +362,19 @@
                                             '<td style="text-align:center">' + item.YearNumber + '</td>' +
                                             '<td style="text-align:center">' + item.MonthName + '</td>' +
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
-                                            '<td style="text-align:right">' + item.SumOfAmountPaidByDrawer.toFixed(2) + '</td>' +
-                                            '<td style="text-align:right">' + item.SumOfInvoiceGSTAmount.toFixed(2) + '</td>' +
+                                            '<td style="text-align:right" class="report-diff">' + item.SumOfAmountPaidByDrawer.toFixed(2) + '</td>' +
+                                            '<td style="text-align:right" class="report-diff">' + item.SumOfInvoiceGSTAmount.toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblInvoiceMonthlyReportBody.append(row);
                                     });
 
                                     $("#lblM_InvoiceAmount").text(GlbReport.SumOfAmountPaidByDrawer.toFixed(2));
                                     $("#lblM_GST").text(GlbReport.SumOfInvoiceGSTAmount.toFixed(2));
+
+                                    // ensure negative styling is applied immediately
+                                    if (window.applyReportNegativeDiffColors) {
+                                        window.applyReportNegativeDiffColors(tblInvoiceMonthlyReport[0]);
+                                    }
                                 }
                                 else {
                                     count = 0;
@@ -412,9 +417,9 @@
                                             '<td style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td style="text-align:center">' + item.VendorName + '</td>' +
                                             '<td style="text-align:center"><a id="aid" href="../../FileUpload/' + item.SaleLink + '" target="_blank">' + item.InvoiceFileName + '</a></td>' +
-                                            '<td style="text-align:right">' + item.AmountPaidByDrawer + '</td>' +
-                                            '<td style="text-align:right">' + item.InvoiceGSTAmount + '</td>' +
-                                            '<td style="text-align:right">' + item.InvoiceTotalAmount + '</td>' +
+                                            '<td style="text-align:right" class="report-diff">' + item.AmountPaidByDrawer + '</td>' +
+                                            '<td style="text-align:right" class="report-diff">' + item.InvoiceGSTAmount + '</td>' +
+                                            '<td style="text-align:right" class="report-diff">' + item.InvoiceTotalAmount + '</td>' +
                                             '</tr>';
                                         tblInvoiceDailyReportBody.append(row);
                                     });
@@ -422,6 +427,11 @@
                                     $("#lbl_InvoiceAmount").text(GlbReport.AmountPaidByDrawer.toFixed(2));
                                     $("#lbl_GST").text(GlbReport.InvoiceGSTAmount.toFixed(2));
                                     $("#lbl_Total").text(GlbReport.InvoiceTotalAmount.toFixed(2));
+
+                                    // ensure negative styling is applied immediately
+                                    if (window.applyReportNegativeDiffColors) {
+                                        window.applyReportNegativeDiffColors(tblInvoiceDailyReport[0]);
+                                    }
                                 }
                                 else {
                                     count = 0;
@@ -594,7 +604,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

@@ -395,7 +395,7 @@
                                         //'<td style="text-align:right">' + item.AmountToBePaid.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.PersonalLoan.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.Advance.toFixed(2) + '</td>' +
-                                        '<td style="text-align:right">' + item.Difference.toFixed(2) + '</td>' +
+                                        '<td style="text-align:right" class="report-diff">' + item.Difference.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.FinalAdjustment.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.CashRate.toFixed(2) + '</td>' +
                                         '<td style="text-align:right">' + item.CashPayment.toFixed(2) + '</td>' +

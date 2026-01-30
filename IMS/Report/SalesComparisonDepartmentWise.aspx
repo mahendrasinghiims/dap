@@ -258,28 +258,28 @@
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_TobaccoSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_TobaccoSale).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_TobaccoSale).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyTobaccoSaleDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_TobaccoSale).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyTobaccoSaleDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_CigaretteSales).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_CigaretteSales).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_CigaretteSales).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyCigaretteSalesDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_CigaretteSales).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyCigaretteSalesDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_OnlineLottoSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_OnlineLottoSale).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_OnlineLottoSale).toFixed(2) + '</td>' +
-                                        '<td class=" tb_Col">' + item.YearlyOnlineLottoSaleDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_OnlineLottoSale).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyOnlineLottoSaleDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_ScratchandWin).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_ScratchandWin).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_ScratchandWin).toFixed(2) + '</td>' +
-                                        '<td class=" tb_Col">' + item.YearlyScratchandWinDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_ScratchandWin).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyScratchandWinDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_OtherSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_OtherSale).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_OtherSale).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyOtherSaleDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_OtherSale).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyOtherSaleDifferenceInPercent + '</td>' +
 
                                         '</tr>';
                                     tbltblSalesComparisonReportBody.append(row);

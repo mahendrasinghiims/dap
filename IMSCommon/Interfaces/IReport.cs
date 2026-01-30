@@ -200,6 +200,7 @@ namespace IMSCommon.Interfaces
         List<DepartmentSalesReportModel> GetDepartmentSalesReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<PayrollReportModel> GetPayrollReport(int payrollCompanyId, int year, int month, string CompId = "", string empId = "");
         List<PayrollCompanyModel> GetCompanyForDropdown();
+        List<SiteCompanyModel> GetSiteCompanyForDropdown();
         List<SiteCommonModel> GetSiteByCompanyNameForDropdown(string companyName = "");
         List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId=0, string siteCode="");
         List<EmployeeModelDropdown> GetEmployeeFromClockinNew(string siteCode,int month,int year);

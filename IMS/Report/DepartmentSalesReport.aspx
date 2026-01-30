@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="DepartmentSalesReport.aspx.cs" Inherits="IMS.Report.DepartmentSalesReport" %>
+<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="DepartmentSalesReport.aspx.cs" Inherits="IMS.Report.DepartmentSalesReport" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
@@ -66,6 +66,13 @@
 
         .tableAmount {
             text-align: right; /* Set the alignment to right */
+        }
+
+        /* DepartmentSalesReport: ensure negative Difference cells are red */
+        .report-diff.diff-negative,
+        .report-diff.diff-negative * {
+            color: red !important;
+            font-weight: 700;
         }
     </style>
 </asp:Content>
@@ -203,7 +210,7 @@
                                                 <td class="tableAmount">
                                                     <label id="lbl_MTotalOfCategoriesSale"></label>
                                                 </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lbl_MDifferenceOfCategory"></label>
                                                 </td>
                                             </tr>
@@ -270,7 +277,7 @@
                                                 <td class="tableAmount">
                                                     <label id="lbl_TotalOfCategoriesSale"></label>
                                                 </td>
-                                                <td class="tableAmount">
+                                                <td class="tableAmount report-diff">
                                                     <label id="lbl_DifferenceOfCategory"></label>
                                                 </td>
                                             </tr></tfoot>
@@ -397,7 +404,7 @@
                                             '<td class="tableAmount ">' + parseFloat(item.SumOfOtherSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ">' + parseFloat(item.SumOfCigaretteSales).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ">' + parseFloat(item.SumOfTotalOfCategoriesSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount ">' + parseFloat(item.SumOfDifferenceOfCategory).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfDifferenceOfCategory).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblElectronicSettlementMonthlyReportBody.append(row);
                                     });
@@ -414,6 +421,11 @@
                                     $("#lbl_MCigaretteSales").text(GlbReport.SumOfCigaretteSales.toFixed(2));
                                     $("#lbl_MTotalOfCategoriesSale").text(GlbReport.SumOfTotalOfCategoriesSale.toFixed(2));
                                     $("#lbl_MDifferenceOfCategory").text(GlbReport.SumOfDifferenceOfCategory.toFixed(2));
+
+                                    // Apply negative styling immediately after binding
+                                    if (window.applyReportNegativeDiffColors) {
+                                        window.applyReportNegativeDiffColors($("#tblElectronicSettlementMonthlyReport")[0]);
+                                    }
                                 }
                                 else {
                                     reset();
@@ -477,7 +489,7 @@
                                             '<td class="tableAmount ">' + parseFloat(item.OtherSale).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ">' + parseFloat(item.CigaretteSales).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ">' + parseFloat(item.TotalOfCategoriesSale).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount ">' + parseFloat(item.DifferenceOfCategory).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DifferenceOfCategory).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblElectronicSettlementDailyReportBody.append(row);
                                     });
@@ -494,6 +506,11 @@
                                     $("#lbl_CigaretteSales").text(GlbReport.CigaretteSales.toFixed(2));
                                     $("#lbl_TotalOfCategoriesSale").text(GlbReport.TotalOfCategoriesSale.toFixed(2));
                                     $("#lbl_DifferenceOfCategory").text(GlbReport.DifferenceOfCategory.toFixed(2));
+
+                                    // Apply negative styling immediately after binding
+                                    if (window.applyReportNegativeDiffColors) {
+                                        window.applyReportNegativeDiffColors($("#tblElectronicSettlementDailyReport")[0]);
+                                    }
                                  }
                                 else {
                                     reset();
@@ -633,7 +650,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

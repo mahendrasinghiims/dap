@@ -156,7 +156,7 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Diff">
                         <ItemTemplate>
-                            <asp:Label ID="lblDiff" runat="server" Text='<%# Eval("DifferenceSale") %>'></asp:Label>
+                            <asp:Label ID="lblDiff" runat="server" CssClass="report-diff" Text='<%# Eval("DifferenceSale") %>'></asp:Label>
                         </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Actual Short">

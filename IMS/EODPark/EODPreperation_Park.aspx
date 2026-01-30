@@ -44,7 +44,7 @@
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Merchandise/Item Sale <span style="color:red; font-weight:bold;">*</span> </span>
+                                        <span class="input-group-addon">Merchandise/Item Sale <span style="color: red; font-weight: bold;">*</span> </span>
                                         <asp:TextBox ID="txtTotalSaleAmt" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="fte2" runat="server" TargetControlID="txtTotalSaleAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789.">
                                         </asp:FilteredTextBoxExtender>
@@ -55,7 +55,7 @@
                             <div class="col-md-3">
                                 <div class="input-group">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Fuel<span style="color:red; font-weight:bold;">*</span></span>
+                                        <span class="input-group-addon">Fuel<span style="color: red; font-weight: bold;">*</span></span>
                                         <asp:TextBox ID="txtfuelAmt" runat="server" class="form-control" Style="text-align: right;"></asp:TextBox>
                                         <asp:FilteredTextBoxExtender ID="fte1" runat="server" TargetControlID="txtfuelAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789.">
                                         </asp:FilteredTextBoxExtender>
@@ -250,7 +250,7 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12" style="display:none;">
+                        <div class="col-md-12" style="display: none;">
                             <div class="box box-warning">
                                 <div class="box-header with-border" style="color: #F39C12">
                                     <h3 class="box-title">
@@ -328,7 +328,7 @@
                                                 <asp:DropDownList ID="ddlLSale" runat="server" CssClass="form-control">
                                                     <asp:ListItem Text="Online Lotto Report" Value="Online Lotto Report"></asp:ListItem>
                                                     <%--<asp:ListItem Text="EOD" Value="EOD"></asp:ListItem>--%>
-                                                    <asp:ListItem Text="Weekly Lotto Report" Value="Weekly Lotto Report"></asp:ListItem>                                                    
+                                                    <asp:ListItem Text="Weekly Lotto Report" Value="Weekly Lotto Report"></asp:ListItem>
                                                 </asp:DropDownList>
                                             </FooterTemplate>
                                         </asp:TemplateField>
@@ -366,7 +366,7 @@
 
 
 
-                        <div class="col-md-12" style="display:none;">
+                        <div class="col-md-12" style="display: none;">
                             <div class="box box-success">
                                 <div class="box-header with-border" style="color: #00A65A">
                                     <h3 class="box-title">
@@ -420,7 +420,7 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12" style="display:none;">
+                        <div class="col-md-12" style="display: none;">
                             <div class="box box-danger">
                                 <div class="box-header with-border" style="color: #DD4B39">
                                     <h3 class="box-title">
@@ -528,7 +528,7 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12" style="display:none">
+                        <div class="col-md-12" style="display: none">
                             <div class="box box-primary">
                                 <div class="box-header with-border" style="color: #3C8DBC">
                                     <h3 class="box-title">
@@ -851,7 +851,7 @@
                                 </asp:GridView>
                             </div>
                         </div>
-                        <div class="col-md-12" style="display:none;">
+                        <div class="col-md-12" style="display: none;">
                             <div class="box box-warning">
                                 <div class="box-header with-border" style="color: #F39C12">
                                     <h3 class="box-title">
@@ -971,7 +971,23 @@
                                     <h3 class="box-title">
                                         <b>EFT Notification</b></h3>
                                     &nbsp;&nbsp;<asp:CheckBox ID="cbEFT" runat="server" Text=" No Sale"></asp:CheckBox>
-                                </div>                                
+                                    &nbsp;&nbsp;
+                                    
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group date">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;EFT From Date&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                                        <asp:TextBox ID="txteftDate" runat="server" class="form-control pull-right" ClientIDMode="Static">
+                                        </asp:TextBox>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group date">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;EFT To Date&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                                        <asp:TextBox ID="txtToDate" runat="server" class="form-control pull-right" ClientIDMode="Static">
+                                        </asp:TextBox>
+                                    </div>
+                                </div>
                                 <asp:GridView ID="gvEFT" runat="server" AutoGenerateColumns="false" ShowFooter="true"
                                     class="table table-bordered" ShowHeader="true" OnRowCommand="gveft_RowCommand">
                                     <Columns>
@@ -1119,7 +1135,14 @@
                 autoclose: true,
                 format: 'd-M-yyyy'
             });
-
+            $('#txteftDate').datepicker({
+                autoclose: true,
+                format: 'd-M-yyyy'
+            });
+            $('#txtToDate').datepicker({
+                autoclose: true,
+                format: 'd-M-yyyy'
+            });
         });
     </script>
 </asp:Content>

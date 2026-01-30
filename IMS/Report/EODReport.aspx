@@ -125,7 +125,7 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="OpeningDifference">
                                             <ItemTemplate>
-                                                <asp:Label ID="lblOpeningDifference" runat="server" Text='<%# Eval("OpeningDifference") %>'></asp:Label>
+                                                <asp:Label ID="lblOpeningDifference" runat="server" CssClass="report-diff" Text='<%# Eval("OpeningDifference") %>'></asp:Label>
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Purchased Quantity">

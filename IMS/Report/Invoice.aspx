@@ -158,26 +158,26 @@
                             <asp:BoundField HeaderText="Vendor Name" DataField="VendorId" />
                             <asp:TemplateField HeaderText="Amount">
                                 <ItemTemplate>
-                                    <asp:Label ID="lblgvInvAmt" runat="server" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
+                                    <asp:Label ID="lblgvInvAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
                                 </ItemTemplate>
                                 <FooterTemplate>
-                                    <asp:Label ID="lblgvInvAmtF" runat="server" Text=""></asp:Label>
+                                    <asp:Label ID="lblgvInvAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="GST Amount">
                                 <ItemTemplate>
-                                    <asp:Label ID="lblgvGSTAmt" runat="server" Text='<%# Eval("InvoiceGSTAmount") %>'></asp:Label>
+                                    <asp:Label ID="lblgvGSTAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoiceGSTAmount") %>'></asp:Label>
                                 </ItemTemplate>
                                 <FooterTemplate>
-                                    <asp:Label ID="lblgvGSTAmtF" runat="server" Text=""></asp:Label>
+                                    <asp:Label ID="lblgvGSTAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="Total Amount" HeaderStyle-Width="120px">
                                 <ItemTemplate>
-                                    <asp:Label ID="lblgvTotAmt" runat="server" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
+                                    <asp:Label ID="lblgvTotAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
                                 </ItemTemplate>
                                 <FooterTemplate>
-                                    <asp:Label ID="lblgvTotAmtF" runat="server" Text=""></asp:Label>
+                                    <asp:Label ID="lblgvTotAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
                             <%--<asp:TemplateField HeaderText="">

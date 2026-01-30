@@ -213,7 +213,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_M1"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_M2"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -247,7 +247,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_Y1"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_Y2"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -281,7 +281,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_D1"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_D2"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -574,7 +574,7 @@
                                             '<td>' + item.ItemCategoryName + '</td>' +
                                             '<td>' + item.StockPointName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.Quantity).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DifferenceQuantity).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DifferenceQuantity).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.ReturnQuantity).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblMonthlyReportBody.append(row);
@@ -627,7 +627,7 @@
                                             '<td>' + item.StockPointName + '</td>' +
 
                                             '<td class="tableAmount">' + parseFloat(item.Quantity).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DifferenceQuantity).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DifferenceQuantity).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.ReturnQuantity).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblYearlyReportBody.append(row);
@@ -705,12 +705,12 @@
                                         }
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td><a id="aid" href="' + url + '?EODDt=' + item.StrTransactionDate + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
+                                            '<td><a id="aid" href="' + url + '?EODDt=' + item.StrTransactionDate + '"&SiteId=' + item.SiteId + ' target="_blank">' + item.StrTransactionDate + '</a></td>' +
                                             '<td>' + item.StockPointName + '</td>' +
                                             '<td>' + item.ItemCategoryName + '</td>' +
                                             '<td>' + item.Item + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.Quantity).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DifferenceQuantity).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DifferenceQuantity).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.ReturnQuantity).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblDailyReportBody.append(row);

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="DoordashReport.aspx.cs" Inherits="IMS.Report.DoordashReport" %>
+<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="DoordashReport.aspx.cs" Inherits="IMS.Report.DoordashReport" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
@@ -189,13 +189,13 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MDoordashSaleFromPortal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_MDoordashSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MDoordashSettlement"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_MDiffSettlement"></label>
                                                 </td>
                                             </tr>
@@ -229,13 +229,13 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_DoordashSaleFromPortal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_DoordashSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_DoordashSettlement"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_DiffSettlement"></label>
                                                 </td>
                                             </tr>
@@ -410,9 +410,9 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfDoordashSalefromReconcillation).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfDoordashSaleFromPortal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SumOfDoordashSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfDoordashSaleDiff).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfDoordashSettlement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SumOfDiffSettlement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfDiffSettlement).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblDoordashMonthlyReportBody.append(row);
                                     });
@@ -465,9 +465,9 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.DoordashSalefromReconcillation).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.DoordashSaleFromPortal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DoordashSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DoordashSaleDiff).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.DoordashSettlement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DiffSettlement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DiffSettlement).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblDoordashDailyReportBody.append(row);
                                     });
@@ -660,7 +660,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

@@ -224,7 +224,7 @@ namespace IMS.EOD
         {
             string gvsiteId = (gvVendor.SelectedRow.FindControl("hfSite") as HiddenField).Value;
             //Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + gvsiteId + "' ORDER BY [BankName]", "BankName", "BankName");
-            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_creditcardbank] ORDER BY [BankName]", "BankName", "BankName");
+            Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_creditcardbank] ORDER BY [BankName]", "BankName", "BankId");
             ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
             ddlBank.SelectedValue = (gvVendor.SelectedRow.FindControl("lblVBank") as Label).Text;
             //Query.FillDDNon(ddlVendor, "SELECT Particular,CrCardNo FROM [CreditCardMaster] CM INNER JOIN tbl_SiteCreditCardMapping SRM ON CM.CrCardNo=SRM.CreditCardNo WHERE SRM.[SiteId]='" + Session["SId"].ToString() + "' AND [Bank]='" + ddlBank.SelectedValue + "'  AND [CardStatus]=1 ORDER BY [CrCardNm]", "Particular", "CrCardNo");

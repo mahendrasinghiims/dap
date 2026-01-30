@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="CashSettlement.aspx.cs" Inherits="IMS.Report.CashSettlement" %>
+<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="CashSettlement.aspx.cs" Inherits="IMS.Report.CashSettlement" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -69,6 +69,13 @@
 
         .tableAmount {
             text-align: right; /* Set the alignment to right */
+        }
+
+        /* CashSettlement: any negative numeric value should be red */
+        .neg-value,
+        .neg-value * {
+            color: red !important;
+            font-weight: 700;
         }
     </style>
 </asp:Content>
@@ -201,7 +208,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_MCashInHand"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_MDifference"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -309,7 +316,7 @@
                                                     <td class="tableAmount">
                                                         <label id="lbl_CashInHand"></label>
                                                     </td>
-                                                    <td class="tableAmount">
+                                                    <td class="tableAmount report-diff">
                                                         <label id="lbl_Difference"></label>
                                                     </td>
                                                     <td class="tableAmount">
@@ -578,7 +585,7 @@
                                             '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.SumOfActualBankDeposit).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ToSafeDrop">' + parseFloat(item.SumOfToSafeDrop).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashInHand">' + parseFloat(item.SumOfCashInHand).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount Difference">' + parseFloat(item.SumOfDifference).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff Difference">' + parseFloat(item.SumOfDifference).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.SumOfCashPayOutFromTill).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.SumOfCashPayoutFromDrawer).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.SumOfCashLottoPayOutFromTill).toFixed(2) + '</td>' +
@@ -618,6 +625,9 @@
                                     $("#lbl_MCashOnHand").text(GlbReport.SumOfCashOnHand.toFixed(2));
                                     $("#lbl_MCashReceivedRentOther").text(GlbReport.SumOfCashReceivedRentOther.toFixed(2));
                                     $("#lbl_MCarWash").text(GlbReport.SumOfCarWash.toFixed(2));
+
+                                    // Apply red color to ANY negative numeric cells (rows + footer)
+                                    applyCashSettlementNegativeColors(tblCashSettlementMonthlyReport[0]);
                                 }
                                 else {
                                     count = 0;
@@ -680,7 +690,7 @@
                                             '<td class="tableAmount ActualBankDeposit">' + parseFloat(item.ActualBankDeposit).toFixed(2) + '</td>' +
                                             '<td class="tableAmount ToSafeDrop">' + parseFloat(item.ToSafeDrop).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashInHand">' + parseFloat(item.CashInHand).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount Difference">' + parseFloat(item.Difference).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff Difference">' + parseFloat(item.Difference).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayOutFromTill">' + parseFloat(item.CashPayOutFromTill).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashPayoutFromDrawer">' + parseFloat(item.CashPayoutFromDrawer).toFixed(2) + '</td>' +
                                             '<td class="tableAmount CashLottoPayOutFromTill">' + parseFloat(item.CashLottoPayOutFromTill).toFixed(2) + '</td>' +
@@ -720,6 +730,9 @@
                                     $("#lbl_CashOnHand").text(GlbReport.CashOnHand.toFixed(2));
                                     $("#lbl_CashReceivedRentOther").text(GlbReport.CashReceivedRentOther.toFixed(2));
                                     $("#lbl_CarWash").text(GlbReport.CarWash.toFixed(2));
+
+                                    // Apply red color to ANY negative numeric cells (rows + footer)
+                                    applyCashSettlementNegativeColors(tblCashSettlementDailyReport[0]);
                                 }
                                 else {
                                     reset();
@@ -751,6 +764,49 @@
                 });
                 monthDropdown.append(option);
             }
+        }
+
+        function applyCashSettlementNegativeColors(root) {
+            try {
+                var $root = root ? $(root) : $(document);
+                var eps = 0.0005;
+
+                function parseNumber(text) {
+                    var t = (text || '').toString();
+                    t = t.replace(/\u00A0/g, ' '); // NBSP
+                    t = t.replace(/,/g, '').trim();
+                    if (t === '') return NaN;
+                    // support accounting format: (123.45)
+                    var isParenNeg = /^\s*\(.*\)\s*$/.test(t);
+                    if (isParenNeg) t = t.replace(/^\s*\(|\)\s*$/g, '').trim();
+                    // extract number token
+                    var m = t.match(/-?\d+(\.\d+)?/);
+                    var v = m ? parseFloat(m[0]) : NaN;
+                    if (isNaN(v)) return v;
+                    if (isParenNeg) return -Math.abs(v);
+                    return v;
+                }
+
+                function getTextOrValue($el) {
+                    if (!$el || $el.length === 0) return '';
+                    var tag = (($el[0].tagName || '') + '').toLowerCase();
+                    if (tag === 'input' || tag === 'textarea' || tag === 'select') return ($el.val() || '').toString();
+                    var $inner = $el.find('input,textarea,select,label').first();
+                    if ($inner.length) {
+                        if ($inner.is('input,textarea,select')) return ($inner.val() || '').toString();
+                        return ($inner.text() || '').toString();
+                    }
+                    return ($el.text() || '').toString();
+                }
+
+                // Only scan numeric columns: .tableAmount (avoids Site/PaymentBy text columns)
+                $root.find('td.tableAmount, th.tableAmount').each(function () {
+                    var $cell = $(this);
+                    var v = parseNumber(getTextOrValue($cell));
+                    if (!isNaN(v) && v < -eps) $cell.addClass('neg-value');
+                    else $cell.removeClass('neg-value');
+                });
+            } catch (e) { /* ignore */ }
         }
         function reset() {
             $("#lbl_CashRecieved").text("");
@@ -960,7 +1016,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

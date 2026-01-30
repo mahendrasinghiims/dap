@@ -52,7 +52,8 @@ namespace IMS.PhysInventory
                         btnApproved.Style["display"] = "none";
                     btnReturn.Style["display"] = "none";
                     lblMsg.Text = "";
-                    if (Session["EODDt"].ToString() != "")
+                    string siteId = "0";
+                    if (Session["EODDt"]!=null)
                     {
                         txtDate.Text = Session["EODDt"].ToString();
                     }                    
@@ -70,7 +71,15 @@ namespace IMS.PhysInventory
 
                     if (Session["EId"].ToString() != string.Empty)
                         _EmployeeId = Session["EId"].ToString();
-                    gvbind();
+                    if(Session["SId"]!=null)
+                    {
+                        siteId = Session["SId"].ToString();
+                    }
+                    if (Request.QueryString["SiteId"] != null)
+                    {
+                        siteId = Request.QueryString["SiteId"].ToString();
+                    }
+                    gvbind(siteId);
                     BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Lotto, 0, 0);
                     btnSubmit.Visible = true;
                     BindEODfile();
@@ -85,17 +94,18 @@ namespace IMS.PhysInventory
             dlImg.DataSource = result;
             dlImg.DataBind();
         }
-        private void gvbind()
+        private void gvbind(string siteId)
         {
 
             txtDocNo.Text = new PhysicalInventoryProvider().GenerateVoucherNoByItemCategory
-                        (Session["VId"].ToString(), Session["SId"].ToString(), ItemCategoryEnum.Lotto, StockPointEnum.Store);
+                        (Session["VId"].ToString(), siteId, ItemCategoryEnum.Lotto, StockPointEnum.Store);
         }
         private void BindMilkGrid(DateTime dt, int _CategoryId, int subCategoryId = 0, int subSubCategoryId = 0)
         {
             try
             {
                 dt = dt.Date;
+                string siteId = "0";
                 _CategoryId = (int)ItemCategoryEnum.Lotto;
                 var voucherRecord = new LottoryProvider().GetLottoBackOffPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Lotto, Session["SId"].ToString());
 
@@ -136,7 +146,15 @@ namespace IMS.PhysInventory
                     btnSubmit.Style["display"] = "inline-block";
                     btnUpdate.Style["display"] = "none";
                 }
-                gvbind();
+                if (Session["SId"] != null)
+                {
+                    siteId = Session["SId"].ToString();
+                }
+                if (Request.QueryString["SiteId"] != null)
+                {
+                    siteId = Request.QueryString["SiteId"].ToString();
+                }
+                gvbind(siteId);
                 txtInit.Text = voucherRecord.InitiateComment;
             }
             catch (Exception ex)

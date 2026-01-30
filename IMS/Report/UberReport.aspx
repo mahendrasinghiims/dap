@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="UberReport.aspx.cs" Inherits="IMS.Report.UberReport" %>
+<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Controls/IMS.Master" CodeBehind="UberReport.aspx.cs" Inherits="IMS.Report.UberReport" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -188,13 +188,13 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MUberSaleFromPortal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_MUberSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_MUberSettlement"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_MDiffSettlement"></label>
                                                 </td>
                                             </tr>
@@ -228,13 +228,13 @@
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_UberSaleFromPortal"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_UberSaleDiff"></label>
                                                 </td>
                                                 <td class="tableAmount tb_ColFoot">
                                                     <label id="lbl_UberSettlement"></label>
                                                 </td>
-                                                <td class="tableAmount tb_ColFoot">
+                                                <td class="tableAmount tb_ColFoot report-diff">
                                                     <label id="lbl_DiffSettlement"></label>
                                                 </td>
                                             </tr>
@@ -407,9 +407,9 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfUberSalefromReconcillation).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfUberSaleFromPortal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SumOfUberSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfUberSaleDiff).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.SumOfUberSettlement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.SumOfDiffSettlement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.SumOfDiffSettlement).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblUberMonthlyReportBody.append(row);
                                     });
@@ -462,9 +462,9 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.UberSalefromReconcillation).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.UberSaleFromPortal).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.UberSaleDiff).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.UberSaleDiff).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.UberSettlement).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.DiffSettlement).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.DiffSettlement).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblUberDailyReportBody.append(row);
                                     });
@@ -656,7 +656,7 @@
 
         function getSiteByCompany() {
             var dataToSend = {
-                companyName: $('#ddlCompany option:selected').text() || ""
+                companyName: $('#ddlCompany option:selected').val() || 0
             };
             $.ajax({
                 type: 'POST',

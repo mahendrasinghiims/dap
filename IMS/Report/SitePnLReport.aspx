@@ -77,6 +77,23 @@
             text-align: right;
             /* Set the alignment to right */
         }
+
+        /* SitePnLReport: highlight any negative numeric values in red */
+        .neg-value,
+        .neg-value * {
+            color: red !important;
+            font-weight: 700;
+        }
+
+        /* Keep balance row green by default; turn light red if balance is negative */
+        .pnl-balance-row {
+            font-weight: bold;
+            background-color: #d0ffd0;
+        }
+
+        .pnl-balance-row.neg-value {
+            background-color: #ffe5e5 !important;
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -335,17 +352,17 @@
                     function appendRow(item) {
                         var row = '<tr>' +
                             '<td>' + item.MonthName + '</td>' +
-                            '<td>' + item.SalePos + '</td>' +
-                            '<td>' + item.BankDeposit + '</td>' +
-                            '<td>' + item.FromBank + '</td>' +
-                            '<td>' + item.SettlementCredit + '</td>' +
-                            '<td>' + item.DirectReconsileCredit + '</td>' +
-                            '<td>' + item.VendorPayment + '</td>' +
-                            '<td>' + item.CreditCardPayment + '</td>' +
-                            '<td>' + item.SettlementDebit + '</td>' +
-                            '<td>' + item.DirectReconsileDebit + '</td>' +
-                            '<td>' + item.ToBank + '</td>' +
-                            '<td>' + item.PnL + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.SalePos + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.BankDeposit + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.FromBank + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.SettlementCredit + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.DirectReconsileCredit + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.VendorPayment + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.CreditCardPayment + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.SettlementDebit + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.DirectReconsileDebit + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.ToBank + '</td>' +
+                            '<td class="tableAmount pnl-num">' + item.PnL + '</td>' +
                             '</tr>';
                         tbody.append(row);
 
@@ -381,21 +398,22 @@
                     // Add Total Row
                     var totalRow = '<tr style="font-weight:bold; background-color:#f1f1f1;">' +
                         '<td>Total</td>' +
-                        '<td>' + totalSalePos.toFixed(2) + '</td>' +
-                        '<td>' + totalBankDeposit.toFixed(2) + '</td>' +
-                        '<td>' + totalFromBank.toFixed(2) + '</td>' +
-                        '<td>' + totalSettlementCredit.toFixed(2) + '</td>' +
-                        '<td>' + totalDirectReconsileCredit.toFixed(2) + '</td>' +
-                        '<td>' + totalVendorPayment.toFixed(2) + '</td>' +
-                        '<td>' + totalCreditCardPayment.toFixed(2) + '</td>' +
-                        '<td>' + totalSettlementDebit.toFixed(2) + '</td>' +
-                        '<td>' + totalDirectReconsileDebit.toFixed(2) + '</td>' +
-                        '<td>' + totalToBank.toFixed(2) + '</td>' +
-                        '<td>' + totalPnL.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalSalePos.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalBankDeposit.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalFromBank.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalSettlementCredit.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalDirectReconsileCredit.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalVendorPayment.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalCreditCardPayment.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalSettlementDebit.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalDirectReconsileDebit.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalToBank.toFixed(2) + '</td>' +
+                        '<td class="tableAmount pnl-num">' + totalPnL.toFixed(2) + '</td>' +
                         '</tr>';
 
                     // Add Balance Row
-                    var balanceRow = '<tr style="font-weight:bold; background-color:#d0ffd0;">' +
+                    var balanceRowClass = balance < 0 ? 'pnl-balance-row neg-value' : 'pnl-balance-row';
+                    var balanceRow = '<tr class="' + balanceRowClass + '">' +
                         '<td colspan="12" style="text-align:right;">Total Credit: ' + totalCredit.toFixed(2) +
                         ' - Total Debit: ' + totalDebit.toFixed(2) +
                         ' = Balance: ' + balance.toFixed(2) + '</td>' +
@@ -403,12 +421,33 @@
 
                     tbody.append(totalRow);
                     tbody.append(balanceRow);
+
+                    // Highlight negative values in all numeric columns (including Total row)
+                    applySitePnLNegativeColors($('#pnlReportTable')[0]);
                 },
                 error: function (err) {
                     alert("Failed to load report data.");
                     console.log(err);
                 }
             });
+        }
+
+        function applySitePnLNegativeColors(root) {
+            try {
+                var $root = root ? $(root) : $(document);
+                var eps = 0.0005;
+                $root.find('td.pnl-num').each(function () {
+                    var $cell = $(this);
+                    var t = ($cell.text() || '').toString().replace(/,/g, '').trim();
+                    if (t === '') {
+                        $cell.removeClass('neg-value');
+                        return;
+                    }
+                    var v = parseFloat(t);
+                    if (!isNaN(v) && v < -eps) $cell.addClass('neg-value');
+                    else $cell.removeClass('neg-value');
+                });
+            } catch (e) { /* ignore */ }
         }
 
         function formatAmount(inputValue) {

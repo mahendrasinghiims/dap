@@ -216,7 +216,7 @@
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>
                                             Difference</b></i></span>
-                                            <asp:TextBox ID="txtDifference" runat="server" class="form-control" Text="0.000" Style="font-weight: bold; text-align: right; pointer-events: none"></asp:TextBox>
+                                            <asp:TextBox ID="txtDifference" runat="server" class="form-control report-diff" Text="0.000" Style="font-weight: bold; text-align: right; pointer-events: none"></asp:TextBox>
                                         </div>
                                     </div>
                                 </div>
@@ -320,7 +320,7 @@
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Over/Short :
                                                 </b></i></span>
-                                                <asp:TextBox ID="txtOverShort" runat="server" class="form-control"
+                                                <asp:TextBox ID="txtOverShort" runat="server" class="form-control report-diff"
                                                     Text="0.000" Style="text-align: right; pointer-events: none"></asp:TextBox>
                                             </div>
                                         </div>

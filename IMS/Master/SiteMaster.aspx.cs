@@ -26,7 +26,7 @@ namespace IMS.Master
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 Query.FillDDNon(ddlBrand, "SELECT [CompID],[BrandName] FROM [tbl_Brand] ORDER BY [BrandName]", "BrandName", "CompID");
                 Query.FillDDNon(ddlCountry, "SELECT [CountryId],[CountryName] FROM tbl_Country", "CountryName", "CountryId");
-                Query.FillDDNon(ddlCompany, "SELECT PayrollCompanyId,PayrollCompanyName FROM tbl_PayrollCompany", "PayrollCompanyName", "PayrollCompanyId");
+                Query.FillDDNon(ddlCompany, "SELECT SiteCompanyId AS PayrollCompanyId,SiteCompanyName AS PayrollCompanyName FROM tbl_SiteCompany", "PayrollCompanyName", "PayrollCompanyId");
                 ddlCountry.Items.Insert(0, new ListItem("---Select---", "0"));
                 Fillgrid();
                 ddlBrand.Items.Insert(0, new ListItem("---Select---", "0"));
@@ -45,7 +45,7 @@ namespace IMS.Master
                     }
                     else
                     {
-                        Query.ShowResult.DMLanguage("EXEC usp_insertSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "','" + txtSiteSup1.Text + "','" + txtSiteCont1.Text + "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "','"+txtWorkingHours.Text+"'");
+                        Query.ShowResult.DMLanguage("EXEC usp_insertSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "','" + txtSiteSup1.Text + "','" + txtSiteCont1.Text + "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "','"+txtWorkingHours.Text+"','"+ddlstatus.SelectedValue+"'");
                         Fillgrid();
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Site Details is Saveed Successfully.');", true);
                     }
@@ -68,7 +68,7 @@ namespace IMS.Master
             {
                 try
                 {
-                    Query.ShowResult.DMLanguage("EXEC usp_UpdateSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm").Replace(".", ":") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm").Replace(".", ":") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "','" + txtSiteSup1.Text + "','" + txtSiteCont1.Text + "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "','"+txtWorkingHours.Text+"'");
+                    Query.ShowResult.DMLanguage("EXEC usp_UpdateSiteMaster '" + txtSiteCodeByVendor.Text + "','" + txtSiteName.Text + "','" + txtSiteAddress.Text + "'," + ddlCountry.SelectedValue + "," + ddlState.SelectedValue + ",'" + ddlCity.SelectedValue + "','" + txtPin.Text + "','" + txtContactNo.Text + "','" + txtEmailId.Text + "','" + ddlCompany.SelectedItem.Text + "',null,null,null,null,null,null,null,'" + DateTime.Parse(ddlOpenTime.SelectedValue).ToString("HH:mm").Replace(".", ":") + "','" + DateTime.Parse(ddlCloseTime.SelectedValue).ToString("HH:mm").Replace(".", ":") + "','" + ddlBrand.SelectedValue + "','" + txtPassword.Text + "','" + txtSiteSup1.Text + "','" + txtSiteCont1.Text + "','" + txtSiteSup2.Text + "','" + txtSiteCont2.Text + "','"+txtWorkingHours.Text+"','"+ddlstatus.SelectedValue+"'");
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Site Details is Updated Successfully.');", true);
                     Fillgrid();
                 }
@@ -101,7 +101,7 @@ namespace IMS.Master
                         txtPin.Text = dt.Rows[0]["SitePin"].ToString();
                         txtContactNo.Text = dt.Rows[0]["ContactNo"].ToString();
                         txtEmailId.Text = dt.Rows[0]["EmailId"].ToString();
-                        ddlCompany.SelectedItem.Text = dt.Rows[0]["CompanyName"].ToString();
+                        ddlCompany.SelectedValue = dt.Rows[0]["CompanyName"].ToString();
                         txtPassword.Text = dt.Rows[0]["EmailPassword"].ToString();
                         //txtGstNumber.Text = dt.Rows[0]["GSTNumber"].ToString();
                         //txtPayrollNo.Text = dt.Rows[0]["PayrollNumber"].ToString();
@@ -126,6 +126,7 @@ namespace IMS.Master
                         BindEmployeeDoc(txtSiteCodeByVendor.Text);
                         ddlBrand.SelectedValue = dt.Rows[0]["VendorId"].ToString();
                         txtWorkingHours.Text= dt.Rows[0]["SiteWorkingHours"].ToString();
+                        ddlstatus.SelectedValue= dt.Rows[0]["Active"].ToString();
                     }
                 }
             }

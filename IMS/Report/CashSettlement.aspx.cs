@@ -69,7 +69,8 @@ namespace IMS.Report
         [WebMethod]
         public static string GetCompanyForDropdown()
         {
-            List<PayrollCompanyModel> result = report.GetCompanyForDropdown();
+            //List<PayrollCompanyModel> result = report.GetCompanyForDropdown();
+            List<SiteCompanyModel> result = report.GetSiteCompanyForDropdown();
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";

@@ -2,18 +2,18 @@
     CodeBehind="SiteMaster.aspx.cs" Inherits="IMS.Master.SiteMaster" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-        <script type="text/javascript">
-            function isNumberKey(evt) {
-                var charCode = (evt.which) ? evt.which : event.keyCode;
+    <script type="text/javascript">
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
 
-                // Allow only numbers (0-9)
-                if (charCode < 48 || charCode > 57) {
-                    evt.preventDefault();
-                    return false;
-                }
-                return true;
+            // Allow only numbers (0-9)
+            if (charCode < 48 || charCode > 57) {
+                evt.preventDefault();
+                return false;
             }
-        </script>
+            return true;
+        }
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="content-wrapper" style="min-height: 560px;">
@@ -119,26 +119,26 @@
                                         <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
                                     </div>
                                 </div>
-                                 <br />
+                                <br />
                                 <br />
                                 <div class="col-sm-4">
                                     <div class="input-group">
                                         <span class="input-group-addon">Password</span>
                                         <asp:TextBox ID="txtPassword" runat="server" class="form-control"></asp:TextBox>
-                                        
+
                                     </div>
                                 </div>
-                               
+
                                 <div class="col-sm-4">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Company Name</span>                                        
+                                        <span class="input-group-addon">Company Name</span>
                                         <asp:DropDownList ID="ddlCompany" runat="server" class="select2 form-control custom-select"></asp:DropDownList>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-group">
-                                         <span class="input-group-addon">Site Opening Time</span>
-                                        <asp:DropDownList ID="ddlOpenTime" runat="server" class="form-control" >
+                                        <span class="input-group-addon">Site Opening Time</span>
+                                        <asp:DropDownList ID="ddlOpenTime" runat="server" class="form-control">
                                             <asp:ListItem Value="12:00:00 AM" Text="12:00:00 AM"></asp:ListItem>
                                             <asp:ListItem Value="12:30:00 AM" Text="12:30:00 AM"></asp:ListItem>
                                             <asp:ListItem Value="01:00:00 AM" Text="01:00:00 AM"></asp:ListItem>
@@ -190,12 +190,12 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                 <br />
+                                <br />
                                 <br />
                                 <div class="col-sm-4">
                                     <div class="input-group">
-                                         <span class="input-group-addon">Site Closing Time</span>
-                                        <asp:DropDownList ID="ddlCloseTime" runat="server" class="form-control" >
+                                        <span class="input-group-addon">Site Closing Time</span>
+                                        <asp:DropDownList ID="ddlCloseTime" runat="server" class="form-control">
                                             <asp:ListItem Value="12:00:00 AM" Text="12:00:00 AM"></asp:ListItem>
                                             <asp:ListItem Value="12:30:00 AM" Text="12:30:00 AM"></asp:ListItem>
                                             <asp:ListItem Value="01:00:00 AM" Text="01:00:00 AM"></asp:ListItem>
@@ -247,7 +247,7 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                 <div class="col-sm-4">
+                                <div class="col-sm-4">
                                     <div class="input-group">
                                         <span class="input-group-addon">Site Supervisor 1</span>
                                         <asp:TextBox ID="txtSiteSup1" runat="server" class="form-control"></asp:TextBox>
@@ -279,6 +279,15 @@
                                     <div class="input-group">
                                         <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Site Working Hours</span>
                                         <asp:TextBox ID="txtWorkingHours" runat="server" class="form-control" onkeypress="return isNumberKey(event)"></asp:TextBox>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Site Status</span>
+                                        <asp:DropDownList ID="ddlstatus" runat="server" class="form-control">
+                                            <asp:ListItem Text="Active" Value="0"></asp:ListItem>
+                                            <asp:ListItem Text="InActive" Value="1"></asp:ListItem>
+                                        </asp:DropDownList>
                                     </div>
                                 </div>
                             </div>
@@ -398,13 +407,12 @@
                                                 <asp:Label ID="lblPin" runat="server" Text='<%# Eval("SitePin") %>'></asp:Label>
                                             </ItemTemplate>
                                         </asp:TemplateField>
-                                        <%--<asp:TemplateField HeaderText="Site Supervisor">
+                                        <asp:TemplateField HeaderText="Company Name">
                                             <ItemTemplate>
-                                                <asp:Label ID="lblSiteSSVR" runat="server" Text='<%# Eval("SSVRNm") %>'></asp:Label>
-                                                <asp:HiddenField ID="hfSiteSSVR" runat="server" Value='<%# Eval("SSVR") %>'></asp:HiddenField>
+                                                <asp:Label ID="lblCompany" runat="server" Text='<%# Eval("SiteCompanyName") %>'></asp:Label>
                                             </ItemTemplate>
                                         </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Site DEO">
+                                        <%--<asp:TemplateField HeaderText="Site DEO">
                                             <ItemTemplate>
                                                 <asp:Label ID="lblSiteDeo" runat="server" Text='<%# Eval("DEONm") %>'></asp:Label>
                                                 <asp:HiddenField ID="hfSiteDeo" runat="server" Value='<%# Eval("DEO") %>'></asp:HiddenField>

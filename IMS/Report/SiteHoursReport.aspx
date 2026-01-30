@@ -784,7 +784,7 @@
                                     innerTableRow = innerTableRow +
                                         '<td > ' + rowDate[rowDate.length - 1].WorkingHours + ' </td>'
                                         + '<td> ' + data.TimesheetDetail[0].BusinessHours + ' </td>'
-                                        + '<td > ' + rowDate[rowDate.length - 1].HoursDifference + ' </td>'
+                                        + '<td class="report-diff"> ' + rowDate[rowDate.length - 1].HoursDifference + ' </td>'
                                         + '<td> ' + rowDate[rowDate.length - 1].Remark + ' </td>';
 
                                     someRow = someRow + innerTableRow;

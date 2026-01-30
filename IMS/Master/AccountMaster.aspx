@@ -82,6 +82,7 @@
                                                 </ItemTemplate>
                                             </asp:TemplateField>
                                             <asp:BoundField DataField="SiteId" HeaderText="Site ID" />
+                                            <asp:BoundField DataField="SiteName" HeaderText="Site Name" />
                                             <asp:BoundField DataField="AccountNo" HeaderText="Account No" />
                                             <asp:BoundField DataField="AccountOpeningDate" HeaderText="Opening Date" DataFormatString="{0:yyyy-MM-dd}" />
                                             <asp:BoundField DataField="AccountOpeningBalance" HeaderText="Opening Balance" />

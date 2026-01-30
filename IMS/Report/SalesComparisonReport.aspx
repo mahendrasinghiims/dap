@@ -279,23 +279,23 @@
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_CStoreSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_CStoreSale).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_CStoreSale).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyCStoreSaleDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_CStoreSale).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyCStoreSaleDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_FuelSale).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_FuelSale).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_FuelSale).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyFuelSaleDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_FuelSale).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyFuelSaleDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_FuelCommission).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_FuelCommission).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_FuelCommission).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyFuelCommissionDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_FuelCommission).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyFuelCommissionDifferenceInPercent + '</td>' +
 
                                         '<td class="tableAmount">' + parseFloat(item.CurrentYearTotal_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.PreviousYearTotal_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
-                                        '<td class="tableAmount tb_DiffCol">' + parseFloat(item.YearlyDifference_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
-                                        '<td class="tb_Col">' + item.YearlyTotalFuelVolumeLitersDifferenceInPercent + '</td>' +
+                                        '<td class="tableAmount tb_DiffCol report-diff">' + parseFloat(item.YearlyDifference_TotalFuelVolumeLiters).toFixed(2) + '</td>' +
+                                        '<td class="tb_Col report-diff">' + item.YearlyTotalFuelVolumeLitersDifferenceInPercent + '</td>' +
 
                                         '</tr>';
                                     tbltblSalesComparisonReportBody.append(row);

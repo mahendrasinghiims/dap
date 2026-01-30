@@ -437,6 +437,11 @@ namespace IMSCommon
         public string PayrollCompanyId { get; set; }
         public string PayrollCompanyName { get; set; }
     }
+    public class SiteCompanyModel
+    {
+        public string PayrollCompanyId { get; set; }
+        public string PayrollCompanyName { get; set; }
+    }
     public class SiteCommonModel
     {
         public string SiteId { get; set; }
@@ -568,6 +573,7 @@ namespace IMSCommon
         public decimal Quantity { get; set; }
         public decimal DifferenceQuantity { get; set; }
         public decimal ReturnQuantity { get; set; }
+        public string SiteId { get; set; }
     }
     public class USDReceiveReportModel
     {
@@ -615,6 +621,11 @@ namespace IMSCommon
         public decimal Balance { get; set; }
         public string SiteCode { get; set; }
         public string BankDropID { get; set; }
+        public decimal? SumOfAvailableCashToDepositInBank { get; set; }
+        public decimal? SumOfActualBankDeposit { get; set; }
+        public decimal? SumOfToSafeDrop { get; set; }
+        public decimal? SumOfCashInHand { get; set; }
+        public decimal? SumOfDifference { get; set; }
     }
     public class BankRecReportModel
     {
@@ -659,6 +670,8 @@ namespace IMSCommon
         public decimal Diff { get; set; }
         public decimal PrincipalBalanceAmount { get; set; }
         public decimal SetDiff { get; set; }
+        public decimal OpeningBalance { get; set; }
+        public decimal RNetAmount { get; set; }
 
     }
     public class AccountModel

@@ -109,7 +109,7 @@ namespace IMS.Master
         {
             using (SqlConnection conn = new SqlConnection(swiftConStr))
             {
-                string query = "SELECT * FROM tbl_AccountOpeningDetail";
+                string query = "SELECT ID,ac.SiteId,AccountNo,AccountOpeningDate,AccountOpeningBalance,SiteName FROM tbl_AccountOpeningDetail ac inner join tbl_site s ON ac.SiteId=s.SiteCode ";
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
                 DataTable dt = new DataTable();
                 da.Fill(dt);

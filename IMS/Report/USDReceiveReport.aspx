@@ -86,6 +86,13 @@
         .tableAmount {
             text-align: right; /* Set the alignment to right */
         }
+
+        /* USDReceiveReport: make negative Balance explicitly red */
+        .report-diff.diff-negative,
+        .report-diff.diff-negative * {
+            color: red !important;
+            font-weight: 700;
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -189,7 +196,7 @@
                                                     <td class="tableAmount tb_ColFoot">
                                                         <label id="M_lable2"></label>
                                                     </td>
-                                                    <td class="tableAmount tb_ColFoot">
+                                                    <td class="tableAmount tb_ColFoot report-diff">
                                                         <label id="M_lable3"></label>
                                                     </td>
                                                 </tr>
@@ -220,7 +227,7 @@
                                                     <td class="tableAmount tb_ColFoot">
                                                         <label id="D_lable2"></label>
                                                     </td>
-                                                    <td class="tableAmount tb_ColFoot">
+                                                    <td class="tableAmount tb_ColFoot report-diff">
                                                         <label id="D_lable3"></label>
                                                     </td>
                                                 </tr>
@@ -381,13 +388,16 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.usdReceive).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.usdDeposit).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.Balance).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.Balance).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblMonthlyReportBody.append(row);
                                     });
                                     $("#M_lable1").text(GlbReport.usdReceive.toFixed(2));
                                     $("#M_lable2").text(GlbReport.usdDeposit.toFixed(2));
                                     $("#M_lable3").text(GlbReport.Balance.toFixed(2));
+                                    if (window.applyReportNegativeDiffColors) {
+                                        window.applyReportNegativeDiffColors(tblMonthlyReport[0]);
+                                    }
                                 }
                                 else {
                                     count = 0;
@@ -430,7 +440,7 @@
                                             '<td style="text-align: center;">' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.usdReceive).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.usdDeposit).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount">' + parseFloat(item.Balance).toFixed(2) + '</td>' +
+                                            '<td class="tableAmount report-diff">' + parseFloat(item.Balance).toFixed(2) + '</td>' +
                                             '</tr>';
                                         tblDailyReportBody.append(row);
                                     });
@@ -438,6 +448,9 @@
                                     $("#D_lable1").text(GlbReport.usdReceive.toFixed(2));
                                     $("#D_lable2").text(GlbReport.usdDeposit.toFixed(2));
                                     $("#D_lable3").text(GlbReport.Balance.toFixed(2));
+                                    if (window.applyReportNegativeDiffColors) {
+                                        window.applyReportNegativeDiffColors(tblDailyReport[0]);
+                                    }
                                     }
                                 else {
                                     count = 0;

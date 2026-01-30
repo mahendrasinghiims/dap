@@ -45,10 +45,10 @@
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-3">
-                                    <div class="input-group date">
+                                    <div class="input-group date" style="left: 0px; top: 1px">
                                         <span class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;Date&nbsp;&nbsp;&nbsp;&nbsp;</span>
                                         <asp:TextBox ID="txtDate" runat="server" class="form-control pull-right"
-                                            ClientIDMode="Static"></asp:TextBox>
+                                            ClientIDMode="Static" AutoPostBack="true" OnTextChanged="txtDate_TextChanged" ></asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="col-md-3">

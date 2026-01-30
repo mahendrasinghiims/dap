@@ -671,7 +671,7 @@ namespace IMSDataProvider
             return ExecuteSQLQueryToList<T>(_proc, sqlparams);
         }
         private List<T> ExecuteInventoryCommonReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "", string empId = "",
-                                                       DateTime? fromDate = null, DateTime? toDate = null,int ItemCategory=0,int StockPointID=0,int subcategory=0) where T : class
+                                                       DateTime? fromDate = null, DateTime? toDate = null, int ItemCategory = 0, int StockPointID = 0, int subcategory = 0) where T : class
         {
             var sqlparams = new SqlParameter[]{
                           new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
@@ -1006,7 +1006,7 @@ namespace IMSDataProvider
             {
                 if (month > 0)
                 {
-                    
+
                 }
                 else
                 {
@@ -1377,6 +1377,17 @@ namespace IMSDataProvider
                 }
             }
         }
+        public List<SiteCompanyModel> GetSiteCompanyForDropdown()
+        {
+            try
+            {
+                var _proc = @"usp_GetCompany";
+                var queryResult = ExecuteSQLQueryToList<SiteCompanyModel>(_proc);
+                return queryResult;
+            }
+            catch (Exception ex)
+            { string errorMsg = ex.Message; return new List<SiteCompanyModel>(); }
+        }
         public List<SiteCommonModel> GetSiteByCompanyNameForDropdown(string companyName = "")
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
@@ -1397,7 +1408,7 @@ namespace IMSDataProvider
                 }
             }
         }
-        public List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId=0, string siteCode="")
+        public List<EmployeeModelDropdown> GetEmployeeFromClockin(int companyId = 0, string siteCode = "")
         {
             try
             {
@@ -1413,7 +1424,7 @@ namespace IMSDataProvider
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<EmployeeModelDropdown>(); }
         }
-        public List<EmployeeModelDropdown> GetEmployeeFromClockinNew(string siteCode,int month,int year)
+        public List<EmployeeModelDropdown> GetEmployeeFromClockinNew(string siteCode, int month, int year)
         {
             try
             {
@@ -1652,7 +1663,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null,int ItemCategoryId=0,int StockPointID=0,int subcategory=0)
+        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null, int ItemCategoryId = 0, int StockPointID = 0, int subcategory = 0)
         {
             try
             {
@@ -1671,15 +1682,15 @@ namespace IMSDataProvider
                     return result;
                 }
                 else
-                // This code will get Inventory Daily Report
-                result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
+                    // This code will get Inventory Daily Report
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
                 return result;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<InventoryReportModel>(); }
         }
         #endregion
-      
+
         #region [Get USD Receive Report]
         /// <summary>
         /// Data Provider -Get USD Receive Report
@@ -1708,7 +1719,7 @@ namespace IMSDataProvider
             { string errorMsg = ex.Message; return new List<USDReceiveReportModel>(); }
         }
         #endregion
-       
+
         #region [Get Loan Account Report]
         /// <summary>
         /// Data Provider -Get Loan Account Report
@@ -1760,14 +1771,14 @@ namespace IMSDataProvider
             try
             {
                 var result = new List<BankRecReportModel>();
-                result = ExecuteBankCashReportProcedure<BankRecReportModel>(ReportTypeEnum.BankCashReport, siteCode, "", fromDate, toDate, id,OpeningBalance);
+                result = ExecuteBankCashReportProcedure<BankRecReportModel>(ReportTypeEnum.BankCashReport, siteCode, "", fromDate, toDate, id, OpeningBalance);
                 return result;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<BankRecReportModel>(); }
         }
         private List<T> ExecuteBankCashReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "", string empId = "",
-                                               DateTime? fromDate = null, DateTime? toDate = null, int id = 0,string OpeningBalance="0") where T : class
+                                               DateTime? fromDate = null, DateTime? toDate = null, int id = 0, string OpeningBalance = "0") where T : class
         {
             var sqlparams = new SqlParameter[]{
                           new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
@@ -1891,7 +1902,7 @@ namespace IMSDataProvider
                     };
                 var _proc = @"usp_GetCreditCardList @SiteCode";
                 var queryResult = ExecuteSQLQueryToList<AccountModel>(_proc, sqlparams);
-                return queryResult;                
+                return queryResult;
             }
             catch (Exception ex)
             { string errorMsg = ex.Message; return new List<AccountModel>(); }
