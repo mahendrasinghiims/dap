@@ -46,3 +46,16 @@ D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\PayrollDataAccess\ob
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\PayrollDataAccess\obj\Debug\PayrollDataAccess.csproj.CopyComplete
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\PayrollDataAccess\obj\Debug\PayrollDataAccess.dll
 D:\Unilink\Working Project\ERP WORKING\ERP\Back Up\ParkLand\PayrollDataAccess\obj\Debug\PayrollDataAccess.pdb
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\PayrollDataAccess.dll.config
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\PayrollDataAccess.dll
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\PayrollDataAccess.pdb
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\AjaxControlToolkit.dll
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\EntityFramework.dll
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\EntityFramework.SqlServer.dll
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\EntityFramework.xml
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Debug\EntityFramework.SqlServer.xml
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Debug\PayrollDataAccess.csproj.AssemblyReference.cache
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Debug\PayrollDataAccess.csproj.CoreCompileInputs.cache
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Debug\PayrollDataAccess.dll
+D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Debug\PayrollDataAccess.pdb
+d:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Debug\PayrollD.53F9512F.Up2Date

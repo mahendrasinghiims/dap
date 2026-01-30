@@ -31,5 +31,6 @@ namespace IMSEntityModel
         public string TransactionType { get; set; }
         public string CustomerRefNo { get; set; }
         public string BankRefNo { get; set; }
+        public Nullable<decimal> PrincipalBalanceAmount { get; set; }
     }
 }

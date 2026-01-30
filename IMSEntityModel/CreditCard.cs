@@ -32,5 +32,7 @@ namespace IMSEntityModel
         public string CustomerRefNo { get; set; }
         public string BankRefNo { get; set; }
         public Nullable<int> CrStatus { get; set; }
+        public Nullable<decimal> CreditBalance { get; set; }
+        public Nullable<decimal> USDReceive { get; set; }
     }
 }

@@ -747,445 +747,14 @@
         </ComplexTypeMapping>
       </ResultMapping>
     </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_GetBankTrans" FunctionName="RetailERPModel.Store.sp_GetBankTrans">
+    <FunctionImportMapping FunctionImportName="sp_GetEmployee" FunctionName="RetailERPModel.Store.sp_GetEmployee">
       <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.sp_GetBankTrans_Result">
-          <ScalarProperty Name="SNo" ColumnName="SNo" />
-          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
-          <ScalarProperty Name="Description" ColumnName="Description" />
-          <ScalarProperty Name="VendorDesc" ColumnName="VendorDesc" />
-          <ScalarProperty Name="BDebit" ColumnName="BDebit" />
-          <ScalarProperty Name="BCredit" ColumnName="BCredit" />
-          <ScalarProperty Name="BCheque" ColumnName="BCheque" />
-          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-          <ScalarProperty Name="Bank" ColumnName="Bank" />
-          <ScalarProperty Name="FromDt" ColumnName="FromDt" />
-          <ScalarProperty Name="ToDt" ColumnName="ToDt" />
-          <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
-          <ScalarProperty Name="BankDrops" ColumnName="BankDrops" />
-          <ScalarProperty Name="VendorPayment" ColumnName="VendorPayment" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_GetCreditCard" FunctionName="RetailERPModel.Store.sp_GetCreditCard">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.sp_GetCreditCard_Result">
-          <ScalarProperty Name="SNo" ColumnName="SNo" />
-          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
-          <ScalarProperty Name="Description" ColumnName="Description" />
-          <ScalarProperty Name="VendorDesc" ColumnName="VendorDesc" />
-          <ScalarProperty Name="BDebit" ColumnName="BDebit" />
-          <ScalarProperty Name="BCredit" ColumnName="BCredit" />
-          <ScalarProperty Name="BCheque" ColumnName="BCheque" />
-          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-          <ScalarProperty Name="Bank" ColumnName="Bank" />
-          <ScalarProperty Name="FromDt" ColumnName="FromDt" />
-          <ScalarProperty Name="ToDt" ColumnName="ToDt" />
-          <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
-          <ScalarProperty Name="BankDrops" ColumnName="BankDrops" />
-          <ScalarProperty Name="VendorPayment" ColumnName="VendorPayment" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_GetVendorPay" FunctionName="RetailERPModel.Store.sp_GetVendorPay">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.sp_GetVendorPay_Result">
-          <ScalarProperty Name="SNo" ColumnName="SNo" />
-          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-          <ScalarProperty Name="VoucherNo" ColumnName="VoucherNo" />
-          <ScalarProperty Name="VoucherDate" ColumnName="VoucherDate" />
-          <ScalarProperty Name="Bank" ColumnName="Bank" />
-          <ScalarProperty Name="Vendor" ColumnName="Vendor" />
-          <ScalarProperty Name="ChequeNo" ColumnName="ChequeNo" />
-          <ScalarProperty Name="ChequeDate" ColumnName="ChequeDate" />
-          <ScalarProperty Name="Amount" ColumnName="Amount" />
-          <ScalarProperty Name="Particular" ColumnName="Particular" />
-          <ScalarProperty Name="InvNo" ColumnName="InvNo" />
-          <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="spGetBankDetailList" FunctionName="RetailERPModel.Store.spGetBankDetailList">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.spGetBankDetailList_Result">
-          <ScalarProperty Name="BankDropID" ColumnName="BankDropID" />
-          <ScalarProperty Name="SaleDocId" ColumnName="SaleDocId" />
-          <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
-          <ScalarProperty Name="Bank" ColumnName="Bank" />
-          <ScalarProperty Name="Particular" ColumnName="Particular" />
-          <ScalarProperty Name="CompId" ColumnName="CompId" />
-          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-          <ScalarProperty Name="CashPaidToEmp" ColumnName="CashPaidToEmp" />
-          <ScalarProperty Name="CashPaidToEmpNm" ColumnName="CashPaidToEmpNm" />
-          <ScalarProperty Name="ActualBankDropAmount" ColumnName="ActualBankDropAmount" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_DeleteOtherInvoice" FunctionName="RetailERPModel.Store.usp_DeleteOtherInvoice" />
-    <FunctionImportMapping FunctionImportName="usp_DeleteSettlementVoucherDetail" FunctionName="RetailERPModel.Store.usp_DeleteSettlementVoucherDetail" />
-    <FunctionImportMapping FunctionImportName="Usp_GetAuditReturnInvoiceFile" FunctionName="RetailERPModel.Store.Usp_GetAuditReturnInvoiceFile">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.Usp_GetAuditReturnInvoiceFile_Result">
-          <ScalarProperty Name="PhysicalName" ColumnName="PhysicalName" />
-          <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="Usp_GetAuditReturnInvoiceFileReturnInvoice" FunctionName="RetailERPModel.Store.Usp_GetAuditReturnInvoiceFileReturnInvoice">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.Usp_GetAuditReturnInvoiceFileReturnInvoice_Result">
-          <ScalarProperty Name="PhysicalName" ColumnName="PhysicalName" />
-          <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetConsolidateStatus_Report" FunctionName="RetailERPModel.Store.usp_GetConsolidateStatus_Report" />
-    <FunctionImportMapping FunctionImportName="usp_GetCreditInvoice" FunctionName="RetailERPModel.Store.usp_GetCreditInvoice">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetCreditInvoice_Result">
-          <ScalarProperty Name="URL" ColumnName="URL" />
-          <ScalarProperty Name="TransID" ColumnName="TransID" />
-          <ScalarProperty Name="TransactionDocDate" ColumnName="TransactionDocDate" />
-          <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
-          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetCStoreStatus" FunctionName="RetailERPModel.Store.usp_GetCStoreStatus" />
-    <FunctionImportMapping FunctionImportName="usp_GetDEOCreditInvoiceList" FunctionName="RetailERPModel.Store.usp_GetDEOCreditInvoiceList" />
-    <FunctionImportMapping FunctionImportName="usp_GetDEOOtherInvoiceList" FunctionName="RetailERPModel.Store.usp_GetDEOOtherInvoiceList" />
-    <FunctionImportMapping FunctionImportName="usp_GetEmployeeApp" FunctionName="RetailERPModel.Store.usp_GetEmployeeApp">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetEmployeeApp_Result">
+        <ComplexTypeMapping TypeName="RetailERPModel.sp_GetEmployee_Result">
           <ScalarProperty Name="EmpId" ColumnName="EmpId" />
           <ScalarProperty Name="EmpName" ColumnName="EmpName" />
         </ComplexTypeMapping>
       </ResultMapping>
     </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetExpiredQty" FunctionName="RetailERPModel.Store.usp_GetExpiredQty" />
-    <FunctionImportMapping FunctionImportName="usp_GetExternalStockTransferDetail" FunctionName="RetailERPModel.Store.usp_GetExternalStockTransferDetail" />
-    <FunctionImportMapping FunctionImportName="usp_GetFileUrlInSettlement" FunctionName="RetailERPModel.Store.usp_GetFileUrlInSettlement" />
-    <FunctionImportMapping FunctionImportName="usp_GetFuelInvoice" FunctionName="RetailERPModel.Store.usp_GetFuelInvoice">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetFuelInvoice_Result">
-          <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
-          <ScalarProperty Name="PhysicalName" ColumnName="PhysicalName" />
-          <ScalarProperty Name="StrInitDate" ColumnName="StrInitDate" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetFuelInvoiceListForConsolidate" FunctionName="RetailERPModel.Store.usp_GetFuelInvoiceListForConsolidate">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetFuelInvoiceListForConsolidate_Result">
-          <ScalarProperty Name="TransactionDocDate" ColumnName="TransactionDocDate" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-          <ScalarProperty Name="FileName" ColumnName="FileName" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetFuelSaleAlert" FunctionName="RetailERPModel.Store.usp_GetFuelSaleAlert">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetFuelSaleAlert_Result">
-          <ScalarProperty Name="URL" ColumnName="URL" />
-          <ScalarProperty Name="TransID" ColumnName="TransID" />
-          <ScalarProperty Name="TransactionDocDate" ColumnName="TransactionDocDate" />
-          <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
-          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetInvoiceItemSummary" FunctionName="RetailERPModel.Store.usp_GetInvoiceItemSummary">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetInvoiceItemSummary_Result">
-          <ScalarProperty Name="Item" ColumnName="Item" />
-          <ScalarProperty Name="OrderedQuantity" ColumnName="OrderedQuantity" />
-          <ScalarProperty Name="ReceivedQty" ColumnName="ReceivedQty" />
-          <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetItemList" FunctionName="RetailERPModel.Store.usp_GetItemList">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetItemList_Result">
-          <ScalarProperty Name="Category" ColumnName="Category" />
-          <ScalarProperty Name="SubCategory" ColumnName="SubCategory" />
-          <ScalarProperty Name="SubSubCategory" ColumnName="SubSubCategory" />
-          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
-          <ScalarProperty Name="Pk_ItemId" ColumnName="Pk_ItemId" />
-          <ScalarProperty Name="PriceMasterId" ColumnName="PriceMasterId" />
-          <ScalarProperty Name="Item" ColumnName="Item" />
-          <ScalarProperty Name="ItemDescript" ColumnName="ItemDescript" />
-          <ScalarProperty Name="UOMName" ColumnName="UOMName" />
-          <ScalarProperty Name="UOMId" ColumnName="UOMId" />
-          <ScalarProperty Name="PackSize" ColumnName="PackSize" />
-          <ScalarProperty Name="Brand" ColumnName="Brand" />
-          <ScalarProperty Name="PurchasePricePerPack" ColumnName="PurchasePricePerPack" />
-          <ScalarProperty Name="PurchasePricePerUOM" ColumnName="PurchasePricePerUOM" />
-          <ScalarProperty Name="SalePricePerUOM" ColumnName="SalePricePerUOM" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetitemTransferDetails" FunctionName="RetailERPModel.Store.usp_GetitemTransferDetails" />
-    <FunctionImportMapping FunctionImportName="usp_GetLedgerMaping" FunctionName="RetailERPModel.Store.usp_GetLedgerMaping">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetLedgerMaping_Result">
-          <ScalarProperty Name="LedgerFormName" ColumnName="LedgerFormName" />
-          <ScalarProperty Name="CreditLedgerID" ColumnName="CreditLedgerID" />
-          <ScalarProperty Name="DebitLedgerId" ColumnName="DebitLedgerId" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetLedgerMaster" FunctionName="RetailERPModel.Store.usp_GetLedgerMaster">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetLedgerMaster_Result">
-          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
-          <ScalarProperty Name="AccountName" ColumnName="AccountName" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetOtherInvoiceFileList" FunctionName="RetailERPModel.Store.usp_GetOtherInvoiceFileList">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetOtherInvoiceFileList_Result">
-          <ScalarProperty Name="SaleLink" ColumnName="SaleLink" />
-          <ScalarProperty Name="PhysicalName" ColumnName="PhysicalName" />
-          <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetOtherInvoiceList" FunctionName="RetailERPModel.Store.usp_GetOtherInvoiceList" />
-    <FunctionImportMapping FunctionImportName="usp_GetParticular" FunctionName="RetailERPModel.Store.usp_GetParticular">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetParticular_Result">
-          <ScalarProperty Name="LedgerTransactionID" ColumnName="LedgerTransactionID" />
-          <ScalarProperty Name="VoucherTypeID" ColumnName="VoucherTypeID" />
-          <ScalarProperty Name="DrAmount" ColumnName="DrAmount" />
-          <ScalarProperty Name="CrAmount" ColumnName="CrAmount" />
-          <ScalarProperty Name="LedgerID" ColumnName="LedgerID" />
-          <ScalarProperty Name="SalesDocID" ColumnName="SalesDocID" />
-          <ScalarProperty Name="InvoiceID" ColumnName="InvoiceID" />
-          <ScalarProperty Name="ReferenceNo" ColumnName="ReferenceNo" />
-          <ScalarProperty Name="ReferenceDate" ColumnName="ReferenceDate" />
-          <ScalarProperty Name="EmpId" ColumnName="EmpId" />
-          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-          <ScalarProperty Name="FormID" ColumnName="FormID" />
-          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
-          <ScalarProperty Name="TransactionNo" ColumnName="TransactionNo" />
-          <ScalarProperty Name="Particulars" ColumnName="Particulars" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetPhysicalInventoryStatus" FunctionName="RetailERPModel.Store.usp_GetPhysicalInventoryStatus">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetPhysicalInventoryStatus_Result">
-          <ScalarProperty Name="Status" ColumnName="Status" />
-          <ScalarProperty Name="PhysicalInventoryID" ColumnName="PhysicalInventoryID" />
-          <ScalarProperty Name="ItemCategoryName" ColumnName="ItemCategoryName" />
-          <ScalarProperty Name="StockPointName" ColumnName="StockPointName" />
-          <ScalarProperty Name="PhysicalInventoryDocNo" ColumnName="PhysicalInventoryDocNo" />
-          <ScalarProperty Name="PhysicalInventoryDocDate" ColumnName="PhysicalInventoryDocDate" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="Usp_GetReturnInventoryListForAudit" FunctionName="RetailERPModel.Store.Usp_GetReturnInventoryListForAudit">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.Usp_GetReturnInventoryListForAudit_Result">
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="ItemDescript" ColumnName="ItemDescript" />
-          <ScalarProperty Name="ReturnQuantity" ColumnName="ReturnQuantity" />
-          <ScalarProperty Name="PhysicalInventoryDocDate" ColumnName="PhysicalInventoryDocDate" />
-          <ScalarProperty Name="PhysicalInventoryDetailID" ColumnName="PhysicalInventoryDetailID" />
-          <ScalarProperty Name="Pk_ItemId" ColumnName="Pk_ItemId" />
-          <ScalarProperty Name="StockPointName" ColumnName="StockPointName" />
-          <ScalarProperty Name="UOMCompoundValue" ColumnName="UOMCompoundValue" />
-          <ScalarProperty Name="Category" ColumnName="Category" />
-          <ScalarProperty Name="StockPointID" ColumnName="StockPointID" />
-          <ScalarProperty Name="SetteleQty" ColumnName="SetteleQty" />
-          <ScalarProperty Name="ReturnInventoryID" ColumnName="ReturnInventoryID" />
-          <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
-          <ScalarProperty Name="InvoiceGST" ColumnName="InvoiceGST" />
-          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
-          <ScalarProperty Name="InvoiceNo" ColumnName="InvoiceNo" />
-          <ScalarProperty Name="InvoiceAmount" ColumnName="InvoiceAmount" />
-          <ScalarProperty Name="TotalInvoiceAmount" ColumnName="TotalInvoiceAmount" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetReturnInvoice" FunctionName="RetailERPModel.Store.usp_GetReturnInvoice">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetReturnInvoice_Result">
-          <ScalarProperty Name="URL" ColumnName="URL" />
-          <ScalarProperty Name="TransID" ColumnName="TransID" />
-          <ScalarProperty Name="TransactionDocDate" ColumnName="TransactionDocDate" />
-          <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
-          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="Usp_GetSettledInvoiceReport" FunctionName="RetailERPModel.Store.Usp_GetSettledInvoiceReport">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.Usp_GetSettledInvoiceReport_Result">
-          <ScalarProperty Name="InvoiceId" ColumnName="InvoiceId" />
-          <ScalarProperty Name="InvoiceDetailID" ColumnName="InvoiceDetailID" />
-          <ScalarProperty Name="StrReceiptDate" ColumnName="StrReceiptDate" />
-          <ScalarProperty Name="InvoiceNo" ColumnName="InvoiceNo" />
-          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
-          <ScalarProperty Name="RecievedQty" ColumnName="RecievedQty" />
-          <ScalarProperty Name="OrderedQuantity" ColumnName="OrderedQuantity" />
-          <ScalarProperty Name="ClaimQty" ColumnName="ClaimQty" />
-          <ScalarProperty Name="Item" ColumnName="Item" />
-          <ScalarProperty Name="ClaimNo" ColumnName="ClaimNo" />
-          <ScalarProperty Name="ClaimDate" ColumnName="ClaimDate" />
-          <ScalarProperty Name="ShortageAmount" ColumnName="ShortageAmount" />
-          <ScalarProperty Name="PaidClaimAmount" ColumnName="PaidClaimAmount" />
-          <ScalarProperty Name="ClaimInvoiceNo" ColumnName="ClaimInvoiceNo" />
-          <ScalarProperty Name="ClaimInvoiceDate" ColumnName="ClaimInvoiceDate" />
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="SaleLink" ColumnName="SaleLink" />
-          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetSettlementLedgerMaping" FunctionName="RetailERPModel.Store.usp_GetSettlementLedgerMaping">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetSettlementLedgerMaping_Result">
-          <ScalarProperty Name="ID" ColumnName="ID" />
-          <ScalarProperty Name="LedgerFormName" ColumnName="LedgerFormName" />
-          <ScalarProperty Name="CreditLedgerID" ColumnName="CreditLedgerID" />
-          <ScalarProperty Name="DebitLedgerId" ColumnName="DebitLedgerId" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetSettlementList" FunctionName="RetailERPModel.Store.usp_GetSettlementList">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetSettlementList_Result">
-          <ScalarProperty Name="VoucherDate" ColumnName="VoucherDate" />
-          <ScalarProperty Name="StrDate" ColumnName="StrDate" />
-          <ScalarProperty Name="DailyStoreRentIncludingGST" ColumnName="DailyStoreRentIncludingGST" />
-          <ScalarProperty Name="GSTPaidOnRent" ColumnName="GSTPaidOnRent" />
-          <ScalarProperty Name="NetRent" ColumnName="NetRent" />
-          <ScalarProperty Name="ActualCommision" ColumnName="ActualCommision" />
-          <ScalarProperty Name="FuelComExcludingGST" ColumnName="FuelComExcludingGST" />
-          <ScalarProperty Name="RecGSTOnFuel" ColumnName="RecGSTOnFuel" />
-          <ScalarProperty Name="TotalFuelCommission" ColumnName="TotalFuelCommission" />
-          <ScalarProperty Name="CommisionDiff" ColumnName="CommisionDiff" />
-          <ScalarProperty Name="CardsReimbursement" ColumnName="CardsReimbursement" />
-          <ScalarProperty Name="Debit" ColumnName="Debit" />
-          <ScalarProperty Name="Credit" ColumnName="Credit" />
-          <ScalarProperty Name="TotalCrDr" ColumnName="TotalCrDr" />
-          <ScalarProperty Name="DiffCrDr" ColumnName="DiffCrDr" />
-          <ScalarProperty Name="ActualSettlement" ColumnName="ActualSettlement" />
-          <ScalarProperty Name="TotalSettlement" ColumnName="TotalSettlement" />
-          <ScalarProperty Name="FinalSettlement" ColumnName="FinalSettlement" />
-          <ScalarProperty Name="DiffSettlements" ColumnName="DiffSettlements" />
-          <ScalarProperty Name="FairShare" ColumnName="FairShare" />
-          <ScalarProperty Name="OtherCharges" ColumnName="OtherCharges" />
-          <ScalarProperty Name="FoodOtherCredits" ColumnName="FoodOtherCredits" />
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="RunningDiff" ColumnName="RunningDiff" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetShortageInvoiceDetailByShortageSettlementID" FunctionName="RetailERPModel.Store.usp_GetShortageInvoiceDetailByShortageSettlementID">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetShortageInvoiceDetailByShortageSettlementID_Result">
-          <ScalarProperty Name="InvoiceId" ColumnName="InvoiceId" />
-          <ScalarProperty Name="InvoiceDetailID" ColumnName="InvoiceDetailID" />
-          <ScalarProperty Name="StrReceiptDate" ColumnName="StrReceiptDate" />
-          <ScalarProperty Name="InvoiceNo" ColumnName="InvoiceNo" />
-          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
-          <ScalarProperty Name="Qty" ColumnName="Qty" />
-          <ScalarProperty Name="RecievedQty" ColumnName="RecievedQty" />
-          <ScalarProperty Name="Item" ColumnName="Item" />
-          <ScalarProperty Name="ClaimNo" ColumnName="ClaimNo" />
-          <ScalarProperty Name="ClaimDate" ColumnName="ClaimDate" />
-          <ScalarProperty Name="ShortageAmount" ColumnName="ShortageAmount" />
-          <ScalarProperty Name="PaidClaimAmount" ColumnName="PaidClaimAmount" />
-          <ScalarProperty Name="ClaimInvoiceNo" ColumnName="ClaimInvoiceNo" />
-          <ScalarProperty Name="ClaimInvoiceDate" ColumnName="ClaimInvoiceDate" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-          <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetSiteEmpDetails" FunctionName="RetailERPModel.Store.usp_GetSiteEmpDetails">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetSiteEmpDetails_Result">
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
-          <ScalarProperty Name="VendorId" ColumnName="VendorId" />
-          <ScalarProperty Name="BrandName" ColumnName="BrandName" />
-          <ScalarProperty Name="CompId" ColumnName="CompId" />
-          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-          <ScalarProperty Name="EmpId" ColumnName="EmpId" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_GetTobaccoFrontReport" FunctionName="RetailERPModel.Store.usp_GetTobaccoFrontReport">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.usp_GetTobaccoFrontReport_Result">
-          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
-          <ScalarProperty Name="PhysicalInventoryDocDate" ColumnName="PhysicalInventoryDocDate" />
-          <ScalarProperty Name="SubCategory" ColumnName="SubCategory" />
-          <ScalarProperty Name="ItemQuantityForDayBefore" ColumnName="ItemQuantityForDayBefore" />
-          <ScalarProperty Name="TransferredQuantity" ColumnName="TransferredQuantity" />
-          <ScalarProperty Name="SoldQuantity" ColumnName="SoldQuantity" />
-          <ScalarProperty Name="ReturnQuantity" ColumnName="ReturnQuantity" />
-          <ScalarProperty Name="BalanceQuantity" ColumnName="BalanceQuantity" />
-          <ScalarProperty Name="ItemDifferenceQuantityForDayBefore" ColumnName="ItemDifferenceQuantityForDayBefore" />
-          <ScalarProperty Name="VoucherQuantity" ColumnName="VoucherQuantity" />
-          <ScalarProperty Name="ItemCategoryID" ColumnName="ItemCategoryID" />
-          <ScalarProperty Name="SubCategoryID" ColumnName="SubCategoryID" />
-          <ScalarProperty Name="FrontOfficePhysicalInventoryID" ColumnName="FrontOfficePhysicalInventoryID" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="USP_GetVendor" FunctionName="RetailERPModel.Store.USP_GetVendor">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="RetailERPModel.USP_GetVendor_Result">
-          <ScalarProperty Name="VendorID" ColumnName="VendorID" />
-          <ScalarProperty Name="SNo" ColumnName="SNo" />
-          <ScalarProperty Name="VendorCode" ColumnName="VendorCode" />
-          <ScalarProperty Name="VendorName" ColumnName="VendorName" />
-          <ScalarProperty Name="GSTNo" ColumnName="GSTNo" />
-          <ScalarProperty Name="PANNo" ColumnName="PANNo" />
-          <ScalarProperty Name="TINNo" ColumnName="TINNo" />
-          <ScalarProperty Name="VendorAdd" ColumnName="VendorAdd" />
-          <ScalarProperty Name="MOPID" ColumnName="MOPID" />
-          <ScalarProperty Name="MOP" ColumnName="MOP" />
-          <ScalarProperty Name="Country" ColumnName="Country" />
-          <ScalarProperty Name="State" ColumnName="State" />
-          <ScalarProperty Name="City" ColumnName="City" />
-          <ScalarProperty Name="Pin" ColumnName="Pin" />
-          <ScalarProperty Name="ContactNo1" ColumnName="ContactNo1" />
-          <ScalarProperty Name="ContactNo2" ColumnName="ContactNo2" />
-          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
-          <ScalarProperty Name="Website" ColumnName="Website" />
-          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
-          <ScalarProperty Name="SalesRep" ColumnName="SalesRep" />
-          <ScalarProperty Name="SalesRepContNo" ColumnName="SalesRepContNo" />
-          <ScalarProperty Name="UserId" ColumnName="UserId" />
-          <ScalarProperty Name="UserPwd" ColumnName="UserPwd" />
-          <ScalarProperty Name="CompId" ColumnName="CompId" />
-          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
-          <ScalarProperty Name="SiteName" ColumnName="SiteName" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="usp_InsertCashPayoutLedgerTransaction" FunctionName="RetailERPModel.Store.usp_InsertCashPayoutLedgerTransaction" />
-    <FunctionImportMapping FunctionImportName="usp_InsertFileInSettlement" FunctionName="RetailERPModel.Store.usp_InsertFileInSettlement" />
-    <FunctionImportMapping FunctionImportName="usp_InsertTobaccoLedgerTransaction" FunctionName="RetailERPModel.Store.usp_InsertTobaccoLedgerTransaction" />
-    <FunctionImportMapping FunctionImportName="usp_InserttSettlementLedgerMaping" FunctionName="RetailERPModel.Store.usp_InserttSettlementLedgerMaping" />
-    <FunctionImportMapping FunctionImportName="usp_UpdateConsolidate" FunctionName="RetailERPModel.Store.usp_UpdateConsolidate" />
-    <FunctionImportMapping FunctionImportName="usp_updatemessagecnt" FunctionName="RetailERPModel.Store.usp_updatemessagecnt" />
-    <FunctionImportMapping FunctionImportName="usp_UpdateSettlementLedgerMaping" FunctionName="RetailERPModel.Store.usp_UpdateSettlementLedgerMaping" />
-    <FunctionImportMapping FunctionImportName="usp_Delete_incomm" FunctionName="RetailERPModel.Store.usp_Delete_incomm" />
     <EntitySetMapping Name="DEOSaleDocVouchers">
       <EntityTypeMapping TypeName="RetailERPModel.DEOSaleDocVoucher">
         <MappingFragment StoreEntitySet="DEOSaleDocVoucher">
@@ -1271,6 +840,14 @@
         <MappingFragment StoreEntitySet="M_FormName">
           <ScalarProperty Name="FormName" ColumnName="FormName" />
           <ScalarProperty Name="FormID" ColumnName="FormID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="M_LoanModeOfPayment">
+      <EntityTypeMapping TypeName="RetailERPModel.M_LoanModeOfPayment">
+        <MappingFragment StoreEntitySet="M_LoanModeOfPayment">
+          <ScalarProperty Name="MOP" ColumnName="MOP" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1459,6 +1036,23 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_ApprovalFlow">
+      <EntityTypeMapping TypeName="RetailERPModel.Tbl_ApprovalFlow">
+        <MappingFragment StoreEntitySet="Tbl_ApprovalFlow">
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="Approver" ColumnName="Approver" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="AuditType" ColumnName="AuditType" />
+          <ScalarProperty Name="AuditStatus" ColumnName="AuditStatus" />
+          <ScalarProperty Name="ItemCategory" ColumnName="ItemCategory" />
+          <ScalarProperty Name="FlowType" ColumnName="FlowType" />
+          <ScalarProperty Name="ForwardedTo" ColumnName="ForwardedTo" />
+          <ScalarProperty Name="ForwardedBy" ColumnName="ForwardedBy" />
+          <ScalarProperty Name="ApprovalFlowID" ColumnName="ApprovalFlowID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Tbl_AuditFlow">
       <EntityTypeMapping TypeName="RetailERPModel.Tbl_AuditFlow">
         <MappingFragment StoreEntitySet="Tbl_AuditFlow">
@@ -1510,6 +1104,52 @@
           <ScalarProperty Name="ItemName" ColumnName="ItemName" />
           <ScalarProperty Name="CardSaleDocVoucherID" ColumnName="CardSaleDocVoucherID" />
           <ScalarProperty Name="CardSaleDocVoucherDetailID" ColumnName="CardSaleDocVoucherDetailID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CarWash">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_CarWash">
+        <MappingFragment StoreEntitySet="tbl_CarWash">
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="IsReturn" ColumnName="IsReturn" />
+          <ScalarProperty Name="ReturnedDate" ColumnName="ReturnedDate" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="App2" ColumnName="App2" />
+          <ScalarProperty Name="App1" ColumnName="App1" />
+          <ScalarProperty Name="InitiateComment" ColumnName="InitiateComment" />
+          <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
+          <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+          <ScalarProperty Name="TotalCarWashSale" ColumnName="TotalCarWashSale" />
+          <ScalarProperty Name="CarwashDiffLast" ColumnName="CarwashDiffLast" />
+          <ScalarProperty Name="CarwashRentCalculation" ColumnName="CarwashRentCalculation" />
+          <ScalarProperty Name="CarwasRentPDI" ColumnName="CarwasRentPDI" />
+          <ScalarProperty Name="DiffCashAccuVSActual" ColumnName="DiffCashAccuVSActual" />
+          <ScalarProperty Name="AccupumpCashIncomeIncludeDummy" ColumnName="AccupumpCashIncomeIncludeDummy" />
+          <ScalarProperty Name="AccupumpTapWash" ColumnName="AccupumpTapWash" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="CashDiff" ColumnName="CashDiff" />
+          <ScalarProperty Name="TotalCoins" ColumnName="TotalCoins" />
+          <ScalarProperty Name="DummyCoins" ColumnName="DummyCoins" />
+          <ScalarProperty Name="CarWashMoneyCoins" ColumnName="CarWashMoneyCoins" />
+          <ScalarProperty Name="DummyCoinSold" ColumnName="DummyCoinSold" />
+          <ScalarProperty Name="SaleDiff" ColumnName="SaleDiff" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="GSTOnOneMinCarWash" ColumnName="GSTOnOneMinCarWash" />
+          <ScalarProperty Name="OneMinCarWash" ColumnName="OneMinCarWash" />
+          <ScalarProperty Name="TapWash" ColumnName="TapWash" />
+          <ScalarProperty Name="GSTOnAutomative" ColumnName="GSTOnAutomative" />
+          <ScalarProperty Name="AutomativeProdOther" ColumnName="AutomativeProdOther" />
+          <ScalarProperty Name="Diff" ColumnName="Diff" />
+          <ScalarProperty Name="CanadianCash" ColumnName="CanadianCash" />
+          <ScalarProperty Name="TapWashPayment" ColumnName="TapWashPayment" />
+          <ScalarProperty Name="TotalPos" ColumnName="TotalPos" />
+          <ScalarProperty Name="TotalSalePos" ColumnName="TotalSalePos" />
+          <ScalarProperty Name="GSTCollected" ColumnName="GSTCollected" />
+          <ScalarProperty Name="ItemSalePos" ColumnName="ItemSalePos" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1645,6 +1285,23 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CreditCardBank">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_CreditCardBank">
+        <MappingFragment StoreEntitySet="tbl_CreditCardBank">
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="BranchNumber" ColumnName="BranchNumber" />
+          <ScalarProperty Name="TransitNo" ColumnName="TransitNo" />
+          <ScalarProperty Name="BankNo" ColumnName="BankNo" />
+          <ScalarProperty Name="AcNo" ColumnName="AcNo" />
+          <ScalarProperty Name="Bank" ColumnName="Bank" />
+          <ScalarProperty Name="BankId" ColumnName="BankId" />
+          <ScalarProperty Name="VendorId" ColumnName="VendorId" />
+          <ScalarProperty Name="LedgerID" ColumnName="LedgerID" />
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_CStore">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_CStore">
         <MappingFragment StoreEntitySet="tbl_CStore">
@@ -1714,6 +1371,77 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CStorPark">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_CStorPark">
+        <MappingFragment StoreEntitySet="tbl_CStorPark">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="PrintComment" ColumnName="PrintComment" />
+          <ScalarProperty Name="App5Comment" ColumnName="App5Comment" />
+          <ScalarProperty Name="App5Date" ColumnName="App5Date" />
+          <ScalarProperty Name="App5" ColumnName="App5" />
+          <ScalarProperty Name="App4Comment" ColumnName="App4Comment" />
+          <ScalarProperty Name="App4Date" ColumnName="App4Date" />
+          <ScalarProperty Name="App4" ColumnName="App4" />
+          <ScalarProperty Name="App3Comment" ColumnName="App3Comment" />
+          <ScalarProperty Name="App3Date" ColumnName="App3Date" />
+          <ScalarProperty Name="App3" ColumnName="App3" />
+          <ScalarProperty Name="App2Comment" ColumnName="App2Comment" />
+          <ScalarProperty Name="App2Date" ColumnName="App2Date" />
+          <ScalarProperty Name="App2" ColumnName="App2" />
+          <ScalarProperty Name="App1Comment" ColumnName="App1Comment" />
+          <ScalarProperty Name="App1Date" ColumnName="App1Date" />
+          <ScalarProperty Name="App1" ColumnName="App1" />
+          <ScalarProperty Name="InitiateComment" ColumnName="InitiateComment" />
+          <ScalarProperty Name="InitiateDate" ColumnName="InitiateDate" />
+          <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+          <ScalarProperty Name="EFTNotification" ColumnName="EFTNotification" />
+          <ScalarProperty Name="TotalSettlementfromPDI" ColumnName="TotalSettlementfromPDI" />
+          <ScalarProperty Name="OtherCredits" ColumnName="OtherCredits" />
+          <ScalarProperty Name="OtherCharges" ColumnName="OtherCharges" />
+          <ScalarProperty Name="UberCstoreSaleandGstRefund" ColumnName="UberCstoreSaleandGstRefund" />
+          <ScalarProperty Name="DoordashCstoreSaleandGstRefund" ColumnName="DoordashCstoreSaleandGstRefund" />
+          <ScalarProperty Name="SkipCstoreSaleandGstRefund" ColumnName="SkipCstoreSaleandGstRefund" />
+          <ScalarProperty Name="GstReceivedOnFuelCommission" ColumnName="GstReceivedOnFuelCommission" />
+          <ScalarProperty Name="FuelCommission" ColumnName="FuelCommission" />
+          <ScalarProperty Name="SkipUberDoordashAdjustments" ColumnName="SkipUberDoordashAdjustments" />
+          <ScalarProperty Name="DoordashRentGst" ColumnName="DoordashRentGst" />
+          <ScalarProperty Name="DoordashRent" ColumnName="DoordashRent" />
+          <ScalarProperty Name="UberEatsGst" ColumnName="UberEatsGst" />
+          <ScalarProperty Name="UberEatsRent" ColumnName="UberEatsRent" />
+          <ScalarProperty Name="SkipRentGST" ColumnName="SkipRentGST" />
+          <ScalarProperty Name="SkipRent" ColumnName="SkipRent" />
+          <ScalarProperty Name="TotalGstPaidOnRentableSales" ColumnName="TotalGstPaidOnRentableSales" />
+          <ScalarProperty Name="CarWashRent" ColumnName="CarWashRent" />
+          <ScalarProperty Name="CigaretteSale" ColumnName="CigaretteSale" />
+          <ScalarProperty Name="RentableSaleGMRent" ColumnName="RentableSaleGMRent" />
+          <ScalarProperty Name="GiftCardSale" ColumnName="GiftCardSale" />
+          <ScalarProperty Name="TotalNonCashTransaction" ColumnName="TotalNonCashTransaction" />
+          <ScalarProperty Name="TotalFuelSale" ColumnName="TotalFuelSale" />
+          <ScalarProperty Name="TotalFuelVolume" ColumnName="TotalFuelVolume" />
+          <ScalarProperty Name="DiffPDICStoreSale" ColumnName="DiffPDICStoreSale" />
+          <ScalarProperty Name="TotalNonCashFuelSalesfromPDI" ColumnName="TotalNonCashFuelSalesfromPDI" />
+          <ScalarProperty Name="PSTCollected" ColumnName="PSTCollected" />
+          <ScalarProperty Name="GSTCollected" ColumnName="GSTCollected" />
+          <ScalarProperty Name="TotalCStoreSaleGiftCard" ColumnName="TotalCStoreSaleGiftCard" />
+          <ScalarProperty Name="MiscChargesDep" ColumnName="MiscChargesDep" />
+          <ScalarProperty Name="PhoneCardsGiftCards" ColumnName="PhoneCardsGiftCards" />
+          <ScalarProperty Name="TotalonlineSale" ColumnName="TotalonlineSale" />
+          <ScalarProperty Name="SkipUberDoordeshSale" ColumnName="SkipUberDoordeshSale" />
+          <ScalarProperty Name="BtleDepositSkipUberDoordash" ColumnName="BtleDepositSkipUberDoordash" />
+          <ScalarProperty Name="LottoScratch" ColumnName="LottoScratch" />
+          <ScalarProperty Name="OnlineLottoSale" ColumnName="OnlineLottoSale" />
+          <ScalarProperty Name="TobaccoCigars" ColumnName="TobaccoCigars" />
+          <ScalarProperty Name="CigarettesSale" ColumnName="CigarettesSale" />
+          <ScalarProperty Name="CStoreSaleWithGst" ColumnName="CStoreSaleWithGst" />
+          <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+          <ScalarProperty Name="SaleDocId" ColumnName="SaleDocId" />
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="CompId" ColumnName="CompId" />
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+          <ScalarProperty Name="CStoreIDPark" ColumnName="CStoreIDPark" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Tbl_DEOEntryDate">
       <EntityTypeMapping TypeName="RetailERPModel.Tbl_DEOEntryDate">
         <MappingFragment StoreEntitySet="Tbl_DEOEntryDate">
@@ -1744,6 +1472,29 @@
           <ScalarProperty Name="DesignationName" ColumnName="DesignationName" />
           <ScalarProperty Name="DesignationId" ColumnName="DesignationId" />
           <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_DoordashSale">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_DoordashSale">
+        <MappingFragment StoreEntitySet="tbl_DoordashSale">
+          <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="App2" ColumnName="App2" />
+          <ScalarProperty Name="App1" ColumnName="App1" />
+          <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+          <ScalarProperty Name="Difference" ColumnName="Difference" />
+          <ScalarProperty Name="TotalRefund" ColumnName="TotalRefund" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="BottleDeposit" ColumnName="BottleDeposit" />
+          <ScalarProperty Name="DoordashSale" ColumnName="DoordashSale" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1847,6 +1598,8 @@
     <EntitySetMapping Name="tbl_EODCashOut">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_EODCashOut">
         <MappingFragment StoreEntitySet="tbl_EODCashOut">
+          <ScalarProperty Name="USDReceived" ColumnName="USDReceived" />
+          <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
           <ScalarProperty Name="CarWash" ColumnName="CarWash" />
           <ScalarProperty Name="CashReceivedRentOther" ColumnName="CashReceivedRentOther" />
           <ScalarProperty Name="CashOnHand" ColumnName="CashOnHand" />
@@ -1931,6 +1684,8 @@
     <EntitySetMapping Name="Tbl_EODCashPayoutEmployee">
       <EntityTypeMapping TypeName="RetailERPModel.Tbl_EODCashPayoutEmployee">
         <MappingFragment StoreEntitySet="Tbl_EODCashPayoutEmployee">
+          <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+          <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
           <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
           <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
           <ScalarProperty Name="SessionEntryDate" ColumnName="SessionEntryDate" />
@@ -1956,9 +1711,28 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_EODCashReceivedEmployee">
+      <EntityTypeMapping TypeName="RetailERPModel.Tbl_EODCashReceivedEmployee">
+        <MappingFragment StoreEntitySet="Tbl_EODCashReceivedEmployee">
+          <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+          <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+          <ScalarProperty Name="SessionEntryDate" ColumnName="SessionEntryDate" />
+          <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+          <ScalarProperty Name="EmployeeAmount" ColumnName="EmployeeAmount" />
+          <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+          <ScalarProperty Name="EODCashpayoutID" ColumnName="EODCashpayoutID" />
+          <ScalarProperty Name="EODCashReceivedEmployeeID" ColumnName="EODCashReceivedEmployeeID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_EODFile">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_EODFile">
         <MappingFragment StoreEntitySet="tbl_EODFile">
+          <ScalarProperty Name="EFTDate" ColumnName="EFTDate" />
+          <ScalarProperty Name="DocDirect" ColumnName="DocDirect" />
+          <ScalarProperty Name="GeneralComment" ColumnName="GeneralComment" />
           <ScalarProperty Name="InvoiceType" ColumnName="InvoiceType" />
           <ScalarProperty Name="FileGroupNumber" ColumnName="FileGroupNumber" />
           <ScalarProperty Name="FileGroup" ColumnName="FileGroup" />
@@ -2129,6 +1903,7 @@
     <EntitySetMapping Name="tbl_Invoice">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_Invoice">
         <MappingFragment StoreEntitySet="tbl_Invoice">
+          <ScalarProperty Name="GeneralComment" ColumnName="GeneralComment" />
           <ScalarProperty Name="Remark" ColumnName="Remark" />
           <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
           <ScalarProperty Name="EODFileID" ColumnName="EODFileID" />
@@ -2445,6 +2220,83 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_LoanAccount">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_LoanAccount">
+        <MappingFragment StoreEntitySet="tbl_LoanAccount">
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="LoanAccountRemark" ColumnName="LoanAccountRemark" />
+          <ScalarProperty Name="FinalTotal" ColumnName="FinalTotal" />
+          <ScalarProperty Name="Discount" ColumnName="Discount" />
+          <ScalarProperty Name="LoanAmount" ColumnName="LoanAmount" />
+          <ScalarProperty Name="ConsultantName" ColumnName="ConsultantName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_LoanAccountDetail">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_LoanAccountDetail">
+        <MappingFragment StoreEntitySet="tbl_LoanAccountDetail">
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="PaymentRemark" ColumnName="PaymentRemark" />
+          <ScalarProperty Name="MODID" ColumnName="MODID" />
+          <ScalarProperty Name="PaidTo" ColumnName="PaidTo" />
+          <ScalarProperty Name="PaymentAmount" ColumnName="PaymentAmount" />
+          <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+          <ScalarProperty Name="DocFileName" ColumnName="DocFileName" />
+          <ScalarProperty Name="ClientDiscount" ColumnName="ClientDiscount" />
+          <ScalarProperty Name="FinalCharges" ColumnName="FinalCharges" />
+          <ScalarProperty Name="Charges" ColumnName="Charges" />
+          <ScalarProperty Name="VisaScheme" ColumnName="VisaScheme" />
+          <ScalarProperty Name="VisaType" ColumnName="VisaType" />
+          <ScalarProperty Name="IELTS" ColumnName="IELTS" />
+          <ScalarProperty Name="Education" ColumnName="Education" />
+          <ScalarProperty Name="ClientLastName" ColumnName="ClientLastName" />
+          <ScalarProperty Name="ClientFirstName" ColumnName="ClientFirstName" />
+          <ScalarProperty Name="LoanAccountID" ColumnName="LoanAccountID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_LocalVendor">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_LocalVendor">
+        <MappingFragment StoreEntitySet="tbl_LocalVendor">
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="CompId" ColumnName="CompId" />
+          <ScalarProperty Name="UserPwd" ColumnName="UserPwd" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="SalesRepContNo" ColumnName="SalesRepContNo" />
+          <ScalarProperty Name="SalesRep" ColumnName="SalesRep" />
+          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+          <ScalarProperty Name="Website" ColumnName="Website" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="ContactNo2" ColumnName="ContactNo2" />
+          <ScalarProperty Name="ContactNo1" ColumnName="ContactNo1" />
+          <ScalarProperty Name="Pin" ColumnName="Pin" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="MOP" ColumnName="MOP" />
+          <ScalarProperty Name="MOPID" ColumnName="MOPID" />
+          <ScalarProperty Name="VendorAdd" ColumnName="VendorAdd" />
+          <ScalarProperty Name="TINNo" ColumnName="TINNo" />
+          <ScalarProperty Name="PANNo" ColumnName="PANNo" />
+          <ScalarProperty Name="GSTNo" ColumnName="GSTNo" />
+          <ScalarProperty Name="VendorName" ColumnName="VendorName" />
+          <ScalarProperty Name="VendorCode" ColumnName="VendorCode" />
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+          <ScalarProperty Name="VendorID" ColumnName="VendorID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Tbl_LottoActivation">
       <EntityTypeMapping TypeName="RetailERPModel.Tbl_LottoActivation">
         <MappingFragment StoreEntitySet="Tbl_LottoActivation">
@@ -2648,6 +2500,8 @@
     <EntitySetMapping Name="Tbl_PhoneCardSaleVoucher">
       <EntityTypeMapping TypeName="RetailERPModel.Tbl_PhoneCardSaleVoucher">
         <MappingFragment StoreEntitySet="Tbl_PhoneCardSaleVoucher">
+          <ScalarProperty Name="GiftCardSale" ColumnName="GiftCardSale" />
+          <ScalarProperty Name="PhoneCardSale" ColumnName="PhoneCardSale" />
           <ScalarProperty Name="IsReturn" ColumnName="IsReturn" />
           <ScalarProperty Name="ReturnedDate" ColumnName="ReturnedDate" />
           <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
@@ -2985,6 +2839,15 @@
     <EntitySetMapping Name="tbl_Site">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_Site">
         <MappingFragment StoreEntitySet="tbl_Site">
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="PayrollCompanyId" ColumnName="PayrollCompanyId" />
+          <ScalarProperty Name="SiteWorkingHours" ColumnName="SiteWorkingHours" />
+          <ScalarProperty Name="WeeklyOtHours" ColumnName="WeeklyOtHours" />
+          <ScalarProperty Name="DailyOtHours" ColumnName="DailyOtHours" />
+          <ScalarProperty Name="ContacntNo2" ColumnName="ContacntNo2" />
+          <ScalarProperty Name="Supervisor2" ColumnName="Supervisor2" />
+          <ScalarProperty Name="ContacntNo1" ColumnName="ContacntNo1" />
+          <ScalarProperty Name="Supervisor1" ColumnName="Supervisor1" />
           <ScalarProperty Name="EmailPassword" ColumnName="EmailPassword" />
           <ScalarProperty Name="ClosingTime" ColumnName="ClosingTime" />
           <ScalarProperty Name="OpeningTime" ColumnName="OpeningTime" />
@@ -3013,6 +2876,53 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SiteCompany">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_SiteCompany">
+        <MappingFragment StoreEntitySet="tbl_SiteCompany">
+          <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+          <ScalarProperty Name="CorporateBusinessNumber" ColumnName="CorporateBusinessNumber" />
+          <ScalarProperty Name="TypeOfCompany" ColumnName="TypeOfCompany" />
+          <ScalarProperty Name="PayrollNumber" ColumnName="PayrollNumber" />
+          <ScalarProperty Name="RegistrOnlineAccount" ColumnName="RegistrOnlineAccount" />
+          <ScalarProperty Name="RegistrOnlinePassword" ColumnName="RegistrOnlinePassword" />
+          <ScalarProperty Name="RegistrOnlineUserName" ColumnName="RegistrOnlineUserName" />
+          <ScalarProperty Name="WebAccountPrime" ColumnName="WebAccountPrime" />
+          <ScalarProperty Name="ProvinceRegistredPrime" ColumnName="ProvinceRegistredPrime" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="EMail" ColumnName="EMail" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+          <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+          <ScalarProperty Name="ProvinceName" ColumnName="ProvinceName" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="PSTNumber" ColumnName="PSTNumber" />
+          <ScalarProperty Name="GSTNumber" ColumnName="GSTNumber" />
+          <ScalarProperty Name="SiteCompanyName" ColumnName="SiteCompanyName" />
+          <ScalarProperty Name="SiteCompanyId" ColumnName="SiteCompanyId" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SiteCompanyDetails">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_SiteCompanyDetails">
+        <MappingFragment StoreEntitySet="tbl_SiteCompanyDetails">
+          <ScalarProperty Name="RegistrOnlinePassword" ColumnName="RegistrOnlinePassword" />
+          <ScalarProperty Name="RegisterOnlineUserName" ColumnName="RegisterOnlineUserName" />
+          <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+          <ScalarProperty Name="Province" ColumnName="Province" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="WebAccountNumber" ColumnName="WebAccountNumber" />
+          <ScalarProperty Name="PSTNumber" ColumnName="PSTNumber" />
+          <ScalarProperty Name="GSTNumber" ColumnName="GSTNumber" />
+          <ScalarProperty Name="ProvinceName" ColumnName="ProvinceName" />
+          <ScalarProperty Name="SiteCompanyId" ColumnName="SiteCompanyId" />
+          <ScalarProperty Name="SiteCompanyDetailID" ColumnName="SiteCompanyDetailID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_SiteDoc">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_SiteDoc">
         <MappingFragment StoreEntitySet="tbl_SiteDoc">
@@ -3022,6 +2932,59 @@
           <ScalarProperty Name="DocName" ColumnName="DocName" />
           <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
           <ScalarProperty Name="SiteDocID" ColumnName="SiteDocID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SkipSale">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_SkipSale">
+        <MappingFragment StoreEntitySet="tbl_SkipSale">
+          <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="App2" ColumnName="App2" />
+          <ScalarProperty Name="App1" ColumnName="App1" />
+          <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+          <ScalarProperty Name="Difference" ColumnName="Difference" />
+          <ScalarProperty Name="TotalRefund" ColumnName="TotalRefund" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="BottleDeposit" ColumnName="BottleDeposit" />
+          <ScalarProperty Name="SkipSale" ColumnName="SkipSale" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="SkipID" ColumnName="SkipID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SmokeMargin">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_SmokeMargin">
+        <MappingFragment StoreEntitySet="tbl_SmokeMargin">
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="MarginDiscountedCarton" ColumnName="MarginDiscountedCarton" />
+          <ScalarProperty Name="DiscountedCarton" ColumnName="DiscountedCarton" />
+          <ScalarProperty Name="MarginRegularCarton" ColumnName="MarginRegularCarton" />
+          <ScalarProperty Name="RegularCarton" ColumnName="RegularCarton" />
+          <ScalarProperty Name="SPTwoPkDeal" ColumnName="SPTwoPkDeal" />
+          <ScalarProperty Name="MarginTwoPkDeal" ColumnName="MarginTwoPkDeal" />
+          <ScalarProperty Name="MarginTwoPk" ColumnName="MarginTwoPk" />
+          <ScalarProperty Name="SPTwoPk" ColumnName="SPTwoPk" />
+          <ScalarProperty Name="SPOnePkDeal" ColumnName="SPOnePkDeal" />
+          <ScalarProperty Name="MarginOnePkDeal" ColumnName="MarginOnePkDeal" />
+          <ScalarProperty Name="MarginOnePk" ColumnName="MarginOnePk" />
+          <ScalarProperty Name="SPOnePk" ColumnName="SPOnePk" />
+          <ScalarProperty Name="MarkUp" ColumnName="MarkUp" />
+          <ScalarProperty Name="BuyingPrice" ColumnName="BuyingPrice" />
+          <ScalarProperty Name="PackSize" ColumnName="PackSize" />
+          <ScalarProperty Name="Pk_ItemID" ColumnName="Pk_ItemID" />
+          <ScalarProperty Name="ItemCategoryID" ColumnName="ItemCategoryID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -3092,6 +3055,61 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_UberSale">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_UberSale">
+        <MappingFragment StoreEntitySet="tbl_UberSale">
+          <ScalarProperty Name="SaleDocDate" ColumnName="SaleDocDate" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="App2" ColumnName="App2" />
+          <ScalarProperty Name="App1" ColumnName="App1" />
+          <ScalarProperty Name="InitiateBy" ColumnName="InitiateBy" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+          <ScalarProperty Name="Difference" ColumnName="Difference" />
+          <ScalarProperty Name="TotalRefund" ColumnName="TotalRefund" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="BottleDeposit" ColumnName="BottleDeposit" />
+          <ScalarProperty Name="UberSale" ColumnName="UberSale" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="UberID" ColumnName="UberID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_UnwantedFunction">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_UnwantedFunction">
+        <MappingFragment StoreEntitySet="tbl_UnwantedFunction">
+          <ScalarProperty Name="DeleteRemark" ColumnName="DeleteRemark" />
+          <ScalarProperty Name="NegativeRemark" ColumnName="NegativeRemark" />
+          <ScalarProperty Name="ClearRemark" ColumnName="ClearRemark" />
+          <ScalarProperty Name="VoidRemark" ColumnName="VoidRemark" />
+          <ScalarProperty Name="UndoRemark" ColumnName="UndoRemark" />
+          <ScalarProperty Name="App2" ColumnName="App2" />
+          <ScalarProperty Name="App1" ColumnName="App1" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="DeleteAmount" ColumnName="DeleteAmount" />
+          <ScalarProperty Name="DeleteNoOfitems" ColumnName="DeleteNoOfitems" />
+          <ScalarProperty Name="DeleteText" ColumnName="DeleteText" />
+          <ScalarProperty Name="NegativeAmount" ColumnName="NegativeAmount" />
+          <ScalarProperty Name="NegativeNoOfItem" ColumnName="NegativeNoOfItem" />
+          <ScalarProperty Name="NegativeText" ColumnName="NegativeText" />
+          <ScalarProperty Name="ClearAmount" ColumnName="ClearAmount" />
+          <ScalarProperty Name="ClearNoOfItem" ColumnName="ClearNoOfItem" />
+          <ScalarProperty Name="ClearText" ColumnName="ClearText" />
+          <ScalarProperty Name="VoidAmount" ColumnName="VoidAmount" />
+          <ScalarProperty Name="VoidNoOfItem" ColumnName="VoidNoOfItem" />
+          <ScalarProperty Name="VoidText" ColumnName="VoidText" />
+          <ScalarProperty Name="UndoAmount" ColumnName="UndoAmount" />
+          <ScalarProperty Name="UndoNoOfItems" ColumnName="UndoNoOfItems" />
+          <ScalarProperty Name="UndoText" ColumnName="UndoText" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_UOMMaster">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_UOMMaster">
         <MappingFragment StoreEntitySet="tbl_UOMMaster">
@@ -3108,6 +3126,21 @@
           <ScalarProperty Name="Description" ColumnName="Description" />
           <ScalarProperty Name="UOMName" ColumnName="UOMName" />
           <ScalarProperty Name="UOMID" ColumnName="UOMID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_usdReceive">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_usdReceive">
+        <MappingFragment StoreEntitySet="tbl_usdReceive">
+          <ScalarProperty Name="USDStatus" ColumnName="USDStatus" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+          <ScalarProperty Name="Balance" ColumnName="Balance" />
+          <ScalarProperty Name="usdDeposit" ColumnName="usdDeposit" />
+          <ScalarProperty Name="usdReceive" ColumnName="usdReceive" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="ReceiveID" ColumnName="ReceiveID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -3201,6 +3234,9 @@
     <EntitySetMapping Name="TenderDetails">
       <EntityTypeMapping TypeName="RetailERPModel.TenderDetail">
         <MappingFragment StoreEntitySet="TenderDetail">
+          <ScalarProperty Name="OtherSale" ColumnName="OtherSale" />
+          <ScalarProperty Name="WWFSale" ColumnName="WWFSale" />
+          <ScalarProperty Name="MilkSale" ColumnName="MilkSale" />
           <ScalarProperty Name="PDIvsCStoreSale" ColumnName="PDIvsCStoreSale" />
           <ScalarProperty Name="TotalNonCash" ColumnName="TotalNonCash" />
           <ScalarProperty Name="PSTCollected" ColumnName="PSTCollected" />
@@ -3297,11 +3333,16 @@
     <EntitySetMapping Name="TenderDetailsParks">
       <EntityTypeMapping TypeName="RetailERPModel.TenderDetailsPark">
         <MappingFragment StoreEntitySet="TenderDetailsPark">
+          <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="IsReturned" ColumnName="IsReturned" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
           <ScalarProperty Name="App2" ColumnName="App2" />
           <ScalarProperty Name="App1" ColumnName="App1" />
           <ScalarProperty Name="Remark" ColumnName="Remark" />
-          <ScalarProperty Name="GrandTotalGSTPaid" ColumnName="GrandTotalGSTPaid" />
           <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="GrandTotalGSTPaid" ColumnName="GrandTotalGSTPaid" />
           <ScalarProperty Name="DifferenceEFTNotifications" ColumnName="DifferenceEFTNotifications" />
           <ScalarProperty Name="DifferenceSettlements" ColumnName="DifferenceSettlements" />
           <ScalarProperty Name="Settlements" ColumnName="Settlements" />
@@ -3347,6 +3388,31 @@
     <EntitySetMapping Name="BankTrans">
       <EntityTypeMapping TypeName="RetailERPModel.BankTran">
         <MappingFragment StoreEntitySet="BankTrans">
+          <ScalarProperty Name="PrincipalBalanceAmount" ColumnName="PrincipalBalanceAmount" />
+          <ScalarProperty Name="BankRefNo" ColumnName="BankRefNo" />
+          <ScalarProperty Name="CustomerRefNo" ColumnName="CustomerRefNo" />
+          <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
+          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+          <ScalarProperty Name="AccountRtn" ColumnName="AccountRtn" />
+          <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
+          <ScalarProperty Name="ToDt" ColumnName="ToDt" />
+          <ScalarProperty Name="FromDt" ColumnName="FromDt" />
+          <ScalarProperty Name="Bank" ColumnName="Bank" />
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="BCheque" ColumnName="BCheque" />
+          <ScalarProperty Name="BCredit" ColumnName="BCredit" />
+          <ScalarProperty Name="BDebit" ColumnName="BDebit" />
+          <ScalarProperty Name="VendorDesc" ColumnName="VendorDesc" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankTrans_back">
+      <EntityTypeMapping TypeName="RetailERPModel.BankTrans_back">
+        <MappingFragment StoreEntitySet="BankTrans_back">
+          <ScalarProperty Name="PrincipalBalanceAmount" ColumnName="PrincipalBalanceAmount" />
           <ScalarProperty Name="BankRefNo" ColumnName="BankRefNo" />
           <ScalarProperty Name="CustomerRefNo" ColumnName="CustomerRefNo" />
           <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
@@ -3370,6 +3436,40 @@
     <EntitySetMapping Name="BankTranSaves">
       <EntityTypeMapping TypeName="RetailERPModel.BankTranSave">
         <MappingFragment StoreEntitySet="BankTranSave">
+          <ScalarProperty Name="DirConcile" ColumnName="DirConcile" />
+          <ScalarProperty Name="SattlementNo" ColumnName="SattlementNo" />
+          <ScalarProperty Name="CCSiteId" ColumnName="CCSiteId" />
+          <ScalarProperty Name="FrSiteId" ColumnName="FrSiteId" />
+          <ScalarProperty Name="ToSiteId" ColumnName="ToSiteId" />
+          <ScalarProperty Name="ToBank" ColumnName="ToBank" />
+          <ScalarProperty Name="FrBank" ColumnName="FrBank" />
+          <ScalarProperty Name="BankVoucherNo" ColumnName="BankVoucherNo" />
+          <ScalarProperty Name="CreditCardSNo" ColumnName="CreditCardSNo" />
+          <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
+          <ScalarProperty Name="InvoiceReturnId" ColumnName="InvoiceReturnId" />
+          <ScalarProperty Name="InvoiceId" ColumnName="InvoiceId" />
+          <ScalarProperty Name="TotalAmt" ColumnName="TotalAmt" />
+          <ScalarProperty Name="BStatus" ColumnName="BStatus" />
+          <ScalarProperty Name="BankDropId" ColumnName="BankDropId" />
+          <ScalarProperty Name="BankTranSNo" ColumnName="BankTranSNo" />
+          <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
+          <ScalarProperty Name="ToDt" ColumnName="ToDt" />
+          <ScalarProperty Name="FromDt" ColumnName="FromDt" />
+          <ScalarProperty Name="Bank" ColumnName="Bank" />
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="BCheque" ColumnName="BCheque" />
+          <ScalarProperty Name="BCredit" ColumnName="BCredit" />
+          <ScalarProperty Name="BDebit" ColumnName="BDebit" />
+          <ScalarProperty Name="VendorDesc" ColumnName="VendorDesc" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankTranSave_back">
+      <EntityTypeMapping TypeName="RetailERPModel.BankTranSave_back">
+        <MappingFragment StoreEntitySet="BankTranSave_back">
           <ScalarProperty Name="DirConcile" ColumnName="DirConcile" />
           <ScalarProperty Name="SattlementNo" ColumnName="SattlementNo" />
           <ScalarProperty Name="CCSiteId" ColumnName="CCSiteId" />
@@ -3437,6 +3537,8 @@
     <EntitySetMapping Name="CreditCards">
       <EntityTypeMapping TypeName="RetailERPModel.CreditCard">
         <MappingFragment StoreEntitySet="CreditCard">
+          <ScalarProperty Name="USDReceive" ColumnName="USDReceive" />
+          <ScalarProperty Name="CreditBalance" ColumnName="CreditBalance" />
           <ScalarProperty Name="CrStatus" ColumnName="CrStatus" />
           <ScalarProperty Name="BankRefNo" ColumnName="BankRefNo" />
           <ScalarProperty Name="CustomerRefNo" ColumnName="CustomerRefNo" />
@@ -3484,6 +3586,15 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="CreditCardExpFiles">
+      <EntityTypeMapping TypeName="RetailERPModel.CreditCardExpFile">
+        <MappingFragment StoreEntitySet="CreditCardExpFile">
+          <ScalarProperty Name="ExpLink" ColumnName="ExpLink" />
+          <ScalarProperty Name="CreditCardExpSNO" ColumnName="CreditCardExpSNO" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="CreditCardLinks">
       <EntityTypeMapping TypeName="RetailERPModel.CreditCardLink">
         <MappingFragment StoreEntitySet="CreditCardLink">
@@ -3517,6 +3628,8 @@
     <EntitySetMapping Name="CreditCardSaves">
       <EntityTypeMapping TypeName="RetailERPModel.CreditCardSave">
         <MappingFragment StoreEntitySet="CreditCardSave">
+          <ScalarProperty Name="MatchType" ColumnName="MatchType" />
+          <ScalarProperty Name="DirConcile" ColumnName="DirConcile" />
           <ScalarProperty Name="CrVoucherNo" ColumnName="CrVoucherNo" />
           <ScalarProperty Name="CrCardPayId" ColumnName="CrCardPayId" />
           <ScalarProperty Name="InvId" ColumnName="InvId" />
@@ -3617,6 +3730,18 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_AccountOpeningDetail">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_AccountOpeningDetail">
+        <MappingFragment StoreEntitySet="tbl_AccountOpeningDetail">
+          <ScalarProperty Name="OpeningYear" ColumnName="OpeningYear" />
+          <ScalarProperty Name="AccountOpeningBalance" ColumnName="AccountOpeningBalance" />
+          <ScalarProperty Name="AccountOpeningDate" ColumnName="AccountOpeningDate" />
+          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_Attendance">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_Attendance">
         <MappingFragment StoreEntitySet="tbl_Attendance">
@@ -3699,9 +3824,24 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_contactinfo">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_contactinfo">
+        <MappingFragment StoreEntitySet="tbl_contactinfo">
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_CrCardPay">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_CrCardPay">
         <MappingFragment StoreEntitySet="tbl_CrCardPay">
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="AdvancePayment" ColumnName="AdvancePayment" />
+          <ScalarProperty Name="StatementBalance" ColumnName="StatementBalance" />
+          <ScalarProperty Name="StatementTo" ColumnName="StatementTo" />
+          <ScalarProperty Name="StatementFrom" ColumnName="StatementFrom" />
           <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
           <ScalarProperty Name="EXPLink" ColumnName="EXPLink" />
           <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
@@ -3716,6 +3856,20 @@
           <ScalarProperty Name="VoucherNo" ColumnName="VoucherNo" />
           <ScalarProperty Name="SiteId" ColumnName="SiteId" />
           <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CreditCardStatement">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_CreditCardStatement">
+        <MappingFragment StoreEntitySet="tbl_CreditCardStatement">
+          <ScalarProperty Name="FileName" ColumnName="FileName" />
+          <ScalarProperty Name="FileUrl" ColumnName="FileUrl" />
+          <ScalarProperty Name="StatementTo" ColumnName="StatementTo" />
+          <ScalarProperty Name="StatementFrom" ColumnName="StatementFrom" />
+          <ScalarProperty Name="BankId" ColumnName="BankId" />
+          <ScalarProperty Name="CrCardNo" ColumnName="CrCardNo" />
+          <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -4299,6 +4453,39 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_EODType">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_EODType">
+        <MappingFragment StoreEntitySet="tbl_EODType">
+          <ScalarProperty Name="Order" ColumnName="Order" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_GSTPayable">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_GSTPayable">
+        <MappingFragment StoreEntitySet="tbl_GSTPayable">
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="GSTFileName" ColumnName="GSTFileName" />
+          <ScalarProperty Name="PenalityAmountPaid" ColumnName="PenalityAmountPaid" />
+          <ScalarProperty Name="PenalityAmount" ColumnName="PenalityAmount" />
+          <ScalarProperty Name="IsPenality" ColumnName="IsPenality" />
+          <ScalarProperty Name="QuarterName" ColumnName="QuarterName" />
+          <ScalarProperty Name="IsQuaterly" ColumnName="IsQuaterly" />
+          <ScalarProperty Name="TotalBalance" ColumnName="TotalBalance" />
+          <ScalarProperty Name="TotalAmountPaid" ColumnName="TotalAmountPaid" />
+          <ScalarProperty Name="TotalGSTPayable" ColumnName="TotalGSTPayable" />
+          <ScalarProperty Name="TotalGSTReceived" ColumnName="TotalGSTReceived" />
+          <ScalarProperty Name="TotalGSTPaid" ColumnName="TotalGSTPaid" />
+          <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+          <ScalarProperty Name="MonthName" ColumnName="MonthName" />
+          <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_Inventory">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_Inventory">
         <MappingFragment StoreEntitySet="tbl_Inventory">
@@ -4506,6 +4693,22 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_PaymentType">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_PaymentType">
+        <MappingFragment StoreEntitySet="tbl_PaymentType">
+          <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_ReceivePaymentType">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_ReceivePaymentType">
+        <MappingFragment StoreEntitySet="tbl_ReceivePaymentType">
+          <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_SettlementAdviceDetail">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_SettlementAdviceDetail">
         <MappingFragment StoreEntitySet="tbl_SettlementAdviceDetail">
@@ -4541,6 +4744,15 @@
           <ScalarProperty Name="SiteId" ColumnName="SiteId" />
           <ScalarProperty Name="CmpId" ColumnName="CmpId" />
           <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SiteCreditCardMapping">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_SiteCreditCardMapping">
+        <MappingFragment StoreEntitySet="tbl_SiteCreditCardMapping">
+          <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+          <ScalarProperty Name="CreditCardNo" ColumnName="CreditCardNo" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -4597,9 +4809,20 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="tbl_UserCreditCardMappin">
+      <EntityTypeMapping TypeName="RetailERPModel.tbl_UserCreditCardMappin">
+        <MappingFragment StoreEntitySet="tbl_UserCreditCardMappin">
+          <ScalarProperty Name="CrCardNo" ColumnName="CrCardNo" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="tbl_VendorPayment">
       <EntityTypeMapping TypeName="RetailERPModel.tbl_VendorPayment">
         <MappingFragment StoreEntitySet="tbl_VendorPayment">
+          <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+          <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
           <ScalarProperty Name="EXPLink" ColumnName="EXPLink" />
           <ScalarProperty Name="CreateDt" ColumnName="CreateDt" />
           <ScalarProperty Name="InvNo" ColumnName="InvNo" />

@@ -38,5 +38,7 @@ namespace IMSEntityModel
         public string InvId { get; set; }
         public string CrCardPayId { get; set; }
         public string CrVoucherNo { get; set; }
+        public string DirConcile { get; set; }
+        public string MatchType { get; set; }
     }
 }

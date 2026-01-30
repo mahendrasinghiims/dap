@@ -61,3 +61,16 @@ D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSC
 D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CopyComplete
 D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.dll
 D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.pdb
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.dll.config
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.dll
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\IMSCommon.pdb
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\AjaxControlToolkit.dll
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.dll
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.SqlServer.dll
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.xml
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Release\EntityFramework.SqlServer.xml
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.AssemblyReference.cache
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CoreCompileInputs.cache
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.csproj.CopyComplete
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.dll
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Release\IMSCommon.pdb

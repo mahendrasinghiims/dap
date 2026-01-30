@@ -169,6 +169,10 @@
       <Parameter Name="ShortageSettlementID" Mode="In" Type="Int32" />
       <Parameter Name="SiteCode" Mode="In" Type="String" />
       <Parameter Name="InitiateBy" Mode="In" Type="String" />
+      <Parameter Name="ClaimNo" Mode="In" Type="String" />
+      <Parameter Name="ClaimDate" Mode="In" Type="DateTime" />
+      <Parameter Name="InvoiceDetailID" Mode="In" Type="Int32" />
+      <Parameter Name="Flag" Mode="In" Type="String" />
     </FunctionImport>
     <FunctionImport Name="usp_UpdateInvoiceShortageTwo">
       <Parameter Name="InvoiceDetailTwoID" Mode="In" Type="Int32" />
@@ -227,6 +231,12 @@
       <Parameter Name="ClosingTime" Mode="In" Type="Time" />
       <Parameter Name="VendorId" Mode="In" Type="String" />
       <Parameter Name="EmailPassword" Mode="In" Type="String" />
+      <Parameter Name="Supervisor1" Mode="In" Type="String" />
+      <Parameter Name="ContacntNo1" Mode="In" Type="String" />
+      <Parameter Name="Supervisor2" Mode="In" Type="String" />
+      <Parameter Name="ContacntNo2" Mode="In" Type="String" />
+      <Parameter Name="SiteWorkingHours" Mode="In" Type="Int32" />
+      <Parameter Name="Active" Mode="In" Type="Boolean" />
     </FunctionImport>
     <FunctionImport Name="usp_UpdateSiteMaster">
       <Parameter Name="SiteCode" Mode="In" Type="String" />
@@ -246,19 +256,29 @@
       <Parameter Name="ExtraProvincialRegistered" Mode="In" Type="String" />
       <Parameter Name="ProvinceName" Mode="In" Type="String" />
       <Parameter Name="PSTNumber" Mode="In" Type="String" />
-      <Parameter Name="OpeningTime" Mode="In" Type="Time" />
-      <Parameter Name="ClosingTime" Mode="In" Type="Time" />
+      <Parameter Name="OpeningTime" Mode="In" Type="String" />
+      <Parameter Name="ClosingTime" Mode="In" Type="String" />
       <Parameter Name="VendorId" Mode="In" Type="String" />
       <Parameter Name="EmailPassword" Mode="In" Type="String" />
+      <Parameter Name="Supervisor1" Mode="In" Type="String" />
+      <Parameter Name="ContacntNo1" Mode="In" Type="String" />
+      <Parameter Name="Supervisor2" Mode="In" Type="String" />
+      <Parameter Name="ContacntNo2" Mode="In" Type="String" />
+      <Parameter Name="SiteWorkingHours" Mode="In" Type="Int32" />
+      <Parameter Name="Active" Mode="In" Type="Boolean" />
     </FunctionImport>
     <FunctionImport Name="usp_DeleteInvoice">
       <Parameter Name="InvoiceID" Mode="In" Type="Int32" />
     </FunctionImport>
     <FunctionImport Name="usp_GetAuditPaperStatus">
       <Parameter Name="SiteCode" Mode="In" Type="String" />
+      <Parameter Name="DateFrom" Mode="In" Type="DateTime" />
+      <Parameter Name="DateTo" Mode="In" Type="DateTime" />
     </FunctionImport>
     <FunctionImport Name="usp_GetAuditPaperStatusList">
       <Parameter Name="SiteCode" Mode="In" Type="String" />
+      <Parameter Name="DateFrom" Mode="In" Type="DateTime" />
+      <Parameter Name="DateTo" Mode="In" Type="DateTime" />
     </FunctionImport>
     <FunctionImport Name="usp_GetFuelInvoiceByEntryDate">
       <Parameter Name="EntryDate" Mode="In" Type="DateTime" />
@@ -267,6 +287,7 @@
     <FunctionImport Name="usp_GetFuelInvoiceDetails" ReturnType="Collection(RetailERPModel.usp_GetFuelInvoiceDetails_Result)">
       <Parameter Name="FuelEntryNo" Mode="In" Type="String" />
       <Parameter Name="PkItem" Mode="In" Type="Int32" />
+      <Parameter Name="SiteId" Mode="In" Type="String" />
     </FunctionImport>
     <FunctionImport Name="usp_GetFuelInvoiceList">
       <Parameter Name="FuelEntryNo" Mode="In" Type="String" />
@@ -280,6 +301,7 @@
     <FunctionImport Name="usp_GetOtherInventoryReturn" ReturnType="Collection(RetailERPModel.usp_GetOtherInventoryReturn_Result)">
       <Parameter Name="EmpId" Mode="In" Type="String" />
       <Parameter Name="RoleId" Mode="In" Type="Int32" />
+      <Parameter Name="siteId" Mode="In" Type="String" />
     </FunctionImport>
     <FunctionImport Name="Usp_UpdateFuelInvoiceEntry">
       <Parameter Name="Pk_ItemId" Mode="In" Type="Int32" />
@@ -308,9 +330,8 @@
       <Parameter Name="PayrollCompanyId" Mode="In" Type="Int32" />
     </FunctionImport>
     <FunctionImport Name="usp_GetAttendanceStatus" ReturnType="Collection(RetailERPModel.usp_GetAttendanceStatus_Result)">
-      <Parameter Name="EmpId" Mode="In" Type="String" />
-      <Parameter Name="AttendanceDate" Mode="In" Type="DateTime" />
       <Parameter Name="SiteCode" Mode="In" Type="String" />
+      <Parameter Name="AttendanceDate" Mode="In" Type="DateTime" />
     </FunctionImport>
     <FunctionImport Name="usp_GetCity" ReturnType="Collection(RetailERPModel.usp_GetCity_Result)" />
     <FunctionImport Name="usp_GetCompanyBookList" ReturnType="Collection(RetailERPModel.usp_GetCompanyBookList_Result)" />
@@ -381,7 +402,6 @@
       <Parameter Name="SiteCode" Mode="In" Type="String" />
     </FunctionImport>
     <FunctionImport Name="Usp_GetReturnInvoiceFileReturnInvoice" ReturnType="Collection(RetailERPModel.Usp_GetReturnInvoiceFileReturnInvoice_Result)">
-      <Parameter Name="initDate" Mode="In" Type="DateTime" />
       <Parameter Name="SiteCode" Mode="In" Type="String" />
     </FunctionImport>
     <FunctionImport Name="usp_GetSalesData">
@@ -544,206 +564,12 @@
       <Parameter Name="siteId" Mode="In" Type="String" />
       <Parameter Name="voucherDate" Mode="In" Type="String" />
     </FunctionImport>
-    <FunctionImport Name="sp_GetBankTrans" ReturnType="Collection(RetailERPModel.sp_GetBankTrans_Result)">
-      <Parameter Name="TYPE_NAME" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="sp_GetCreditCard" ReturnType="Collection(RetailERPModel.sp_GetCreditCard_Result)">
-      <Parameter Name="TYPE_NAME" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="sp_GetVendorPay" ReturnType="Collection(RetailERPModel.sp_GetVendorPay_Result)" />
-    <FunctionImport Name="spGetBankDetailList" ReturnType="Collection(RetailERPModel.spGetBankDetailList_Result)">
-      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
-      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
-    </FunctionImport>
-    <FunctionImport Name="usp_DeleteOtherInvoice">
-      <Parameter Name="InvoiceID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_DeleteSettlementVoucherDetail">
-      <Parameter Name="SettlementVoucherDetailID" Mode="In" Type="Decimal" />
-    </FunctionImport>
-    <FunctionImport Name="Usp_GetAuditReturnInvoiceFile" ReturnType="Collection(RetailERPModel.Usp_GetAuditReturnInvoiceFile_Result)">
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="Usp_GetAuditReturnInvoiceFileReturnInvoice" ReturnType="Collection(RetailERPModel.Usp_GetAuditReturnInvoiceFileReturnInvoice_Result)">
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetConsolidateStatus_Report" ReturnType="Collection(Int32)">
-      <Parameter Name="SaleDocDate" Mode="In" Type="DateTime" />
-      <Parameter Name="Sitecode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetCreditInvoice" ReturnType="Collection(RetailERPModel.usp_GetCreditInvoice_Result)">
-      <Parameter Name="EmpId" Mode="In" Type="String" />
-      <Parameter Name="RoleId" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetCStoreStatus" ReturnType="Collection(Int32)">
-      <Parameter Name="SaleDocDate" Mode="In" Type="DateTime" />
-      <Parameter Name="Sitecode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetDEOCreditInvoiceList">
-      <Parameter Name="StrInitDate" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetDEOOtherInvoiceList">
-      <Parameter Name="StrInitDate" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetEmployeeApp" ReturnType="Collection(RetailERPModel.usp_GetEmployeeApp_Result)">
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-      <Parameter Name="Date" Mode="In" Type="DateTime" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetExpiredQty" ReturnType="Collection(Decimal)">
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-      <Parameter Name="PhysicalInventoryDocDate" Mode="In" Type="DateTime" />
-      <Parameter Name="Pk_ItemId" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetExternalStockTransferDetail" ReturnType="Collection(String)">
-      <Parameter Name="InternalStockTransferDetailsID" Mode="In" Type="Int32" />
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetFileUrlInSettlement" ReturnType="Collection(String)">
-      <Parameter Name="SettlementVoucherId" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetFuelInvoice" ReturnType="Collection(RetailERPModel.usp_GetFuelInvoice_Result)">
-      <Parameter Name="Date" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetFuelInvoiceListForConsolidate" ReturnType="Collection(RetailERPModel.usp_GetFuelInvoiceListForConsolidate_Result)">
-      <Parameter Name="Date" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetFuelSaleAlert" ReturnType="Collection(RetailERPModel.usp_GetFuelSaleAlert_Result)">
-      <Parameter Name="EmpId" Mode="In" Type="String" />
-      <Parameter Name="RoleId" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetInvoiceItemSummary" ReturnType="Collection(RetailERPModel.usp_GetInvoiceItemSummary_Result)">
-      <Parameter Name="InvoiceID" Mode="In" Type="Int32" />
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetItemList" ReturnType="Collection(RetailERPModel.usp_GetItemList_Result)">
-      <Parameter Name="ItemCategoryID" Mode="In" Type="String" />
-      <Parameter Name="SubCategoryID" Mode="In" Type="String" />
-      <Parameter Name="SubSubCategoryId" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetitemTransferDetails">
-      <Parameter Name="stocktransferVoucherDate" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-      <Parameter Name="ItemCategoryID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetLedgerMaping" ReturnType="Collection(RetailERPModel.usp_GetLedgerMaping_Result)">
-      <Parameter Name="FormName" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetLedgerMaster" ReturnType="Collection(RetailERPModel.usp_GetLedgerMaster_Result)" />
-    <FunctionImport Name="usp_GetOtherInvoiceFileList" ReturnType="Collection(RetailERPModel.usp_GetOtherInvoiceFileList_Result)">
-      <Parameter Name="SaleType" Mode="In" Type="String" />
-      <Parameter Name="InitDate" Mode="In" Type="DateTime" />
-      <Parameter Name="InvoiceId" Mode="In" Type="Int32" />
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetOtherInvoiceList">
-      <Parameter Name="SaleType" Mode="In" Type="String" />
-      <Parameter Name="InitDate" Mode="In" Type="DateTime" />
-      <Parameter Name="InvoiceId" Mode="In" Type="Int32" />
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetParticular" ReturnType="Collection(RetailERPModel.usp_GetParticular_Result)">
-      <Parameter Name="LedgerTransactionID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetPhysicalInventoryStatus" ReturnType="Collection(RetailERPModel.usp_GetPhysicalInventoryStatus_Result)">
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-      <Parameter Name="PhysicalInventoryDocDate" Mode="In" Type="DateTime" />
-    </FunctionImport>
-    <FunctionImport Name="Usp_GetReturnInventoryListForAudit" ReturnType="Collection(RetailERPModel.Usp_GetReturnInventoryListForAudit_Result)">
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-      <Parameter Name="PhysicalInventoryDocDate" Mode="In" Type="DateTime" />
-      <Parameter Name="ReturnInventoryID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetReturnInvoice" ReturnType="Collection(RetailERPModel.usp_GetReturnInvoice_Result)">
-      <Parameter Name="EmpId" Mode="In" Type="String" />
-      <Parameter Name="RoleId" Mode="In" Type="Int32" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="Usp_GetSettledInvoiceReport" ReturnType="Collection(RetailERPModel.Usp_GetSettledInvoiceReport_Result)">
-      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
-      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetSettlementLedgerMaping" ReturnType="Collection(RetailERPModel.usp_GetSettlementLedgerMaping_Result)" />
-    <FunctionImport Name="usp_GetSettlementList" ReturnType="Collection(RetailERPModel.usp_GetSettlementList_Result)">
-      <Parameter Name="VoucherDate" Mode="In" Type="DateTime" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetShortageInvoiceDetailByShortageSettlementID" ReturnType="Collection(RetailERPModel.usp_GetShortageInvoiceDetailByShortageSettlementID_Result)">
-      <Parameter Name="ShortageSettlementID" Mode="In" Type="Int32" />
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetSiteEmpDetails" ReturnType="Collection(RetailERPModel.usp_GetSiteEmpDetails_Result)">
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-      <Parameter Name="UserType" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_GetTobaccoFrontReport" ReturnType="Collection(RetailERPModel.usp_GetTobaccoFrontReport_Result)">
-      <Parameter Name="SiteCode" Mode="In" Type="String" />
-      <Parameter Name="ItemCategoryID" Mode="In" Type="Int32" />
-      <Parameter Name="ItemSubCategoryID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="USP_GetVendor" ReturnType="Collection(RetailERPModel.USP_GetVendor_Result)">
-      <Parameter Name="SiteId" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_InsertCashPayoutLedgerTransaction">
-      <Parameter Name="EmployeeAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="ManagementAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="GiftAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="LottoAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="CashSaleAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="ReferenceNo" Mode="In" Type="String" />
-      <Parameter Name="ReferenceDate" Mode="In" Type="DateTime" />
-      <Parameter Name="EmpId" Mode="In" Type="String" />
-      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
-      <Parameter Name="FormName" Mode="In" Type="String" />
-      <Parameter Name="FormID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_InsertFileInSettlement">
-      <Parameter Name="FilrUrl" Mode="In" Type="String" />
-      <Parameter Name="VoucherDate" Mode="In" Type="DateTime" />
-    </FunctionImport>
-    <FunctionImport Name="usp_InsertTobaccoLedgerTransaction">
-      <Parameter Name="InvoiceAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="GSTAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="InvoiceID" Mode="In" Type="Decimal" />
-      <Parameter Name="VendorId" Mode="In" Type="Int32" />
-      <Parameter Name="ReferenceNo" Mode="In" Type="String" />
-      <Parameter Name="ReferenceDate" Mode="In" Type="DateTime" />
-      <Parameter Name="EmpId" Mode="In" Type="String" />
-      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
-      <Parameter Name="FormID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_InserttSettlementLedgerMaping">
-      <Parameter Name="LedgerFormName" Mode="In" Type="String" />
-      <Parameter Name="CreditLedgerID" Mode="In" Type="Int32" />
-      <Parameter Name="DebitLedgerId" Mode="In" Type="Int32" />
-      <Parameter Name="FormName" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_UpdateConsolidate">
-      <Parameter Name="MerchandiseAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="FuelSaleAmount" Mode="In" Type="Decimal" />
-      <Parameter Name="ConsolidateFileID" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_updatemessagecnt">
-      <Parameter Name="empid" Mode="In" Type="String" />
-      <Parameter Name="sitecode" Mode="In" Type="String" />
-    </FunctionImport>
-    <FunctionImport Name="usp_UpdateSettlementLedgerMaping">
-      <Parameter Name="ID" Mode="In" Type="Int32" />
-      <Parameter Name="LedgerFormName" Mode="In" Type="String" />
-      <Parameter Name="CreditLedgerID" Mode="In" Type="Int32" />
-      <Parameter Name="DebitLedgerId" Mode="In" Type="Int32" />
-    </FunctionImport>
-    <FunctionImport Name="usp_Delete_incomm">
-      <Parameter Name="IncommInvoiceID" Mode="In" Type="Int32" />
-    </FunctionImport>
+    <FunctionImport Name="sp_GetEmployee" ReturnType="Collection(RetailERPModel.sp_GetEmployee_Result)" />
     <EntitySet Name="DEOSaleDocVouchers" EntityType="RetailERPModel.DEOSaleDocVoucher" />
     <EntitySet Name="M_CompanyMinuteBook" EntityType="RetailERPModel.M_CompanyMinuteBook" />
     <EntitySet Name="M_CompanyShareholdingList" EntityType="RetailERPModel.M_CompanyShareholdingList" />
     <EntitySet Name="M_FormName" EntityType="RetailERPModel.M_FormName" />
+    <EntitySet Name="M_LoanModeOfPayment" EntityType="RetailERPModel.M_LoanModeOfPayment" />
     <EntitySet Name="Messages" EntityType="RetailERPModel.Message" />
     <EntitySet Name="MessageTypes" EntityType="RetailERPModel.MessageType" />
     <EntitySet Name="ModeOfPayments" EntityType="RetailERPModel.ModeOfPayment" />
@@ -757,20 +583,25 @@
     <EntitySet Name="Tbl_AccountGroup" EntityType="RetailERPModel.Tbl_AccountGroup" />
     <EntitySet Name="Tbl_AccountGroupBackUp" EntityType="RetailERPModel.Tbl_AccountGroupBackUp" />
     <EntitySet Name="Tbl_AccountGroupType" EntityType="RetailERPModel.Tbl_AccountGroupType" />
+    <EntitySet Name="Tbl_ApprovalFlow" EntityType="RetailERPModel.Tbl_ApprovalFlow" />
     <EntitySet Name="Tbl_AuditFlow" EntityType="RetailERPModel.Tbl_AuditFlow" />
     <EntitySet Name="tbl_Bank" EntityType="RetailERPModel.tbl_Bank" />
     <EntitySet Name="tbl_Brand" EntityType="RetailERPModel.tbl_Brand" />
     <EntitySet Name="Tbl_CardSaleDocVoucherDetail" EntityType="RetailERPModel.Tbl_CardSaleDocVoucherDetail" />
+    <EntitySet Name="tbl_CarWash" EntityType="RetailERPModel.tbl_CarWash" />
     <EntitySet Name="tbl_Category" EntityType="RetailERPModel.tbl_Category" />
     <EntitySet Name="tbl_City" EntityType="RetailERPModel.tbl_City" />
     <EntitySet Name="tbl_CompanyExtraProvincialDetails" EntityType="RetailERPModel.tbl_CompanyExtraProvincialDetails" />
     <EntitySet Name="tbl_ConsolidateFile" EntityType="RetailERPModel.tbl_ConsolidateFile" />
     <EntitySet Name="Tbl_Conversation" EntityType="RetailERPModel.Tbl_Conversation" />
     <EntitySet Name="tbl_Country" EntityType="RetailERPModel.tbl_Country" />
+    <EntitySet Name="tbl_CreditCardBank" EntityType="RetailERPModel.tbl_CreditCardBank" />
     <EntitySet Name="tbl_CStore" EntityType="RetailERPModel.tbl_CStore" />
+    <EntitySet Name="tbl_CStorPark" EntityType="RetailERPModel.tbl_CStorPark" />
     <EntitySet Name="Tbl_DEOEntryDate" EntityType="RetailERPModel.Tbl_DEOEntryDate" />
     <EntitySet Name="tbl_Department" EntityType="RetailERPModel.tbl_Department" />
     <EntitySet Name="tbl_Designation" EntityType="RetailERPModel.tbl_Designation" />
+    <EntitySet Name="tbl_DoordashSale" EntityType="RetailERPModel.tbl_DoordashSale" />
     <EntitySet Name="tbl_Employee" EntityType="RetailERPModel.tbl_Employee" />
     <EntitySet Name="tbl_EODBankDrop" EntityType="RetailERPModel.tbl_EODBankDrop" />
     <EntitySet Name="tbl_EODBankDropDetailA" EntityType="RetailERPModel.tbl_EODBankDropDetailA" />
@@ -779,6 +610,7 @@
     <EntitySet Name="tbl_EODCashPayoutdetail" EntityType="RetailERPModel.tbl_EODCashPayoutdetail" />
     <EntitySet Name="Tbl_EODCashPayoutEmployee" EntityType="RetailERPModel.Tbl_EODCashPayoutEmployee" />
     <EntitySet Name="Tbl_EODCashPayoutManagement" EntityType="RetailERPModel.Tbl_EODCashPayoutManagement" />
+    <EntitySet Name="Tbl_EODCashReceivedEmployee" EntityType="RetailERPModel.Tbl_EODCashReceivedEmployee" />
     <EntitySet Name="tbl_EODFile" EntityType="RetailERPModel.tbl_EODFile" />
     <EntitySet Name="Tbl_FrontOfficePhysicalInventory" EntityType="RetailERPModel.Tbl_FrontOfficePhysicalInventory" />
     <EntitySet Name="Tbl_FrontOfficePhysicalInventoryDetail" EntityType="RetailERPModel.Tbl_FrontOfficePhysicalInventoryDetail" />
@@ -798,6 +630,9 @@
     <EntitySet Name="Tbl_Ledger" EntityType="RetailERPModel.Tbl_Ledger" />
     <EntitySet Name="tbl_LedgerMaping" EntityType="RetailERPModel.tbl_LedgerMaping" />
     <EntitySet Name="Tbl_LedgerTransaction" EntityType="RetailERPModel.Tbl_LedgerTransaction" />
+    <EntitySet Name="tbl_LoanAccount" EntityType="RetailERPModel.tbl_LoanAccount" />
+    <EntitySet Name="tbl_LoanAccountDetail" EntityType="RetailERPModel.tbl_LoanAccountDetail" />
+    <EntitySet Name="tbl_LocalVendor" EntityType="RetailERPModel.tbl_LocalVendor" />
     <EntitySet Name="Tbl_LottoActivation" EntityType="RetailERPModel.Tbl_LottoActivation" />
     <EntitySet Name="Tbl_LottoReturn" EntityType="RetailERPModel.Tbl_LottoReturn" />
     <EntitySet Name="Tbl_OnlineLottoSale" EntityType="RetailERPModel.Tbl_OnlineLottoSale" />
@@ -821,14 +656,21 @@
     <EntitySet Name="Tbl_SettlementVoucherDetail" EntityType="RetailERPModel.Tbl_SettlementVoucherDetail" />
     <EntitySet Name="tbl_Shift" EntityType="RetailERPModel.tbl_Shift" />
     <EntitySet Name="tbl_Site" EntityType="RetailERPModel.tbl_Site" />
+    <EntitySet Name="tbl_SiteCompany" EntityType="RetailERPModel.tbl_SiteCompany" />
+    <EntitySet Name="tbl_SiteCompanyDetails" EntityType="RetailERPModel.tbl_SiteCompanyDetails" />
     <EntitySet Name="tbl_SiteDoc" EntityType="RetailERPModel.tbl_SiteDoc" />
+    <EntitySet Name="tbl_SkipSale" EntityType="RetailERPModel.tbl_SkipSale" />
+    <EntitySet Name="tbl_SmokeMargin" EntityType="RetailERPModel.tbl_SmokeMargin" />
     <EntitySet Name="tbl_State" EntityType="RetailERPModel.tbl_State" />
     <EntitySet Name="Tbl_SubAccountGroupType" EntityType="RetailERPModel.Tbl_SubAccountGroupType" />
     <EntitySet Name="tbl_SubCategory" EntityType="RetailERPModel.tbl_SubCategory" />
     <EntitySet Name="Tbl_SubSubAccountGroupType" EntityType="RetailERPModel.Tbl_SubSubAccountGroupType" />
     <EntitySet Name="tbl_SubSubCategory" EntityType="RetailERPModel.tbl_SubSubCategory" />
     <EntitySet Name="Tbl_TaxMaster" EntityType="RetailERPModel.Tbl_TaxMaster" />
+    <EntitySet Name="tbl_UberSale" EntityType="RetailERPModel.tbl_UberSale" />
+    <EntitySet Name="tbl_UnwantedFunction" EntityType="RetailERPModel.tbl_UnwantedFunction" />
     <EntitySet Name="tbl_UOMMaster" EntityType="RetailERPModel.tbl_UOMMaster" />
+    <EntitySet Name="tbl_usdReceive" EntityType="RetailERPModel.tbl_usdReceive" />
     <EntitySet Name="tbl_User" EntityType="RetailERPModel.tbl_User" />
     <EntitySet Name="tbl_Vendor" EntityType="RetailERPModel.tbl_Vendor" />
     <EntitySet Name="Tbl_VoucherType" EntityType="RetailERPModel.Tbl_VoucherType" />
@@ -837,11 +679,14 @@
     <EntitySet Name="TenderDetailsHuskies" EntityType="RetailERPModel.TenderDetailsHusky" />
     <EntitySet Name="TenderDetailsParks" EntityType="RetailERPModel.TenderDetailsPark" />
     <EntitySet Name="BankTrans" EntityType="RetailERPModel.BankTran" />
+    <EntitySet Name="BankTrans_back" EntityType="RetailERPModel.BankTrans_back" />
     <EntitySet Name="BankTranSaves" EntityType="RetailERPModel.BankTranSave" />
+    <EntitySet Name="BankTranSave_back" EntityType="RetailERPModel.BankTranSave_back" />
     <EntitySet Name="BankVouchers" EntityType="RetailERPModel.BankVoucher" />
     <EntitySet Name="COMPONENTs" EntityType="RetailERPModel.COMPONENT" />
     <EntitySet Name="CreditCards" EntityType="RetailERPModel.CreditCard" />
     <EntitySet Name="CreditCardExps" EntityType="RetailERPModel.CreditCardExp" />
+    <EntitySet Name="CreditCardExpFiles" EntityType="RetailERPModel.CreditCardExpFile" />
     <EntitySet Name="CreditCardLinks" EntityType="RetailERPModel.CreditCardLink" />
     <EntitySet Name="CreditCardMasters" EntityType="RetailERPModel.CreditCardMaster" />
     <EntitySet Name="CreditCardSaves" EntityType="RetailERPModel.CreditCardSave" />
@@ -851,12 +696,15 @@
     <EntitySet Name="MasterControls" EntityType="RetailERPModel.MasterControl" />
     <EntitySet Name="PayBandNames" EntityType="RetailERPModel.PayBandName" />
     <EntitySet Name="ROLE_PRIVILEGE" EntityType="RetailERPModel.ROLE_PRIVILEGE" />
+    <EntitySet Name="tbl_AccountOpeningDetail" EntityType="RetailERPModel.tbl_AccountOpeningDetail" />
     <EntitySet Name="tbl_Attendance" EntityType="RetailERPModel.tbl_Attendance" />
     <EntitySet Name="tbl_AuditEmployee" EntityType="RetailERPModel.tbl_AuditEmployee" />
     <EntitySet Name="tbl_BackToFront" EntityType="RetailERPModel.tbl_BackToFront" />
     <EntitySet Name="tbl_BankMaster" EntityType="RetailERPModel.tbl_BankMaster" />
     <EntitySet Name="tbl_Condition" EntityType="RetailERPModel.tbl_Condition" />
+    <EntitySet Name="tbl_contactinfo" EntityType="RetailERPModel.tbl_contactinfo" />
     <EntitySet Name="tbl_CrCardPay" EntityType="RetailERPModel.tbl_CrCardPay" />
+    <EntitySet Name="tbl_CreditCardStatement" EntityType="RetailERPModel.tbl_CreditCardStatement" />
     <EntitySet Name="tbl_DutyRoster" EntityType="RetailERPModel.tbl_DutyRoster" />
     <EntitySet Name="tbl_EarningDeduction" EntityType="RetailERPModel.tbl_EarningDeduction" />
     <EntitySet Name="tbl_EarningDeductionPerEmp" EntityType="RetailERPModel.tbl_EarningDeductionPerEmp" />
@@ -882,6 +730,8 @@
     <EntitySet Name="tbl_EODTenderDetail" EntityType="RetailERPModel.tbl_EODTenderDetail" />
     <EntitySet Name="tbl_EODTobacco" EntityType="RetailERPModel.tbl_EODTobacco" />
     <EntitySet Name="tbl_EODTobaccoDetail" EntityType="RetailERPModel.tbl_EODTobaccoDetail" />
+    <EntitySet Name="tbl_EODType" EntityType="RetailERPModel.tbl_EODType" />
+    <EntitySet Name="tbl_GSTPayable" EntityType="RetailERPModel.tbl_GSTPayable" />
     <EntitySet Name="tbl_Inventory" EntityType="RetailERPModel.tbl_Inventory" />
     <EntitySet Name="tbl_InventoryDetail" EntityType="RetailERPModel.tbl_InventoryDetail" />
     <EntitySet Name="tbl_LedgerMaster" EntityType="RetailERPModel.tbl_LedgerMaster" />
@@ -891,11 +741,15 @@
     <EntitySet Name="tbl_Message" EntityType="RetailERPModel.tbl_Message" />
     <EntitySet Name="tbl_Month" EntityType="RetailERPModel.tbl_Month" />
     <EntitySet Name="tbl_PaperStatus" EntityType="RetailERPModel.tbl_PaperStatus" />
+    <EntitySet Name="tbl_PaymentType" EntityType="RetailERPModel.tbl_PaymentType" />
+    <EntitySet Name="tbl_ReceivePaymentType" EntityType="RetailERPModel.tbl_ReceivePaymentType" />
     <EntitySet Name="tbl_SettlementAdviceDetail" EntityType="RetailERPModel.tbl_SettlementAdviceDetail" />
     <EntitySet Name="tbl_ShiftMaster" EntityType="RetailERPModel.tbl_ShiftMaster" />
+    <EntitySet Name="tbl_SiteCreditCardMapping" EntityType="RetailERPModel.tbl_SiteCreditCardMapping" />
     <EntitySet Name="tbl_StatAmountPay" EntityType="RetailERPModel.tbl_StatAmountPay" />
     <EntitySet Name="tbl_StatPay" EntityType="RetailERPModel.tbl_StatPay" />
     <EntitySet Name="tbl_UOM" EntityType="RetailERPModel.tbl_UOM" />
+    <EntitySet Name="tbl_UserCreditCardMappin" EntityType="RetailERPModel.tbl_UserCreditCardMappin" />
     <EntitySet Name="tbl_VendorPayment" EntityType="RetailERPModel.tbl_VendorPayment" />
     <EntitySet Name="tblFuelEODs" EntityType="RetailERPModel.tblFuelEOD" />
     <EntitySet Name="vConsoFuels" EntityType="RetailERPModel.vConsoFuel" />
@@ -982,6 +836,10 @@
     <AssociationSet Name="FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut">
       <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
       <End Role="Tbl_EODCashPayoutManagement" EntitySet="Tbl_EODCashPayoutManagement" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" Association="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut">
+      <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
+      <End Role="Tbl_EODCashReceivedEmployee" EntitySet="Tbl_EODCashReceivedEmployee" />
     </AssociationSet>
     <AssociationSet Name="FK_tbl_EODFile_tbl_EODCashOut" Association="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut">
       <End Role="tbl_EODCashOut" EntitySet="tbl_EODCashOut" />
@@ -1110,6 +968,10 @@
     <AssociationSet Name="FK_Tbl_LedgerTransaction_Tbl_VoucherType" Association="RetailERPModel.FK_Tbl_LedgerTransaction_Tbl_VoucherType">
       <End Role="Tbl_VoucherType" EntitySet="Tbl_VoucherType" />
       <End Role="Tbl_LedgerTransaction" EntitySet="Tbl_LedgerTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_tbl_LoanAccountDetail_tbl_LoanAccount" Association="RetailERPModel.FK_tbl_LoanAccountDetail_tbl_LoanAccount">
+      <End Role="tbl_LoanAccount" EntitySet="tbl_LoanAccount" />
+      <End Role="tbl_LoanAccountDetail" EntitySet="tbl_LoanAccountDetail" />
     </AssociationSet>
     <AssociationSet Name="FK_Tbl_OnlineLottoSale_Tbl_SalesDocVoucher" Association="RetailERPModel.FK_Tbl_OnlineLottoSale_Tbl_SalesDocVoucher">
       <End Role="Tbl_SalesDocVoucher" EntitySet="Tbl_SalesDocVoucher" />
@@ -1715,317 +1577,9 @@
     <Property Type="String" Name="ItemId1" Nullable="false" MaxLength="1" />
     <Property Type="String" Name="SerialNo1" Nullable="false" MaxLength="1" />
   </ComplexType>
-  <ComplexType Name="sp_GetBankTrans_Result">
-    <Property Type="Int32" Name="SNo" Nullable="false" />
-    <Property Type="String" Name="TransactionDate" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="Description" Nullable="true" MaxLength="150" />
-    <Property Type="String" Name="VendorDesc" Nullable="true" MaxLength="150" />
-    <Property Type="Decimal" Name="BDebit" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="Decimal" Name="BCredit" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="String" Name="BCheque" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="SiteId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="Bank" Nullable="true" MaxLength="50" />
-    <Property Type="DateTime" Name="FromDt" Nullable="true" Precision="23" />
-    <Property Type="DateTime" Name="ToDt" Nullable="true" Precision="23" />
-    <Property Type="DateTime" Name="CreateDt" Nullable="true" Precision="23" />
-    <Property Type="String" Name="BankDrops" Nullable="false" MaxLength="1" />
-    <Property Type="String" Name="VendorPayment" Nullable="false" MaxLength="1" />
-  </ComplexType>
-  <ComplexType Name="sp_GetCreditCard_Result">
-    <Property Type="Int32" Name="SNo" Nullable="false" />
-    <Property Type="String" Name="TransactionDate" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="Description" Nullable="true" MaxLength="150" />
-    <Property Type="String" Name="VendorDesc" Nullable="true" MaxLength="150" />
-    <Property Type="Decimal" Name="BDebit" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="Decimal" Name="BCredit" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="String" Name="BCheque" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="SiteId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="Bank" Nullable="true" MaxLength="50" />
-    <Property Type="DateTime" Name="FromDt" Nullable="true" Precision="23" />
-    <Property Type="DateTime" Name="ToDt" Nullable="true" Precision="23" />
-    <Property Type="DateTime" Name="CreateDt" Nullable="true" Precision="23" />
-    <Property Type="String" Name="BankDrops" Nullable="false" MaxLength="1" />
-    <Property Type="String" Name="VendorPayment" Nullable="false" MaxLength="1" />
-  </ComplexType>
-  <ComplexType Name="sp_GetVendorPay_Result">
-    <Property Type="Int32" Name="SNo" Nullable="false" />
-    <Property Type="String" Name="SiteId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="VoucherNo" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="VoucherDate" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="Bank" Nullable="true" MaxLength="100" />
-    <Property Type="String" Name="Vendor" Nullable="true" MaxLength="100" />
-    <Property Type="String" Name="ChequeNo" Nullable="true" MaxLength="100" />
-    <Property Type="String" Name="ChequeDate" Nullable="true" MaxLength="20" />
-    <Property Type="Decimal" Name="Amount" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="String" Name="Particular" Nullable="true" MaxLength="150" />
-    <Property Type="String" Name="InvNo" Nullable="true" MaxLength="150" />
-    <Property Type="DateTime" Name="CreateDt" Nullable="true" Precision="23" />
-  </ComplexType>
-  <ComplexType Name="spGetBankDetailList_Result">
-    <Property Type="Decimal" Name="BankDropID" Nullable="false" Precision="18" Scale="0" />
-    <Property Type="String" Name="SaleDocId" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="SaleDocDate" Nullable="true" MaxLength="8000" />
-    <Property Type="String" Name="Bank" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="Particular" Nullable="true" MaxLength="2000" />
-    <Property Type="String" Name="CompId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="SiteId" Nullable="true" MaxLength="20" />
-    <Property Type="Decimal" Name="CashPaidToEmp" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="String" Name="CashPaidToEmpNm" Nullable="true" MaxLength="50" />
-    <Property Type="Decimal" Name="ActualBankDropAmount" Nullable="true" Precision="18" Scale="2" />
-  </ComplexType>
-  <ComplexType Name="Usp_GetAuditReturnInvoiceFile_Result">
-    <Property Type="String" Name="PhysicalName" Nullable="false" MaxLength="100" />
-    <Property Type="Decimal" Name="EODFileID" Nullable="false" Precision="18" Scale="0" />
-  </ComplexType>
-  <ComplexType Name="Usp_GetAuditReturnInvoiceFileReturnInvoice_Result">
-    <Property Type="String" Name="PhysicalName" Nullable="false" MaxLength="100" />
-    <Property Type="Decimal" Name="EODFileID" Nullable="false" Precision="18" Scale="0" />
-  </ComplexType>
-  <ComplexType Name="usp_GetCreditInvoice_Result">
-    <Property Type="String" Name="URL" Nullable="false" MaxLength="38" />
-    <Property Type="Decimal" Name="TransID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="String" Name="TransactionDocDate" Nullable="true" MaxLength="8000" />
-    <Property Type="String" Name="InitiateDate" Nullable="true" MaxLength="12" />
-    <Property Type="String" Name="SiteCode" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="Status" Nullable="true" MaxLength="19" />
-  </ComplexType>
-  <ComplexType Name="usp_GetEmployeeApp_Result">
+  <ComplexType Name="sp_GetEmployee_Result">
     <Property Type="String" Name="EmpId" Nullable="false" MaxLength="20" />
     <Property Type="String" Name="EmpName" Nullable="true" MaxLength="50" />
-  </ComplexType>
-  <ComplexType Name="usp_GetFuelInvoice_Result">
-    <Property Type="Decimal" Name="EODFileID" Nullable="false" Precision="18" Scale="0" />
-    <Property Type="String" Name="PhysicalName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="StrInitDate" Nullable="true" MaxLength="4000" />
-  </ComplexType>
-  <ComplexType Name="usp_GetFuelInvoiceListForConsolidate_Result">
-    <Property Type="String" Name="TransactionDocDate" Nullable="true" MaxLength="8000" />
-    <Property Type="String" Name="Status" Nullable="true" MaxLength="21" />
-    <Property Type="String" Name="FileName" Nullable="false" MaxLength="100" />
-  </ComplexType>
-  <ComplexType Name="usp_GetFuelSaleAlert_Result">
-    <Property Type="String" Name="URL" Nullable="false" MaxLength="32" />
-    <Property Type="Int64" Name="TransID" Nullable="false" />
-    <Property Type="String" Name="TransactionDocDate" Nullable="true" MaxLength="8000" />
-    <Property Type="String" Name="InitiateDate" Nullable="true" MaxLength="12" />
-    <Property Type="String" Name="SiteCode" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="Status" Nullable="true" MaxLength="19" />
-  </ComplexType>
-  <ComplexType Name="usp_GetInvoiceItemSummary_Result">
-    <Property Type="String" Name="Item" Nullable="true" MaxLength="50" />
-    <Property Type="Decimal" Name="OrderedQuantity" Nullable="true" Precision="38" Scale="3" />
-    <Property Type="Decimal" Name="ReceivedQty" Nullable="true" Precision="38" Scale="3" />
-    <Property Type="Decimal" Name="TotalAmount" Nullable="true" Precision="38" Scale="2" />
-  </ComplexType>
-  <ComplexType Name="usp_GetItemList_Result">
-    <Property Type="String" Name="Category" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="SubCategory" Nullable="true" MaxLength="200" />
-    <Property Type="String" Name="SubSubCategory" Nullable="true" MaxLength="200" />
-    <Property Type="String" Name="ItemId" Nullable="true" MaxLength="20" />
-    <Property Type="Decimal" Name="Pk_ItemId" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="Int32" Name="PriceMasterId" Nullable="true" />
-    <Property Type="String" Name="Item" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="ItemDescript" Nullable="true" MaxLength="Max" />
-    <Property Type="String" Name="UOMName" Nullable="false" MaxLength="50" />
-    <Property Type="Int32" Name="UOMId" Nullable="false" />
-    <Property Type="String" Name="PackSize" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="Brand" Nullable="true" MaxLength="50" />
-    <Property Type="Decimal" Name="PurchasePricePerPack" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="Decimal" Name="PurchasePricePerUOM" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="Decimal" Name="SalePricePerUOM" Nullable="true" Precision="12" Scale="2" />
-  </ComplexType>
-  <ComplexType Name="usp_GetLedgerMaping_Result">
-    <Property Type="String" Name="LedgerFormName" Nullable="true" MaxLength="200" />
-    <Property Type="Int32" Name="CreditLedgerID" Nullable="true" />
-    <Property Type="Int32" Name="DebitLedgerId" Nullable="true" />
-  </ComplexType>
-  <ComplexType Name="usp_GetLedgerMaster_Result">
-    <Property Type="String" Name="AccountNo" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="AccountName" Nullable="true" MaxLength="200" />
-  </ComplexType>
-  <ComplexType Name="usp_GetOtherInvoiceFileList_Result">
-    <Property Type="String" Name="SaleLink" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="PhysicalName" Nullable="false" MaxLength="100" />
-    <Property Type="Decimal" Name="EODFileID" Nullable="false" Precision="18" Scale="0" />
-  </ComplexType>
-  <ComplexType Name="usp_GetParticular_Result">
-    <Property Type="Decimal" Name="LedgerTransactionID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="Int32" Name="VoucherTypeID" Nullable="false" />
-    <Property Type="Decimal" Name="DrAmount" Nullable="false" Precision="18" Scale="2" />
-    <Property Type="Decimal" Name="CrAmount" Nullable="false" Precision="18" Scale="2" />
-    <Property Type="Int32" Name="LedgerID" Nullable="false" />
-    <Property Type="Decimal" Name="SalesDocID" Nullable="true" Precision="20" Scale="0" />
-    <Property Type="Decimal" Name="InvoiceID" Nullable="true" Precision="12" Scale="0" />
-    <Property Type="String" Name="ReferenceNo" Nullable="true" MaxLength="50" />
-    <Property Type="DateTime" Name="ReferenceDate" Nullable="false" Precision="23" />
-    <Property Type="String" Name="EmpId" Nullable="false" MaxLength="50" />
-    <Property Type="DateTime" Name="CreatedDate" Nullable="false" Precision="23" />
-    <Property Type="Int32" Name="FormID" Nullable="true" />
-    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
-    <Property Type="Int32" Name="TransactionNo" Nullable="true" />
-    <Property Type="String" Name="Particulars" Nullable="true" MaxLength="100" />
-  </ComplexType>
-  <ComplexType Name="usp_GetPhysicalInventoryStatus_Result">
-    <Property Type="String" Name="Status" Nullable="true" MaxLength="18" />
-    <Property Type="Decimal" Name="PhysicalInventoryID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="String" Name="ItemCategoryName" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="StockPointName" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="PhysicalInventoryDocNo" Nullable="false" MaxLength="50" />
-    <Property Type="DateTime" Name="PhysicalInventoryDocDate" Nullable="false" Precision="23" />
-  </ComplexType>
-  <ComplexType Name="Usp_GetReturnInventoryListForAudit_Result">
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="ItemDescript" Nullable="true" />
-    <Property Type="Decimal" Name="ReturnQuantity" Nullable="true" Precision="19" Scale="2" />
-    <Property Type="String" Name="PhysicalInventoryDocDate" Nullable="true" MaxLength="4000" />
-    <Property Type="Decimal" Name="PhysicalInventoryDetailID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="Decimal" Name="Pk_ItemId" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="String" Name="StockPointName" Nullable="false" MaxLength="50" />
-    <Property Type="Decimal" Name="UOMCompoundValue" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="String" Name="Category" Nullable="true" MaxLength="20" />
-    <Property Type="Int32" Name="StockPointID" Nullable="false" />
-    <Property Type="Decimal" Name="SetteleQty" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="Decimal" Name="ReturnInventoryID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="Int32" Name="EODFileID" Nullable="true" />
-    <Property Type="Decimal" Name="InvoiceGST" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="DateTime" Name="InvoiceDate" Nullable="true" Precision="23" />
-    <Property Type="String" Name="InvoiceNo" Nullable="true" MaxLength="50" />
-    <Property Type="Decimal" Name="InvoiceAmount" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="Decimal" Name="TotalInvoiceAmount" Nullable="true" Precision="18" Scale="2" />
-  </ComplexType>
-  <ComplexType Name="usp_GetReturnInvoice_Result">
-    <Property Type="String" Name="URL" Nullable="false" MaxLength="30" />
-    <Property Type="Decimal" Name="TransID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="String" Name="TransactionDocDate" Nullable="true" MaxLength="8000" />
-    <Property Type="String" Name="InitiateDate" Nullable="true" MaxLength="12" />
-    <Property Type="String" Name="SiteCode" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="Status" Nullable="true" MaxLength="19" />
-  </ComplexType>
-  <ComplexType Name="Usp_GetSettledInvoiceReport_Result">
-    <Property Type="Decimal" Name="InvoiceId" Nullable="false" Precision="12" Scale="0" />
-    <Property Type="Decimal" Name="InvoiceDetailID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="String" Name="StrReceiptDate" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="InvoiceNo" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="InvoiceDate" Nullable="true" MaxLength="4000" />
-    <Property Type="Decimal" Name="RecievedQty" Nullable="true" Precision="10" Scale="3" />
-    <Property Type="Decimal" Name="OrderedQuantity" Nullable="true" Precision="10" Scale="3" />
-    <Property Type="Decimal" Name="ClaimQty" Nullable="true" Precision="10" Scale="3" />
-    <Property Type="String" Name="Item" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="ClaimNo" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="ClaimDate" Nullable="true" MaxLength="4000" />
-    <Property Type="Decimal" Name="ShortageAmount" Nullable="true" Precision="19" Scale="2" />
-    <Property Type="Decimal" Name="PaidClaimAmount" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="String" Name="ClaimInvoiceNo" Nullable="true" MaxLength="100" />
-    <Property Type="String" Name="ClaimInvoiceDate" Nullable="true" MaxLength="4000" />
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="SaleLink" Nullable="true" MaxLength="100" />
-    <Property Type="String" Name="SiteCode" Nullable="false" MaxLength="20" />
-    <Property Type="String" Name="Status" Nullable="false" MaxLength="6" />
-  </ComplexType>
-  <ComplexType Name="usp_GetSettlementLedgerMaping_Result">
-    <Property Type="Int32" Name="ID" Nullable="false" />
-    <Property Type="String" Name="LedgerFormName" Nullable="true" MaxLength="200" />
-    <Property Type="Int32" Name="CreditLedgerID" Nullable="true" />
-    <Property Type="Int32" Name="DebitLedgerId" Nullable="true" />
-  </ComplexType>
-  <ComplexType Name="usp_GetSettlementList_Result">
-    <Property Type="DateTime" Name="VoucherDate" Nullable="false" Precision="23" />
-    <Property Type="String" Name="StrDate" Nullable="true" MaxLength="150" />
-    <Property Type="Decimal" Name="DailyStoreRentIncludingGST" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="GSTPaidOnRent" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="NetRent" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="ActualCommision" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="FuelComExcludingGST" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="RecGSTOnFuel" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="TotalFuelCommission" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="CommisionDiff" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="CardsReimbursement" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="Debit" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="Credit" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="TotalCrDr" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="DiffCrDr" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="ActualSettlement" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="TotalSettlement" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="FinalSettlement" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="DiffSettlements" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="FairShare" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="OtherCharges" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="Decimal" Name="FoodOtherCredits" Nullable="true" Precision="18" Scale="3" />
-    <Property Type="String" Name="SiteName" Nullable="true" MaxLength="100" />
-    <Property Type="Decimal" Name="RunningDiff" Nullable="true" Precision="19" Scale="3" />
-  </ComplexType>
-  <ComplexType Name="usp_GetShortageInvoiceDetailByShortageSettlementID_Result">
-    <Property Type="Decimal" Name="InvoiceId" Nullable="false" Precision="12" Scale="0" />
-    <Property Type="Decimal" Name="InvoiceDetailID" Nullable="false" Precision="20" Scale="0" />
-    <Property Type="String" Name="StrReceiptDate" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="InvoiceNo" Nullable="false" MaxLength="50" />
-    <Property Type="DateTime" Name="InvoiceDate" Nullable="false" Precision="23" />
-    <Property Type="Decimal" Name="Qty" Nullable="true" Precision="10" Scale="3" />
-    <Property Type="Decimal" Name="RecievedQty" Nullable="true" Precision="20" Scale="3" />
-    <Property Type="String" Name="Item" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="ClaimNo" Nullable="true" MaxLength="50" />
-    <Property Type="DateTime" Name="ClaimDate" Nullable="true" Precision="23" />
-    <Property Type="Decimal" Name="ShortageAmount" Nullable="true" Precision="12" Scale="2" />
-    <Property Type="Decimal" Name="PaidClaimAmount" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="String" Name="ClaimInvoiceNo" Nullable="true" MaxLength="100" />
-    <Property Type="DateTime" Name="ClaimInvoiceDate" Nullable="true" Precision="23" />
-    <Property Type="Int32" Name="Status" Nullable="true" />
-    <Property Type="Int32" Name="EODFileID" Nullable="true" />
-  </ComplexType>
-  <ComplexType Name="usp_GetSiteEmpDetails_Result">
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="SiteCode" Nullable="false" MaxLength="20" />
-    <Property Type="String" Name="VendorId" Nullable="false" MaxLength="20" />
-    <Property Type="String" Name="BrandName" Nullable="false" MaxLength="100" />
-    <Property Type="String" Name="CompId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="SiteId" Nullable="false" MaxLength="20" />
-    <Property Type="String" Name="EmpId" Nullable="false" MaxLength="20" />
-  </ComplexType>
-  <ComplexType Name="usp_GetTobaccoFrontReport_Result">
-    <Property Type="String" Name="TransactionDate" Nullable="true" MaxLength="12" />
-    <Property Type="DateTime" Name="PhysicalInventoryDocDate" Nullable="false" Precision="23" />
-    <Property Type="String" Name="SubCategory" Nullable="false" MaxLength="200" />
-    <Property Type="Decimal" Name="ItemQuantityForDayBefore" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="Decimal" Name="TransferredQuantity" Nullable="true" Precision="18" Scale="2" />
-    <Property Type="Int32" Name="SoldQuantity" Nullable="false" />
-    <Property Type="Decimal" Name="ReturnQuantity" Nullable="false" Precision="18" Scale="2" />
-    <Property Type="Decimal" Name="BalanceQuantity" Nullable="true" Precision="21" Scale="2" />
-    <Property Type="Decimal" Name="ItemDifferenceQuantityForDayBefore" Nullable="true" Precision="22" Scale="2" />
-    <Property Type="Decimal" Name="VoucherQuantity" Nullable="false" Precision="18" Scale="2" />
-    <Property Type="Int32" Name="ItemCategoryID" Nullable="false" />
-    <Property Type="Int32" Name="SubCategoryID" Nullable="false" />
-    <Property Type="Decimal" Name="FrontOfficePhysicalInventoryID" Nullable="false" Precision="20" Scale="0" />
-  </ComplexType>
-  <ComplexType Name="USP_GetVendor_Result">
-    <Property Type="Int32" Name="VendorID" Nullable="false" />
-    <Property Type="Decimal" Name="SNo" Nullable="true" Precision="18" Scale="0" />
-    <Property Type="String" Name="VendorCode" Nullable="false" MaxLength="20" />
-    <Property Type="String" Name="VendorName" Nullable="false" MaxLength="50" />
-    <Property Type="String" Name="GSTNo" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="PANNo" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="TINNo" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="VendorAdd" Nullable="true" MaxLength="Max" />
-    <Property Type="Int32" Name="MOPID" Nullable="false" />
-    <Property Type="String" Name="MOP" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="Country" Nullable="true" MaxLength="80" />
-    <Property Type="String" Name="State" Nullable="true" MaxLength="80" />
-    <Property Type="String" Name="City" Nullable="true" MaxLength="80" />
-    <Property Type="String" Name="Pin" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="ContactNo1" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="ContactNo2" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="EmailId" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="Website" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="AccountNo" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="SalesRep" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="SalesRepContNo" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="UserId" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="UserPwd" Nullable="true" MaxLength="50" />
-    <Property Type="String" Name="CompId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="SiteId" Nullable="true" MaxLength="20" />
-    <Property Type="String" Name="SiteName" Nullable="false" MaxLength="100" />
   </ComplexType>
   <EntityType Name="DEOSaleDocVoucher">
     <Key>
@@ -2112,6 +1666,13 @@
     <Property Name="FormID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="FormName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <NavigationProperty Name="tbl_LedgerMaping" Relationship="RetailERPModel.FK_LedgerMapingFormID" FromRole="M_FormName" ToRole="tbl_LedgerMaping" />
+  </EntityType>
+  <EntityType Name="M_LoanModeOfPayment">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MOP" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
   </EntityType>
   <EntityType Name="Message">
     <Key>
@@ -2300,6 +1861,22 @@
     <NavigationProperty Name="Tbl_AccountGroup" Relationship="RetailERPModel.FK_Tbl_AccountGroup_Tbl_AccountGroupType" FromRole="Tbl_AccountGroupType" ToRole="Tbl_AccountGroup" />
     <NavigationProperty Name="Tbl_SubAccountGroupType" Relationship="RetailERPModel.FK_tbl_Tbl_SubAccountGroupType" FromRole="Tbl_AccountGroupType" ToRole="Tbl_SubAccountGroupType" />
   </EntityType>
+  <EntityType Name="Tbl_ApprovalFlow">
+    <Key>
+      <PropertyRef Name="ApprovalFlowID" />
+    </Key>
+    <Property Name="ApprovalFlowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ForwardedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ForwardedTo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FlowType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ItemCategory" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AuditStatus" Type="Int32" />
+    <Property Name="AuditType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Active" Type="Boolean" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="Approver" Type="Boolean" />
+    <Property Name="SiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
   <EntityType Name="Tbl_AuditFlow">
     <Key>
       <PropertyRef Name="AuditFlowID" />
@@ -2352,6 +1929,51 @@
     <Property Name="SoldAmount" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
     <NavigationProperty Name="Tabl_CardSaleDocVoucher" Relationship="RetailERPModel.FK_Tbl_CardSaleDocVoucherDetail_Tabl_CardSaleDocVoucher" FromRole="Tbl_CardSaleDocVoucherDetail" ToRole="Tabl_CardSaleDocVoucher" />
     <NavigationProperty Name="Tbl_OthersActivation" Relationship="RetailERPModel.FK_Tbl_CardSaleDocVoucherDetail_Tbl_OthersActivation" FromRole="Tbl_CardSaleDocVoucherDetail" ToRole="Tbl_OthersActivation" />
+  </EntityType>
+  <EntityType Name="tbl_CarWash">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ItemSalePos" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="GSTCollected" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalSalePos" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalPos" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TapWashPayment" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CanadianCash" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Diff" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AutomativeProdOther" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="GSTOnAutomative" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TapWash" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OneMinCarWash" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="GSTOnOneMinCarWash" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SaleDiff" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="DummyCoinSold" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CarWashMoneyCoins" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="DummyCoins" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalCoins" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CashDiff" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Date" Type="DateTime" Precision="3" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AccupumpTapWash" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AccupumpCashIncomeIncludeDummy" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="DiffCashAccuVSActual" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CarwasRentPDI" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CarwashRentCalculation" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CarwashDiffLast" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalCarWashSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="InitiateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InitiateDate" Type="DateTime" Precision="3" />
+    <Property Name="InitiateComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+    <Property Name="ReturnedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsReturn" Type="Boolean" Nullable="false" />
+    <Property Name="Remark" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="tbl_Category">
     <Key>
@@ -2481,6 +2103,22 @@
     <Property Name="CountryName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="PhoneCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
   </EntityType>
+  <EntityType Name="tbl_CreditCardBank">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LedgerID" Type="Int32" />
+    <Property Name="VendorId" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BankId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Bank" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AcNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BankNo" Type="Int32" />
+    <Property Name="TransitNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BranchNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BankName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
   <EntityType Name="tbl_CStore">
     <Key>
       <PropertyRef Name="CSStoreID" />
@@ -2549,6 +2187,76 @@
     <Property Name="CompId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
     <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
   </EntityType>
+  <EntityType Name="tbl_CStorPark">
+    <Key>
+      <PropertyRef Name="CStoreIDPark" />
+    </Key>
+    <Property Name="CStoreIDPark" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SNo" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
+    <Property Name="CompId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SiteId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SaleDocId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SaleDocDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CStoreSaleWithGst" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="CigarettesSale" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="TobaccoCigars" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="OnlineLottoSale" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="LottoScratch" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="BtleDepositSkipUberDoordash" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="SkipUberDoordeshSale" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="TotalonlineSale" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="PhoneCardsGiftCards" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="MiscChargesDep" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="TotalCStoreSaleGiftCard" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="GSTCollected" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="PSTCollected" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="TotalNonCashFuelSalesfromPDI" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="DiffPDICStoreSale" Type="Decimal" Precision="12" Scale="3" />
+    <Property Name="TotalFuelVolume" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="TotalFuelSale" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="TotalNonCashTransaction" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="GiftCardSale" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="RentableSaleGMRent" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="CigaretteSale" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="CarWashRent" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="TotalGstPaidOnRentableSales" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="SkipRent" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="SkipRentGST" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="UberEatsRent" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="UberEatsGst" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="DoordashRent" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="DoordashRentGst" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="SkipUberDoordashAdjustments" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="FuelCommission" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="GstReceivedOnFuelCommission" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="SkipCstoreSaleandGstRefund" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="DoordashCstoreSaleandGstRefund" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="UberCstoreSaleandGstRefund" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="OtherCharges" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="OtherCredits" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="TotalSettlementfromPDI" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="EFTNotification" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="InitiateBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InitiateDate" Type="DateTime" Precision="3" />
+    <Property Name="InitiateComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App1Date" Type="DateTime" Precision="3" />
+    <Property Name="App1Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2Date" Type="DateTime" Precision="3" />
+    <Property Name="App2Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="App3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App3Date" Type="DateTime" Precision="3" />
+    <Property Name="App3Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="App4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App4Date" Type="DateTime" Precision="3" />
+    <Property Name="App4Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="App5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App5Date" Type="DateTime" Precision="3" />
+    <Property Name="App5Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="PrintComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" Nullable="false" />
+  </EntityType>
   <EntityType Name="Tbl_DEOEntryDate">
     <Key>
       <PropertyRef Name="DEOEntryDateID" />
@@ -2578,6 +2286,28 @@
     <Property Name="DesignationName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="ShortName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="DepartmentId" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_DoordashSale">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DoordashSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="BottleDeposit" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalRefund" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="EntryDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="InitiateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="IsReturned" Type="Boolean" />
+    <Property Name="IsApproved" Type="Boolean" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="SaleDocDate" Type="DateTime" Precision="3" />
   </EntityType>
   <EntityType Name="tbl_Employee">
     <Key>
@@ -2736,9 +2466,12 @@
     <Property Name="CashOnHand" Type="Decimal" Precision="18" Scale="2" />
     <Property Name="CashReceivedRentOther" Type="Decimal" Precision="18" Scale="2" />
     <Property Name="CarWash" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="PaymentTypeId" Type="Int32" />
+    <Property Name="USDReceived" Type="Decimal" Precision="18" Scale="2" />
     <NavigationProperty Name="tbl_EODCashPayoutdetail" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODCashPayoutdetail" />
     <NavigationProperty Name="Tbl_EODCashPayoutEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutEmployee" />
     <NavigationProperty Name="Tbl_EODCashPayoutManagement" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashPayoutManagement" />
+    <NavigationProperty Name="Tbl_EODCashReceivedEmployee" Relationship="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="Tbl_EODCashReceivedEmployee" />
     <NavigationProperty Name="tbl_EODFile" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODCashOut" ToRole="tbl_EODFile" />
   </EntityType>
   <EntityType Name="tbl_EODCashPayoutdetail">
@@ -2776,6 +2509,8 @@
     <Property Name="SessionEntryDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="EntryDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PaymentTypeId" Type="Int32" />
+    <Property Name="PaymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutEmployee_tbl_EODCashOut" FromRole="Tbl_EODCashPayoutEmployee" ToRole="tbl_EODCashOut" />
   </EntityType>
   <EntityType Name="Tbl_EODCashPayoutManagement">
@@ -2791,6 +2526,22 @@
     <Property Name="EntryDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
     <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_Tbl_EODCashPayoutManagement_tbl_EODCashOut" FromRole="Tbl_EODCashPayoutManagement" ToRole="tbl_EODCashOut" />
+  </EntityType>
+  <EntityType Name="Tbl_EODCashReceivedEmployee">
+    <Key>
+      <PropertyRef Name="EODCashReceivedEmployeeID" />
+    </Key>
+    <Property Name="EODCashReceivedEmployeeID" Type="Decimal" Nullable="false" Precision="10" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EODCashpayoutID" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
+    <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="EmployeeAmount" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="EmployeeCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SessionEntryDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="EntryDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PaymentTypeId" Type="Int32" />
+    <Property Name="PaymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut" FromRole="Tbl_EODCashReceivedEmployee" ToRole="tbl_EODCashOut" />
   </EntityType>
   <EntityType Name="tbl_EODFile">
     <Key>
@@ -2820,6 +2571,9 @@
     <Property Name="FileGroup" Type="Int32" />
     <Property Name="FileGroupNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="InvoiceType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="GeneralComment" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="DocDirect" Type="Int32" />
+    <Property Name="EFTDate" Type="DateTime" Precision="3" />
     <NavigationProperty Name="tbl_EODCashOut" Relationship="RetailERPModel.FK_tbl_EODFile_tbl_EODCashOut" FromRole="tbl_EODFile" ToRole="tbl_EODCashOut" />
   </EntityType>
   <EntityType Name="Tbl_FrontOfficePhysicalInventory">
@@ -3026,6 +2780,7 @@
     <Property Name="EODFileID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="ReconcileStatus" Type="Int32" />
     <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="GeneralComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
     <NavigationProperty Name="tbl_EODCashPayoutdetail" Relationship="RetailERPModel.FK_tbl_EODCashPayoutdetail_tbl_Invoice" FromRole="tbl_Invoice" ToRole="tbl_EODCashPayoutdetail" />
     <NavigationProperty Name="tbl_Vendor" Relationship="RetailERPModel.FK_tbl_Invoice_tbl_Vendor" FromRole="tbl_Invoice" ToRole="tbl_Vendor" />
     <NavigationProperty Name="Tbl_InvoiceDetail" Relationship="RetailERPModel.FK_Tbl_InvoiceDetail_tbl_Invoice" FromRole="tbl_Invoice" ToRole="Tbl_InvoiceDetail" />
@@ -3122,8 +2877,8 @@
     <Property Name="SubCategory" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
     <Property Name="SubSubCategoryId" Type="Int32" />
     <Property Name="SubSubCategory" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-    <Property Name="ItemId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-    <Property Name="Item" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ItemId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Item" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
     <Property Name="ItemDescript" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
     <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
@@ -3314,6 +3069,82 @@
     <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <NavigationProperty Name="Tbl_Ledger" Relationship="RetailERPModel.FK_Tbl_LedgerTransaction_Tbl_Ledger" FromRole="Tbl_LedgerTransaction" ToRole="Tbl_Ledger" />
     <NavigationProperty Name="Tbl_VoucherType" Relationship="RetailERPModel.FK_Tbl_LedgerTransaction_Tbl_VoucherType" FromRole="Tbl_LedgerTransaction" ToRole="Tbl_VoucherType" />
+  </EntityType>
+  <EntityType Name="tbl_LoanAccount">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ConsultantName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="LoanAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Discount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="FinalTotal" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="LoanAccountRemark" Type="String" MaxLength="1500" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="AccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="tbl_LoanAccountDetail" Relationship="RetailERPModel.FK_tbl_LoanAccountDetail_tbl_LoanAccount" FromRole="tbl_LoanAccount" ToRole="tbl_LoanAccountDetail" />
+  </EntityType>
+  <EntityType Name="tbl_LoanAccountDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LoanAccountID" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+    <Property Name="ClientFirstName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ClientLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Education" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IELTS" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VisaType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VisaScheme" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Charges" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="FinalCharges" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="ClientDiscount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="DocFileName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="PaymentDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="PaymentAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="PaidTo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="MODID" Type="Int32" Nullable="false" />
+    <Property Name="PaymentRemark" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="tbl_LoanAccount" Relationship="RetailERPModel.FK_tbl_LoanAccountDetail_tbl_LoanAccount" FromRole="tbl_LoanAccountDetail" ToRole="tbl_LoanAccount" />
+  </EntityType>
+  <EntityType Name="tbl_LocalVendor">
+    <Key>
+      <PropertyRef Name="VendorID" />
+    </Key>
+    <Property Name="VendorID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SNo" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="VendorCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="VendorName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="GSTNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="PANNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="TINNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="VendorAdd" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="MOPID" Type="Int32" Nullable="false" />
+    <Property Name="MOP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Country" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+    <Property Name="State" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+    <Property Name="Pin" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ContactNo1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ContactNo2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="EmailId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Website" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SalesRep" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SalesRepContNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UserPwd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CompId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="Tbl_LottoActivation">
     <Key>
@@ -3538,6 +3369,8 @@
     <Property Name="IsApproved" Type="Boolean" />
     <Property Name="ReturnedDate" Type="DateTime" Precision="3" />
     <Property Name="IsReturn" Type="Boolean" />
+    <Property Name="PhoneCardSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="GiftCardSale" Type="Decimal" Precision="18" Scale="2" />
     <NavigationProperty Name="Tbl_PhoneCardSaleVoucherDetail" Relationship="RetailERPModel.FK_Tbl_PhoneCardSaleVoucherDetail_Tbl_PhoneCardSaleVoucher" FromRole="Tbl_PhoneCardSaleVoucher" ToRole="Tbl_PhoneCardSaleVoucherDetail" />
   </EntityType>
   <EntityType Name="Tbl_PhoneCardSaleVoucherDetail">
@@ -3879,6 +3712,60 @@
     <Property Name="OpeningTime" Type="Time" Precision="7" />
     <Property Name="ClosingTime" Type="Time" Precision="7" />
     <Property Name="EmailPassword" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Supervisor1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ContacntNo1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Supervisor2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ContacntNo2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DailyOtHours" Type="Int32" />
+    <Property Name="WeeklyOtHours" Type="Int32" />
+    <Property Name="SiteWorkingHours" Type="Int32" />
+    <Property Name="PayrollCompanyId" Type="Int32" />
+    <Property Name="Active" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_SiteCompany">
+    <Key>
+      <PropertyRef Name="CompanyId" />
+    </Key>
+    <Property Name="CompanyId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCompanyId" Type="Int32" Nullable="false" />
+    <Property Name="SiteCompanyName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="GSTNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PSTNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProvinceName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PostalCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PhoneNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EMail" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProvinceRegistredPrime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="WebAccountPrime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrOnlineUserName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrOnlinePassword" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrOnlineAccount" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PayrollNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TypeOfCompany" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CorporateBusinessNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrationDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tbl_SiteCompanyDetails">
+    <Key>
+      <PropertyRef Name="SiteCompanyDetailID" />
+    </Key>
+    <Property Name="SiteCompanyDetailID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCompanyId" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ProvinceName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="GSTNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PSTNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="WebAccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrationNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrationDate" Type="DateTime" Precision="3" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Province" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PostalCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegisterOnlineUserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegistrOnlinePassword" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="tbl_SiteDoc">
     <Key>
@@ -3890,6 +3777,57 @@
     <Property Name="DocPath" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
     <Property Name="SaleLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
     <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tbl_SkipSale">
+    <Key>
+      <PropertyRef Name="SkipID" />
+    </Key>
+    <Property Name="SkipID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SkipSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="BottleDeposit" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalRefund" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="EntryDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="InitiateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="IsReturned" Type="Boolean" />
+    <Property Name="IsApproved" Type="Boolean" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="SaleDocDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tbl_SmokeMargin">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ItemCategoryID" Type="Int32" Nullable="false" />
+    <Property Name="Pk_ItemID" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+    <Property Name="PackSize" Type="Int32" Nullable="false" />
+    <Property Name="BuyingPrice" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarkUp" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SPOnePk" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarginOnePk" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarginOnePkDeal" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SPOnePkDeal" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SPTwoPk" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarginTwoPk" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarginTwoPkDeal" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SPTwoPkDeal" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="RegularCarton" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarginRegularCarton" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="DiscountedCarton" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MarginDiscountedCarton" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
   </EntityType>
   <EntityType Name="tbl_State">
     <Key>
@@ -3961,6 +3899,59 @@
     <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
     <Property Name="DeletedDate" Type="DateTime" Precision="3" />
   </EntityType>
+  <EntityType Name="tbl_UberSale">
+    <Key>
+      <PropertyRef Name="UberID" />
+    </Key>
+    <Property Name="UberID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UberSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="BottleDeposit" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalRefund" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Difference" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="EntryDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="InitiateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="IsReturned" Type="Boolean" />
+    <Property Name="IsApproved" Type="Boolean" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="SaleDocDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tbl_UnwantedFunction">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UndoText" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UndoNoOfItems" Type="Int32" />
+    <Property Name="UndoAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="VoidText" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="VoidNoOfItem" Type="Int32" />
+    <Property Name="VoidAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ClearText" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ClearNoOfItem" Type="Int32" />
+    <Property Name="ClearAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="NegativeText" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="NegativeNoOfItem" Type="Int32" />
+    <Property Name="NegativeAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="DeleteText" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DeleteNoOfitems" Type="Int32" />
+    <Property Name="DeleteAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Remark" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UndoRemark" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+    <Property Name="VoidRemark" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+    <Property Name="ClearRemark" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+    <Property Name="NegativeRemark" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+    <Property Name="DeleteRemark" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+  </EntityType>
   <EntityType Name="tbl_UOMMaster">
     <Key>
       <PropertyRef Name="UOMID" />
@@ -3981,6 +3972,20 @@
     <NavigationProperty Name="Tbl_InvoiceDetail" Relationship="RetailERPModel.FK_Tbl_InvoiceDetail_tbl_UOMMaster" FromRole="tbl_UOMMaster" ToRole="Tbl_InvoiceDetail" />
     <NavigationProperty Name="tbl_Item" Relationship="RetailERPModel.FK_tbl_Item_tbl_UOMMaster" FromRole="tbl_UOMMaster" ToRole="tbl_Item" />
     <NavigationProperty Name="tbl_ItemOpeningVoucher" Relationship="RetailERPModel.FK_tbl_ItemOpeningVoucher_tbl_UOMMaster" FromRole="tbl_UOMMaster" ToRole="tbl_ItemOpeningVoucher" />
+  </EntityType>
+  <EntityType Name="tbl_usdReceive">
+    <Key>
+      <PropertyRef Name="ReceiveID" />
+    </Key>
+    <Property Name="ReceiveID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="usdReceive" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="usdDeposit" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Balance" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="EntryDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="Remark" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="USDStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="tbl_User">
     <Key>
@@ -4110,6 +4115,9 @@
     <Property Name="PSTCollected" Type="Decimal" Precision="18" Scale="2" />
     <Property Name="TotalNonCash" Type="Decimal" Precision="18" Scale="2" />
     <Property Name="PDIvsCStoreSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MilkSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="WWFSale" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OtherSale" Type="Decimal" Precision="18" Scale="2" />
   </EntityType>
   <EntityType Name="TenderDetailsHusky">
     <Key>
@@ -4205,7 +4213,16 @@
     <Property Name="Settlements" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="DifferenceSettlements" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="DifferenceEFTNotifications" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="GrandTotalGSTPaid" Type="Decimal" Precision="18" Scale="3" />
     <Property Name="SiteCode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="App1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="App2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="IsReturned" Type="Boolean" />
+    <Property Name="IsApproved" Type="Boolean" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="ReconcileStatus" Type="Int32" />
   </EntityType>
   <EntityType Name="BankTran">
     <Key>
@@ -4229,6 +4246,30 @@
     <Property Name="TransactionType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="CustomerRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="BankRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PrincipalBalanceAmount" Type="Decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="BankTrans_back">
+    <Key>
+      <PropertyRef Name="TransactionDate" />
+    </Key>
+    <Property Name="SNo" Type="Int32" />
+    <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Description" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="VendorDesc" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="BDebit" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="BCredit" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="BCheque" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Bank" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FromDt" Type="DateTime" Precision="3" />
+    <Property Name="ToDt" Type="DateTime" Precision="3" />
+    <Property Name="CreateDt" Type="DateTime" Precision="3" />
+    <Property Name="AccountRtn" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="AccountNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="TransactionType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CustomerRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BankRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PrincipalBalanceAmount" Type="Decimal" Precision="18" Scale="2" />
   </EntityType>
   <EntityType Name="BankTranSave">
     <Key>
@@ -4238,6 +4279,41 @@
       <PropertyRef Name="BStatus" />
     </Key>
     <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Description" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="VendorDesc" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="BDebit" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="BCredit" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="BCheque" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SiteId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Bank" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FromDt" Type="DateTime" Precision="3" />
+    <Property Name="ToDt" Type="DateTime" Precision="3" />
+    <Property Name="CreateDt" Type="DateTime" Precision="3" />
+    <Property Name="BankTranSNo" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
+    <Property Name="BankDropId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="BStatus" Type="Int32" Nullable="false" />
+    <Property Name="TotalAmt" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="InvoiceId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="InvoiceReturnId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="TransactionType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreditCardSNo" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="BankVoucherNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FrBank" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ToBank" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ToSiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FrSiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CCSiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SattlementNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DirConcile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="BankTranSave_back">
+    <Key>
+      <PropertyRef Name="TransactionDate" />
+      <PropertyRef Name="BankTranSNo" />
+      <PropertyRef Name="BStatus" />
+    </Key>
+    <Property Name="SNo" Type="Int32" />
     <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="Description" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
     <Property Name="VendorDesc" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
@@ -4326,6 +4402,8 @@
     <Property Name="CustomerRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="BankRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="CrStatus" Type="Int32" />
+    <Property Name="CreditBalance" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="USDReceive" Type="Decimal" Precision="18" Scale="2" />
   </EntityType>
   <EntityType Name="CreditCardExp">
     <Key>
@@ -4352,7 +4430,15 @@
     <Property Name="CardStatus" Type="Int32" Nullable="false" />
     <Property Name="ReconcileStatus" Type="Int32" Nullable="false" />
     <Property Name="CrCardSNo" Type="Int32" />
-    <Property Name="EXPLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="EXPLink" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="CreditCardExpFile">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CreditCardExpSNO" Type="Int32" />
+    <Property Name="ExpLink" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="CreditCardLink">
     <Key>
@@ -4414,6 +4500,8 @@
     <Property Name="InvId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="CrCardPayId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="CrVoucherNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DirConcile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MatchType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="CrVoucher">
     <Key>
@@ -4484,6 +4572,17 @@
     <Property Name="PRIVILEGE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="ROLE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Parent_component_id" Type="Int32" />
+  </EntityType>
+  <EntityType Name="tbl_AccountOpeningDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="AccountNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="AccountOpeningDate" Type="DateTime" Precision="3" />
+    <Property Name="AccountOpeningBalance" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OpeningYear" Type="Int32" />
   </EntityType>
   <EntityType Name="tbl_Attendance">
     <Key>
@@ -4581,6 +4680,15 @@
     <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
     <Property Name="OverTmeRate" Type="Decimal" Precision="8" Scale="2" />
   </EntityType>
+  <EntityType Name="tbl_contactinfo">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
   <EntityType Name="tbl_CrCardPay">
     <Key>
       <PropertyRef Name="SNo" />
@@ -4598,8 +4706,26 @@
     <Property Name="Particular" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
     <Property Name="InvNo" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
     <Property Name="CreateDt" Type="DateTime" Precision="3" />
-    <Property Name="EXPLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="EXPLink" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
     <Property Name="ReconcileStatus" Type="Int32" />
+    <Property Name="StatementFrom" Type="DateTime" Precision="0" />
+    <Property Name="StatementTo" Type="DateTime" Precision="0" />
+    <Property Name="StatementBalance" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AdvancePayment" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DueDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tbl_CreditCardStatement">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiteCode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CrCardNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="BankId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="StatementFrom" Type="DateTime" Precision="3" />
+    <Property Name="StatementTo" Type="DateTime" Precision="3" />
+    <Property Name="FileUrl" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="FileName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="tbl_DutyRoster">
     <Key>
@@ -5267,6 +5393,47 @@
     <Property Name="CompId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="SiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
   </EntityType>
+  <EntityType Name="tbl_EODType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+    <Property Name="Order" Type="Int32" />
+  </EntityType>
+  <EntityType Name="tbl_GSTPayable">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="CompanyName" />
+      <PropertyRef Name="TotalGSTPaid" />
+      <PropertyRef Name="TotalGSTReceived" />
+      <PropertyRef Name="TotalGSTPayable" />
+      <PropertyRef Name="TotalAmountPaid" />
+      <PropertyRef Name="TotalBalance" />
+      <PropertyRef Name="IsQuaterly" />
+      <PropertyRef Name="IsPenality" />
+      <PropertyRef Name="CreatedDate" />
+      <PropertyRef Name="UpdatedDate" />
+    </Key>
+    <Property Name="ID" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CompanyName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MonthName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MonthNo" Type="Int32" />
+    <Property Name="TotalGSTPaid" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="TotalGSTReceived" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="TotalGSTPayable" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="TotalAmountPaid" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="TotalBalance" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="IsQuaterly" Type="Boolean" Nullable="false" />
+    <Property Name="QuarterName" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="IsPenality" Type="Boolean" Nullable="false" />
+    <Property Name="PenalityAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="PenalityAmountPaid" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="GSTFileName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedDate" Type="DateTime" Nullable="false" Precision="3" />
+  </EntityType>
   <EntityType Name="tbl_Inventory">
     <Key>
       <PropertyRef Name="SNo" />
@@ -5501,6 +5668,20 @@
     <Property Name="EntryByWhom" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="SiteId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
   </EntityType>
+  <EntityType Name="tbl_PaymentType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PaymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="tbl_ReceivePaymentType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PaymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
   <EntityType Name="tbl_SettlementAdviceDetail">
     <Key>
       <PropertyRef Name="SNo" />
@@ -5543,6 +5724,14 @@
     <Property Name="TimeTo" Type="DateTime" Precision="3" />
     <Property Name="TotHrs" Type="Decimal" Precision="4" Scale="2" />
     <Property Name="ShortName" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="tbl_SiteCreditCardMapping">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CreditCardNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="SiteId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="tbl_StatAmountPay">
     <Key>
@@ -5614,6 +5803,14 @@
     <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="UOM" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
   </EntityType>
+  <EntityType Name="tbl_UserCreditCardMappin">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CrCardNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
   <EntityType Name="tbl_VendorPayment">
     <Key>
       <PropertyRef Name="SNo" />
@@ -5632,6 +5829,8 @@
     <Property Name="InvNo" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
     <Property Name="CreateDt" Type="DateTime" Precision="3" />
     <Property Name="EXPLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="ReconcileStatus" Type="Int32" />
+    <Property Name="NetAmount" Type="Decimal" Precision="18" Scale="2" />
   </EntityType>
   <EntityType Name="tblFuelEOD">
     <Key>
@@ -5920,6 +6119,18 @@
         <PropertyRef Name="EODCashpayoutID" />
       </Principal>
       <Dependent Role="Tbl_EODCashPayoutManagement">
+        <PropertyRef Name="EODCashpayoutID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Tbl_EODCashReceivedEmployee_tbl_EODCashOut">
+    <End Type="RetailERPModel.tbl_EODCashOut" Role="tbl_EODCashOut" Multiplicity="1" />
+    <End Type="RetailERPModel.Tbl_EODCashReceivedEmployee" Role="Tbl_EODCashReceivedEmployee" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_EODCashOut">
+        <PropertyRef Name="EODCashpayoutID" />
+      </Principal>
+      <Dependent Role="Tbl_EODCashReceivedEmployee">
         <PropertyRef Name="EODCashpayoutID" />
       </Dependent>
     </ReferentialConstraint>
@@ -6305,6 +6516,18 @@
       </Principal>
       <Dependent Role="Tbl_LedgerTransaction">
         <PropertyRef Name="VoucherTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_tbl_LoanAccountDetail_tbl_LoanAccount">
+    <End Type="RetailERPModel.tbl_LoanAccount" Role="tbl_LoanAccount" Multiplicity="1" />
+    <End Type="RetailERPModel.tbl_LoanAccountDetail" Role="tbl_LoanAccountDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_LoanAccount">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="tbl_LoanAccountDetail">
+        <PropertyRef Name="LoanAccountID" />
       </Dependent>
     </ReferentialConstraint>
   </Association>

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -20,7 +20,7 @@
     <UpgradeBackupLocation>
     </UpgradeBackupLocation>
     <OldToolsVersion>4.0</OldToolsVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
@@ -55,13 +55,236 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Final ERP\IMS\bin\AjaxControlToolkit.dll</HintPath>
     </Reference>
+    <Reference Include="Azure.Core, Version=1.44.1.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Core.1.44.1\lib\net472\Azure.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Azure.Identity, Version=1.10.4.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Identity.1.10.4\lib\netstandard2.0\Azure.Identity.dll</HintPath>
+    </Reference>
+    <Reference Include="Azure.Security.KeyVault.Certificates, Version=4.6.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Security.KeyVault.Certificates.4.6.0\lib\netstandard2.0\Azure.Security.KeyVault.Certificates.dll</HintPath>
+    </Reference>
+    <Reference Include="Azure.Security.KeyVault.Secrets, Version=4.6.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Security.KeyVault.Secrets.4.6.0\lib\netstandard2.0\Azure.Security.KeyVault.Secrets.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=8.4.0.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.8.4.0\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=8.4.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.8.4.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="IMSDataProvider, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\IMSDataProvider\bin\Debug\IMSDataProvider.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.barcodes, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.barcodes.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.bouncy-castle-connector, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.bouncy-castle-connector.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.commons, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.commons.9.3.0\lib\net461\itext.commons.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.forms, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.forms.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.io, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.io.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.kernel, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.kernel.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.layout, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.layout.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfa, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.pdfa.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfua, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.pdfua.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.sign, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.sign.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.styledxmlparser, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.styledxmlparser.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.svg, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.3.0\lib\net461\itext.svg.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cryptography.Internal, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Cryptography.Internal.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Cryptography.Internal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection.Abstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.Abstractions.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Abstractions.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.Cryptography, Version=9.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.Cryptography.9.0.8\lib\net462\Microsoft.Bcl.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.Memory, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.Memory.9.0.0\lib\net462\Microsoft.Bcl.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.TimeProvider, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.TimeProvider.8.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Abstractions.2.1.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Memory, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Memory.2.1.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.3.1.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.3.1.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Binder.2.1.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.EnvironmentVariables, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.EnvironmentVariables.2.2.4\lib\netstandard2.0\Microsoft.Extensions.Configuration.EnvironmentVariables.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.FileExtensions, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.FileExtensions.3.1.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.FileExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Json, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Json.3.1.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.3.1.0\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Physical, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Physical.3.1.0\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Physical.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileSystemGlobbing, Version=3.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileSystemGlobbing.3.1.0\lib\netstandard2.0\Microsoft.Extensions.FileSystemGlobbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting, Version=2.1.1.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Hosting.2.1.1\lib\netstandard2.0\Microsoft.Extensions.Hosting.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions, Version=2.1.1.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Hosting.Abstractions.2.1.1\lib\netstandard2.0\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Http, Version=3.1.3.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Http.3.1.3\lib\netstandard2.0\Microsoft.Extensions.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.5.0.0\lib\net461\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.3, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.3\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.5.0.0\lib\net461\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.ConfigurationExtensions.2.1.0\lib\netstandard2.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.5.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Graph.Core, Version=3.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Graph.Core.3.2.4\lib\net462\Microsoft.Graph.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Abstractions.6.0.0\lib\net462\Microsoft.Identity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Web.Certificate, Version=2.17.5.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Web.Certificate.2.17.5\lib\net472\Microsoft.Identity.Web.Certificate.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Web.Certificateless, Version=2.17.5.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Web.Certificateless.2.17.5\lib\netstandard2.0\Microsoft.Identity.Web.Certificateless.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Web.Diagnostics, Version=3.1.0.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Web.Diagnostics.3.1.0\lib\net472\Microsoft.Identity.Web.Diagnostics.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Web.TokenAcquisition, Version=2.15.2.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Web.TokenAcquisition.2.15.2\lib\net472\Microsoft.Identity.Web.TokenAcquisition.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions, Version=8.14.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Abstractions.8.14.0\lib\net472\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.8.6.1\lib\net472\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.8.6.1\lib\net472\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.LoggingExtensions, Version=8.1.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.LoggingExtensions.8.1.1\lib\netstandard2.0\Microsoft.IdentityModel.LoggingExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.8.6.1\lib\net472\Microsoft.IdentityModel.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.OpenIdConnect.8.6.1\lib\net472\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.8.6.1\lib\net472\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Validators, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Validators.8.6.1\lib\net472\Microsoft.IdentityModel.Validators.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Abstractions, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Abstractions.1.17.1\lib\netstandard2.0\Microsoft.Kiota.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Authentication.Azure, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Authentication.Azure.1.17.1\lib\netstandard2.0\Microsoft.Kiota.Authentication.Azure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Http.HttpClientLibrary, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Http.HttpClientLibrary.1.17.1\lib\net462\Microsoft.Kiota.Http.HttpClientLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Serialization.Form, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Serialization.Form.1.17.1\lib\netstandard2.0\Microsoft.Kiota.Serialization.Form.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Serialization.Json, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Serialization.Json.1.17.1\lib\netstandard2.0\Microsoft.Kiota.Serialization.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Serialization.Multipart, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Serialization.Multipart.1.17.1\lib\netstandard2.0\Microsoft.Kiota.Serialization.Multipart.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Kiota.Serialization.Text, Version=1.17.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Kiota.Serialization.Text.1.17.1\lib\netstandard2.0\Microsoft.Kiota.Serialization.Text.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
@@ -78,17 +301,133 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Microsoft.Practices.ObjectBuilder.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.Win32.Registry, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Registry.4.5.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="PayrollDataAccess">
       <HintPath>..\PayrollDataAccess\bin\Debug\PayrollDataAccess.dll</HintPath>
     </Reference>
-    <Reference Include="Renci.SshNet, Version=2020.0.1.0, Culture=neutral, PublicKeyToken=1cee9f8bde3db106, processorArchitecture=MSIL">
-      <HintPath>..\packages\SSH.NET.2020.0.1\lib\net40\Renci.SshNet.dll</HintPath>
+    <Reference Include="PresentationCore" />
+    <Reference Include="Renci.SshNet, Version=2025.0.0.1, Culture=neutral, PublicKeyToken=1cee9f8bde3db106, processorArchitecture=MSIL">
+      <HintPath>..\packages\SSH.NET.2025.0.0\lib\net462\Renci.SshNet.dll</HintPath>
+    </Reference>
+    <Reference Include="Std.UriTemplate, Version=2.0.1.0, Culture=neutral, PublicKeyToken=c118b0afb4598f9a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Std.UriTemplate.2.0.1\lib\netstandard2.0\Std.UriTemplate.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ClientModel, Version=1.1.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ClientModel.1.1.0\lib\netstandard2.0\System.ClientModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.6.0.2\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Common, Version=4.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Drawing.Common.4.7.2\lib\net461\System.Drawing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Formats.Asn1, Version=9.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Formats.Asn1.9.0.8\lib\net462\System.Formats.Asn1.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=8.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.8.6.1\lib\net472\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.AccessControl.5.0.0\lib\net461\System.IO.FileSystem.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.Data.6.0.0\lib\net461\System.Memory.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=4.1.1.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.4.3.4\lib\net46\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.WinHttpHandler, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.WinHttpHandler.6.0.0\lib\net461\System.Net.Http.WinHttpHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.5.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.0\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Pkcs, Version=7.0.0.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Pkcs.7.0.2\lib\net462\System.Security.Cryptography.Pkcs.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.ProtectedData, Version=4.0.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.ProtectedData.4.7.0\lib\net461\System.Security.Cryptography.ProtectedData.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.0\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=9.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.9.0.8\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
@@ -111,6 +450,7 @@
     <Content Include="Account\ChangePasswordSuccess.aspx" />
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
+    <Content Include="App_Data\ErrorLog.txt" />
     <Content Include="assets\extra-libs\calendar\calendar.css" />
     <Content Include="assets\extra-libs\DataTables\DataTables-1.10.16\css\dataTables.bootstrap.css" />
     <Content Include="assets\extra-libs\DataTables\DataTables-1.10.16\css\dataTables.bootstrap.min.css" />
@@ -823,7 +1163,9 @@
     <Content Include="Audit\AuditCarWash.aspx" />
     <Content Include="Audit\AuditCashPayout.aspx" />
     <Content Include="Audit\AuditClaimSettle.aspx" />
+    <Content Include="Audit\AuditDoordash.aspx" />
     <Content Include="Audit\AuditeCigaretteSale.aspx" />
+    <Content Include="Audit\AuditElectronicSettlement.aspx" />
     <Content Include="Audit\AuditE_CigBack_OffInventory.aspx" />
     <Content Include="Audit\AuditE_CigFront_OffInventory.aspx" />
     <Content Include="Audit\AuditFuel.aspx" />
@@ -849,20 +1191,44 @@
     <Content Include="Audit\AuditTender.aspx" />
     <Content Include="Audit\AuditTenderDetails.aspx" />
     <Content Include="Audit\AuditTobacco.aspx" />
+    <Content Include="Audit\AuditUberSale.aspx" />
     <Content Include="Audit\AuditWetStockEntry.aspx" />
     <Content Include="Audit\CRPAudit.aspx" />
     <Content Include="Audit\DeoAudit.aspx" />
     <Content Include="Audit\EntryForm.aspx" />
     <Content Include="Audit\NewAuditCashPayout.aspx" />
     <Content Include="Audit\SSRVAudit.aspx" />
-    <Content Include="bin\IMS.dll" />
-    <Content Include="bin\IMS.pdb" />
+    <Content Include="bin\AjaxControlToolkit.dll" />
+    <Content Include="bin\DocumentFormat.OpenXml.dll" />
+    <Content Include="bin\DocumentFormat.OpenXml.Framework.dll" />
+    <Content Include="bin\EntityFramework.dll" />
+    <Content Include="bin\EntityFramework.SqlServer.dll" />
+    <Content Include="bin\EPPlus.dll" />
+    <Content Include="bin\EPPlus.Interfaces.dll" />
+    <Content Include="bin\EPPlus.System.Drawing.dll" />
     <Content Include="bin\Method.dll" />
     <Content Include="bin\Method.pdb" />
+    <Content Include="bin\Microsoft.IO.RecyclableMemoryStream.dll" />
     <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Common.dll" />
     <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll" />
     <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Data.dll" />
     <Content Include="bin\Microsoft.Practices.ObjectBuilder.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\Renci.SshNet.dll" />
+    <Content Include="bin\System.Buffers.dll" />
+    <Content Include="bin\System.ComponentModel.Annotations.dll" />
+    <Content Include="bin\System.IO.dll" />
+    <Content Include="bin\System.IO.FileSystem.Primitives.dll" />
+    <Content Include="bin\System.IO.Packaging.dll" />
+    <Content Include="bin\System.Memory.dll" />
+    <Content Include="bin\System.Net.Http.dll" />
+    <Content Include="bin\System.Numerics.Vectors.dll" />
+    <Content Include="bin\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Include="bin\System.Runtime.dll" />
+    <Content Include="bin\System.Security.Cryptography.Algorithms.dll" />
+    <Content Include="bin\System.Security.Cryptography.Encoding.dll" />
+    <Content Include="bin\System.Security.Cryptography.Primitives.dll" />
+    <Content Include="bin\System.Security.Cryptography.X509Certificates.dll" />
     <Content Include="bin\Telerik.Web.UI.dll" />
     <Content Include="bootstrap\css\bootstrap.css" />
     <Content Include="bootstrap\css\bootstrap.min.css" />
@@ -876,10 +1242,15 @@
     <Content Include="CalenderDate\normal.css" />
     <Content Include="CalenderDate\normal.js" />
     <Content Include="CalenderDate\plugins.js" />
+    <Content Include="Common\ChangePassword.aspx" />
     <Content Include="Common\ChatServer.aspx" />
     <Content Include="Common\Dashboard.aspx" />
+    <Content Include="Common\PaperWorkStatus.aspx" />
+    <Content Include="Common\SaleDashboard.aspx" />
+    <Content Include="Common\UserList.aspx" />
     <Content Include="dist\css\AdminLTE.css" />
     <Content Include="dist\css\AdminLTE.min.css" />
+    <Content Include="dist\css\jquery-ui.css" />
     <Content Include="dist\css\skins\skin-black-light.css" />
     <Content Include="dist\css\skins\skin-black-light.min.css" />
     <Content Include="dist\css\skins\skin-black.css" />
@@ -914,9 +1285,11 @@
     <Content Include="dist\img\boxed-bg.jpg" />
     <Content Include="dist\img\boxed-bg.png" />
     <Content Include="dist\img\credit\american-express.png" />
+    <Content Include="dist\img\credit\chevron.jpg" />
     <Content Include="dist\img\credit\cirrus.png" />
     <Content Include="dist\img\credit\mastercard.png" />
     <Content Include="dist\img\credit\mestro.png" />
+    <Content Include="dist\img\credit\parkhome.jpg" />
     <Content Include="dist\img\credit\paypal.png" />
     <Content Include="dist\img\credit\paypal2.png" />
     <Content Include="dist\img\credit\ShellGS.jpeg" />
@@ -926,6 +1299,7 @@
     <Content Include="dist\img\GSTATION.jpg" />
     <Content Include="dist\img\icons.png" />
     <Content Include="dist\img\logosl.png" />
+    <Content Include="dist\img\parkhome.jpg" />
     <Content Include="dist\img\photo1.png" />
     <Content Include="dist\img\photo2.png" />
     <Content Include="dist\img\photo3.jpg" />
@@ -950,12 +1324,14 @@
     <Content Include="EOD\BankDrops.aspx" />
     <Content Include="EOD\BankDropsStatus.aspx" />
     <Content Include="EOD\C-Store.aspx" />
+    <Content Include="EOD\C-StoreNew.aspx" />
     <Content Include="EOD\C-Store_Park.aspx" />
     <Content Include="EOD\CardActivation.aspx" />
     <Content Include="EOD\CardSale.aspx" />
     <Content Include="EOD\Carwash.aspx" />
     <Content Include="EOD\CashPayout.aspx" />
     <Content Include="EOD\CashPayoutStatus.aspx" />
+    <Content Include="EOD\ChatDoc.aspx" />
     <Content Include="EOD\Cigar.aspx" />
     <Content Include="EOD\ClaimSettle.aspx" />
     <Content Include="EOD\ConsolidateBankStatement.aspx" />
@@ -981,12 +1357,15 @@
     <Content Include="EOD\Invoice.aspx" />
     <Content Include="EOD\InvoiceShortage.aspx" />
     <Content Include="EOD\InvoicesStatus.aspx" />
+    <Content Include="EOD\LoanAccounts.aspx" />
     <Content Include="EOD\LotteryActivation.aspx" />
     <Content Include="EOD\Lotto.aspx" />
     <Content Include="EOD\LottoStatus.aspx" />
+    <Content Include="EOD\LottoVarianceReport.aspx" />
     <Content Include="EOD\Milk.aspx" />
     <Content Include="EOD\MilkStatus.aspx" />
     <Content Include="EOD\MiscDoc.aspx" />
+    <Content Include="EOD\MiscDocument.aspx" />
     <Content Include="EOD\NewCashPayOut.aspx" />
     <Content Include="EOD\Other.aspx" />
     <Content Include="EOD\OtherCreditInvoice.aspx" />
@@ -1006,6 +1385,8 @@
     <Content Include="EOD\ShortagClaimedList.aspx" />
     <Content Include="EOD\Sigrate.aspx" />
     <Content Include="EOD\SkipSale.aspx" />
+    <Content Include="EOD\SmokeMargin.aspx" />
+    <Content Include="EOD\ssvrEntryStatus.aspx" />
     <Content Include="EOD\StockTransfer.aspx" />
     <Content Include="EOD\StockTransferBack_Front.aspx" />
     <Content Include="EOD\Tender.aspx" />
@@ -1021,6 +1402,7 @@
     <Content Include="EOD\UnwantedFunctions.aspx" />
     <Content Include="EOD\UploadBankDetails.aspx" />
     <Content Include="EOD\UploadCreditCard.aspx" />
+    <Content Include="EOD\usdreceivedetail.aspx" />
     <Content Include="EOD\VendorPayment.aspx" />
     <Content Include="error.aspx" />
     <Content Include="images\ATS logo 3new.jpg" />
@@ -1057,13 +1439,17 @@
     <Content Include="Inventory\WetStockEntry.aspx" />
     <Content Include="Master\AccountGroup.aspx" />
     <Content Include="Master\AccountGroupMaster.aspx" />
+    <Content Include="Master\AccountMaster.aspx" />
     <Content Include="Master\Bank.aspx" />
     <Content Include="Master\Brand.aspx" />
     <Content Include="Master\CashPayoutLedgerMapping.aspx" />
     <Content Include="Master\CategoryLedgerMap.aspx" />
     <Content Include="Master\City.aspx" />
     <Content Include="Master\CompanyMinuteMaster.aspx" />
+    <Content Include="Master\ContactInfo.aspx" />
     <Content Include="Master\Country.aspx" />
+    <Content Include="Master\CreditCardBank.aspx" />
+    <Content Include="Master\CreditCardUserMaster.aspx" />
     <Content Include="Master\Department.aspx" />
     <Content Include="Master\Designation.aspx" />
     <Content Include="Master\FormMaster.aspx" />
@@ -1071,9 +1457,11 @@
     <Content Include="Master\Ledger.aspx" />
     <Content Include="Master\LedgerMaping.aspx" />
     <Content Include="Master\LedgerOpeningBalance.aspx" />
+    <Content Include="Master\LocalVendor.aspx" />
     <Content Include="Master\PayrollCompany.aspx" />
     <Content Include="Master\Role.aspx" />
     <Content Include="Master\SettlementLedgerMapping.aspx" />
+    <Content Include="Master\SiteCompany.aspx" />
     <Content Include="Master\SiteMaster.aspx" />
     <Content Include="Master\State.aspx" />
     <Content Include="Master\SubAccountGroup.aspx" />
@@ -1081,6 +1469,9 @@
     <Content Include="Master\TaxMaster.aspx" />
     <Content Include="Master\TenderLedgerMapping.aspx" />
     <Content Include="Master\UnitOfMeasurement.aspx" />
+    <Content Include="Mobile\CreditCardUploadFile.aspx" />
+    <Content Include="Mobile\CreditCardVoucher.aspx" />
+    <Content Include="Mobile\Default.aspx" />
     <Content Include="Payroll\Attendanceaspx.aspx" />
     <Content Include="Payroll\Compensation.aspx" />
     <Content Include="Payroll\DutyRoster.aspx" />
@@ -1089,23 +1480,41 @@
     <Content Include="Payroll\ShiftMaster.aspx" />
     <Content Include="Payroll\Test.aspx" />
     <Content Include="Payroll\Test2.aspx" />
+    <Content Include="PhysInventory\E-CigrateBackReport.aspx" />
+    <Content Include="PhysInventory\E-CigrateReport.aspx" />
     <Content Include="PhysInventory\E_CigBack_OffInventory.aspx" />
     <Content Include="PhysInventory\E_CigFront_OffInventory.aspx" />
+    <Content Include="PhysInventory\LottoBackReport.aspx" />
     <Content Include="PhysInventory\LottoBack_OffPhysicalInventory.aspx" />
+    <Content Include="PhysInventory\LottoFrontReport.aspx" />
     <Content Include="PhysInventory\LottoFront_OffPhysicalInventory.aspx" />
+    <Content Include="PhysInventory\PhyInventoryTobaccoBackOfficeReport.aspx" />
+    <Content Include="PhysInventory\PhyInventoryTobaccoFrontOfficeReport.aspx" />
     <Content Include="PhysInventory\PhyInvMilk.aspx" />
     <Content Include="PhysInventory\PhyInvWWF.aspx" />
     <Content Include="PhysInventory\PhysicalInventory_Other.aspx" />
     <Content Include="PhysInventory\Physinventory_Tobacco_Backoff.aspx" />
     <Content Include="PhysInventory\Physinventory_Tobacco_FontOffice.aspx" />
     <Content Include="plugins\select2\erp.aspx" />
+    <Content Include="Report\AttendanceReport.aspx" />
     <Content Include="Report\BankBook.aspx" />
+    <Content Include="Report\BankCashReport.aspx" />
+    <Content Include="Report\BankCashStatusRpt.aspx" />
+    <Content Include="Report\BankDropReport.aspx" />
+    <Content Include="Report\BankRecPendingReport.aspx" />
+    <Content Include="Report\BankRecReport.aspx" />
     <Content Include="Report\CarWashReport.aspx" />
     <Content Include="Report\CashBook.aspx" />
+    <Content Include="Report\CashReceivingReport.aspx" />
     <Content Include="Report\CashSettlement.aspx" />
     <Content Include="Report\ClaimSettlementList.aspx" />
     <Content Include="Report\CompanyReport.aspx" />
     <Content Include="Report\CompositeSale.aspx" />
+    <Content Include="Report\CreditCardPaymentReport.aspx" />
+    <Content Include="Report\CreditCardReconsilationReport.aspx" />
+    <Content Include="Report\CreditCardRecReport.aspx" />
+    <Content Include="Report\CreditCardReport.aspx" />
+    <Content Include="Report\CreditCardStatusRpt.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
     <Content Include="Report\DepartmentSalesReport.aspx" />
     <Content Include="Report\DoordashReport.aspx" />
@@ -1928,11 +2337,17 @@
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.js" />
     <Content Include="Report\GSTPayableReport.aspx" />
     <Content Include="Report\GSTReport.aspx" />
+    <Content Include="Report\InventoryReport.aspx" />
     <Content Include="Report\InventoryRpt.aspx" />
     <Content Include="Report\Invoice.aspx" />
+    <Content Include="Report\InvoiceRecReport.aspx" />
     <Content Include="Report\InvoiceReport.aspx" />
     <Content Include="Report\ItemInventoryReport.aspx" />
     <Content Include="Report\LedgerTransactionReport.aspx" />
+    <Content Include="Report\LoanAccountsReport.aspx" />
+    <Content Include="Report\PayrollReport.aspx" />
+    <Content Include="Report\PendingCreditCardRecReport.aspx" />
+    <Content Include="Report\Phone_GiftCardSaleReport.aspx" />
     <Content Include="Report\PSTReport.aspx" />
     <Content Include="Report\RentReport.aspx" />
     <Content Include="Report\RPT_CarWash.aspx" />
@@ -1940,10 +2355,14 @@
     <Content Include="Report\SalesComparisonReport.aspx" />
     <Content Include="Report\SalesReport.aspx" />
     <Content Include="Report\Sales_Report.aspx" />
+    <Content Include="Report\SiteHoursReport.aspx" />
+    <Content Include="Report\SitePnLReport.aspx" />
     <Content Include="Report\SkipSaleReport.aspx" />
+    <Content Include="Report\SmokeMarginReport.aspx" />
     <Content Include="Report\TenderReport.aspx" />
     <Content Include="Report\TimesheetReport.aspx" />
     <Content Include="Report\UberReport.aspx" />
+    <Content Include="Report\USDReceiveReport.aspx" />
     <Content Include="SalaryDetails.aspx" />
     <Content Include="Scripts\AuditCarWash.js" />
     <Content Include="Scripts\CarWas.js" />
@@ -1951,6 +2370,8 @@
     <Content Include="Scripts\gstPayable.js" />
     <Content Include="Scripts\jquery-ui.min-v1.11.4.js" />
     <Content Include="Scripts\jquery.min2.1.1.js" />
+    <Content Include="Scripts\loanAccounts.js" />
+    <Content Include="Scripts\smokeMargin.js" />
     <Content Include="Site.aspx" />
     <Content Include="Styles\font-awesome4.5.0.min.css" />
     <Content Include="Styles\ionicons2.0.1.min.css" />
@@ -2007,9 +2428,9 @@
     <Compile Include="Account\Register.aspx.designer.cs">
       <DependentUpon>Register.aspx</DependentUpon>
     </Compile>
-    <Compile Include="App_Code\Class1.cs" />
-    <Compile Include="App_Code\Data_Access.cs" />
-    <Compile Include="App_Code\method.cs" />
+    <Compile Include="App_Data\App_Code\Class1.cs" />
+    <Compile Include="App_Data\App_Code\Data_Access.cs" />
+    <Compile Include="App_Data\App_Code\method.cs" />
     <Compile Include="Audit\AuditBankDrops.aspx.cs">
       <DependentUpon>AuditBankDrops.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2038,12 +2459,26 @@
     <Compile Include="Audit\AuditClaimSettle.aspx.designer.cs">
       <DependentUpon>AuditClaimSettle.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Audit\AuditDoordash.aspx.cs">
+      <DependentUpon>AuditDoordash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Audit\AuditDoordash.aspx.designer.cs">
+      <DependentUpon>AuditDoordash.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Audit\AuditeCigaretteSale.aspx.cs">
       <DependentUpon>AuditeCigaretteSale.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Audit\AuditeCigaretteSale.aspx.designer.cs">
       <DependentUpon>AuditeCigaretteSale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Audit\AuditElectronicSettlement.aspx.cs">
+      <DependentUpon>AuditElectronicSettlement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Audit\AuditElectronicSettlement.aspx.designer.cs">
+      <DependentUpon>AuditElectronicSettlement.aspx</DependentUpon>
     </Compile>
     <Compile Include="Audit\AuditE_CigBack_OffInventory.aspx.cs">
       <DependentUpon>AuditE_CigBack_OffInventory.aspx</DependentUpon>
@@ -2220,6 +2655,13 @@
     <Compile Include="Audit\AuditTobacco.aspx.designer.cs">
       <DependentUpon>AuditTobacco.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Audit\AuditUberSale.aspx.cs">
+      <DependentUpon>AuditUberSale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Audit\AuditUberSale.aspx.designer.cs">
+      <DependentUpon>AuditUberSale.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Audit\AuditWetStockEntry.aspx.cs">
       <DependentUpon>AuditWetStockEntry.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2262,6 +2704,13 @@
     <Compile Include="Audit\SSRVAudit.aspx.designer.cs">
       <DependentUpon>SSRVAudit.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Common\ChangePassword.aspx.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Common\ChangePassword.aspx.designer.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Common\ChatServer.aspx.cs">
       <DependentUpon>ChatServer.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2275,6 +2724,27 @@
     </Compile>
     <Compile Include="Common\Dashboard.aspx.designer.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Common\PaperWorkStatus.aspx.cs">
+      <DependentUpon>PaperWorkStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Common\PaperWorkStatus.aspx.designer.cs">
+      <DependentUpon>PaperWorkStatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Common\SaleDashboard.aspx.cs">
+      <DependentUpon>SaleDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Common\SaleDashboard.aspx.designer.cs">
+      <DependentUpon>SaleDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Common\UserList.aspx.cs">
+      <DependentUpon>UserList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Common\UserList.aspx.designer.cs">
+      <DependentUpon>UserList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controls\IMS.Master.cs">
       <DependentUpon>IMS.Master</DependentUpon>
@@ -2332,6 +2802,13 @@
     <Compile Include="EOD\C-Store.aspx.designer.cs">
       <DependentUpon>C-Store.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\C-StoreNew.aspx.cs">
+      <DependentUpon>C-StoreNew.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\C-StoreNew.aspx.designer.cs">
+      <DependentUpon>C-StoreNew.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EOD\C-Store_Park.aspx.cs">
       <DependentUpon>C-Store_Park.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2373,6 +2850,13 @@
     </Compile>
     <Compile Include="EOD\CashPayoutStatus.aspx.designer.cs">
       <DependentUpon>CashPayoutStatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\ChatDoc.aspx.cs">
+      <DependentUpon>ChatDoc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\ChatDoc.aspx.designer.cs">
+      <DependentUpon>ChatDoc.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\Cigar.aspx.cs">
       <DependentUpon>Cigar.aspx</DependentUpon>
@@ -2546,6 +3030,13 @@
     <Compile Include="EOD\InvoicesStatus.aspx.designer.cs">
       <DependentUpon>InvoicesStatus.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\LoanAccounts.aspx.cs">
+      <DependentUpon>LoanAccounts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\LoanAccounts.aspx.designer.cs">
+      <DependentUpon>LoanAccounts.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EOD\LotteryActivation.aspx.cs">
       <DependentUpon>LotteryActivation.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2567,6 +3058,13 @@
     <Compile Include="EOD\LottoStatus.aspx.designer.cs">
       <DependentUpon>LottoStatus.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\LottoVarianceReport.aspx.cs">
+      <DependentUpon>LottoVarianceReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\LottoVarianceReport.aspx.designer.cs">
+      <DependentUpon>LottoVarianceReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EOD\Milk.aspx.cs">
       <DependentUpon>Milk.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2587,6 +3085,13 @@
     </Compile>
     <Compile Include="EOD\MiscDoc.aspx.designer.cs">
       <DependentUpon>MiscDoc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\MiscDocument.aspx.cs">
+      <DependentUpon>MiscDocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\MiscDocument.aspx.designer.cs">
+      <DependentUpon>MiscDocument.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\NewCashPayOut.aspx.cs">
       <DependentUpon>NewCashPayOut.aspx</DependentUpon>
@@ -2721,6 +3226,20 @@
     <Compile Include="EOD\SkipSale.aspx.designer.cs">
       <DependentUpon>SkipSale.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\SmokeMargin.aspx.cs">
+      <DependentUpon>SmokeMargin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\SmokeMargin.aspx.designer.cs">
+      <DependentUpon>SmokeMargin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\ssvrEntryStatus.aspx.cs">
+      <DependentUpon>ssvrEntryStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\ssvrEntryStatus.aspx.designer.cs">
+      <DependentUpon>ssvrEntryStatus.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EOD\StockTransfer.aspx.cs">
       <DependentUpon>StockTransfer.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2826,6 +3345,13 @@
     <Compile Include="EOD\UploadCreditCard.aspx.designer.cs">
       <DependentUpon>UploadCreditCard.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EOD\usdreceivedetail.aspx.cs">
+      <DependentUpon>usdreceivedetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\usdreceivedetail.aspx.designer.cs">
+      <DependentUpon>usdreceivedetail.aspx</DependentUpon>
+    </Compile>
     <Compile Include="EOD\VendorPayment.aspx.cs">
       <DependentUpon>VendorPayment.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2841,6 +3367,7 @@
       <DependentUpon>error.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helper\CommonFunctions.cs" />
+    <Compile Include="Helper\Logger.cs" />
     <Compile Include="Helper\ScreenMessage.cs" />
     <Compile Include="Helper\SessionHelper.cs" />
     <Compile Include="Inventory\InventoryEntry.aspx.cs">
@@ -2892,6 +3419,13 @@
     <Compile Include="Master\AccountGroupMaster.aspx.designer.cs">
       <DependentUpon>AccountGroupMaster.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Master\AccountMaster.aspx.cs">
+      <DependentUpon>AccountMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\AccountMaster.aspx.designer.cs">
+      <DependentUpon>AccountMaster.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Master\Bank.aspx.cs">
       <DependentUpon>Bank.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2934,12 +3468,33 @@
     <Compile Include="Master\CompanyMinuteMaster.aspx.designer.cs">
       <DependentUpon>CompanyMinuteMaster.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Master\ContactInfo.aspx.cs">
+      <DependentUpon>ContactInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\ContactInfo.aspx.designer.cs">
+      <DependentUpon>ContactInfo.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Master\Country.aspx.cs">
       <DependentUpon>Country.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Master\Country.aspx.designer.cs">
       <DependentUpon>Country.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Master\CreditCardBank.aspx.cs">
+      <DependentUpon>CreditCardBank.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\CreditCardBank.aspx.designer.cs">
+      <DependentUpon>CreditCardBank.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Master\CreditCardUserMaster.aspx.cs">
+      <DependentUpon>CreditCardUserMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\CreditCardUserMaster.aspx.designer.cs">
+      <DependentUpon>CreditCardUserMaster.aspx</DependentUpon>
     </Compile>
     <Compile Include="Master\Department.aspx.cs">
       <DependentUpon>Department.aspx</DependentUpon>
@@ -2990,6 +3545,13 @@
     <Compile Include="Master\LedgerOpeningBalance.aspx.designer.cs">
       <DependentUpon>LedgerOpeningBalance.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Master\LocalVendor.aspx.cs">
+      <DependentUpon>LocalVendor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\LocalVendor.aspx.designer.cs">
+      <DependentUpon>LocalVendor.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Master\PayrollCompany.aspx.cs">
       <DependentUpon>PayrollCompany.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3010,6 +3572,13 @@
     </Compile>
     <Compile Include="Master\SettlementLedgerMapping.aspx.designer.cs">
       <DependentUpon>SettlementLedgerMapping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Master\SiteCompany.aspx.cs">
+      <DependentUpon>SiteCompany.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\SiteCompany.aspx.designer.cs">
+      <DependentUpon>SiteCompany.aspx</DependentUpon>
     </Compile>
     <Compile Include="Master\SiteMaster.aspx.cs">
       <DependentUpon>SiteMaster.aspx</DependentUpon>
@@ -3060,6 +3629,28 @@
     <Compile Include="Master\UnitOfMeasurement.aspx.designer.cs">
       <DependentUpon>UnitOfMeasurement.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Mobile\CreditCardUploadFile.aspx.cs">
+      <DependentUpon>CreditCardUploadFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Mobile\CreditCardUploadFile.aspx.designer.cs">
+      <DependentUpon>CreditCardUploadFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Mobile\CreditCardVoucher.aspx.cs">
+      <DependentUpon>CreditCardVoucher.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Mobile\CreditCardVoucher.aspx.designer.cs">
+      <DependentUpon>CreditCardVoucher.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Mobile\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Mobile\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OneDriveApiUploader.cs" />
     <Compile Include="Payroll\Attendanceaspx.aspx.cs">
       <DependentUpon>Attendanceaspx.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3116,6 +3707,20 @@
     <Compile Include="Payroll\Test2.aspx.designer.cs">
       <DependentUpon>Test2.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PhysInventory\E-CigrateBackReport.aspx.cs">
+      <DependentUpon>E-CigrateBackReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PhysInventory\E-CigrateBackReport.aspx.designer.cs">
+      <DependentUpon>E-CigrateBackReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PhysInventory\E-CigrateReport.aspx.cs">
+      <DependentUpon>E-CigrateReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PhysInventory\E-CigrateReport.aspx.designer.cs">
+      <DependentUpon>E-CigrateReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="PhysInventory\E_CigBack_OffInventory.aspx.cs">
       <DependentUpon>E_CigBack_OffInventory.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3130,6 +3735,13 @@
     <Compile Include="PhysInventory\E_CigFront_OffInventory.aspx.designer.cs">
       <DependentUpon>E_CigFront_OffInventory.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PhysInventory\LottoBackReport.aspx.cs">
+      <DependentUpon>LottoBackReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PhysInventory\LottoBackReport.aspx.designer.cs">
+      <DependentUpon>LottoBackReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="PhysInventory\LottoBack_OffPhysicalInventory.aspx.cs">
       <DependentUpon>LottoBack_OffPhysicalInventory.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3137,12 +3749,33 @@
     <Compile Include="PhysInventory\LottoBack_OffPhysicalInventory.aspx.designer.cs">
       <DependentUpon>LottoBack_OffPhysicalInventory.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PhysInventory\LottoFrontReport.aspx.cs">
+      <DependentUpon>LottoFrontReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PhysInventory\LottoFrontReport.aspx.designer.cs">
+      <DependentUpon>LottoFrontReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="PhysInventory\LottoFront_OffPhysicalInventory.aspx.cs">
       <DependentUpon>LottoFront_OffPhysicalInventory.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="PhysInventory\LottoFront_OffPhysicalInventory.aspx.designer.cs">
       <DependentUpon>LottoFront_OffPhysicalInventory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PhysInventory\PhyInventoryTobaccoBackOfficeReport.aspx.cs">
+      <DependentUpon>PhyInventoryTobaccoBackOfficeReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PhysInventory\PhyInventoryTobaccoBackOfficeReport.aspx.designer.cs">
+      <DependentUpon>PhyInventoryTobaccoBackOfficeReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PhysInventory\PhyInventoryTobaccoFrontOfficeReport.aspx.cs">
+      <DependentUpon>PhyInventoryTobaccoFrontOfficeReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PhysInventory\PhyInventoryTobaccoFrontOfficeReport.aspx.designer.cs">
+      <DependentUpon>PhyInventoryTobaccoFrontOfficeReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="PhysInventory\PhyInvMilk.aspx.cs">
       <DependentUpon>PhyInvMilk.aspx</DependentUpon>
@@ -3186,12 +3819,54 @@
     <Compile Include="plugins\select2\erp.aspx.designer.cs">
       <DependentUpon>erp.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\AttendanceReport.aspx.cs">
+      <DependentUpon>AttendanceReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\AttendanceReport.aspx.designer.cs">
+      <DependentUpon>AttendanceReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\BankBook.aspx.cs">
       <DependentUpon>BankBook.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Report\BankBook.aspx.designer.cs">
       <DependentUpon>BankBook.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\BankCashReport.aspx.cs">
+      <DependentUpon>BankCashReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\BankCashReport.aspx.designer.cs">
+      <DependentUpon>BankCashReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\BankCashStatusRpt.aspx.cs">
+      <DependentUpon>BankCashStatusRpt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\BankCashStatusRpt.aspx.designer.cs">
+      <DependentUpon>BankCashStatusRpt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\BankDropReport.aspx.cs">
+      <DependentUpon>BankDropReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\BankDropReport.aspx.designer.cs">
+      <DependentUpon>BankDropReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\BankRecPendingReport.aspx.cs">
+      <DependentUpon>BankRecPendingReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\BankRecPendingReport.aspx.designer.cs">
+      <DependentUpon>BankRecPendingReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\BankRecReport.aspx.cs">
+      <DependentUpon>BankRecReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\BankRecReport.aspx.designer.cs">
+      <DependentUpon>BankRecReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\CarWashReport.aspx.cs">
       <DependentUpon>CarWashReport.aspx</DependentUpon>
@@ -3206,6 +3881,13 @@
     </Compile>
     <Compile Include="Report\CashBook.aspx.designer.cs">
       <DependentUpon>CashBook.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CashReceivingReport.aspx.cs">
+      <DependentUpon>CashReceivingReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CashReceivingReport.aspx.designer.cs">
+      <DependentUpon>CashReceivingReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\CashSettlement.aspx.cs">
       <DependentUpon>CashSettlement.aspx</DependentUpon>
@@ -3234,6 +3916,41 @@
     </Compile>
     <Compile Include="Report\CompositeSale.aspx.designer.cs">
       <DependentUpon>CompositeSale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CreditCardPaymentReport.aspx.cs">
+      <DependentUpon>CreditCardPaymentReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CreditCardPaymentReport.aspx.designer.cs">
+      <DependentUpon>CreditCardPaymentReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CreditCardReconsilationReport.aspx.cs">
+      <DependentUpon>CreditCardReconsilationReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CreditCardReconsilationReport.aspx.designer.cs">
+      <DependentUpon>CreditCardReconsilationReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CreditCardRecReport.aspx.cs">
+      <DependentUpon>CreditCardRecReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CreditCardRecReport.aspx.designer.cs">
+      <DependentUpon>CreditCardRecReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CreditCardReport.aspx.cs">
+      <DependentUpon>CreditCardReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CreditCardReport.aspx.designer.cs">
+      <DependentUpon>CreditCardReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CreditCardStatusRpt.aspx.cs">
+      <DependentUpon>CreditCardStatusRpt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CreditCardStatusRpt.aspx.designer.cs">
+      <DependentUpon>CreditCardStatusRpt.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\CStoreSale.aspx.cs">
       <DependentUpon>CStoreSale.aspx</DependentUpon>
@@ -3386,6 +4103,13 @@
     <Compile Include="Report\GSTReport.aspx.designer.cs">
       <DependentUpon>GSTReport.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\InventoryReport.aspx.cs">
+      <DependentUpon>InventoryReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\InventoryReport.aspx.designer.cs">
+      <DependentUpon>InventoryReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\InventoryRpt.aspx.cs">
       <DependentUpon>InventoryRpt.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3399,6 +4123,13 @@
     </Compile>
     <Compile Include="Report\Invoice.aspx.designer.cs">
       <DependentUpon>Invoice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\InvoiceRecReport.aspx.cs">
+      <DependentUpon>InvoiceRecReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\InvoiceRecReport.aspx.designer.cs">
+      <DependentUpon>InvoiceRecReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\InvoiceReport.aspx.cs">
       <DependentUpon>InvoiceReport.aspx</DependentUpon>
@@ -3420,6 +4151,34 @@
     </Compile>
     <Compile Include="Report\LedgerTransactionReport.aspx.designer.cs">
       <DependentUpon>LedgerTransactionReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\LoanAccountsReport.aspx.cs">
+      <DependentUpon>LoanAccountsReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\LoanAccountsReport.aspx.designer.cs">
+      <DependentUpon>LoanAccountsReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\PayrollReport.aspx.cs">
+      <DependentUpon>PayrollReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\PayrollReport.aspx.designer.cs">
+      <DependentUpon>PayrollReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\PendingCreditCardRecReport.aspx.cs">
+      <DependentUpon>PendingCreditCardRecReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\PendingCreditCardRecReport.aspx.designer.cs">
+      <DependentUpon>PendingCreditCardRecReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Phone_GiftCardSaleReport.aspx.cs">
+      <DependentUpon>Phone_GiftCardSaleReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Phone_GiftCardSaleReport.aspx.designer.cs">
+      <DependentUpon>Phone_GiftCardSaleReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\PSTReport.aspx.cs">
       <DependentUpon>PSTReport.aspx</DependentUpon>
@@ -3470,12 +4229,33 @@
     <Compile Include="Report\Sales_Report.aspx.designer.cs">
       <DependentUpon>Sales_Report.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\SiteHoursReport.aspx.cs">
+      <DependentUpon>SiteHoursReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\SiteHoursReport.aspx.designer.cs">
+      <DependentUpon>SiteHoursReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SitePnLReport.aspx.cs">
+      <DependentUpon>SitePnLReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\SitePnLReport.aspx.designer.cs">
+      <DependentUpon>SitePnLReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\SkipSaleReport.aspx.cs">
       <DependentUpon>SkipSaleReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Report\SkipSaleReport.aspx.designer.cs">
       <DependentUpon>SkipSaleReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SmokeMarginReport.aspx.cs">
+      <DependentUpon>SmokeMarginReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\SmokeMarginReport.aspx.designer.cs">
+      <DependentUpon>SmokeMarginReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\TenderReport.aspx.cs">
       <DependentUpon>TenderReport.aspx</DependentUpon>
@@ -3497,6 +4277,13 @@
     </Compile>
     <Compile Include="Report\UberReport.aspx.designer.cs">
       <DependentUpon>UberReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\USDReceiveReport.aspx.cs">
+      <DependentUpon>USDReceiveReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\USDReceiveReport.aspx.designer.cs">
+      <DependentUpon>USDReceiveReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="SalaryDetails.aspx.cs">
       <DependentUpon>SalaryDetails.aspx</DependentUpon>
@@ -3528,9 +4315,11 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\" />
+    <Folder Include="FileUpload\40818\" />
+    <Folder Include="FileUpload\BankDetail\" />
     <Folder Include="FileUpload\C11489\" />
     <Folder Include="FileUpload\CPayments\" />
+    <Folder Include="FileUpload\CreditCardStatement\" />
     <Folder Include="FileUpload\Incomm\" />
     <Folder Include="FileUpload\Settlement\" />
     <Folder Include="SiteDoc\" />
@@ -3543,7 +4332,7 @@
     <Content Include="Controls\IMS.Master" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App_Code\ClassDiagram.cd" />
+    <None Include="App_Data\App_Code\ClassDiagram.cd" />
     <None Include="assets\images\big\Thumbs.db" />
     <None Include="assets\libs\datatables\media\images\Sorting icons.psd" />
     <None Include="assets\libs\flot.tooltip\.bower.json" />
@@ -3601,12 +4390,12 @@
     <None Include="assets\libs\jquery-steps\build\jQuery.Steps.1.1.0.nupkg" />
     <None Include="assets\libs\jquery-steps\nuget\jQuery.Steps.nuspec" />
     <None Include="assets\libs\jquery-steps\steps.jquery.json" />
-    <None Include="bin\Method.dll.refresh" />
-    <None Include="bin\Microsoft.Practices.EnterpriseLibrary.Common.dll.refresh" />
-    <None Include="bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll.refresh" />
-    <None Include="bin\Microsoft.Practices.EnterpriseLibrary.Data.dll.refresh" />
-    <None Include="bin\Microsoft.Practices.ObjectBuilder.dll.refresh" />
-    <None Include="bin\Telerik.Web.UI.dll.refresh" />
+    <Content Include="bin\Method.dll.refresh" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Common.dll.refresh" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll.refresh" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Data.dll.refresh" />
+    <Content Include="bin\Microsoft.Practices.ObjectBuilder.dll.refresh" />
+    <Content Include="bin\Telerik.Web.UI.dll.refresh" />
     <None Include="bootstrap\css\bootstrap.css.map" />
     <None Include="bootstrap\css\bootstrap.min.css.map" />
     <None Include="bootstrap\fonts\glyphicons-halflings-regular.eot" />
@@ -3616,6 +4405,18 @@
     <None Include="bootstrap\fonts\glyphicons-halflings-regular.woff2" />
     <None Include="CalenderDate\.MySCMServerInfo" />
     <None Include="CalenderDate\SkinFile.skin.exclude" />
+    <Content Include="FileUpload\SITE_40818\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40681\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40506\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40201\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40171\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40163\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40127\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40116\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40065\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40057\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\40025\18-Mar-2024_CarWash_.xlsx" />
+    <Content Include="FileUpload\00786\18-Mar-2024_CarWash_.xlsx" />
     <None Include="fonts\fontawesome-webfont.eot" />
     <None Include="fonts\fontawesome-webfont.svg" />
     <None Include="fonts\fontawesome-webfont.ttf" />
@@ -3663,10 +4464,6 @@
       <Project>{4a94b03c-49cd-42fc-89e7-a102ccee7e0a}</Project>
       <Name>IMSCommon</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IMSDataProvider\IMSDataProvider.csproj">
-      <Project>{2504a3ea-5e06-417d-910b-4c2634a873f8}</Project>
-      <Name>IMSDataProvider</Name>
-    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -3679,12 +4476,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>3012</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>
-          </IISUrl>
+          <IISUrl>http://localhost:3013/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
@@ -3698,10 +4494,12 @@
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
-    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Tesseract.5.2.0\build\Tesseract.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Tesseract.5.2.0\build\Tesseract.targets'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
   </Target>
-  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Tesseract.5.2.0\build\Tesseract.targets" Condition="Exists('..\packages\Tesseract.5.2.0\build\Tesseract.targets')" />
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
