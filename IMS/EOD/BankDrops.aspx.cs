@@ -288,6 +288,10 @@ namespace IMS.EOD
                 DropDownList ddlInvoiceNo = (DropDownList)gvCheque.FooterRow.FindControl("ddlInvoiceNo");
                 if (txtChequeNo.Text.Trim() != "" && txtChequeDate.Text.Trim() != "" && txtChequeAmt.Text.Trim() != "")
                 {
+                    if(ViewState["ListChequeDetail"]!=null)
+                    {
+                       _ListChequeDetail = ViewState["ListChequeDetail"] as List<BankDropDetailModel>;
+                    }
                     _ListChequeDetail.Add(new BankDropDetailModel
                     {
                         BankName = txtChequeBankName.Text,
@@ -323,12 +327,16 @@ namespace IMS.EOD
             decimal cad, usd = 0M;
             decimal.TryParse(txtCAD.Text, out cad);
             decimal.TryParse(txtUSD.Text, out usd);
+            if (ViewState["ListCashDetail"] != null)
+            {
+                _ListCashDetail = ViewState["ListCashDetail"] as List<BankDropDetailModel>;
+            }
             _ListCashDetail.Add(new BankDropDetailModel
             {
                 CashCAD = cad,
                 CashUSD = usd,
             });
-
+            
             gvCash.DataSource = _ListCashDetail;
             gvCash.DataBind();
             ViewState["ListCashDetail"] = _ListCashDetail;

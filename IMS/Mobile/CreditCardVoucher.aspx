@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CreditCardVoucher.aspx.cs" Inherits="IMS.Mobile.CreditCardVoucher" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CreditCardVoucher.aspx.cs" Inherits="IMS.Mobile.CreditCardVoucher" Async="true" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">

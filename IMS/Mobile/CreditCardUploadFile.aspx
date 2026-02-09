@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CreditCardUploadFile.aspx.cs" Inherits="IMS.Mobile.CreditCardUploadFile" %>
+<%@ Page Language="C#" Async="true" AutoEventWireup="true" CodeBehind="CreditCardUploadFile.aspx.cs" Inherits="IMS.Mobile.CreditCardUploadFile" %>
 
 <!DOCTYPE html>
 

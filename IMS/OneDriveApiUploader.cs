@@ -86,29 +86,36 @@ namespace IMS
 
         public static async Task<string> UploadFileToApiAsync(FileUpload fileUpload, string generatedFileName)
         {
-            using (var client = new HttpClient { Timeout = HttpTimeout })
-            using (var form = new MultipartFormDataContent())
+            try
             {
-                fileUpload.PostedFile.InputStream.Position = 0;
-                var fileContent = new StreamContent(fileUpload.PostedFile.InputStream);
-                fileContent.Headers.ContentType = new MediaTypeHeaderValue(fileUpload.PostedFile.ContentType);
+                using (var client = new HttpClient { Timeout = HttpTimeout })
+                using (var form = new MultipartFormDataContent())
+                {
+                    fileUpload.PostedFile.InputStream.Position = 0;
+                    var fileContent = new StreamContent(fileUpload.PostedFile.InputStream);
+                    fileContent.Headers.ContentType = new MediaTypeHeaderValue(fileUpload.PostedFile.ContentType);
 
-                form.Add(fileContent, "file", generatedFileName);
-                form.Add(new StringContent("FileUpload"), "FileUrl");
+                    form.Add(fileContent, "file", generatedFileName);
+                    form.Add(new StringContent("FileUpload"), "FileUrl");
 
-                HttpResponseMessage response = await client.PostAsync(ApiUrl, form);
-                string jsonResult = await response.Content.ReadAsStringAsync();
+                    HttpResponseMessage response = await client.PostAsync(ApiUrl, form);
+                    string jsonResult = await response.Content.ReadAsStringAsync();
 
-                if (!response.IsSuccessStatusCode)
-                    throw new HttpRequestException($"Status: {response.StatusCode} | Response: {jsonResult}");
+                    if (!response.IsSuccessStatusCode)
+                        throw new HttpRequestException($"Status: {response.StatusCode} | Response: {jsonResult}");
 
-                dynamic result = JsonConvert.DeserializeObject(jsonResult);
-                return result?.webUrl
-                    ?? result?.fileUrl
-                    ?? result?.url
-                    ?? result?.fileName
-                    ?? result?.FileName
-                    ?? throw new Exception("No valid URL in API response.");
+                    dynamic result = JsonConvert.DeserializeObject(jsonResult);
+                    return result?.webUrl
+                        ?? result?.fileUrl
+                        ?? result?.url
+                        ?? result?.fileName
+                        ?? result?.FileName
+                        ?? throw new Exception("No valid URL in API response.");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
         }
 
@@ -227,7 +234,7 @@ namespace IMS
             }
             string extension = Path.GetExtension(originalFileName) ?? "";
             string reportName = GetReportNameFromSaleType(saleType);
-
+            string no = DateTime.Now.ToString("yyyyMMddHHmmssfff");
             // Count existing files for today
             string countQuery = $@"
                 SELECT COUNT(*) FROM [tbl_EODFile] 
@@ -240,8 +247,8 @@ namespace IMS
             dt?.Dispose();
 
             string finalName = count == 0
-                ? $"{siteId}/{dateString}_{reportName}{extension}"
-                : $"{siteId}/{dateString}_{reportName}{count + 1}{extension}";
+                ? $"{siteId}/{dateString}_{no}_{reportName}{extension}"
+                : $"{siteId}/{dateString}_{no}_{reportName}{count + 1}{extension}";
 
             return finalName;
         }

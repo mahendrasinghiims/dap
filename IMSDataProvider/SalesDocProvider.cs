@@ -13,7 +13,7 @@ using System.Data;
 
 /*
  ****************************************************
- Author: Satyendra Singh
+ Author: Mahendra Singh
  Created Date: 13-October-2019
  Updated Date: 09-November-2019
  ****************************************************
@@ -570,69 +570,189 @@ namespace IMSDataProvider
         }
         #endregion
 
-        public List<EODFileModel> GetEodFileLinksByDate(string saleType, DateTime dt, string SiteId)
+        public List<EODFileModel> GetEodFileLinksByDate1(string saleType, DateTime dt, string SiteId)
         {
+            //using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            //{
+            //    DateTime date = dt.Date;
+            //    List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SaleType == saleType && cc.SiteId == SiteId &&
+            //    EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+            //        .Select(cc => new EODFileModel
+            //        {
+            //            SaleLink = cc.SaleLink,
+            //            PhysicalName = cc.PhysicalName,
+            //            EODFileId = cc.EODFileID,
+            //        }).ToList();
+            //    return result;
+            //}
+
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                DateTime date = dt.Date;
-                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SaleType == saleType && cc.SiteId == SiteId &&
-                EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+                DateTime fromDate = dt.Date;
+                DateTime toDate = fromDate.AddDays(1);
+
+                List<EODFileModel> result = db.tbl_EODFile
+                    .Where(cc =>
+                        cc.SaleType == saleType &&
+                        cc.SiteId == SiteId &&
+                        cc.InitDate >= fromDate &&
+                        cc.InitDate < toDate)
                     .Select(cc => new EODFileModel
                     {
                         SaleLink = cc.SaleLink,
                         PhysicalName = cc.PhysicalName,
                         EODFileId = cc.EODFileID,
-                    }).ToList();
+                    })
+                    .ToList();
+
                 return result;
+            }
+
+        }
+
+        public List<EODFileModel> GetEodFileLinksByDate(
+    string saleType,
+    DateTime dt,
+    string siteCode)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                DateTime fromDate = dt.Date;
+                DateTime toDate = fromDate.AddDays(1);
+
+                return db.tbl_EODFile
+                    .Where(cc =>
+                        cc.SaleType == saleType &&
+                        cc.SiteId == siteCode &&
+                        cc.InitDate >= fromDate &&
+                        cc.InitDate < toDate)
+                    .Select(cc => new EODFileModel
+                    {
+                        SaleLink = cc.SaleLink,
+                        PhysicalName = cc.PhysicalName,
+                        EODFileId = cc.EODFileID,
+                    })
+                    .ToList();
             }
         }
+
         public List<EODFileModel> GetEodFileLinksByDateSurveyShift(string saleType, DateTime dt, string SiteId)
         {
+            //using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            //{
+            //    DateTime date = dt.Date;
+            //    List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == saleType && cc.SiteId == SiteId &&
+            //    EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+            //        .Select(cc => new EODFileModel
+            //        {
+            //            SaleLink = cc.SaleLink,
+            //            PhysicalName = cc.PhysicalName,
+            //            EODFileId = cc.EODFileID,
+            //        }).ToList();
+            //    return result;
+            //}
+
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                DateTime date = dt.Date;
-                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == saleType && cc.SiteId == SiteId &&
-                EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+                DateTime fromDate = dt.Date;
+                DateTime toDate = fromDate.AddDays(1);
+
+                List<EODFileModel> result = db.tbl_EODFile
+                    .Where(cc =>
+                        cc.SurveyShift == saleType &&
+                        cc.SiteId == SiteId &&
+                        cc.InitDate >= fromDate &&
+                        cc.InitDate < toDate)
                     .Select(cc => new EODFileModel
                     {
                         SaleLink = cc.SaleLink,
                         PhysicalName = cc.PhysicalName,
                         EODFileId = cc.EODFileID,
-                    }).ToList();
+                    })
+                    .ToList();
+
                 return result;
             }
+
         }
         public List<EODFileModel> GetEodFileLinksBySurveyShift(string SurveyShift, DateTime dt, string SiteId)
         {
+            //using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            //{
+            //    DateTime date = dt.Date;
+            //    List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == SurveyShift && cc.SiteId == SiteId &&
+            //    EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+            //        .Select(cc => new EODFileModel
+            //        {
+            //            SaleLink = cc.SaleLink,
+            //            PhysicalName = cc.PhysicalName,
+            //            EODFileId = cc.EODFileID,
+            //        }).ToList();
+            //    return result;
+            //}
+
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                DateTime date = dt.Date;
-                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SurveyShift == SurveyShift && cc.SiteId == SiteId &&
-                EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+                DateTime fromDate = dt.Date;
+                DateTime toDate = fromDate.AddDays(1);
+
+                List<EODFileModel> result = db.tbl_EODFile
+                    .Where(cc =>
+                        cc.SurveyShift == SurveyShift &&
+                        cc.SiteId == SiteId &&
+                        cc.InitDate >= fromDate &&
+                        cc.InitDate < toDate)
                     .Select(cc => new EODFileModel
                     {
                         SaleLink = cc.SaleLink,
                         PhysicalName = cc.PhysicalName,
                         EODFileId = cc.EODFileID,
-                    }).ToList();
+                    })
+                    .ToList();
+
                 return result;
             }
+
         }
         public List<EODFileModel> GetEodPurchaseFileLinksByDate(string saleType, DateTime dt, string InvoiceType, string SiteCode)
         {
+            //using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            //{
+            //    DateTime date = dt.Date;
+            //    List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SaleType == saleType && cc.SiteId == SiteCode && 
+            //    EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+            //        .Select(cc => new EODFileModel
+            //        {
+            //            SaleLink = cc.SaleLink,
+            //            PhysicalName = cc.PhysicalName,
+            //            EODFileId = cc.EODFileID,
+            //        }).ToList();
+            //    return result;
+            //}
+
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
             {
-                DateTime date = dt.Date;
-                List<EODFileModel> result = db.tbl_EODFile.Where(cc => cc.SaleType == saleType && cc.SiteId == SiteCode && 
-                EntityFunctions.TruncateTime(cc.InitDate) == EntityFunctions.TruncateTime(date))
+                DateTime fromDate = dt.Date;
+                DateTime toDate = fromDate.AddDays(1);
+
+                List<EODFileModel> result = db.tbl_EODFile
+                    .Where(cc =>
+                        cc.SaleType == saleType &&
+                        cc.SiteId == SiteCode &&
+                        cc.InitDate >= fromDate &&
+                        cc.InitDate < toDate)
                     .Select(cc => new EODFileModel
                     {
                         SaleLink = cc.SaleLink,
                         PhysicalName = cc.PhysicalName,
                         EODFileId = cc.EODFileID,
-                    }).ToList();
+                    })
+                    .ToList();
+
                 return result;
             }
+
+
         }
         public List<EODFileModel> GetEodDEOUploadedFileLinksByDate(string saleType, DateTime dateTime, string SaleDocId)
         {

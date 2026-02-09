@@ -1,7 +1,7 @@
 ﻿using IMSDataProvider;
 
 /*#######################################################################
-                                                  Author: Satyendra Singh 
+                                                  Author: Mahendra Singh 
   #######################################################################*/
 
 namespace IMS.Helper
