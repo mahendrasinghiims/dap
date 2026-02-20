@@ -68,6 +68,19 @@ namespace IMS.Report
                 var eCigFrontByDate = GetECigaretteFrontVarianceByDate(siteCode, startDt, endDt, categoryId: 7);
                 var lottoFrontByDate = GetLottoFrontOfficeVarianceByDate(siteCode, startDt, endDt);
 
+                // Bank Drop Variance: Get from BankReceiveReport (which returns daily entries when isMonthly=false)
+                var bankDrops = report.GetBankReceiveReport(ReportTypeEnum.BankDropDailyReport, siteCode, startDt, endDt) ?? new List<BankReceiveReportModel>();
+                var bankDropsByDate = bankDrops
+                    .Where(x => !string.IsNullOrEmpty(x.StrTransactionDate))
+                    .GroupBy(x => 
+                    {
+                        DateTime.TryParseExact(x.StrTransactionDate, "dd-MMM-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime d);
+                        return d.Date; 
+                    })
+                    .ToDictionary(g => g.Key, g => g.Sum(x => x.SumOfDifference));
+
+                var lottoOnlineByDate = GetLottoOnlineVarianceByDate(siteCode, startDt, endDt);
+
                 for (var dt = startDt; dt <= endDt; dt = dt.AddDays(1))
                 {
                     invBackByDate.TryGetValue(dt, out var invBackDay);
@@ -79,11 +92,12 @@ namespace IMS.Report
                     tobaccoFrontByDate.TryGetValue(dt, out var tobaccoFrontDay);
                     eCigFrontByDate.TryGetValue(dt, out var eCigFrontDay);
                     lottoFrontByDate.TryGetValue(dt, out var lottoFrontDay);
+                    bankDropsByDate.TryGetValue(dt, out var bankDropDiff);
 
                     var row = new VarianceSummaryReportModel
                     {
                         ReportName = "Variance Summary Report",
-                        StrDate = dt.ToString("d-MMM-yyyy", CultureInfo.InvariantCulture),
+                        StrDate = dt.ToString("dd-MMM-yyyy", CultureInfo.InvariantCulture),
                     };
 
                     // "Variance Report Back office" columns:
@@ -138,14 +152,17 @@ namespace IMS.Report
                     {
                         row.ElectronicDifferencePOS = settleDay.DifferencePOS;
                         row.ElectronicDifferenceSettlements = settleDay.DifferenceSettlements;
-                        row.ElectronicSumOfDiff = settleDay.DifferencePOS + settleDay.DifferenceSettlements + settleDay.DifferenceEFTNotifications;
+                        row.EftNotification= settleDay.DifferenceEFTNotifications;
+                        //row.ElectronicSumOfDiff = settleDay.DifferencePOS + settleDay.DifferenceSettlements;
                     }
 
                     // Bank drop + Lotto online: placeholders (kept for screenshot-format parity)
                     row.BankDropName = string.Empty;
-                    row.BankDropDifference = 0;
-                    row.LottoOnlineDifferenceSold = 0;
-                    row.LottoOnlineDifferencePayout = 0;
+                    row.BankDropDifference = Convert.ToDecimal(bankDropDiff);
+
+                    lottoOnlineByDate.TryGetValue(dt, out var lottoOnlineDay);
+                    row.LottoOnlineDifferenceSold = lottoOnlineDay.Sold;
+                    row.LottoOnlineDifferencePayout = lottoOnlineDay.Payout;
 
                     // Final Sum of Difference: sum abs across the populated numeric diffs
                     row.SumOfDifference =
@@ -155,7 +172,7 @@ namespace IMS.Report
                         Math.Abs(row.InventoryFrontOfficeDifference) +
                         Math.Abs(row.MilkDifference) +
                         Math.Abs(row.WwfDifference) +
-                        Math.Abs(row.ElectronicSumOfDiff) +
+                        Math.Abs(row.EftNotification) + Math.Abs(row.ElectronicDifferencePOS)+ Math.Abs(row.ElectronicDifferenceSettlements) +
                         Math.Abs(row.BankDropDifference) +
                         Math.Abs(row.LottoOnlineDifferenceSold) +
                         Math.Abs(row.LottoOnlineDifferencePayout);
@@ -175,7 +192,7 @@ namespace IMS.Report
         {
             public string NamesHtml { get; set; } = string.Empty;
             public string DiffsHtml { get; set; } = string.Empty;
-            public decimal SumAbsDiff { get; set; }
+            public decimal SumAbsDiff { get; set; } 
         }
 
         private static CategoryWiseDisplayResult BuildCategoryWiseDisplay(IEnumerable<InventoryReportModel> items, Func<InventoryReportModel, string> itemTextSelector)
@@ -550,6 +567,49 @@ namespace IMS.Report
             {
                 // swallow; summary report should still load even if this piece fails
             }
+            return dict;
+        }
+
+        private static Dictionary<DateTime, (decimal Sold, decimal Payout)> GetLottoOnlineVarianceByDate(
+            string siteId,
+            DateTime fromDate,
+            DateTime toDate)
+        {
+            var dict = new Dictionary<DateTime, (decimal Sold, decimal Payout)>();
+            try
+            {
+                var cs = ConfigurationManager.ConnectionStrings["SwiftIMSPark"]?.ConnectionString;
+                if (string.IsNullOrWhiteSpace(cs)) return dict;
+
+                using (var con = new SqlConnection(cs))
+                using (var cmd = new SqlCommand(@"
+                    SELECT doc.SaleDocDate, dtl.ShiftDiffSold, dtl.ShiftDiffPayout
+                    FROM Tbl_OnlineLottoSale dtl
+                    INNER JOIN Tbl_SalesDocVoucher doc ON dtl.SalesDocID = doc.SalesDocID
+                    WHERE doc.SiteId = @SiteId AND doc.ItemCategoryID = 2
+                    AND doc.SaleDocDate >= @FromDate AND doc.SaleDocDate <= @ToDate", con))
+                {
+                    cmd.Parameters.AddWithValue("@SiteId", siteId ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@FromDate", fromDate.Date);
+                    cmd.Parameters.AddWithValue("@ToDate", toDate.Date.AddDays(1).AddSeconds(-1));
+
+                    var dt = new DataTable();
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        con.Open();
+                        da.Fill(dt);
+                    }
+
+                    foreach (DataRow r in dt.Rows)
+                    {
+                        if (!TryReadDate(r, "SaleDocDate", out var trxDt)) continue;
+                        var sold = ReadDecimalCol(r, "ShiftDiffSold");
+                        var payout = ReadDecimalCol(r, "ShiftDiffPayout");
+                        dict[trxDt.Date] = (sold, payout);
+                    }
+                }
+            }
+            catch { }
             return dict;
         }
 

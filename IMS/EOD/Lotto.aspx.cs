@@ -64,6 +64,10 @@ namespace IMS.EOD
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                     if (Session["EId"] != null)
                     {
+                        if (Request.QueryString["EODDt"] != null)
+                        {
+                            Session["DEODt"] = Request.QueryString["EODDt"].ToString();
+                        }
                         _RoleId = Session["mRoleID"].ToString();
                         if (Request.QueryString["VId"] == null)
                         {
@@ -84,20 +88,14 @@ namespace IMS.EOD
 
                             BindLottoGrid(Convert.ToDateTime(txtDate.Text));
                             BindEODfile();
-                            var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.Lotto, Session["SId"].ToString());                            
+                            var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.Lotto, Session["SId"].ToString());
                             BindOnlineLotoSaleDetails();
-                            //GetCashPayoutFromTill(Convert.ToDateTime(txtDate.Text));
-                            if (Session["mDesig"].ToString().Trim() == "1")
-                            {
-                                //Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [DEO]='" + Session["EId"].ToString() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
-                                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
-                                ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                            Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                            ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
+                            if (Session["SId"] != null)
                                 ddlSite.SelectedValue = Session["SId"].ToString();
-                            }
-                            else
-                            {
-                                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] WHERE [SiteCode]='" + Session["SId"].ToString() + "' ORDER BY [SiteName]", "SiteName", "SiteCode");
-                            }
+                            if(Request.QueryString["SId"]!=null)
+                                ddlSite.SelectedValue = Request.QueryString["SId"].ToString();
                             bool _flag = false;
                             if (voucherRecord.SalesDocVoucherDetailModelList.Count > 0)
                             {
@@ -119,7 +117,7 @@ namespace IMS.EOD
                             {
                                 gvbind();
                             }
-                            
+
                             BindUploadedEODfile();
                         }
                         else
@@ -238,15 +236,26 @@ namespace IMS.EOD
             try
             {
                 dt = dt.Date;
-                var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.Lotto, Session["SId"].ToString());
+                string siteId = "";
+                if (Session["SId"] != null)
+                {
+                    siteId = Session["SId"].ToString();
+                }
+                if (Request.QueryString["SId"] != null)// for view only
+                {
+                    siteId = Request.QueryString["SId"];
+                    btnSubmit.Visible = false;
+                    btnUpdate.Visible = false;
+                }
+                var voucherRecord = new SalesDocProvider().GetSalesDocVoucher(txtDate.Text, ItemCategoryEnum.Lotto, siteId);
                 Pk_SalesDocId = voucherRecord.SalesDocId;
                 _SiteId = voucherRecord.SiteId;
                 ddlSite.SelectedValue = _SiteId;
                 List<string> lstBrandName = voucherRecord.SalesDocVoucherItemList.Where(cc => !string.IsNullOrEmpty(cc.Brand)).Select(cc => cc.Brand).ToList();
                 lstBrandName.Insert(0, "--Select--");
                 BindBrandDropdown(lstBrandName);
-                var data=voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
-                                                      && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).OrderByDescending(cc=>cc.DisplayOrder).ToList();
+                var data = voucherRecord.SalesDocVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
+                                                        && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).OrderByDescending(cc => cc.DisplayOrder).ToList();
                 gvTLotto.DataSource = data;
                 gvTLotto.DataBind();
                 Pk_SalesDocId = voucherRecord.SalesDocId;

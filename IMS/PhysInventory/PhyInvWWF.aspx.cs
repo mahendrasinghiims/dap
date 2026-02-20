@@ -51,7 +51,7 @@ namespace IMS.PhysInventory
                         btnApproved.Style["display"] = "none";
                     btnReturn.Style["display"] = "none";
                     lblMsg.Text = "";
-                    if (Session["EODDt"] != "")
+                    if (Session["EODDt"] !=null)
                     {
                         txtDate.Text = Session["EODDt"].ToString();
                     }                    
@@ -112,7 +112,18 @@ namespace IMS.PhysInventory
             try
             {
                 dt = dt.Date;
-                var voucherRecord = new PhysicalInventoryProvider().GetOtherPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId, Session["SId"].ToString());
+                string siteId = "";
+                if (Session["SId"] != null)
+                {
+                    siteId = Session["SId"].ToString();
+                }
+                if (Request.QueryString["sid"] != null)// open for view only
+                {
+                    siteId = Request.QueryString["sid"];
+                    btnSubmit.Visible = false;
+                    btnUpdate.Visible = false;
+                }
+                var voucherRecord = new PhysicalInventoryProvider().GetOtherPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId, siteId);
                 //var voucherRecord1 = new FrontOfficePhysicalInventoryProvider().GetPhysicalInventoryForFrontEndVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId);
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)

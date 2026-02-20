@@ -36,7 +36,7 @@ namespace IMSCommon
         // Electronic settlement
         public decimal ElectronicDifferencePOS { get; set; }
         public decimal ElectronicDifferenceSettlements { get; set; }
-        public decimal ElectronicSumOfDiff { get; set; }
+        public decimal EftNotification { get; set; }
 
         // Bank drop (placeholder until wired)
         public string BankDropName { get; set; } = string.Empty;

@@ -35,7 +35,7 @@ namespace IMS.Mobile
             string downloadUrl;
             try
             {
-                downloadUrl = IMS.OneDriveApiUploader.GetDownloadUrl(filePath);
+                downloadUrl = IMS.OneDriveApiUploader.GetRawDownloadUrl(filePath);
             }
             catch (Exception ex)
             {

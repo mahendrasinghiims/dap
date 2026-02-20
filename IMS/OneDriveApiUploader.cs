@@ -255,6 +255,25 @@ namespace IMS
         public static string GetDownloadUrl(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath))
+                return "javascript:void(0);";
+
+            string encodedPath = HttpUtility.UrlEncode(filePath.Trim());
+            
+            // Try to get application-relative path
+            string appPath = "";
+            try
+            {
+                appPath = HttpContext.Current?.Request?.ApplicationPath?.TrimEnd('/') ?? "";
+            }
+            catch { }
+
+            // Redirect to local handler for "direct open" (inline)
+            return $"{appPath}/Mobile/OpenDocument.aspx?filePath={encodedPath}";
+        }
+
+        public static string GetRawDownloadUrl(string filePath)
+        {
+            if (string.IsNullOrWhiteSpace(filePath))
                 return "javascript:void(0);"; // or "#" or show "N/A"
 
             string baseUrl = ConfigurationManager.AppSettings["OneDrive:ApiBaseUrl"];

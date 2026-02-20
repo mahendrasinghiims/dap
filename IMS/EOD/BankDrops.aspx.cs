@@ -37,9 +37,15 @@ namespace IMS.EOD
                 _ListCashDetail.Clear();
                 if (Session["mRoleID"] != null && Session["EId"] != null)
                 {
+                    if (Request.QueryString["EODDt"] != null)
+                    {
+                        Session["EODDt"] = Request.QueryString["EODDt"].ToString();
+                    }
+                    if (Request.QueryString["SId"] != null)
+                    {
+                        Session["SId"] = Request.QueryString["SId"].ToString();
+                    }
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                    //Query.FillDDNon(ddlThirdPartyEmp, "SELECT [EmpId],[EmpName] FROM [tbl_Employee] ORDER BY [EmpName]", "EmpName", "EmpId");
-                    //ddlThirdPartyEmp.Items.Insert(0, new ListItem("---Select---", "0"));
                     Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [VendorId]='" + Session["VId"].ToString() + "' AND [SiteId]='" + Session["SId"].ToString() + "' ORDER BY [BankName]", "BankName", "BankName");
                     ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
                     if (Request.QueryString["VId"] == null)
