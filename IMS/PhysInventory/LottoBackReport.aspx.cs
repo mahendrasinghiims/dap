@@ -1,4 +1,4 @@
-﻿using IMS.Helper;
+using IMS.Helper;
 using IMSCommon;
 using IMSDataProvider;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
@@ -18,7 +18,17 @@ namespace IMS.PhysInventory
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+            {
+                var fromQs = Request.QueryString["FromDate"] ?? Request.QueryString["fromDate"] ?? Request.QueryString["EODDt"];
+                var toQs = Request.QueryString["ToDate"] ?? Request.QueryString["toDate"] ?? fromQs;
+                if (!string.IsNullOrWhiteSpace(fromQs))
+                {
+                    txtFromDate.Text = fromQs;
+                    txtToDate.Text = string.IsNullOrWhiteSpace(toQs) ? fromQs : toQs;
+                    BindMilkGrid2();
+                }
+            }
         }
         private void BindMilkGrid()
         {
@@ -66,12 +76,14 @@ namespace IMS.PhysInventory
                 }
 
                 var allItems = new List<ItemModel>();
+                var qsSiteId = Request.QueryString["SiteId"] ?? Request.QueryString["SId"] ?? Request.QueryString["siteId"];
+                var siteIdToUse = !string.IsNullOrWhiteSpace(qsSiteId) ? qsSiteId : (Session["SId"]?.ToString() ?? "");
 
                 // Iterate over the date range and fetch data for each date
                 for (DateTime currentDate = fromDate; currentDate <= toDate; currentDate = currentDate.AddDays(1))
                 {
                     var voucherRecord = new LottoryProvider().GetLottoBackOffPhysicalInventoryVoucherLottoReport(
-                        currentDate, _CategoryId, Session["SId"].ToString());
+                        currentDate, _CategoryId, siteIdToUse);
 
                     if (voucherRecord != null && voucherRecord.PhysicalInventoryVoucherItemList != null)
                     {

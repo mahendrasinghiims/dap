@@ -36,6 +36,8 @@ namespace IMS.Master
         }
         void gvbind()
         {
+            string siteId = "0";
+            siteId= ddlSite.SelectedValue;
             sql = "";
             sql = "SELECT MAX(SNo)+1 AS SId FROM [tbl_Bank]";
             db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
@@ -62,8 +64,15 @@ namespace IMS.Master
                 DataReader.Close();
             }
             sql = "";
-            sql = "SELECT [SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address] FROM [tbl_Bank]  ORDER BY [BankName]";
-            DataTable dt = Query.ShowResult.FetchDataTable(sql);
+            if (siteId == "0")
+            {
+                sql = "SELECT B.[SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address],S.SiteName FROM [tbl_Bank] B INNER JOIN tbl_Site S ON B.SiteId=S.SiteCode  ORDER BY [BankName]";
+            }
+            else
+            {
+                sql = "SELECT B.[SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address],S.SiteName FROM [tbl_Bank] B INNER JOIN tbl_Site S ON B.SiteId=S.SiteCode WHERE B.SiteID='" + siteId + "' ORDER BY [BankName]";
+            }
+                DataTable dt = Query.ShowResult.FetchDataTable(sql);
             if (dt != null)
             {
                 gvBank.DataSource = dt;
@@ -105,9 +114,9 @@ namespace IMS.Master
                     ds.Dispose(); ds.Clear(); ds = null;
                 }
                 sql = "";
-                sql = "INSERT INTO [tbl_Bank]([VendorId],[SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address]) VALUES('" + Session["VId"].ToString() +
-                    "','" + ddlSite.SelectedValue + "','" + txtBankId.Text + "','" + txtBranchNumber.Text.Trim() + "','" + txtBankNm.Text.Trim() + "','" + txtAccountNo.Text.Trim() + "','" +
-                    txtTransitNo.Text.Trim() + "','" + txtBranch.Text.Trim().Replace("'", "''") + "','" + txtAddress.Text.Trim().Replace("'", "''") + "')";
+                sql = "INSERT INTO [tbl_Bank]([VendorId],[SiteId],[BankId],[BankName],[AcNo],[TransitNo],[BranchNumber],[Branch],[Address]) " +
+                    "VALUES('" + Session["VId"].ToString() +"','" + ddlSite.SelectedValue + "','" + txtBankId.Text + "','" + txtBankNm.Text.Trim() + "','" + txtAccountNo.Text.Trim() + "','" + txtTransitNo.Text.Trim() + "'" +
+                    ",'" +txtBranch.Text.Trim() + "','" + txtBranch.Text.Trim() + "','" + txtAddress.Text.Trim().Replace("'", "''") + "')";
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
                 if (db.ExecuteNonQuery(CommandType.Text, sql) == 1)
                 {

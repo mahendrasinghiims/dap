@@ -1,4 +1,4 @@
-﻿using IMS.Helper;
+using IMS.Helper;
 using IMSCommon;
 using IMSDataProvider;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
@@ -32,6 +32,15 @@ namespace IMS.PhysInventory
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 if (Session["mRoleID"] != null)
                 {
+                    // Support deep-linking from VarianceSummaryReport with date in query string
+                    var fromQs = Request.QueryString["FromDate"] ?? Request.QueryString["fromDate"] ?? Request.QueryString["EODDt"];
+                    var toQs = Request.QueryString["ToDate"] ?? Request.QueryString["toDate"] ?? fromQs;
+                    if (!string.IsNullOrWhiteSpace(fromQs))
+                    {
+                        txtDateFrom.Text = fromQs;
+                        txtToDate.Text = string.IsNullOrWhiteSpace(toQs) ? fromQs : toQs;
+                    }
+
                     int Categoryid = Convert.ToInt32(Request.QueryString["CategoryId"]);
                     int SubCategoryid = Convert.ToInt32(Request.QueryString["SubCategortId"]);
                     FillGrid(Categoryid, SubCategoryid);
@@ -51,8 +60,10 @@ namespace IMS.PhysInventory
         {
             try
             {
+                var qsSiteId = Request.QueryString["SiteId"] ?? Request.QueryString["SId"] ?? Request.QueryString["siteId"];
+                var siteIdToUse = !string.IsNullOrWhiteSpace(qsSiteId) ? qsSiteId : (Session["SId"]?.ToString() ?? "");
                 sql = "";
-                sql = "EXEC usp_GetTobaccoFrontReport '" + Session["SId"].ToString() + "'," + CategoryId + "," + SubCategoryId + ",'" + txtDateFrom.Text + "','" + txtToDate.Text + "'";
+                sql = "EXEC usp_GetTobaccoFrontReport '" + siteIdToUse + "'," + CategoryId + "," + SubCategoryId + ",'" + txtDateFrom.Text + "','" + txtToDate.Text + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);
                 if (dt.Rows.Count > 0)
                 {

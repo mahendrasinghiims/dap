@@ -18,6 +18,15 @@ namespace IMS.Report
     public partial class VarianceSummaryReport : System.Web.UI.Page
     {
         static IReport report;
+        private enum LinkContext
+        {
+            VarianceBackOffice,
+            VarianceFrontOffice,
+            InventoryBackOffice,
+            InventoryFrontOffice,
+            Milk,
+            WWF
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -100,12 +109,14 @@ namespace IMS.Report
                         StrDate = dt.ToString("dd-MMM-yyyy", CultureInfo.InvariantCulture),
                     };
 
+                    var rowDateForLinks = dt; // always use the grid's first-column date for hyperlinks
+
                     // "Variance Report Back office" columns:
                     // Show ALL items (non-zero differences) from Tobacco Back office + Lotto Back office sources for that date.
                     var backCandidates = new List<InventoryReportModel>();
                     if (tobaccoBackDay != null) backCandidates.AddRange(tobaccoBackDay);
                     if (lottoBackDay != null) backCandidates.AddRange(lottoBackDay);
-                    var backFmt = BuildCategoryWiseDisplay(backCandidates, x => x.Item);
+                    var backFmt = BuildCategoryWiseDisplay(backCandidates, x => x.Item, LinkContext.VarianceBackOffice, rowDateForLinks, siteCode);
                     row.VarianceBackOfficeCategoryName = backFmt.NamesHtml;
                     row.VarianceBackOfficeDifferenceText = backFmt.DiffsHtml;
                     row.VarianceBackOfficeDifference = backFmt.SumAbsDiff;
@@ -116,18 +127,18 @@ namespace IMS.Report
                     if (tobaccoFrontDay != null) frontCandidates.AddRange(tobaccoFrontDay);
                     if (eCigFrontDay != null) frontCandidates.AddRange(eCigFrontDay);
                     if (lottoFrontDay != null) frontCandidates.AddRange(lottoFrontDay);
-                    var frontFmt = BuildCategoryWiseDisplay(frontCandidates, x => x.Item);
+                    var frontFmt = BuildCategoryWiseDisplay(frontCandidates, x => x.Item, LinkContext.VarianceFrontOffice, rowDateForLinks, siteCode);
                     row.VarianceFrontOfficeCategoryName = frontFmt.NamesHtml;
                     row.VarianceFrontOfficeDifferenceText = frontFmt.DiffsHtml;
                     row.VarianceFrontOfficeDifference = frontFmt.SumAbsDiff;
 
                     // "Inventory Report" columns: show ALL items (non-zero differences) for each stockpoint.
-                    var invBackFmt = BuildCategoryWiseDisplay(invBackDay, x => x.Item);
+                    var invBackFmt = BuildCategoryWiseDisplay(invBackDay, x => x.Item, LinkContext.InventoryBackOffice, rowDateForLinks, siteCode);
                     row.InventoryBackOfficeItemName = invBackFmt.NamesHtml;
                     row.InventoryBackOfficeDifferenceText = invBackFmt.DiffsHtml;
                     row.InventoryBackOfficeDifference = invBackFmt.SumAbsDiff;
 
-                    var invFrontFmt = BuildCategoryWiseDisplay(invFrontDay, x => x.Item);
+                    var invFrontFmt = BuildCategoryWiseDisplay(invFrontDay, x => x.Item, LinkContext.InventoryFrontOffice, rowDateForLinks, siteCode);
                     row.InventoryFrontOfficeItemName = invFrontFmt.NamesHtml;
                     row.InventoryFrontOfficeDifferenceText = invFrontFmt.DiffsHtml;
                     row.InventoryFrontOfficeDifference = invFrontFmt.SumAbsDiff;
@@ -135,14 +146,20 @@ namespace IMS.Report
                     // Milk / WWF (all stockpoints combined): show ALL items (non-zero differences) for that category.
                     var milkFmt = BuildCategoryWiseDisplay(
                         (invAllDay ?? new List<InventoryReportModel>()).Where(x => x != null && string.Equals(x.ItemCategoryName, "Milk", StringComparison.OrdinalIgnoreCase)),
-                        x => x.Item);
+                        x => x.Item,
+                        LinkContext.Milk,
+                        rowDateForLinks,
+                        siteCode);
                     row.MilkItemName = milkFmt.NamesHtml;
                     row.MilkDifferenceText = milkFmt.DiffsHtml;
                     row.MilkDifference = milkFmt.SumAbsDiff;
 
                     var wwfFmt = BuildCategoryWiseDisplay(
                         (invAllDay ?? new List<InventoryReportModel>()).Where(x => x != null && string.Equals(x.ItemCategoryName, "WWF", StringComparison.OrdinalIgnoreCase)),
-                        x => x.Item);
+                        x => x.Item,
+                        LinkContext.WWF,
+                        rowDateForLinks,
+                        siteCode);
                     row.WwfItemName = wwfFmt.NamesHtml;
                     row.WwfDifferenceText = wwfFmt.DiffsHtml;
                     row.WwfDifference = wwfFmt.SumAbsDiff;
@@ -195,7 +212,12 @@ namespace IMS.Report
             public decimal SumAbsDiff { get; set; } 
         }
 
-        private static CategoryWiseDisplayResult BuildCategoryWiseDisplay(IEnumerable<InventoryReportModel> items, Func<InventoryReportModel, string> itemTextSelector)
+        private static CategoryWiseDisplayResult BuildCategoryWiseDisplay(
+            IEnumerable<InventoryReportModel> items,
+            Func<InventoryReportModel, string> itemTextSelector,
+            LinkContext linkContext,
+            DateTime rowDateForLinks,
+            string siteIdForLinks)
         {
             var result = new CategoryWiseDisplayResult();
             if (items == null) return result;
@@ -223,10 +245,16 @@ namespace IMS.Report
                              .ThenBy(x => (itemTextSelector?.Invoke(x) ?? x.Item ?? string.Empty)))
                 {
                     var itemText = itemTextSelector?.Invoke(it) ?? it.Item ?? string.Empty;
+                    var url = TryGetLinkUrl(cat, linkContext, rowDateForLinks, siteIdForLinks);
+
                     names.Append("<div class='val-row'>")
+                        .Append(string.IsNullOrWhiteSpace(url)
+                            ? ""
+                            : "<a target='_blank' href='" + HttpUtility.HtmlAttributeEncode(url) + "'>")
                         .Append(HttpUtility.HtmlEncode(cat))
                         .Append(" ")
                         .Append(HttpUtility.HtmlEncode(itemText))
+                        .Append(string.IsNullOrWhiteSpace(url) ? "" : "</a>")
                         .Append("</div>");
                     diffs.Append("<div class='val-row'>")
                         .Append(it.DifferenceQuantity.ToString("0.##", inv))
@@ -239,6 +267,119 @@ namespace IMS.Report
             result.NamesHtml = names.ToString();
             result.DiffsHtml = diffs.ToString();
             return result;
+        }
+
+        private static string TryGetLinkUrl(string categoryLabel, LinkContext ctx, DateTime rowDateForLinks, string siteIdForLinks)
+        {
+            categoryLabel = (categoryLabel ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(categoryLabel)) return string.Empty;
+
+            var normalizedDate = rowDateForLinks.ToString("dd-MMM-yyyy", CultureInfo.InvariantCulture);
+            siteIdForLinks = (siteIdForLinks ?? string.Empty).Trim();
+
+            // Variance report category links (tobacco subcategories, e-cig, lotto)
+            if (ctx == LinkContext.VarianceBackOffice || ctx == LinkContext.VarianceFrontOffice)
+            {
+                // Lotto
+                if (categoryLabel.IndexOf("Lotto", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    var baseUrl = ctx == LinkContext.VarianceBackOffice
+                        ? "../PhysInventory/LottoBackReport.aspx"
+                        : "../PhysInventory/LottoFrontReport.aspx";
+                    return AppendCommonQuery(baseUrl, normalizedDate, siteIdForLinks);
+                }
+
+                // E-Cigarette
+                if (categoryLabel.IndexOf("E-Cigarette", StringComparison.OrdinalIgnoreCase) >= 0
+                    || categoryLabel.IndexOf("E Cigarette", StringComparison.OrdinalIgnoreCase) >= 0
+                    || categoryLabel.IndexOf("E-Cig", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    // User asked link like TobaccoBackOfficeReport with CategoryId=7&SubCategortId=0 (back)
+                    var baseUrl = ctx == LinkContext.VarianceBackOffice
+                        ? "../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=7&SubCategortId=0"
+                        : "../PhysInventory/E-CigrateReport.aspx?CategoryId=7";
+                    return AppendCommonQuery(baseUrl, normalizedDate, siteIdForLinks);
+                }
+
+                // Tobacco subcategories
+                if (categoryLabel.IndexOf("Tobacco", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    var subId = 0;
+                    if (categoryLabel.IndexOf("Cigarette", StringComparison.OrdinalIgnoreCase) >= 0) subId = 23;
+                    else if (categoryLabel.IndexOf("Chewing", StringComparison.OrdinalIgnoreCase) >= 0) subId = 26;
+                    else if (categoryLabel.IndexOf("Cigars", StringComparison.OrdinalIgnoreCase) >= 0) subId = 27;
+                    else if (categoryLabel.IndexOf("Singles", StringComparison.OrdinalIgnoreCase) >= 0) subId = 28;
+
+                    if (subId > 0)
+                    {
+                        var baseUrl = ctx == LinkContext.VarianceBackOffice
+                            ? $"../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId={subId}"
+                            : $"../PhysInventory/PhyInventoryTobaccoFrontOfficeReport.aspx?CategoryId=4&SubCategortId={subId}";
+                        return AppendCommonQuery(baseUrl, normalizedDate, siteIdForLinks);
+                    }
+
+                    // Fallback generic tobacco pages
+                    var fallback = ctx == LinkContext.VarianceBackOffice
+                        ? "../PhysInventory/Physinventory_Tobacco_Backoff.aspx"
+                        : "../PhysInventory/Physinventory_Tobacco_FontOffice.aspx";
+                    return AppendCommonQuery(fallback, normalizedDate, siteIdForLinks);
+                }
+            }
+
+            // Inventory / Milk / WWF links
+            if (categoryLabel.Equals("Milk", StringComparison.OrdinalIgnoreCase) || ctx == LinkContext.Milk)
+                return AppendCommonQuery("../PhysInventory/PhyInvMilk.aspx", normalizedDate, siteIdForLinks);
+            if (categoryLabel.Equals("WWF", StringComparison.OrdinalIgnoreCase) || ctx == LinkContext.WWF)
+                return AppendCommonQuery("../PhysInventory/PhyInvWWF.aspx", normalizedDate, siteIdForLinks);
+
+            if (categoryLabel.Equals("Lotto", StringComparison.OrdinalIgnoreCase))
+            {
+                var baseUrl = (ctx == LinkContext.InventoryBackOffice)
+                    ? "../PhysInventory/LottoBack_OffPhysicalInventory.aspx"
+                    : "../PhysInventory/LottoFront_OffPhysicalInventory.aspx";
+                return AppendCommonQuery(baseUrl, normalizedDate, siteIdForLinks);
+            }
+            if (categoryLabel.Equals("Tobacco", StringComparison.OrdinalIgnoreCase))
+            {
+                var baseUrl = (ctx == LinkContext.InventoryBackOffice)
+                    ? "../PhysInventory/Physinventory_Tobacco_Backoff.aspx"
+                    : "../PhysInventory/Physinventory_Tobacco_FontOffice.aspx";
+                return AppendCommonQuery(baseUrl, normalizedDate, siteIdForLinks);
+            }
+            if (categoryLabel.Equals("E-Cigarette", StringComparison.OrdinalIgnoreCase) || categoryLabel.Equals("E Cigarette", StringComparison.OrdinalIgnoreCase))
+            {
+                var baseUrl = (ctx == LinkContext.InventoryBackOffice)
+                    ? "../PhysInventory/E_CigBack_OffInventory.aspx"
+                    : "../PhysInventory/E_CigFront_OffInventory.aspx";
+                return AppendCommonQuery(baseUrl, normalizedDate, siteIdForLinks);
+            }
+
+            return string.Empty;
+        }
+
+        private static string AppendCommonQuery(string url, string date, string siteId)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return string.Empty;
+
+            var sep = url.Contains("?") ? "&" : "?";
+            var parts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(date))
+            {
+                var encodedDate = HttpUtility.UrlEncode(date);
+                // Add three common keys to maximize compatibility with existing pages.
+                // Pages can choose to read FromDate/ToDate or EODDt.
+                parts.Add("FromDate=" + encodedDate);
+                parts.Add("ToDate=" + encodedDate);
+                parts.Add("EODDt=" + encodedDate);
+            }
+            if (!string.IsNullOrWhiteSpace(siteId))
+            {
+                var encodedSite = HttpUtility.UrlEncode(siteId);
+                parts.Add("SiteId=" + encodedSite);
+                parts.Add("SId=" + encodedSite);
+            }
+            if (parts.Count == 0) return url;
+            return url + sep + string.Join("&", parts);
         }
 
         private static Dictionary<DateTime, List<InventoryReportModel>> GetTobaccoBackOfficeVarianceByDate(

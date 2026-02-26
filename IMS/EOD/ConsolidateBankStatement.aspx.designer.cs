@@ -132,6 +132,24 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.GridView gvRecon2;
 
         /// <summary>
+        /// lblDisputed control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDisputed;
+
+        /// <summary>
+        /// gvDisputed control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvDisputed;
+
+        /// <summary>
         /// tblUpdate control.
         /// </summary>
         /// <remarks>

@@ -123,4 +123,35 @@ function highlightRowReturn(element) {
     }
 }
 
+/**
+ * Apply color coding to report difference cells:
+ * - Red for negative differences (< 0)
+ * - Green for positive differences (> 0)
+ * @param {HTMLElement} tableElement - The table element to process
+ */
+window.applyReportNegativeDiffColors = function (tableElement) {
+    if (!tableElement) return;
+
+    // Find all cells with class 'report-diff' in tbody and tfoot
+    var diffCells = tableElement.querySelectorAll('tbody .report-diff, tfoot .report-diff');
+
+    diffCells.forEach(function (cell) {
+        // Get the text content and parse as number
+        var textContent = cell.textContent || cell.innerText;
+        var value = parseFloat(textContent.replace(/[^0-9.-]/g, ''));
+
+        // Remove existing diff classes
+        cell.classList.remove('diff-negative', 'diff-positive');
+
+        // Apply appropriate class based on value
+        if (!isNaN(value)) {
+            if (value < 0) {
+                cell.classList.add('diff-negative');
+            } else if (value > 0) {
+                cell.classList.add('diff-positive');
+            }
+        }
+    });
+};
+
 

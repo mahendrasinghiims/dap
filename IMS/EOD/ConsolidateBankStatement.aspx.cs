@@ -19,6 +19,7 @@ namespace IMS.EOD
         private SqlDatabase db;
         DataTable ConsoTable = new DataTable();
         DataTable ConsoTable2 = new DataTable();
+        DataTable ConsoTableDisputed = new DataTable();
         static string DateFrom, DateTo;
         static string SIte = "";
         protected void Page_Load(object sender, EventArgs e)
@@ -106,21 +107,33 @@ namespace IMS.EOD
                 GridView1.DataSource = GridView1.EmptyDataText;
                 GridView1.DataBind();
             }
-            ConsoTable2 = Query.ShowResult.FetchDataTable("SELECT [SNo],REPLACE(CONVERT(varchar(20),[TransactionDate], 106),' ','-') AS [TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[BankDropId],[TotalAmt],[Bank],[InvoiceId],[InvoiceReturnId],[CreditCardSNo],[FrBank],[ToBank],[SattlementNo],[DirConcile],SiteId FROM [BankTranSave] WHERE [TransactionDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' and [Bank]='" + ddlbank.SelectedValue + "' AND [BStatus]='" + "1" + "' AND SIteId='" + ddlSite.SelectedValue + "' ORDER BY [TransactionDate]");// AND [TransactionType]='" + "BDropInv" + "'
+            ConsoTable2 = Query.ShowResult.FetchDataTable("SELECT [SNo],REPLACE(CONVERT(varchar(20),[TransactionDate], 106),' ','-') AS [TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[BankDropId],[TotalAmt],[Bank],[InvoiceId],[InvoiceReturnId],[CreditCardSNo],[FrBank],[ToBank],[SattlementNo],[DirConcile],SiteId FROM [BankTranSave] WHERE [TransactionDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' and [Bank]='" + ddlbank.SelectedValue + "' AND [BStatus]='1' AND SIteId='" + ddlSite.SelectedValue + "' AND ISNULL([DirConcile],'') <> 'Disputed Reconciled' ORDER BY [TransactionDate]");
             if (ConsoTable2 != null)
             {
                 gvRecon2.DataSource = ConsoTable2;
                 gvRecon2.DataBind();
-
             }
             else
             {
                 gvRecon2.DataSource = GridView1.EmptyDataText;
                 gvRecon2.DataBind();
             }
+
+            ConsoTableDisputed = Query.ShowResult.FetchDataTable("SELECT [SNo],REPLACE(CONVERT(varchar(20),[TransactionDate], 106),' ','-') AS [TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[TotalAmt],[Bank],[DirConcile],SiteId FROM [BankTranSave] WHERE [TransactionDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' and [Bank]='" + ddlbank.SelectedValue + "' AND [BStatus]='1' AND SIteId='" + ddlSite.SelectedValue + "' AND [DirConcile] = 'Disputed Reconciled' ORDER BY [TransactionDate]");
+            if (ConsoTableDisputed != null)
+            {
+                gvDisputed.DataSource = ConsoTableDisputed;
+                gvDisputed.DataBind();
+            }
+            else
+            {
+                gvDisputed.DataSource = GridView1.EmptyDataText;
+                gvDisputed.DataBind();
+            }
+
             if (ConsoTable != null && ConsoTable2 != null)
             {
-                if (ConsoTable.Rows.Count < 1 && ConsoTable2.Rows.Count > 0)
+                if (ConsoTable.Rows.Count < 1 && (ConsoTable2.Rows.Count > 0 || (ConsoTableDisputed != null && ConsoTableDisputed.Rows.Count > 0)))
                 {
                     btnCreate.Style["display"] = "inline-block";
                 }
@@ -1144,6 +1157,16 @@ namespace IMS.EOD
                 }
                 parentRow.Add(childRow);
             }
+            return jsSerializer.Serialize(parentRow);
+        }
+
+        [System.Web.Services.WebMethod]
+        public static string ClearDisputed(string eid)
+        {
+            string id = eid;
+            Query.ShowResult.DMLanguage("DELETE FROM [BankTranSave] WHERE [SNo]='" +id+ "'");
+            JavaScriptSerializer jsSerializer = new JavaScriptSerializer();
+            List<Dictionary<string, object>> parentRow = new List<Dictionary<string, object>>();
             return jsSerializer.Serialize(parentRow);
         }
 
