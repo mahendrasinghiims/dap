@@ -107,7 +107,7 @@ namespace IMS.EOD
                 GridView1.DataSource = GridView1.EmptyDataText;
                 GridView1.DataBind();
             }
-            ConsoTable2 = Query.ShowResult.FetchDataTable("SELECT [SNo],REPLACE(CONVERT(varchar(20),[TransactionDate], 106),' ','-') AS [TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[BankDropId],[TotalAmt],[Bank],[InvoiceId],[InvoiceReturnId],[CreditCardSNo],[FrBank],[ToBank],[SattlementNo],[DirConcile],SiteId FROM [BankTranSave] WHERE [TransactionDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' and [Bank]='" + ddlbank.SelectedValue + "' AND [BStatus]='1' AND SIteId='" + ddlSite.SelectedValue + "' AND ISNULL([DirConcile],'') <> 'Disputed Reconciled' ORDER BY [TransactionDate]");
+            ConsoTable2 = Query.ShowResult.FetchDataTable("SELECT [SNo],REPLACE(CONVERT(varchar(20),[TransactionDate], 106),' ','-') AS [TransactionDate],[Description],[VendorDesc],[BDebit],[BCredit],[BCheque],[BankDropId],[TotalAmt],[Bank],[InvoiceId],[InvoiceReturnId],[dbo].[udf_GetCreditCardName]([CreditCardSNo])CreditCardSNo,[FrBank],[ToBank],[SattlementNo],[DirConcile],SiteId FROM [BankTranSave] WHERE [TransactionDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' and [Bank]='" + ddlbank.SelectedValue + "' AND [BStatus]='1' AND SIteId='" + ddlSite.SelectedValue + "' AND ISNULL([DirConcile],'') <> 'Disputed Reconciled' ORDER BY [TransactionDate]");
             if (ConsoTable2 != null)
             {
                 gvRecon2.DataSource = ConsoTable2;
@@ -266,15 +266,15 @@ namespace IMS.EOD
                 strBuilder.Append(@"
                     SELECT [InvoiceNo], convert(varchar(15),[InvoiceDate],106) AS [InvoiceDate], [dbo].[udf_VendorById]([VendorID]) AS [VendorID], [InvoiceTotalAmount], [InvoiceID], InvoiceDate AS invDate, ISNULL(ReconcileStatus, 0) as ReconcileStatus 
                     FROM [tbl_Invoice] 
-                    WHERE SiteID='" + _employeeId[3] + @"' AND InvoiceDate >= DATEADD(month, -6, GETDATE())
+                    WHERE SiteID='" + _employeeId[3] + @"' AND InvoiceDate >= DATEADD(month, -8, GETDATE())
                     UNION ALL 
                     SELECT [InvoiceNo], convert(varchar(15),[InvoiceDate],106) AS [InvoiceDate], '' AS [VendorID], [TotalInvoiceAmount]*(-1) AS [InvoiceTotalAmount], [ReturnInventoryID] AS [InvoiceID], InvoiceDate AS invDate, ISNULL(ReconcileStatus, 0) as ReconcileStatus 
                     FROM [Tbl_ReturnInventory] 
-                    WHERE SiteCode='" + _employeeId[3] + @"' AND InvoiceDate >= DATEADD(month, -6, GETDATE())
+                    WHERE SiteCode='" + _employeeId[3] + @"' AND InvoiceDate >= DATEADD(month, -8, GETDATE())
                     UNION ALL 
                     SELECT [InvoiceNo], convert(varchar(15),[InvoiceDate],106) AS [InvoiceDate], [dbo].[udf_VendorById]([VendorID]) AS [VendorID], InvoiceTotalAmount*(-1) AS [InvoiceTotalAmount], InvoiceID AS [InvoiceID], InvoiceDate AS invDate, ISNULL(ReconcileStatus, 0) as ReconcileStatus 
                     FROM tbl_otherinvoice 
-                    WHERE Siteid='" + _employeeId[3] + @"' AND InvoiceDate >= DATEADD(month, -6, GETDATE())
+                    WHERE Siteid='" + _employeeId[3] + @"' AND InvoiceDate >= DATEADD(month, -8, GETDATE())
                     ORDER BY invDate DESC");
                 //strBuilder.Append("SELECT convert(varchar(15),[SaleDocDate],106) AS [SaleDocDate],[Bank],[Particular],[ActualBankDropAmount],[BankDropID] FROM [tbl_EODBankDrop] WHERE [SaleDocDate] BETWEEN '" + _employeeId[1].ToString() + "' AND '" + _employeeId[2].ToString() + "'");
                 string sqlQuery = strBuilder.ToString();
@@ -381,45 +381,7 @@ namespace IMS.EOD
             }
             return jsSerializer.Serialize(parentRow);
         }
-
-        [System.Web.Services.WebMethod]
-        public static string GetCreditCard(string eid)
-        {
-            string[] _employeeId = eid.Split('|');
-            DataTable dt = new DataTable();
-            string CS = ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString;
-            using (SqlConnection con = new SqlConnection(CS))
-            {
-                //SqlCommand cmd = new SqlCommand("spGetAllEmployee", con);
-                //cmd.CommandType = CommandType.StoredProcedure;
-                con.Open();
-                StringBuilder strBuilder = new StringBuilder();
-                strBuilder.Append(@"
-                    SELECT convert(varchar(15),[TransactionDate], 106) AS [TransactionDate], [Bank], [Description], [BDebit], [SNo], ISNULL(CrStatus, 0) as ReconcileStatus 
-                    FROM [CreditCard] 
-                    WHERE TransactionDate >= DATEADD(month, -6, GETDATE()) 
-                    ORDER BY TransactionDate DESC");
-                string sqlQuery = strBuilder.ToString();
-                using (SqlCommand command = new SqlCommand(sqlQuery, con))
-                {
-                    SqlDataAdapter da = new SqlDataAdapter(command);
-                    da.Fill(dt);
-                }
-            }
-            JavaScriptSerializer jsSerializer = new JavaScriptSerializer();
-            List<Dictionary<string, object>> parentRow = new List<Dictionary<string, object>>();
-            Dictionary<string, object> childRow;
-            foreach (DataRow row in dt.Rows)
-            {
-                childRow = new Dictionary<string, object>();
-                foreach (DataColumn col in dt.Columns)
-                {
-                    childRow.Add(col.ColumnName.Trim(), row[col].ToString().Trim());
-                }
-                parentRow.Add(childRow);
-            }
-            return jsSerializer.Serialize(parentRow);
-        }
+                
         [System.Web.Services.WebMethod]
         public static string ConsoCreditCard(string eid)
         {
@@ -434,7 +396,7 @@ namespace IMS.EOD
                 {
                     _msg = "This Record Already Reconciled...!";
 
-                    if (Query.ShowResult.DMLanguage("UPDATE [BankTranSave] SET [CreditCardSNo]='" + _employeeId[2].ToString() + "',[CCSiteId]='" + _employeeId[1].ToString() + "' WHERE [SNo]='" + dt.Rows[0]["SNo"].ToString() + "'"))
+                    if (Query.ShowResult.DMLanguage("UPDATE [BankTranSave] SET [CreditCardSNo]='" + _employeeId[1].ToString() + "',[CCSiteId]='" + _employeeId[1].ToString() + "' WHERE [SNo]='" + dt.Rows[0]["SNo"].ToString() + "'"))
                     {
                         //Query.ShowResult.DMLanguage("UPDATE [CreditCard] SET [CrStatus]='" + "1" + "' WHERE [SNo] IN('" + _employeeId[2].ToString().Replace(",", "','") + "')");
                     }
@@ -1164,7 +1126,7 @@ namespace IMS.EOD
         public static string ClearDisputed(string eid)
         {
             string id = eid;
-            Query.ShowResult.DMLanguage("DELETE FROM [BankTranSave] WHERE [SNo]='" +id+ "'");
+            Query.ShowResult.DMLanguage("DELETE FROM [BankTranSave] WHERE [SNo]='" + id + "'");
             JavaScriptSerializer jsSerializer = new JavaScriptSerializer();
             List<Dictionary<string, object>> parentRow = new List<Dictionary<string, object>>();
             return jsSerializer.Serialize(parentRow);
@@ -1186,8 +1148,8 @@ namespace IMS.EOD
                     Query.ShowResult.DMLanguage("UPDATE [BankTranSave] SET [Description]='" + txtDesc.Text + "' WHERE [sno] IN('" + hfSNo.Text + "')");
                 }
             }
-            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Records Updated Successfully.');", true);           
-            BindGridview();           
+            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Records Updated Successfully.');", true);
+            BindGridview();
         }
 
         [System.Web.Services.WebMethod]
@@ -1345,10 +1307,51 @@ namespace IMS.EOD
             return Date;
         }
 
+        protected void GridView1_PreRender(object sender, EventArgs e)
+        {
+            if (GridView1.Rows.Count > 0)
+            {
+                GridView1.UseAccessibleHeader = true;
+                GridView1.HeaderRow.TableSection = TableRowSection.TableHeader;
+            }
+        }
+
         protected void ddlSite_SelectedIndexChanged(object sender, EventArgs e)
         {
             Query.FillDDNon(ddlbank, "SELECT [BankId],[BankName] FROM [tbl_Bank] WHERE [SiteId]='" + ddlSite.SelectedValue + "' ORDER BY [BankName]", "BankName", "BankId");
             ddlbank.Items.Insert(0, new ListItem("---Select---", "0"));
+        }
+        [System.Web.Services.WebMethod]
+        public static string GetCreditCardList(string eid)
+        {
+            string[] _employeeId = eid.Split('|');
+            DataTable dt = new DataTable();
+            string CS = ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString;
+            using (SqlConnection con = new SqlConnection(CS))
+            {
+                con.Open();
+                StringBuilder strBuilder = new StringBuilder();
+                strBuilder.Append("EXEC usp_GetCreditCardList '0'");
+                string sqlQuery = strBuilder.ToString();
+                using (SqlCommand command = new SqlCommand(sqlQuery, con))
+                {
+                    SqlDataAdapter da = new SqlDataAdapter(command);
+                    da.Fill(dt);
+                }
+            }
+            JavaScriptSerializer jsSerializer = new JavaScriptSerializer();
+            List<Dictionary<string, object>> parentRow = new List<Dictionary<string, object>>();
+            Dictionary<string, object> childRow;
+            foreach (DataRow row in dt.Rows)
+            {
+                childRow = new Dictionary<string, object>();
+                foreach (DataColumn col in dt.Columns)
+                {
+                    childRow.Add(col.ColumnName.Trim(), row[col].ToString().Trim());
+                }
+                parentRow.Add(childRow);
+            }
+            return jsSerializer.Serialize(parentRow);
         }
     }
 }

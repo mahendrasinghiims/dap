@@ -778,7 +778,7 @@ namespace IMS.EOD
             string no = DateTime.Now.ToString("yyyyMMddHHmmssfff");
             string generatedName = $"{Session["SId"]}/{txtDate.Text.Trim()}_{no}_{baseName}{Path.GetExtension(originalName)}";
 
-            await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Misc", this, baseName);
+            await OneDriveApiUploader.UploadAndSaveAsync(fu, generatedName, originalName, "Bulloach", this, baseName);
             FillGrid();
         }
         protected async void btnInvAttach_Click(object sender, EventArgs e)
