@@ -103,7 +103,7 @@ namespace IMS.EOD
         {
             List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate("Sale", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDate("Bulloach", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
-            List<EODFileModel> resulteft = new SalesDocProvider().GetEodFileLinksByDate("EFT", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            List<EODFileModel> resulteft = new SalesDocProvider().GetNFTEodFileLinksByDate("EFT", Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
             var list = result.Concat(result1).Concat(resulteft);
             dlImg.DataSource = list;
             dlImg.DataBind();

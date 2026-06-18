@@ -153,13 +153,21 @@
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Site</span>
+                                        <asp:DropDownList ID="ddlSite" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
                                     <asp:Label ID="lblfrom" runat="server" Text="From Date"></asp:Label>
                                     <asp:TextBox ID="txtDateFrom" Width="200px" runat="server" ClientIDMode="Static" autocomplete="off"></asp:TextBox>
                                 </div>
                                 <div class="col-md-4">
                                     <asp:Label ID="Label1" runat="server" Text="To Date"></asp:Label>
                                     <asp:TextBox ID="txtToDate" Width="200px" runat="server" ClientIDMode="Static" autocomplete="off"></asp:TextBox>
-                                </div>
+                                </div>                                
+                            </div>
+                            <div class="col-md-12">
                                 <div class="col-md-4">
                                     <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary btnStyle"
                                         Text="Search" OnClick="btnSubmit_Click"></asp:Button>
@@ -200,7 +208,7 @@
                                         <FooterTemplate>
                                             <asp:Label ID="lblTPurchasedQuantity" runat="server" CssClass="lblPurchasedQuantity" Text="0.00" Style="text-align: left;" Enabled="false" Width="100px"></asp:Label>
                                         </FooterTemplate>
-                                    </asp:TemplateField>                                   
+                                    </asp:TemplateField>
                                     <asp:TemplateField HeaderText="Transferred Quantity(Cartons)">
                                         <ItemTemplate>
                                             <asp:Label ID="lblSoldQuantity" CssClass="lblSoldQuantity" runat="server" Style="text-align: right; padding-right: 5px;" Text='<%# Eval("TransferredQuantity") %>'></asp:Label>

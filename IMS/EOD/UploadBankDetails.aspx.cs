@@ -139,7 +139,7 @@ namespace IMS.EOD
             if (FileUpload1.HasFile)
             {
                 List<Transaction> csvData = new List<Transaction>();
-
+                int filetype = Convert.ToInt32(rbstatus.SelectedValue);
                 using (var reader = new StreamReader(FileUpload1.PostedFile.InputStream))
                 {
                     // Skip the header line
@@ -185,14 +185,14 @@ namespace IMS.EOD
                         dbamount = Convert.ToDecimal(item.DebitAmount);
                     if (!string.IsNullOrEmpty(item.PrincipalBalanceAmount))
                         PrincipalBalanceAmount = Convert.ToDecimal(item.PrincipalBalanceAmount);
-
+                    
                     Query.ShowResult.DMLanguage($@"
                 INSERT INTO BankTrans 
-                (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount) 
+                (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount,FileType) 
                 VALUES
                 ('{item.TransactionDate}', '{item.ExtendedText}', '{item.TransactionType}', {dbamount}, {cramount}, '', '{ddlSite.SelectedValue}', '{ddlBank.SelectedValue}', 
                 '{Convert.ToDateTime(txtDate.Text):dd-MMM-yyyy}', '{Convert.ToDateTime(txtToDate.Text):dd-MMM-yyyy}', '{DateTime.Now:dd-MMM-yyyy}', 
-                '{item.AccountRtn}', '{item.AccountNumber}', 'BDropInv', '{item.CustomerReferenceNumber}', '{item.BankReferenceNumber}', {PrincipalBalanceAmount})
+                '{item.AccountRtn}', '{item.AccountNumber}', 'BDropInv', '{item.CustomerReferenceNumber}', '{item.BankReferenceNumber}', {PrincipalBalanceAmount},{filetype})
             ");
                 }
 
@@ -206,6 +206,7 @@ namespace IMS.EOD
             {
                 if (FileUpload1.HasFile)
                 {
+                    int filetype = Convert.ToInt32(rbstatus.SelectedValue);
                     List<Transaction> csvData = new List<Transaction>();
                     using (var reader = new StreamReader(FileUpload1.PostedFile.InputStream))
                     {
@@ -235,9 +236,9 @@ namespace IMS.EOD
                         decimal.TryParse(item.CreditAmount, out decimal cramount);
                         decimal.TryParse(item.DebitAmount, out decimal dbamount);
                         decimal PrincipalBalanceAmount = 0M;
-
-                        string query = "INSERT INTO BankTrans (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount) " +
-                                       "VALUES (@TransactionDate, @Description, 'CIBC', @BDebit, @BCredit, '', @SiteId, @Bank, @FromDt, @ToDt, @CreateDt, '0', 'NA', 'BDropInv', 'NA', 'NA', @PrincipalBalanceAmount)";
+                        
+                        string query = "INSERT INTO BankTrans (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount,FileType) " +
+                                       "VALUES (@TransactionDate, @Description, 'CIBC', @BDebit, @BCredit, '', @SiteId, @Bank, @FromDt, @ToDt, @CreateDt, '0', 'NA', 'BDropInv', 'NA', 'NA', @PrincipalBalanceAmount,@FileType)";
 
                         using (SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString))
                         using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -252,7 +253,7 @@ namespace IMS.EOD
                             cmd.Parameters.AddWithValue("@ToDt", Convert.ToDateTime(txtToDate.Text));
                             cmd.Parameters.AddWithValue("@CreateDt", DateTime.Now);
                             cmd.Parameters.AddWithValue("@PrincipalBalanceAmount", PrincipalBalanceAmount);
-
+                            cmd.Parameters.AddWithValue("@FileType", filetype);
                             conn.Open();
                             cmd.ExecuteNonQuery();
                             conn.Close();
@@ -274,6 +275,7 @@ namespace IMS.EOD
             {
                 if (FileUpload1.HasFile)
                 {
+                    int filetype = Convert.ToInt32(rbstatus.SelectedValue);
                     List<Transaction> csvData = new List<Transaction>();
                     using (var reader = new StreamReader(FileUpload1.PostedFile.InputStream))
                     {
@@ -313,6 +315,7 @@ namespace IMS.EOD
                     foreach (var item in csvData)
                     {
                         decimal cramount = 0M, dbamount = 0M, PrincipalBalanceAmount = 0M;
+                       
                         if (!string.IsNullOrEmpty(item.Amount))
                         {
                             if (Convert.ToDecimal(item.Amount) > 0)
@@ -324,7 +327,7 @@ namespace IMS.EOD
                                 dbamount = Convert.ToDecimal(item.Amount);
                             }
                         }
-                        Query.ShowResult.DMLanguage("INSERT INTO BankTrans (TransactionDate,Description,VendorDesc,BDebit,BCredit,BCheque,SiteId,Bank,FromDt,ToDt,CreateDt,AccountRtn,AccountNo,TransactionType,CustomerRefNo,BankRefNo,PrincipalBalanceAmount) VALUES('" + item.TransactionDate + "','" + item.ExtendedText + "','" + item.VendorDesc + "'," + dbamount + "," + cramount + ",'" + item.ChequeNo + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedValue + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','0','" + item.AccountNumber + "','" + item.TransactionType + "','NA','NA'," + PrincipalBalanceAmount + ")");
+                        Query.ShowResult.DMLanguage("INSERT INTO BankTrans (TransactionDate,Description,VendorDesc,BDebit,BCredit,BCheque,SiteId,Bank,FromDt,ToDt,CreateDt,AccountRtn,AccountNo,TransactionType,CustomerRefNo,BankRefNo,PrincipalBalanceAmount,filetype) VALUES('" + item.TransactionDate + "','" + item.ExtendedText + "','" + item.VendorDesc + "'," + dbamount + "," + cramount + ",'" + item.ChequeNo + "','" + ddlSite.SelectedValue + "','" + ddlBank.SelectedValue + "','" + Convert.ToDateTime(txtDate.Text).ToString("dd-MMM-yyyy") + "','" + Convert.ToDateTime(txtToDate.Text).ToString("dd-MMM-yyyy") + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','0','" + item.AccountNumber + "','" + item.TransactionType + "','NA','NA'," + PrincipalBalanceAmount + ","+filetype+")");
                     }
                     BindGridview();
                 }
@@ -342,7 +345,7 @@ namespace IMS.EOD
                 if (FileUpload1.HasFile)
                 {
                     List<Transaction> csvData = new List<Transaction>();
-
+                    int filetype = Convert.ToInt32(rbstatus.SelectedValue);
                     using (TextFieldParser parser = new TextFieldParser(FileUpload1.PostedFile.InputStream))
                     {
                         parser.TextFieldType = FieldType.Delimited;
@@ -387,7 +390,7 @@ namespace IMS.EOD
 
                         string sql = $@"
                         INSERT INTO BankTrans 
-                        (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount) 
+                        (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount,FileType) 
                         VALUES (
                         '{item.TransactionDate}', 
                         '{item.ExtendedText?.Replace("'", "''")}', 
@@ -405,7 +408,7 @@ namespace IMS.EOD
                         '{item.TransactionType}', 
                         'NA', 
                         'NA', 
-                        {PrincipalBalanceAmount})";
+                        {PrincipalBalanceAmount},{filetype})";
 
                         Query.ShowResult.DMLanguage(sql);
                     }

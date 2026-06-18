@@ -11,25 +11,26 @@
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
             <li class="active">Consolidate Sale</li>
         </ol>
-        <div class="row" id="form" runat="server">
-            <div class="col-md-12">
-                <div class="box box-primary">
-                    <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
-                        <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
-                            <ItemTemplate>
-                                <table class="table">
-                                    <tr>
-                                        <td colspan="2">
-                                            <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
-                                                <%--<asp:Image ID="imgCashReceived" runat="server" ImageUrl="~/images/m.jpg"></asp:Image>--%>
-                                                <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </ItemTemplate>
-                        </asp:DataList>
-                    </asp:Panel>
+
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 50px;">
+                    <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                        <ItemTemplate>
+                            <table class="table">
+                                <tr>
+                                    <td colspan="2">
+                                        <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
+                                            <%--<asp:Image ID="imgCashReceived" runat="server" ImageUrl="~/images/m.jpg"></asp:Image>--%>
+                                            <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </ItemTemplate>
+                    </asp:DataList>
+                </asp:Panel>
+                <div class="row" id="form" runat="server">
                     <!-- /.box-header -->
                     <div class="box-body">
                         <div class="col-md-12">
@@ -86,31 +87,31 @@
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Total online Sale</i></span>
                                             <asp:TextBox ID="txtTotalonlineSale" runat="server" ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                        </div>                                        
+                                        </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Phone Cards/Gift Cards (Prepaid Cards+Act. Fee's) </i></span>
                                             <asp:TextBox ID="txtPhoneCardSaleAndActFees" runat="server" ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
-                                          <div class="input-group">
+                                        <div class="input-group">
                                             <span class="input-group-addon"><i>Zero Rated gift cards/other gift cards and certificates </i></span>
                                             <asp:TextBox ID="txtGiftCard" runat="server" ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Misc Charges and Dep </i></span>
-                                            <asp:TextBox ID="txtMiscChargesandDep" runat="server"   class="form-control ttl" Text="0.000" Style="text-align: right;" AutoPostBack="True" OnTextChanged="txtMiscChargesandDep_TextChanged"></asp:TextBox>
+                                            <asp:TextBox ID="txtMiscChargesandDep" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" AutoPostBack="True" OnTextChanged="txtMiscChargesandDep_TextChanged"></asp:TextBox>
                                         </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>Tot C-Store Sale Gift Card&Gift Cert&Deposit </i></span>
                                             <asp:TextBox ID="txtActivationFee" runat="server" ReadOnly="true" class="form-control ttl" Text="0.000" Style="text-align: right;"></asp:TextBox>
                                         </div>
-                                         <div class="input-group">
+                                        <div class="input-group">
                                             <span class="input-group-addon"><i>Milk Sale </i></span>
-                                            <asp:TextBox ID="txtMilkSale" runat="server"  ReadOnly="true"  class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                        </div> 
-                                         <div class="input-group">
+                                            <asp:TextBox ID="txtMilkSale" runat="server" ReadOnly="true" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                        </div>
+                                        <div class="input-group">
                                             <span class="input-group-addon"><i>WWF Sale </i></span>
-                                            <asp:TextBox ID="txtWWFSale" runat="server"  ReadOnly="true"  class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                        </div> 
+                                            <asp:TextBox ID="txtWWFSale" runat="server" ReadOnly="true" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                        </div>
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>GST Collected </i></span>
                                             <asp:TextBox ID="txtGSTCollected" runat="server" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
@@ -118,11 +119,11 @@
                                         <div class="input-group">
                                             <span class="input-group-addon"><i>PST Collected </i></span>
                                             <asp:TextBox ID="txtPSTCollected" runat="server" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                        </div>    
-                                         <div class="input-group">
+                                        </div>
+                                        <div class="input-group">
                                             <span class="input-group-addon"><i>Other Sales </i></span>
-                                            <asp:TextBox ID="txtOthersale" runat="server" ReadOnly="true"  class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
-                                        </div>    
+                                            <asp:TextBox ID="txtOthersale" runat="server" ReadOnly="true" class="form-control" Text="0.000" Style="text-align: right;"></asp:TextBox>
+                                        </div>
                                     </div>
 
                                 </div>
@@ -132,7 +133,7 @@
                                         <div class="col-md-10">
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----PDI ENTRY-----</i></span>
-                                            </div>                                            
+                                            </div>
                                             <div class="input-group">
                                                 <span class="input-group-addon"><i>Total Non Cash-Fuel Sales from PDI</i></span>
                                                 <asp:TextBox ID="txtTotalNonCash" runat="server" class="form-control ttl" Text="0.000" Style="text-align: right;" AutoPostBack="True" OnTextChanged="txtTotalNonCash_TextChanged"></asp:TextBox>
@@ -142,7 +143,7 @@
                                                 <asp:TextBox ID="txtDiffPDIvsCStoreSale" runat="server" class="form-control ttl" Text="0.000" ReadOnly="true" Style="text-align: right;"></asp:TextBox>
                                             </div>
                                         </div>
-                                        
+
                                     </div>
                                 </div>
                             </asp:Panel>
@@ -181,7 +182,6 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
     <script>
         $(function () {

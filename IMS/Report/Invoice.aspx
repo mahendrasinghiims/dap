@@ -180,13 +180,40 @@
                                     <asp:Label ID="lblgvTotAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <%--<asp:TemplateField HeaderText="">
-                                        <ItemTemplate>
-                                            <asp:Label ID="hfSNo" runat="server" Text='<%# Eval("SNo") %>' ForeColor="White"></asp:Label>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>--%>
                         </Columns>
 
+                    </asp:GridView>
+                </div>
+                <div class="col-md-12" style="padding-top: 4px;">
+                    <div class="col-md-4" style="text-align: center">
+                        <span style="font-size: 18px;"><b>PENDING INVOICE REPORT</b></span>
+
+                    </div>
+                </div>
+                <div class="col-md-12" style="padding-top: 4px;">
+                    <asp:GridView ID="gvpendingInvoiceList" Width="100%" Height="10px" ShowHeader="true" ShowFooter="true"
+                        runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                        <EmptyDataTemplate>
+                            <div class="text-center">No record found</div>
+                        </EmptyDataTemplate>
+                        <Columns>
+                            <asp:TemplateField HeaderText="SNo">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblSNo" runat="server" Width="50px"
+                                        Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            <asp:BoundField HeaderText="Date" DataField="initdate" />
+                            <asp:BoundField HeaderText="PhysicalName" DataField="PhysicalName" />
+                            <asp:TemplateField HeaderText="File">
+                                <ItemTemplate>
+                                    <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>'
+                                        target="_blank">
+                                        <%# Eval("SaleLink") %>
+                                    </a>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                        </Columns>
                     </asp:GridView>
                 </div>
             </div>
@@ -221,5 +248,5 @@
             newWin.document.close();
             newWin.print();
         }
-</script>
+    </script>
 </asp:Content>

@@ -101,8 +101,15 @@
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="form-group">
-                                                                <label>Choose CSV file</label>
+                                                                <label>Choose CSV file</label> <br />
                                                                 <div class="input-group">
+                                                                    <div class="input-group-append">
+                                                                        <asp:RadioButtonList ID="rbstatus" runat="server" RepeatDirection="Horizontal">
+                                                                            <asp:ListItem Value="1" Text="Fresh File" Selected="True"></asp:ListItem>
+                                                                            <asp:ListItem Value="0" Text="Missing File"></asp:ListItem>
+                                                                        </asp:RadioButtonList>
+                                                                    </div>
+                                                                    <br />
                                                                     <div class="custom-file">
                                                                         <asp:FileUpload ID="FileUpload1" CssClass="custom-file-input" runat="server" />
                                                                         <label class="custom-file-label"></label>

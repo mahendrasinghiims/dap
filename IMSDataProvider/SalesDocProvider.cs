@@ -635,6 +635,31 @@ namespace IMSDataProvider
                     .ToList();
             }
         }
+        public List<EODFileModel> GetNFTEodFileLinksByDate(
+    string saleType,
+    DateTime dt,
+    string siteCode)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                DateTime fromDate = dt.Date;
+                DateTime toDate = fromDate.AddDays(1);
+
+                return db.tbl_EODFile
+                    .Where(cc =>
+                        cc.SaleType == saleType &&
+                        cc.SiteId == siteCode &&
+                        cc.EFTDate >= fromDate &&
+                        cc.EFTDate < toDate)
+                    .Select(cc => new EODFileModel
+                    {
+                        SaleLink = cc.SaleLink,
+                        PhysicalName = cc.PhysicalName,
+                        EODFileId = cc.EODFileID,
+                    })
+                    .ToList();
+            }
+        }
 
         public List<EODFileModel> GetEodFileLinksByDateSurveyShift(string saleType, DateTime dt, string SiteId)
         {

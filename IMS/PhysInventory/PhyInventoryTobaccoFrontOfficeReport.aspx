@@ -154,13 +154,22 @@
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Site</span>
+                                        <asp:DropDownList ID="ddlSite" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
                                     <asp:Label ID="lblfrom" runat="server" Text="From Date"></asp:Label>
                                     <asp:TextBox ID="txtDateFrom" Width="200px" runat="server" ClientIDMode="Static" autocomplete="off"></asp:TextBox>
                                 </div>
                                 <div class="col-md-4">
                                     <asp:Label ID="Label1" runat="server" Text="To Date"></asp:Label>
                                     <asp:TextBox ID="txtToDate" Width="200px" runat="server" ClientIDMode="Static" autocomplete="off"></asp:TextBox>
-                                </div>
+                                </div>                                
+                            </div><br />
+                            <div class="col-md-12">
+                                <div class="col-md-4"></div>
                                 <div class="col-md-4">
                                     <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary btnStyle"
                                         Text="Search" OnClick="btnSubmit_Click"></asp:Button>

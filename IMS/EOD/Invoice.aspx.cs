@@ -138,7 +138,7 @@ namespace IMS.EOD
                     }
                     else
                     {
-                        if (Session["EODDt"]!=null)
+                        if (Session["EODDt"] != null)
                             sessionEntryDate = Convert.ToDateTime(Session["EODDt"]);
                         else
                         {
@@ -181,7 +181,7 @@ namespace IMS.EOD
                     }
                 }
             }
-            else if (Session["mRoleID"].ToString() == "10"|| Session["mRoleID"].ToString() == "9")
+            else if (Session["mRoleID"].ToString() == "10" || Session["mRoleID"].ToString() == "9")
             {
                 form.Style["pointer-events"] = "none";
             }
@@ -699,7 +699,13 @@ namespace IMS.EOD
                     model = new InvoiceProvider().GetInvoicesByInvoiceId(InvoiceId, Session["SId"].ToString());
                 if (model != null)
                 {
-                    if (model.Status == 1) { btnUpdate.Enabled = false; }
+                    if (model.Status == 1)
+                    {
+                        if (Session["mRoleID"].ToString() == "8")
+                            btnUpdate.Enabled = true;
+                        else
+                            btnUpdate.Enabled = false;
+                    }
                     else if (model.Status == 0)
                     {
                         if (Session["mRoleID"].ToString() != "8")

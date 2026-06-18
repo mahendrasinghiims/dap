@@ -20,6 +20,11 @@ namespace IMS.PhysInventory
         {
             if (!IsPostBack)
             {
+                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                if (Session["SId"] != null)
+                {
+                    ddlSite.SelectedValue = Session["SId"].ToString();
+                }
                 var fromQs = Request.QueryString["FromDate"] ?? Request.QueryString["fromDate"] ?? Request.QueryString["EODDt"];
                 var toQs = Request.QueryString["ToDate"] ?? Request.QueryString["toDate"] ?? fromQs;
                 if (!string.IsNullOrWhiteSpace(fromQs))
@@ -90,7 +95,8 @@ namespace IMS.PhysInventory
                 var allItems = new List<ItemModel>();
                 var qsSiteId = Request.QueryString["SiteId"] ?? Request.QueryString["SId"] ?? Request.QueryString["siteId"];
                 var siteIdToUse = !string.IsNullOrWhiteSpace(qsSiteId) ? qsSiteId : (Session["SId"]?.ToString() ?? "");
-
+                if (ddlSite.SelectedIndex != 0)
+                    siteIdToUse = ddlSite.SelectedValue;
                 // Iterate over the date range and fetch data for each date
                 for (DateTime currentDate = fromDate; currentDate <= toDate; currentDate = currentDate.AddDays(1))
                 {

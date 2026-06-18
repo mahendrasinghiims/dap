@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="LottoFrontReport.aspx.cs" Inherits="IMS.PhysInventory.LottoFrontReport" %>
+
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -29,6 +30,12 @@
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Site</span>
+                                        <asp:DropDownList ID="ddlSite" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
                                     <asp:Label ID="lblDocNo" runat="server" Text="From Date"></asp:Label>
                                     <asp:TextBox ID="txtFromDate" runat="server" class="form-control pull-right"
                                         AutoCompleteType="Disabled" autocomplete="off" ClientIDMode="Static"></asp:TextBox>
@@ -44,8 +51,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
-                                    <br />
+                                <div class="col-md-2">                                    
                                     <asp:Button ID="btnSubmit" runat="server" class="btn btn-primary btnStyle"
                                         Text="Search" OnClick="btnSubmit_Click"></asp:Button>
                                 </div>
@@ -60,7 +66,7 @@
                                             <asp:Label ID="Label1" runat="server" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                     <asp:TemplateField HeaderText="Date">
+                                    <asp:TemplateField HeaderText="Date">
                                         <ItemTemplate>
                                             <asp:Label ID="lblDate" runat="server" Text='<%# Eval("StrSaleDocVoucherDate") %>'></asp:Label>
                                         </ItemTemplate>
@@ -130,7 +136,7 @@
                                         <FooterTemplate>
                                             <asp:TextBox ID="lblFVolumeDiff" runat="server" CssClass="txtFVolumeDiff" Text="0.00" Style="text-align: right;" Enabled="false"></asp:TextBox>
                                         </FooterTemplate>
-                                    </asp:TemplateField>                                    
+                                    </asp:TemplateField>
                                 </Columns>
                             </asp:GridView>
 

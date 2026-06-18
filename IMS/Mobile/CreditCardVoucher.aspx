@@ -1,5 +1,5 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CreditCardVoucher.aspx.cs"
-    Inherits="IMS.Mobile.CreditCardVoucher" Async="true" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CreditCardVoucher.aspx.cs"
+    Inherits="IMS.Mobile.CreditCardVoucher" %>
 
     <!DOCTYPE html>
     <html xmlns="http://www.w3.org/1999/xhtml">
@@ -8,6 +8,19 @@
         <title>Credit Card Payment Through Bank</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <style>
+            a.btn.doc-upload {
+                background-color: #ffd8a8 !important;
+                color: #5f370e !important;
+                border: 1px solid #ffc078 !important;
+            }
+
+            a.btn.doc-view {
+                background-color: #0d6efd !important;
+                color: #ffffff !important;
+                border: 1px solid #0d6efd !important;
+            }
+        </style>
     </head>
 
     <body class="bg-light">
@@ -109,7 +122,7 @@
 
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Tips</label>
-                        <asp:TextBox ID="txtTips" runat="server" CssClass="form-control text-end" Text="0.00"
+                        <asp:TextBox ID="txtTip" runat="server" CssClass="form-control text-end" Text="0.00"
                             AutoPostBack="true" OnTextChanged="txtTransAmount_TextChanged"></asp:TextBox>
                     </div>
 
@@ -151,10 +164,30 @@
                 <div class="card-header bg-secondary text-white">
                     <h6 class="mb-0">Saved Vendor Payment Records</h6>
                 </div>
+                <div class="card-body border-bottom">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Filter by Trans Date</label>
+                            <asp:TextBox ID="txtFilterTransDate" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Filter by Amount</label>
+                            <asp:TextBox ID="txtFilterAmount" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Filter by Total Amount</label>
+                            <asp:TextBox ID="txtFilterTotalAmount" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-primary me-2" OnClick="btnFilter_Click" />
+                            <asp:Button ID="btnClearFilter" runat="server" Text="Clear" CssClass="btn btn-secondary" OnClick="btnClearFilter_Click" />
+                        </div>
+                    </div>
+                </div>
                 <div class="card-body table-responsive">
                     <asp:GridView ID="gvCrCard" runat="server" AutoGenerateColumns="false"
                         CssClass="table table-bordered table-hover table-striped" ShowFooter="true"
-                        AutoGenerateSelectButton="True" OnSelectedIndexChanged="gvCrCard_SelectedIndexChanged" AllowPaging="True" OnPageIndexChanging="gvCrCard_PageIndexChanging">
+                        AutoGenerateSelectButton="True" OnSelectedIndexChanged="gvCrCard_SelectedIndexChanged" AllowPaging="True" OnPageIndexChanging="gvCrCard_PageIndexChanging" OnRowDataBound="gvCrCard_RowDataBound">
                         <HeaderStyle BackColor="#DEB886" HorizontalAlign="Center" />
                         <Columns>
                             <asp:TemplateField HeaderText="Site" HeaderStyle-HorizontalAlign="Center">
@@ -171,8 +204,6 @@
                                     <asp:HiddenField ID="hfgVDate" runat="server" Value='<%# Eval("VoucherDate") %>'>
                                     </asp:HiddenField>
                                     <asp:HiddenField ID="hfglink" runat="server" Value='<%# Eval("EXPLink") %>'>
-                                    </asp:HiddenField>
-                                    <asp:HiddenField ID="hfgTips" runat="server" Value='<%# Eval("Tips") %>'>
                                     </asp:HiddenField>
                                 </ItemTemplate>
                             </asp:TemplateField>
@@ -227,7 +258,7 @@
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="Tips" HeaderStyle-HorizontalAlign="Center">
                                 <ItemTemplate>
-                                    <asp:Label ID="lblgTips" runat="server" Text='<%# Eval("Tips") %>'></asp:Label>
+                                    <asp:Label ID="lblgTip" runat="server" Text='<%# Eval("Tips") %>'></asp:Label>
                                 </ItemTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="Total Amtount" HeaderStyle-HorizontalAlign="Center">
@@ -250,9 +281,7 @@
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="View Document" HeaderStyle-HorizontalAlign="Center">
                                 <ItemTemplate>
-                                    <a href='<%#"CreditCardUploadFile.aspx?SNO=" + Eval("SNo") %>'
-                                        class="btn btn-sm btn-info text-white">View Document
-                                    </a>
+                                    <asp:HyperLink ID="lnkDocument" runat="server" CssClass="btn btn-sm"></asp:HyperLink>
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
@@ -264,30 +293,26 @@
             <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
             <script>
-                function calculateNet() {
+                function Changed() {
                     var trnsAmt = parseFloat($("#txtTransAmount").val()) || 0;
-                    var GSTAmt = parseFloat($("#txtGST").val()) || 0;
-                    var PSTAmt = parseFloat($("#txtPST").val()) || 0;
-                    var Tips = parseFloat($("#txtTips").val()) || 0;
+                    var GSTAmt = (trnsAmt / 105) * 5;
+                    $("#txtGST").val(GSTAmt.toFixed(2));
 
-                    // Formula: Net amount = Gross amount - (GST+PST+Tip)
-                    var netAmt = trnsAmt - (GSTAmt + PSTAmt + Tips);
+                    var PSTAmt = parseFloat($("#txtPST").val()) || 0;
+                    var TipAmt = parseFloat($("#txtTip").val()) || 0;
+
+                    var netAmt = trnsAmt - (GSTAmt + PSTAmt + TipAmt);
                     $('#txtNetAmt').val(netAmt.toFixed(2));
                 }
 
-                $(document).on("input", "#txtTransAmount, #txtGST, #txtPST, #txtTips", function () {
-                    if (this.id === "txtTransAmount") {
-                        var trnsAmt = parseFloat($(this).val()) || 0;
-                        // Formula: Gst = Gross amount/105*5
-                        var gst = (trnsAmt / 105 * 5);
-                        $("#txtGST").val(gst.toFixed(2));
-                    }
-                    calculateNet();
-                });
-
                 $(function () {
-                    // Datepickers
+                    // Datepickers (you can replace with a Bootstrap 5 datepicker if desired)
                     $('#txtDate, #txtTransDate').attr('type', 'date');
+
+                    // Attach change events for real-time calculation if desired
+                    $("#txtTransAmount, #txtPST, #txtTip").on("change keyup", function () {
+                        Changed();
+                    });
                 });
             </script>
 

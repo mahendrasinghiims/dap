@@ -30,6 +30,12 @@
                         <div class="box-body">
                             <div class="col-md-12">
                                 <div class="col-md-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">Site</span>
+                                        <asp:DropDownList ID="ddlSite" runat="server" CssClass="select2 form-control custom-select"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
                                     <asp:Label ID="lblDocNo" runat="server" Text="From Date"></asp:Label>
                                     <asp:TextBox ID="txtFromDate" runat="server" class="form-control pull-right"
                                         AutoCompleteType="Disabled" autocomplete="off" ClientIDMode="Static"></asp:TextBox>

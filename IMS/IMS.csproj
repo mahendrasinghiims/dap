@@ -1285,11 +1285,9 @@
     <Content Include="dist\img\boxed-bg.jpg" />
     <Content Include="dist\img\boxed-bg.png" />
     <Content Include="dist\img\credit\american-express.png" />
-    <Content Include="dist\img\credit\chevron.jpg" />
     <Content Include="dist\img\credit\cirrus.png" />
     <Content Include="dist\img\credit\mastercard.png" />
     <Content Include="dist\img\credit\mestro.png" />
-    <Content Include="dist\img\credit\parkhome.jpg" />
     <Content Include="dist\img\credit\paypal.png" />
     <Content Include="dist\img\credit\paypal2.png" />
     <Content Include="dist\img\credit\ShellGS.jpeg" />
@@ -1299,7 +1297,6 @@
     <Content Include="dist\img\GSTATION.jpg" />
     <Content Include="dist\img\icons.png" />
     <Content Include="dist\img\logosl.png" />
-    <Content Include="dist\img\parkhome.jpg" />
     <Content Include="dist\img\photo1.png" />
     <Content Include="dist\img\photo2.png" />
     <Content Include="dist\img\photo3.jpg" />
@@ -1472,6 +1469,7 @@
     <Content Include="Mobile\CreditCardUploadFile.aspx" />
     <Content Include="Mobile\CreditCardVoucher.aspx" />
     <Content Include="Mobile\Default.aspx" />
+    <Content Include="Mobile\OpenDocument.aspx" />
     <Content Include="Payroll\Attendanceaspx.aspx" />
     <Content Include="Payroll\Compensation.aspx" />
     <Content Include="Payroll\DutyRoster.aspx" />
@@ -1524,6 +1522,7 @@
     <Content Include="Report\Fuel.aspx" />
     <Content Include="Report\FuelCommissionReport.aspx" />
     <Content Include="Report\FuelConsolidation.aspx" />
+    <Content Include="Report\VarianceSummaryReport.aspx" />
     <Content Include="js\jquery-ui.min-v1.11.4.js" />
     <Content Include="js\moment.min2.11.2.js" />
     <Content Include="js\raphael-min2.1.0.js" />
@@ -3650,6 +3649,13 @@
     <Compile Include="Mobile\Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Mobile\OpenDocument.aspx.cs">
+      <DependentUpon>OpenDocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Mobile\OpenDocument.aspx.designer.cs">
+      <DependentUpon>OpenDocument.aspx</DependentUpon>
+    </Compile>
     <Compile Include="OneDriveApiUploader.cs" />
     <Compile Include="Payroll\Attendanceaspx.aspx.cs">
       <DependentUpon>Attendanceaspx.aspx</DependentUpon>
@@ -3825,6 +3831,13 @@
     </Compile>
     <Compile Include="Report\AttendanceReport.aspx.designer.cs">
       <DependentUpon>AttendanceReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\VarianceSummaryReport.aspx.cs">
+      <DependentUpon>VarianceSummaryReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\VarianceSummaryReport.aspx.designer.cs">
+      <DependentUpon>VarianceSummaryReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\BankBook.aspx.cs">
       <DependentUpon>BankBook.aspx</DependentUpon>
@@ -4315,13 +4328,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="FileUpload\40818\" />
-    <Folder Include="FileUpload\BankDetail\" />
-    <Folder Include="FileUpload\C11489\" />
-    <Folder Include="FileUpload\CPayments\" />
-    <Folder Include="FileUpload\CreditCardStatement\" />
-    <Folder Include="FileUpload\Incomm\" />
-    <Folder Include="FileUpload\Settlement\" />
     <Folder Include="SiteDoc\" />
   </ItemGroup>
   <ItemGroup>
@@ -4405,18 +4411,6 @@
     <None Include="bootstrap\fonts\glyphicons-halflings-regular.woff2" />
     <None Include="CalenderDate\.MySCMServerInfo" />
     <None Include="CalenderDate\SkinFile.skin.exclude" />
-    <Content Include="FileUpload\SITE_40818\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40681\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40506\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40201\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40171\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40163\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40127\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40116\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40065\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40057\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\40025\18-Mar-2024_CarWash_.xlsx" />
-    <Content Include="FileUpload\00786\18-Mar-2024_CarWash_.xlsx" />
     <None Include="fonts\fontawesome-webfont.eot" />
     <None Include="fonts\fontawesome-webfont.svg" />
     <None Include="fonts\fontawesome-webfont.ttf" />

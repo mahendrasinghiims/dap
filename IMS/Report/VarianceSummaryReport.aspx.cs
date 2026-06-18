@@ -62,7 +62,7 @@ namespace IMS.Report
                 // Variance Back office: pull from the same sources as:
                 // - PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=4&SubCategortId=23
                 // - PhysInventory/LottoBackReport.aspx
-                var tobaccoBackByDate = GetTobaccoBackOfficeVarianceByDate(siteCode, startDt, endDt, categoryId: 4, subCategoryId: 23);
+                var tobaccoBackByDate = GetTobaccoBackOfficeVarianceByDate(siteCode, startDt, endDt, categoryId: 4, subCategoryId: 27);
                 var lottoBackByDate = GetLottoBackOfficeVarianceByDate(siteCode, startDt, endDt);
 
                 // Variance Front office: pull from the same sources as:

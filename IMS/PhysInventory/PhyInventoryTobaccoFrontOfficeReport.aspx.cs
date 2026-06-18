@@ -30,6 +30,12 @@ namespace IMS.PhysInventory
             if (!IsPostBack)
             {
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
+
+                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                if (Session["SId"] != null)
+                {
+                    ddlSite.SelectedValue = Session["SId"].ToString();
+                }
                 if (Session["mRoleID"] != null)
                 {
                     // Support deep-linking from VarianceSummaryReport with date in query string
@@ -62,6 +68,8 @@ namespace IMS.PhysInventory
             {
                 var qsSiteId = Request.QueryString["SiteId"] ?? Request.QueryString["SId"] ?? Request.QueryString["siteId"];
                 var siteIdToUse = !string.IsNullOrWhiteSpace(qsSiteId) ? qsSiteId : (Session["SId"]?.ToString() ?? "");
+                if (ddlSite.SelectedIndex != 0)
+                    siteIdToUse = ddlSite.SelectedValue;
                 sql = "";
                 sql = "EXEC usp_GetTobaccoFrontReport '" + siteIdToUse + "'," + CategoryId + "," + SubCategoryId + ",'" + txtDateFrom.Text + "','" + txtToDate.Text + "'";
                 DataTable dt = Query.ShowResult.FetchDataTable(sql);

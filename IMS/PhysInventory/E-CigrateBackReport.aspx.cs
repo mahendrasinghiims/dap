@@ -27,6 +27,11 @@ namespace IMS.PhysInventory
         {
             if (!IsPostBack)
             {
+                Query.FillDDNon(ddlSite, "SELECT [SiteCode],[SiteName] FROM [tbl_Site] ORDER BY [SiteName]", "SiteName", "SiteCode");
+                if (Session["SId"] != null)
+                {
+                    ddlSite.SelectedValue = Session["SId"].ToString();
+                }
                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                 if (Session["mRoleID"] != null)
                 {

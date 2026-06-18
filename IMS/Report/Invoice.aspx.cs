@@ -107,6 +107,25 @@ namespace IMS.Report
                             GridView1.DataBind();
                         }
                     }
+
+                    sqlQuery = "SELECT convert(varchar(15),[initdate],106) initdate,PhysicalName,SaleLink FROM tbl_EODFile E WHERE E.Saletype = 'Purchase/Invoice' AND NOT EXISTS (SELECT 1 FROM tbl_Invoice I WHERE CONVERT(VARCHAR(100), E.EODFileID) = I.EODFileID) and [initdate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' AND SiteId='" + ddlSite.SelectedValue + "' ORDER BY [initdate]";
+                    using (SqlCommand command = new SqlCommand(sqlQuery, con))
+                    {
+                        SqlDataAdapter da = new SqlDataAdapter(command);
+                        DataTable dtp = new DataTable();
+                        da.Fill(dtp);
+                        if (dtp != null && dtp.Rows.Count > 0)
+                        {
+                            gvpendingInvoiceList.DataSource = dtp;
+                            gvpendingInvoiceList.DataBind();
+
+                        }
+                        else
+                        {
+                            gvpendingInvoiceList.DataSource = gvpendingInvoiceList.EmptyDataText;
+                            gvpendingInvoiceList.DataBind();
+                        }
+                    }
                 }
             }
             else

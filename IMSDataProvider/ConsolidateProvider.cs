@@ -46,7 +46,7 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    CashPayoutModel result = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == eodCashPayoutId && cc.InitiateBy == loginId
+                    CashPayoutModel result = db.tbl_EODCashOut.Where(cc => cc.EODCashpayoutID == eodCashPayoutId 
                     && cc.TransactionDocDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new CashPayoutModel
                         {
@@ -87,7 +87,7 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    BankDropModel result = db.tbl_EODBankDrop.Where(cc => cc.BankDropID == bankDropId && cc.InitiateBy == loginId
+                    BankDropModel result = db.tbl_EODBankDrop.Where(cc => cc.BankDropID == bankDropId 
                     && cc.SaleDocDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new BankDropModel
                         {
