@@ -14339,6 +14339,54 @@ namespace IMSEntityModel
         private Nullable<global::System.Decimal> _PrincipalBalanceAmount;
         partial void OnPrincipalBalanceAmountChanging(Nullable<global::System.Decimal> value);
         partial void OnPrincipalBalanceAmountChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> FileType
+        {
+            get
+            {
+                return _FileType;
+            }
+            set
+            {
+                OnFileTypeChanging(value);
+                ReportPropertyChanging("FileType");
+                _FileType = StructuralObject.SetValidValue(value, "FileType");
+                ReportPropertyChanged("FileType");
+                OnFileTypeChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _FileType;
+        partial void OnFileTypeChanging(Nullable<global::System.Int32> value);
+        partial void OnFileTypeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Int32> MissingEntry
+        {
+            get
+            {
+                return _MissingEntry;
+            }
+            set
+            {
+                OnMissingEntryChanging(value);
+                ReportPropertyChanging("MissingEntry");
+                _MissingEntry = StructuralObject.SetValidValue(value, "MissingEntry");
+                ReportPropertyChanged("MissingEntry");
+                OnMissingEntryChanged();
+            }
+        }
+        private Nullable<global::System.Int32> _MissingEntry;
+        partial void OnMissingEntryChanging(Nullable<global::System.Int32> value);
+        partial void OnMissingEntryChanged();
 
         #endregion
 
@@ -92536,6 +92584,174 @@ namespace IMSEntityModel
         private Nullable<global::System.Int32> _ReconcileStatus;
         partial void OnReconcileStatusChanging(Nullable<global::System.Int32> value);
         partial void OnReconcileStatusChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> PromoDrivenDiscounts
+        {
+            get
+            {
+                return _PromoDrivenDiscounts;
+            }
+            set
+            {
+                OnPromoDrivenDiscountsChanging(value);
+                ReportPropertyChanging("PromoDrivenDiscounts");
+                _PromoDrivenDiscounts = StructuralObject.SetValidValue(value, "PromoDrivenDiscounts");
+                ReportPropertyChanged("PromoDrivenDiscounts");
+                OnPromoDrivenDiscountsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _PromoDrivenDiscounts;
+        partial void OnPromoDrivenDiscountsChanging(Nullable<global::System.Decimal> value);
+        partial void OnPromoDrivenDiscountsChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> FixedRent
+        {
+            get
+            {
+                return _FixedRent;
+            }
+            set
+            {
+                OnFixedRentChanging(value);
+                ReportPropertyChanging("FixedRent");
+                _FixedRent = StructuralObject.SetValidValue(value, "FixedRent");
+                ReportPropertyChanged("FixedRent");
+                OnFixedRentChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _FixedRent;
+        partial void OnFixedRentChanging(Nullable<global::System.Decimal> value);
+        partial void OnFixedRentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AdjustmentCharges
+        {
+            get
+            {
+                return _AdjustmentCharges;
+            }
+            set
+            {
+                OnAdjustmentChargesChanging(value);
+                ReportPropertyChanging("AdjustmentCharges");
+                _AdjustmentCharges = StructuralObject.SetValidValue(value, "AdjustmentCharges");
+                ReportPropertyChanged("AdjustmentCharges");
+                OnAdjustmentChargesChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AdjustmentCharges;
+        partial void OnAdjustmentChargesChanging(Nullable<global::System.Decimal> value);
+        partial void OnAdjustmentChargesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AeroplanMerchReimbursement
+        {
+            get
+            {
+                return _AeroplanMerchReimbursement;
+            }
+            set
+            {
+                OnAeroplanMerchReimbursementChanging(value);
+                ReportPropertyChanging("AeroplanMerchReimbursement");
+                _AeroplanMerchReimbursement = StructuralObject.SetValidValue(value, "AeroplanMerchReimbursement");
+                ReportPropertyChanged("AeroplanMerchReimbursement");
+                OnAeroplanMerchReimbursementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AeroplanMerchReimbursement;
+        partial void OnAeroplanMerchReimbursementChanging(Nullable<global::System.Decimal> value);
+        partial void OnAeroplanMerchReimbursementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AeroplanFuelReimbursement
+        {
+            get
+            {
+                return _AeroplanFuelReimbursement;
+            }
+            set
+            {
+                OnAeroplanFuelReimbursementChanging(value);
+                ReportPropertyChanging("AeroplanFuelReimbursement");
+                _AeroplanFuelReimbursement = StructuralObject.SetValidValue(value, "AeroplanFuelReimbursement");
+                ReportPropertyChanged("AeroplanFuelReimbursement");
+                OnAeroplanFuelReimbursementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AeroplanFuelReimbursement;
+        partial void OnAeroplanFuelReimbursementChanging(Nullable<global::System.Decimal> value);
+        partial void OnAeroplanFuelReimbursementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> JournieFuelReimbursement
+        {
+            get
+            {
+                return _JournieFuelReimbursement;
+            }
+            set
+            {
+                OnJournieFuelReimbursementChanging(value);
+                ReportPropertyChanging("JournieFuelReimbursement");
+                _JournieFuelReimbursement = StructuralObject.SetValidValue(value, "JournieFuelReimbursement");
+                ReportPropertyChanged("JournieFuelReimbursement");
+                OnJournieFuelReimbursementChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _JournieFuelReimbursement;
+        partial void OnJournieFuelReimbursementChanging(Nullable<global::System.Decimal> value);
+        partial void OnJournieFuelReimbursementChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> AdjustmentCredits
+        {
+            get
+            {
+                return _AdjustmentCredits;
+            }
+            set
+            {
+                OnAdjustmentCreditsChanging(value);
+                ReportPropertyChanging("AdjustmentCredits");
+                _AdjustmentCredits = StructuralObject.SetValidValue(value, "AdjustmentCredits");
+                ReportPropertyChanged("AdjustmentCredits");
+                OnAdjustmentCreditsChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _AdjustmentCredits;
+        partial void OnAdjustmentCreditsChanging(Nullable<global::System.Decimal> value);
+        partial void OnAdjustmentCreditsChanged();
 
         #endregion
 

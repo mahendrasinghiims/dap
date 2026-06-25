@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="Invoice.aspx.cs" Inherits="IMS.Report.Invoice" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">    
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">
@@ -75,7 +75,7 @@
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i><b>Site</b></i></span>
-                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control"></asp:DropDownList>
+                                    <asp:DropDownList ID="ddlSite" runat="server" class="form-control" AutoPostBack="True" CssClass="form-control" OnSelectedIndexChanged="ddlSite_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -98,7 +98,7 @@
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Vendor</i></span>
-                                    <asp:DropDownList ID="ddlVendor" runat="server" class="form-control"></asp:DropDownList>
+                                    <asp:DropDownList ID="ddlVendor" runat="server" class="form-control" CssClass="form-control"></asp:DropDownList>
                                 </div>
                             </div>
                             <div class="col-md-8">

@@ -30,6 +30,8 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.BankTrans' does not have a pr
           <Property Name="CustomerRefNo" Type="varchar" MaxLength="50" />
           <Property Name="BankRefNo" Type="varchar" MaxLength="50" />
           <Property Name="PrincipalBalanceAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="FileType" Type="int" />
+          <Property Name="MissingEntry" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.BankTranSave' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -4017,6 +4019,13 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tblFuelEOD' does not have a p
           <Property Name="IsApproved" Type="bit" />
           <Property Name="ApprovedDate" Type="datetime" />
           <Property Name="ReconcileStatus" Type="int" />
+          <Property Name="PromoDrivenDiscounts" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="FixedRent" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AdjustmentCharges" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AeroplanMerchReimbursement" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AeroplanFuelReimbursement" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="JournieFuelReimbursement" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AdjustmentCredits" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -6080,7 +6089,9 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.vConsoFuel' does not have a p
 [BankTrans].[TransactionType] AS [TransactionType], 
 [BankTrans].[CustomerRefNo] AS [CustomerRefNo], 
 [BankTrans].[BankRefNo] AS [BankRefNo], 
-[BankTrans].[PrincipalBalanceAmount] AS [PrincipalBalanceAmount]
+[BankTrans].[PrincipalBalanceAmount] AS [PrincipalBalanceAmount], 
+[BankTrans].[FileType] AS [FileType], 
+[BankTrans].[MissingEntry] AS [MissingEntry]
 FROM [dbo].[BankTrans] AS [BankTrans]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="BankTranSave" EntityType="Self.BankTranSave" store:Type="Tables" store:Schema="dbo">
@@ -12505,6 +12516,13 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="IsApproved" Type="Boolean" />
           <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
           <Property Name="ReconcileStatus" Type="Int32" />
+          <Property Name="PromoDrivenDiscounts" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="FixedRent" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AdjustmentCharges" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AeroplanMerchReimbursement" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AeroplanFuelReimbursement" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="JournieFuelReimbursement" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AdjustmentCredits" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="BankTran">
           <Key>
@@ -12529,6 +12547,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <Property Name="CustomerRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="BankRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="PrincipalBalanceAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="FileType" Type="Int32" />
+          <Property Name="MissingEntry" Type="Int32" />
         </EntityType>
         <EntityType Name="BankTranSave">
           <Key>
@@ -18798,6 +18818,13 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="TenderDetailsParks">
             <EntityTypeMapping TypeName="RetailERPModel.TenderDetailsPark">
               <MappingFragment StoreEntitySet="TenderDetailsPark">
+                <ScalarProperty Name="AdjustmentCredits" ColumnName="AdjustmentCredits" />
+                <ScalarProperty Name="JournieFuelReimbursement" ColumnName="JournieFuelReimbursement" />
+                <ScalarProperty Name="AeroplanFuelReimbursement" ColumnName="AeroplanFuelReimbursement" />
+                <ScalarProperty Name="AeroplanMerchReimbursement" ColumnName="AeroplanMerchReimbursement" />
+                <ScalarProperty Name="AdjustmentCharges" ColumnName="AdjustmentCharges" />
+                <ScalarProperty Name="FixedRent" ColumnName="FixedRent" />
+                <ScalarProperty Name="PromoDrivenDiscounts" ColumnName="PromoDrivenDiscounts" />
                 <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />
                 <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
                 <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
@@ -18853,6 +18880,8 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="BankTrans">
             <EntityTypeMapping TypeName="RetailERPModel.BankTran">
               <MappingFragment StoreEntitySet="BankTrans">
+                <ScalarProperty Name="MissingEntry" ColumnName="MissingEntry" />
+                <ScalarProperty Name="FileType" ColumnName="FileType" />
                 <ScalarProperty Name="PrincipalBalanceAmount" ColumnName="PrincipalBalanceAmount" />
                 <ScalarProperty Name="BankRefNo" ColumnName="BankRefNo" />
                 <ScalarProperty Name="CustomerRefNo" ColumnName="CustomerRefNo" />

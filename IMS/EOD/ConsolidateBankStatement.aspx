@@ -203,7 +203,7 @@
                                                     HeaderStyle-HorizontalAlign="Center"
                                                     ItemStyle-HorizontalAlign="Left">
                                                     <HeaderStyle Width="150px" />
-                                                    <ItemStyle Width="150px" Wrap="False" />
+                                                    <ItemStyle Width="150px" Wrap="true" />
                                                 </asp:BoundField>
 
                                                 <asp:BoundField HeaderText="Debit" DataField="BDebit"
@@ -594,7 +594,7 @@
                     var eid = eids + "|" + frdt + "|" + todt + "|" + siteid;
                     $.ajax({
                         type: "POST",
-                        url: "../EOD/ConsolidateBankStatement.aspx/GetBankDrop",
+                        url: "/Park/EOD/ConsolidateBankStatement.aspx/GetBankDrop",
                         data: '{eid: "' + eid + '" }',
                         contentType: "application/json; charset=utf-8",
                         dataType: "Json",
@@ -668,7 +668,7 @@
                                             eids = eids + "|" + amt + "|" + bdid,
                                                 $.ajax({
                                                     type: "POST",
-                                                    url: "../EOD/ConsolidateBankStatement.aspx/ConsoBankDrop",
+                                                    url: "/Park/EOD/ConsolidateBankStatement.aspx/ConsoBankDrop",
                                                     data: '{eid: "' + eids + '" }',
                                                     contentType: "application/json; charset=utf-8",
                                                     dataType: "Json",
@@ -742,7 +742,7 @@
                     var eid = eids + "|" + frdt + "|" + todt + "|" + siteid;
                     $.ajax({
                         type: "POST",
-                        url: "../EOD/ConsolidateBankStatement.aspx/GetVendorPay",
+                        url: "/Park/EOD/ConsolidateBankStatement.aspx/GetVendorPay",
                         data: '{eid: "' + eid + '" }',
                         contentType: "application/json; charset=utf-8",
                         dataType: "Json",
@@ -826,7 +826,7 @@
                                             eids = eids + "|" + amt + "|" + bdid + "|" + bdid_Ret,
                                                 $.ajax({
                                                     type: "POST",
-                                                    url: "../EOD/ConsolidateBankStatement.aspx/ConsoVendorPay",
+                                                    url: "/Park/EOD/ConsolidateBankStatement.aspx/ConsoVendorPay",
                                                     data: '{eid: "' + eids + '" }',
                                                     contentType: "application/json; charset=utf-8",
                                                     dataType: "Json",
@@ -870,7 +870,7 @@
                     var eid = row.find("td").eq(16).find("span").eq(0).html();
                     $.ajax({
                         type: "POST",
-                        url: "/EOD/ConsolidateBankStatement.aspx/GetCreditCardList",
+                        url: "/Park/EOD/ConsolidateBankStatement.aspx/GetCreditCardList",
                         data: '{eid: "' + eid + '" }',
                         contentType: "application/json; charset=utf-8",
                         dataType: "Json",
@@ -909,7 +909,7 @@
                                             eids = eid + "|" + bdid,
                                                 $.ajax({
                                                     type: "POST",
-                                                    url: "/EOD/ConsolidateBankStatement.aspx/ConsoCreditCard",
+                                                    url: "/Park/EOD/ConsolidateBankStatement.aspx/ConsoCreditCard",
                                                     data: '{eid: "' + eids + '" }',
                                                     contentType: "application/json; charset=utf-8",
                                                     dataType: "Json",
@@ -990,7 +990,7 @@
                     var fullEid = eid + "|" + bdid + "|" + invid + "|" + invretid + "|" + settlementId;
                     $.ajax({
                         type: "POST",
-                        url: "../EOD/ConsolidateBankStatement.aspx/DelBankDrop",
+                        url: "/Park/EOD/ConsolidateBankStatement.aspx/DelBankDrop",
                         data: '{eid: "' + fullEid + '" }',
                         contentType: "application/json; charset=utf-8",
                         dataType: "Json",
@@ -1472,7 +1472,7 @@
                     var eid = row.find("td").eq(16).find("span").eq(0).html();
                     $.ajax({
                         type: "POST",
-                        url: "../EOD/ConsolidateBankStatement.aspx/DisputedTrans",
+                        url: "/Park/EOD/ConsolidateBankStatement.aspx/DisputedTrans",
                         data: '{eid: "' + eid + '" }',
                         contentType: "application/json; charset=utf-8",
                         dataType: "Json",
@@ -1639,7 +1639,7 @@
                     eid = eid;// + "|" + Crretid;
                     $.ajax({
                         type: "POST",
-                        url: "../EOD/ConsolidateBankStatement.aspx/ClearDisputed",
+                        url: "/Park/EOD/ConsolidateBankStatement.aspx/ClearDisputed",
                         data: '{eid: "' + eid + '" }',
                         contentType: "application/json; charset=utf-8",
                         dataType: "Json",

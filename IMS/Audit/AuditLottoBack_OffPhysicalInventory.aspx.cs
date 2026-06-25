@@ -212,8 +212,10 @@ namespace IMS.Audit
 
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId != 20)
+                                                      && LottoryProvider.ShouldDisplayLottoPhysicalInventoryItem(cc.Pk_ItemId)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 var voucherRecordnew= voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId != 20)
+                                                       && LottoryProvider.ShouldDisplayLottoPhysicalInventoryItem(cc.Pk_ItemId)
                                                        && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList();
                 gvFuel.DataBind();
                 GetCurrentStatusOfTransaction(voucherRecord.IsApproved);

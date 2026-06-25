@@ -102,7 +102,8 @@ namespace IMS.PhysInventory
                 var voucherRecord = new LottoryProvider().GetLottoPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId, Session["SId"].ToString());
                 // var voucherRecord1 = new FrontOfficePhysicalInventoryProvider().GetPhysicalInventoryForFrontEndVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId);
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
-                gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
+                gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => LottoryProvider.ShouldDisplayLottoPhysicalInventoryItem(cc.Pk_ItemId)
+                                                      && (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
                 DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");

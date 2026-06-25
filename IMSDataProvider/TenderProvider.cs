@@ -236,6 +236,125 @@ namespace IMSDataProvider
                 return tenderDetailMdel.ParkTenderID > 0 ? (int)ScreenMessageEnum.RecordUpdatedSuccessfully : (int)ScreenMessageEnum.RecordSavedSuccessfully;
             }
         }
+        public int SaveUpdateParkTenderDetailNew(TenderDetailParkModel tenderDetailMdel)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                TenderDetailsPark tenderDetail = new TenderDetailsPark();
+                if (tenderDetailMdel.ParkTenderID > 0) tenderDetail = db.TenderDetailsParks.Where(cc => cc.ParkTenderID == tenderDetailMdel.ParkTenderID).FirstOrDefault();
+                if (tenderDetail != null)
+                {
+                    tenderDetail.ParkTenderID = tenderDetailMdel.ParkTenderID;
+                    tenderDetail.TenderDocNo = tenderDetailMdel.TenderDocNo;
+                    tenderDetail.StrSessionDate = tenderDetailMdel.StrSessionDate;
+                    tenderDetail.SaleDocDate = tenderDetailMdel.SaleDocDate;
+                    tenderDetail.SiteCode = tenderDetailMdel.SiteCode;
+                    tenderDetail.Remark = tenderDetailMdel.Remark;
+                    tenderDetail.IsApproved = tenderDetailMdel.IsApproved;
+                    tenderDetail.IsReturned = tenderDetailMdel.IsReturned;
+
+                    tenderDetail.FuelSale = tenderDetailMdel.FuelSale;
+                    tenderDetail.TotalPOS = tenderDetailMdel.TotalPos;
+                    tenderDetail.TotalFuelVolumeLiters = tenderDetailMdel.FuelVolumeLiters;
+                    tenderDetail.JournieFuelMerchReimbursement = tenderDetailMdel.JournieFuelMerchReimbursement;
+                    tenderDetail.DifferencePOS = tenderDetailMdel.DifferencePOS;
+                    tenderDetail.TotalDailyRent = tenderDetailMdel.TotalDailyRent;
+                    tenderDetail.TotalDailyCharges = tenderDetailMdel.TotalDailyCharges;
+                    tenderDetail.TotalDailyCredits = tenderDetailMdel.TotalDailyCredits;
+                    tenderDetail.Settlements = tenderDetailMdel.Settlements;
+                    tenderDetail.DifferenceSettlements = tenderDetailMdel.DifferenceSettlements;
+                    tenderDetail.DifferenceEFTNotifications = tenderDetailMdel.DiffEFTNotification;
+                    tenderDetail.EFTNotification = tenderDetailMdel.EFTNotification;
+
+                    tenderDetail.TotalFuelSale = tenderDetailMdel.TotalFuelSalePDI;
+                    tenderDetail.FixedRent = tenderDetailMdel.FixedRent;
+                    tenderDetail.GiftCardSale = tenderDetailMdel.GiftCardPDI;
+                    tenderDetail.SkipUberDoordashAdjustments = tenderDetailMdel.SkipUberDoordashAdjustments;
+                    tenderDetail.AdjustmentCharges = tenderDetailMdel.AdjustmentCharges;
+                    tenderDetail.OtherCharges = tenderDetailMdel.OtherCharges;
+                    tenderDetail.GrandTotalGSTPaid = tenderDetailMdel.GrandTotalGSTPaid;
+
+                    tenderDetail.TotalNonCashTransaction = tenderDetailMdel.TotalNonCash;
+                    tenderDetail.FuelCommission = tenderDetailMdel.FuelCommission;
+                    tenderDetail.GstReceivedOnFuelCommission = tenderDetailMdel.GstReceivedOnFuelCommission;
+                    tenderDetail.PromoDrivenDiscounts = tenderDetailMdel.PromoDrivenDiscounts;
+                    tenderDetail.SkipCstoreSaleandGstRefund = tenderDetailMdel.SkipCstoreSaleandGstRefund;
+                    tenderDetail.UberCstoreSaleandGstRefund = tenderDetailMdel.UberCstoreSaleandGstRefund;
+                    tenderDetail.DoordashCstoreSaleandGstRefund = tenderDetailMdel.DoordashCstoreSaleandGstRefund;
+                    tenderDetail.AeroplanMerchReimbursement = tenderDetailMdel.AeroplanMerchReimbursement;
+                    tenderDetail.AeroplanFuelReimbursement = tenderDetailMdel.AeroplanFuelReimbursement;
+                    tenderDetail.JournieFuelReimbursement = tenderDetailMdel.JournieFuelReimbursement;
+                    tenderDetail.CarWashRent = tenderDetailMdel.JournieMerchReimbursement;
+                    tenderDetail.AdjustmentCredits = tenderDetailMdel.AdjustmentCredits;
+                    tenderDetail.OtherCredits = tenderDetailMdel.OtherCredits;
+                    tenderDetail.TotalGstPaidOnRentableSales = tenderDetailMdel.TotalGstpaidonRentable;
+                    tenderDetail.TotalSettlementfromPDI = tenderDetailMdel.TotalSettlementfromPDI;
+
+                    if (tenderDetailMdel.ParkTenderID == 0)
+                    {
+                        db.TenderDetailsParks.AddObject(tenderDetail);
+                    }
+                    db.SaveChanges();
+                }
+                return tenderDetailMdel.ParkTenderID > 0 ? (int)ScreenMessageEnum.RecordUpdatedSuccessfully : (int)ScreenMessageEnum.RecordSavedSuccessfully;
+            }
+        }
+        public TenderDetailParkModel GetParkTenderDetailByIdNew(decimal tenderId)
+        {
+            using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+            {
+                TenderDetailParkModel tenderDetail = db.TenderDetailsParks.Where(cc => cc.ParkTenderID == tenderId)
+               .Select(cc => new TenderDetailParkModel
+               {
+                   ParkTenderID = cc.ParkTenderID,
+                   TenderDocNo = cc.TenderDocNo,
+                   StrSessionDate = cc.StrSessionDate,
+                   SaleDocDate = cc.SaleDocDate,
+                   SiteCode = cc.SiteCode,
+                   Remark = cc.Remark,
+                   IsApproved = cc.IsApproved ?? false,
+                   IsReturned = cc.IsReturned ?? false,
+
+                   FuelSale = cc.FuelSale ?? 0M,
+                   TotalPOS = cc.TotalPOS ?? 0M,
+                   TotalFuelVolumeLiters = cc.TotalFuelVolumeLiters ?? 0M,
+                   JournieFuelMerchReimbursement = cc.JournieFuelMerchReimbursement ?? 0M,
+                   DifferencePOS = cc.DifferencePOS ?? 0M,
+                   TotalDailyRent = cc.TotalDailyRent ?? 0M,
+                   TotalDailyCharges = cc.TotalDailyCharges ?? 0M,
+                   TotalDailyCredits = cc.TotalDailyCredits ?? 0M,
+                   Settlements = cc.Settlements ?? 0M,
+                   DifferenceSettlements = cc.DifferenceSettlements ?? 0M,
+                   DiffEFTNotification = cc.DifferenceEFTNotifications ?? 0M,
+                   EFTNotification = cc.EFTNotification ?? 0M,
+
+                   TotalFuelSale = cc.TotalFuelSale ?? 0M,
+                   FixedRent = cc.FixedRent ?? 0M,
+                   GiftCardSale = cc.GiftCardSale ?? 0M,
+                   SkipUberDoordashAdjustments = cc.SkipUberDoordashAdjustments ?? 0M,
+                   AdjustmentCharges = cc.AdjustmentCharges ?? 0M,
+                   OtherCharges = cc.OtherCharges ?? 0M,
+                   GrandTotalGSTPaid = cc.GrandTotalGSTPaid ?? 0M,
+
+                   TotalNonCashTransaction = cc.TotalNonCashTransaction ?? 0M,
+                   FuelCommission = cc.FuelCommission ?? 0M,
+                   GstReceivedOnFuelCommission = cc.GstReceivedOnFuelCommission ?? 0M,
+                   PromoDrivenDiscounts = cc.PromoDrivenDiscounts ?? 0M,
+                   SkipCstoreSaleandGstRefund = cc.SkipCstoreSaleandGstRefund ?? 0M,
+                   UberCstoreSaleandGstRefund = cc.UberCstoreSaleandGstRefund ?? 0M,
+                   DoordashCstoreSaleandGstRefund = cc.DoordashCstoreSaleandGstRefund ?? 0M,
+                   AeroplanMerchReimbursement = cc.AeroplanMerchReimbursement ?? 0M,
+                   AeroplanFuelReimbursement = cc.AeroplanFuelReimbursement ?? 0M,
+                   JournieFuelReimbursement = cc.JournieFuelReimbursement ?? 0M,
+                   JournieMerchReimbursement = cc.CarWashRent ?? 0M,
+                   AdjustmentCredits = cc.AdjustmentCredits ?? 0M,
+                   OtherCredits = cc.OtherCredits ?? 0M,
+                   TotalGstPaidOnRentableSales = cc.TotalGstPaidOnRentableSales ?? 0M,
+                   TotalSettlementfromPDI = cc.TotalSettlementfromPDI ?? 0M
+               }).FirstOrDefault();
+                return tenderDetail;
+            }
+        }
         public decimal GetTenderIdByDate(DateTime strSessionDate,string SiteCode)
         {
             using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())

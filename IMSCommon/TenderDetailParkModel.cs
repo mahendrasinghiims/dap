@@ -141,5 +141,14 @@ namespace IMSCommon
         public int YearNumber { get; set; }
         public bool IsApproved { get; set; }
         public bool IsReturned { get; set; }
+
+        public decimal PromoDrivenDiscounts { get; set; }
+        public decimal FixedRent { get; set; }
+        public decimal AdjustmentCharges { get; set; }
+        public decimal AeroplanMerchReimbursement { get; set; }
+        public decimal AeroplanFuelReimbursement { get; set; }
+        public decimal JournieFuelReimbursement { get; set; }
+        public decimal JournieMerchReimbursement { get; set; }
+        public decimal AdjustmentCredits { get; set; }
     }
 }
