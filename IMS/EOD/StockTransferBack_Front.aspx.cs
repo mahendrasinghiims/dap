@@ -111,23 +111,25 @@ namespace IMS.EOD
             if (ddlCategory.SelectedValue == "2" && ddlFrom.SelectedValue == "2" && ddlTo.SelectedValue == "1")
             {
                 var voucherRecord = new StockTransferProvider().GetLottoPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), itemCategoryId, Session["SId"].ToString());
-                var result = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == itemSubCategoryId || itemSubCategoryId == 0) && (cc.SubSubCategoryId == itemSubCategoryId || itemSubCategoryId == 0)).OrderBy(cc => cc.ItemCategoryId).ToList();
+                var result = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => LottoPhysicalInventoryMerge.ShouldDisplayItem(cc.Pk_ItemId)
+                    && (cc.SubCategoryId == itemSubCategoryId || itemSubCategoryId == 0) && (cc.SubSubCategoryId == itemSubCategoryId || itemSubCategoryId == 0)).OrderBy(cc => cc.ItemCategoryId).ToList();
                 CommonFunctions.BindGridViewGeneric(result, gvItems);
                 TextBox txtStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtStockInHand");
                 TextBox txtConvertedStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtConvertedStockInHand");
                 TextBox txtVoucherQuantity = (TextBox)gvItems.FooterRow.FindControl("txtVoucherQuantity");
                 TextBox lblFVolume = (TextBox)gvItems.FooterRow.FindControl("lblFVolume");
 
-                txtStockInHand.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.ItemQuantity).ToString();
-                txtConvertedStockInHand.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => Convert.ToDecimal(cc.StrStockInHand)).ToString();
-                txtVoucherQuantity.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.VoucherQuantity).ToString();
-                lblFVolume.Text = voucherRecord.PhysicalInventoryVoucherItemList.Sum(cc => cc.TransferredQuantity).ToString();
+                txtStockInHand.Text = result.Sum(cc => cc.ItemQuantity).ToString();
+                txtConvertedStockInHand.Text = result.Sum(cc => Convert.ToDecimal(cc.StrStockInHand)).ToString();
+                txtVoucherQuantity.Text = result.Sum(cc => cc.VoucherQuantity).ToString();
+                lblFVolume.Text = result.Sum(cc => cc.TransferredQuantity).ToString();
             }
             else
             {
                 ItemList = new StockTransferProvider().GetAllItemsForStockTransfer(itemCategoryId, itemSubCategoryId, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
                 List<ItemModel> lstItems = ItemList
-                                .Where(cc => (cc.ItemCategoryId == itemCategoryId || itemCategoryId == 0)
+                                .Where(cc => LottoPhysicalInventoryMerge.ShouldDisplayItem(cc.Pk_ItemId)
+                                && (cc.ItemCategoryId == itemCategoryId || itemCategoryId == 0)
                                 && (cc.SubCategoryId == itemSubCategoryId || itemSubCategoryId == 0) && cc.ParentItem == 0).OrderBy(cc => cc.ItemCategoryId).ToList();
                 CommonFunctions.BindGridViewGeneric(lstItems, gvItems);
                 TextBox txtStockInHand = (TextBox)gvItems.FooterRow.FindControl("txtStockInHand");

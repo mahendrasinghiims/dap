@@ -107,7 +107,7 @@ namespace IMS.Audit
                 var voucherRecord = new LottoryProvider().GetLottoPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId, Session["SId"].ToString());
                 // var voucherRecord1 = new FrontOfficePhysicalInventoryProvider().GetPhysicalInventoryForFrontEndVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId);
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
-                gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => LottoryProvider.ShouldDisplayLottoPhysicalInventoryItem(cc.Pk_ItemId)
+                gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => LottoPhysicalInventoryMerge.ShouldDisplayItem(cc.Pk_ItemId)
                                                       && (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();

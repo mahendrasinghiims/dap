@@ -82,10 +82,6 @@
     <Reference Include="EPPlus.Interfaces, Version=8.4.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.Interfaces.8.4.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
     </Reference>
-    <Reference Include="IMSDataProvider, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\IMSDataProvider\bin\Debug\IMSDataProvider.dll</HintPath>
-    </Reference>
     <Reference Include="itext.barcodes, Version=9.3.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
       <HintPath>..\packages\itext.9.3.0\lib\net461\itext.barcodes.dll</HintPath>
     </Reference>
@@ -1166,6 +1162,7 @@
     <Content Include="Audit\AuditDoordash.aspx" />
     <Content Include="Audit\AuditeCigaretteSale.aspx" />
     <Content Include="Audit\AuditElectronicSettlement.aspx" />
+    <Content Include="Audit\AuditElectronicSettlement_PDI.aspx" />
     <Content Include="Audit\AuditE_CigBack_OffInventory.aspx" />
     <Content Include="Audit\AuditE_CigFront_OffInventory.aspx" />
     <Content Include="Audit\AuditFuel.aspx" />
@@ -1392,6 +1389,7 @@
     <Content Include="EOD\TenderDetails_Husky_EFTNotification.aspx" />
     <Content Include="EOD\TenderDetails_Park.aspx" />
     <Content Include="EOD\TenderDetails_Park_PDI.aspx" />
+    <Content Include="EOD\ElectronicSettlement_PDI.aspx" />
     <Content Include="EOD\TenderStatus.aspx" />
     <Content Include="EOD\Tobacco.aspx" />
     <Content Include="EOD\TobaccoStatus.aspx" />
@@ -2479,6 +2477,13 @@
     <Compile Include="Audit\AuditElectronicSettlement.aspx.designer.cs">
       <DependentUpon>AuditElectronicSettlement.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Audit\AuditElectronicSettlement_PDI.aspx.cs">
+      <DependentUpon>AuditElectronicSettlement_PDI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Audit\AuditElectronicSettlement_PDI.aspx.designer.cs">
+      <DependentUpon>AuditElectronicSettlement_PDI.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Audit\AuditE_CigBack_OffInventory.aspx.cs">
       <DependentUpon>AuditE_CigBack_OffInventory.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3294,6 +3299,13 @@
     </Compile>
     <Compile Include="EOD\TenderDetails_Park_PDI.aspx.designer.cs">
       <DependentUpon>TenderDetails_Park_PDI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\ElectronicSettlement_PDI.aspx.cs">
+      <DependentUpon>ElectronicSettlement_PDI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\ElectronicSettlement_PDI.aspx.designer.cs">
+      <DependentUpon>ElectronicSettlement_PDI.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\TenderStatus.aspx.cs">
       <DependentUpon>TenderStatus.aspx</DependentUpon>
@@ -4457,6 +4469,10 @@
     <ProjectReference Include="..\IMSCommon\IMSCommon.csproj">
       <Project>{4a94b03c-49cd-42fc-89e7-a102ccee7e0a}</Project>
       <Name>IMSCommon</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IMSDataProvider\IMSDataProvider.csproj">
+      <Project>{2504a3ea-5e06-417d-910b-4c2634a873f8}</Project>
+      <Name>IMSDataProvider</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

@@ -97,12 +97,12 @@ namespace IMS.EOD
             {
 
                 //txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["Milk"].ToString();
-                txtCigarettes.Text = ds.Tables[0].Rows[0]["ECigarette"].ToString();
-                txtTobaccoSale.Text = ds.Tables[0].Rows[0]["Tobacco"].ToString();
-                txtOnlineLottoSale.Text = ds.Tables[0].Rows[0]["TotalSold"].ToString();
-                txtScratchandWin.Text = ds.Tables[0].Rows[0]["ScratchWinQty"].ToString();
-                //txtWWF.Text = ds.Tables[0].Rows[0]["WWF"].ToString();
-                txtPhoneCardSaleAndActFees.Text = ds.Tables[0].Rows[0]["PhoneCard"].ToString();
+                txtCigarettes.Text = GetDbDecimalValue(ds.Tables[0].Rows[0]["ECigarette"]);
+                txtTobaccoSale.Text = GetDbDecimalValue(ds.Tables[0].Rows[0]["Tobacco"]);
+                txtOnlineLottoSale.Text = GetDbDecimalValue(ds.Tables[0].Rows[0]["TotalSold"]);
+                txtScratchandWin.Text = GetDbDecimalValue(ds.Tables[0].Rows[0]["ScratchWinQty"]);
+                //txtWWF.Text = GetDbDecimalValue(ds.Tables[0].Rows[0]["WWF"]);
+                txtPhoneCardSaleAndActFees.Text = GetDbDecimalValue(ds.Tables[0].Rows[0]["PhoneCard"]);
                 //txtActivationFee.Text = ds.Tables[0].Rows[0]["ActivationFee"].ToString();
                 //txtCarWash.Text= ds.Tables[0].Rows[0]["CarWash"].ToString();
             }
@@ -237,7 +237,7 @@ namespace IMS.EOD
         private void DisableEnable()
         {
             DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetCStoreStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
-            if (dtCon.Rows[0][0].ToString() != "0")
+            if (dtCon.Rows.Count > 0 && dtCon.Rows[0][0].ToString() != "0")
             {
                 if (Session["mRoleID"].ToString() != "8")
                 {
@@ -315,11 +315,60 @@ namespace IMS.EOD
                         {
                             ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Approval authority details not filled. Contact Administrator.');", true);
                             return;
-                        }                        
-                        sql = "";
-                        sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + txtCStoreSale.Text + "','" + txtCigarettes.Text + "','" + txtTobaccoSale.Text + "','" + txtOnlineLottoSale.Text + "','" + txtScratchandWin.Text + "','" + txtBtlDepositSkipDish.Text + "','" + txtSkipDishes.Text + "', " +
-                            "'" + txtTotalonlineSale.Text + "','" + txtPhoneCardSaleAndActFees.Text + "','" + txtMiscChargesandDep.Text + "','" + txtActivationFee.Text + "','" + txtGSTCollected.Text + "','" + txtPSTCollected.Text + "','" + txtTotalNonCash.Text + "','" + txtDiffPDIvsCStoreSale.Text + "','" + txtTotalFuelVolumePDI.Text + "','" + txtTotalFuelSalePDI.Text + "','" + txtTotalNonCashTransaction.Text + "','" + txtGiftCardPDI.Text + "','" + txtRentableSalesGMRent.Text + "','" + txtCarWashRent.Text + "','" + txtTotalGstpaidonRentable.Text + "'," +
-                            "'" + txtSkipRent.Text + "','" + txtSkipRentGst.Text + "','" + txtDoordashRent.Text + "','" + txtDoordashRentGst.Text + "','" + txtSkipUber.Text + "','" + txtGrandTotalGSTPaid.Text + "','" + txtFuelCommission.Text + "','" + txtTotalGST.Text + "','" + txtSkipCstoresaleandGstRefund.Text + "','" + txtUberCstoresaleandGstRefund.Text + "','" + txtOtherCharges.Text + "','" + txtOtherCredits.Text + "','" + txtTotalSettlement.Text + "','" + txtEFTNotification.Text + "',0,0,0,'" + Session["EId"].ToString() + "','" + txtInit.Text + "','" + arr[0].ToString() + "'";
+                        }
+                        //sql = "";
+                        //sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDocNo.Text + "','" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" + txtCStoreSale.Text + "','" + txtCigarettes.Text + "','" + txtTobaccoSale.Text + "','" + txtOnlineLottoSale.Text + "','" + txtScratchandWin.Text + "','" + txtBtlDepositSkipDish.Text + "','" + txtSkipDishes.Text + "', " +
+                        //    "'" + txtTotalonlineSale.Text + "','" + txtPhoneCardSaleAndActFees.Text + "','" + txtMiscChargesandDep.Text + "','" + txtActivationFee.Text + "','" + txtGSTCollected.Text + "','" + txtPSTCollected.Text + "','" + txtTotalNonCash.Text + "','" + txtDiffPDIvsCStoreSale.Text + "','" + txtTotalFuelVolumePDI.Text + "','" + txtTotalFuelSalePDI.Text + "','" + txtTotalNonCashTransaction.Text + "','" + txtGiftCardPDI.Text + "','" + txtRentableSalesGMRent.Text + "','" + txtCarWashRent.Text + "','" + txtTotalGstpaidonRentable.Text + "'," +
+                        //    "'" + txtSkipRent.Text + "','" + txtSkipRentGst.Text + "','" + txtDoordashRent.Text + "','" + txtDoordashRentGst.Text + "','" + txtSkipUber.Text + "','" + txtGrandTotalGSTPaid.Text + "','" + txtFuelCommission.Text + "','" + txtTotalGST.Text + "','" + txtSkipCstoresaleandGstRefund.Text + "','" + txtUberCstoresaleandGstRefund.Text + "','" + txtOtherCharges.Text + "','" + txtOtherCredits.Text + "','" + txtTotalSettlement.Text + "','" + txtEFTNotification.Text + "',0,0,0,'" + Session["EId"].ToString() + "','" + txtInit.Text + "','" + arr[0].ToString() + "'";
+
+                        //string sql = "";
+
+                        sql = "EXEC [dbo].[usp_InsertCstoreConsolidate] '" +
+                              Session["VId"].ToString() + "','" +
+                              Session["SId"].ToString() + "','" +
+                              txtDocNo.Text + "','" +
+                              Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "','" +
+                              GetDecimalValue(txtCStoreSale.Text) + "','" +
+                              GetDecimalValue(txtCigarettes.Text) + "','" +
+                              GetDecimalValue(txtTobaccoSale.Text) + "','" +
+                              GetDecimalValue(txtOnlineLottoSale.Text) + "','" +
+                              GetDecimalValue(txtScratchandWin.Text) + "','" +
+                              GetDecimalValue(txtBtlDepositSkipDish.Text) + "','" +
+                              GetDecimalValue(txtSkipDishes.Text) + "','" +
+                              GetDecimalValue(txtTotalonlineSale.Text) + "','" +
+                              GetDecimalValue(txtPhoneCardSaleAndActFees.Text) + "','" +
+                              GetDecimalValue(txtMiscChargesandDep.Text) + "','" +
+                              GetDecimalValue(txtActivationFee.Text) + "','" +
+                              GetDecimalValue(txtGSTCollected.Text) + "','" +
+                              GetDecimalValue(txtPSTCollected.Text) + "','" +
+                              GetDecimalValue(txtTotalNonCash.Text) + "','" +
+                              GetDecimalValue(txtDiffPDIvsCStoreSale.Text) + "','" +
+                              GetDecimalValue(txtTotalFuelVolumePDI.Text) + "','" +
+                              GetDecimalValue(txtTotalFuelSalePDI.Text) + "','" +
+                              GetDecimalValue(txtTotalNonCashTransaction.Text) + "','" +
+                              GetDecimalValue(txtGiftCardPDI.Text) + "','" +
+                              GetDecimalValue(txtRentableSalesGMRent.Text) + "','" +
+                              GetDecimalValue(txtCarWashRent.Text) + "','" +
+                              GetDecimalValue(txtTotalGstpaidonRentable.Text) + "','" +
+                              GetDecimalValue(txtSkipRent.Text) + "','" +
+                              GetDecimalValue(txtSkipRentGst.Text) + "','" +
+                              GetDecimalValue(txtDoordashRent.Text) + "','" +
+                              GetDecimalValue(txtDoordashRentGst.Text) + "','" +
+                              GetDecimalValue(txtSkipUber.Text) + "','" +
+                              GetDecimalValue(txtGrandTotalGSTPaid.Text) + "','" +
+                              GetDecimalValue(txtFuelCommission.Text) + "','" +
+                              GetDecimalValue(txtTotalGST.Text) + "','" +
+                              GetDecimalValue(txtSkipCstoresaleandGstRefund.Text) + "','" +
+                              GetDecimalValue(txtUberCstoresaleandGstRefund.Text) + "','" +
+                              GetDecimalValue(txtOtherCharges.Text) + "','" +
+                              GetDecimalValue(txtOtherCredits.Text) + "','" +
+                              GetDecimalValue(txtTotalSettlement.Text) + "','" +
+                              GetDecimalValue(txtEFTNotification.Text) + "'," +
+                              "0,0,0,'" +
+                              Session["EId"].ToString() + "','" +
+                              txtInit.Text.Replace("'", "''") + "','" +
+                              arr[0].ToString() + "'";
+
                         UpdateLastEntry();
                         DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);                        
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Redit", "alert('Consolidation Details saved successfully.');", true);
@@ -337,6 +386,16 @@ namespace IMS.EOD
                 lblMsg.Text = ScreenMessage.GetScreenMessage((int)ScreenMessageEnum.SomethingWentWorng);
             }
         }
+        private string GetDecimalValue(string value)
+        {
+            return string.IsNullOrWhiteSpace(value) ? "0" : value.Trim();
+        }
+        private string GetDbDecimalValue(object value)
+        {
+            if (value == null || value == DBNull.Value)
+                return "0";
+            return GetDecimalValue(value.ToString());
+        }
         private void UpdateLastEntry()
         {
             Query.ShowResult.DMLanguage("INSERT INTO [tbl_EntryDate]([CompId],[SiteId],[InitDate],[InitBy]) VALUES('" + Session["VId"].ToString() + "','" + Session["SId"].ToString() + "','" + txtDate.Text + "','" + Session["EId"].ToString() + "')");
@@ -349,22 +408,22 @@ namespace IMS.EOD
             if (model != null)
             {
                 txtDate.Text = model.StrSessionDate;
-                txtCStoreSale.Text = model.CStoreSale.ToString();
-                //txtCigarettes.Text = model.CigaretteSale.ToString();
-                txtTobaccoSale.Text = model.TobaccoSale.ToString();
-                txtOnlineLottoSale.Text = model.OnlineLottoSale.ToString();
-                txtScratchandWin.Text = model.ScratchandWin.ToString();
-                txtBtlDepositSkipDish.Text = model.BottleDepositSkipSale.ToString();
-                txtSkipDishes.Text = model.SkipDishesSale.ToString();
-                txtPhoneCardSaleAndActFees.Text = model.PhoneCardActivationFeesSale.ToString();
-                txtGSTCollected.Text = model.GSTCollected.ToString();
-                txtCigarettes.Text = model.CigaretteSales.ToString();
-                txtPSTCollected.Text = model.PSTCollected.ToString();
-                txtMiscChargesandDep.Text = model.MiscChargesDep.ToString();
-                txtTotalonlineSale.Text = model.TotalOnlineSale.ToString();
-                txtActivationFee.Text = model.TotalCStoreSale.ToString();
-                txtTotalNonCash.Text = model.TotalNonCash.ToString();
-                txtDiffPDIvsCStoreSale.Text = model.PDIvsCStoreSale.ToString();
+                txtCStoreSale.Text = GetDecimalValue(model.CStoreSale.ToString());
+                //txtCigarettes.Text = GetDecimalValue(model.CigaretteSale.ToString());
+                txtTobaccoSale.Text = GetDecimalValue(model.TobaccoSale.ToString());
+                txtOnlineLottoSale.Text = GetDecimalValue(model.OnlineLottoSale.ToString());
+                txtScratchandWin.Text = GetDecimalValue(model.ScratchandWin.ToString());
+                txtBtlDepositSkipDish.Text = GetDecimalValue(model.BottleDepositSkipSale.ToString());
+                txtSkipDishes.Text = GetDecimalValue(model.SkipDishesSale.ToString());
+                txtPhoneCardSaleAndActFees.Text = GetDecimalValue(model.PhoneCardActivationFeesSale.ToString());
+                txtGSTCollected.Text = GetDecimalValue(model.GSTCollected.ToString());
+                txtCigarettes.Text = GetDecimalValue(model.CigaretteSales.ToString());
+                txtPSTCollected.Text = GetDecimalValue(model.PSTCollected.ToString());
+                txtMiscChargesandDep.Text = GetDecimalValue(model.MiscChargesDep.ToString());
+                txtTotalonlineSale.Text = GetDecimalValue(model.TotalOnlineSale.ToString());
+                txtActivationFee.Text = GetDecimalValue(model.TotalCStoreSale.ToString());
+                txtTotalNonCash.Text = GetDecimalValue(model.TotalNonCash.ToString());
+                txtDiffPDIvsCStoreSale.Text = GetDecimalValue(model.PDIvsCStoreSale.ToString());
                 txtInit.Text = model.DEOComment;
                 GetElectronicSettlement();
                 
@@ -377,37 +436,37 @@ namespace IMS.EOD
             DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);
             if (dt.Rows.Count > 0)
             {
-                txtTotalFuelVolumePDI.Text = dt.Rows[0]["TotalFuelVolume"].ToString();
-                txtTotalFuelSalePDI.Text = dt.Rows[0]["TotalFuelSale"].ToString();
-                txtTotalNonCashTransaction.Text = dt.Rows[0]["TotalNonCashTransaction"].ToString();
-                txtGiftCardPDI.Text = dt.Rows[0]["GiftCardSale"].ToString();
-                txtRentableSalesGMRent.Text = dt.Rows[0]["RentableSaleGMRent"].ToString();
-                txtCigaretteGMRent.Text = dt.Rows[0]["CigaretteSale"].ToString();
-                txtTotalGST.Text = dt.Rows[0]["TotalGstPaidOnRentableSales"].ToString();
-                txtFuelCommission.Text = dt.Rows[0]["FuelCommission"].ToString();
-                //txtGSTFuelCommission.Text = dt.Rows[0]["GSTFuelCommision"].ToString();
-                //txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["SkipCStoreSaleAndGSTRefund"].ToString();
-                //txTotalSettlement.Text = dt.Rows[0]["TotalSettlement"].ToString();
-                //txtEFTNotification.Text = dt.Rows[0]["EFTNotification"].ToString();
-                txtOtherCharges.Text = dt.Rows[0]["OtherCharges"].ToString();
-                txtOtherCredits.Text = dt.Rows[0]["OtherCredits"].ToString();
-                txtCarWashRent.Text = dt.Rows[0]["CarWashRent"].ToString();
-                txtTotalGstpaidonRentable.Text = dt.Rows[0]["TotalGstPaidOnRentableSales"].ToString();
-                txtSkipRent.Text = dt.Rows[0]["SkipRent"].ToString();
-                txtSkipRentGst.Text = dt.Rows[0]["SkipRentGST"].ToString();
-                txtUberEatsRent.Text = dt.Rows[0]["UberEatsRent"].ToString();
-                txtUberEatsGst.Text = dt.Rows[0]["UberEatsGst"].ToString();
+                txtTotalFuelVolumePDI.Text = GetDbDecimalValue(dt.Rows[0]["TotalFuelVolume"]);
+                txtTotalFuelSalePDI.Text = GetDbDecimalValue(dt.Rows[0]["TotalFuelSale"]);
+                txtTotalNonCashTransaction.Text = GetDbDecimalValue(dt.Rows[0]["TotalNonCashTransaction"]);
+                txtGiftCardPDI.Text = GetDbDecimalValue(dt.Rows[0]["GiftCardSale"]);
+                txtRentableSalesGMRent.Text = GetDbDecimalValue(dt.Rows[0]["RentableSaleGMRent"]);
+                txtCigaretteGMRent.Text = GetDbDecimalValue(dt.Rows[0]["CigaretteSale"]);
+                txtTotalGST.Text = GetDbDecimalValue(dt.Rows[0]["TotalGstPaidOnRentableSales"]);
+                txtFuelCommission.Text = GetDbDecimalValue(dt.Rows[0]["FuelCommission"]);
+                //txtGSTFuelCommission.Text = GetDbDecimalValue(dt.Rows[0]["GSTFuelCommision"]);
+                //txtSkpiCstoreGSTRefund.Text = GetDbDecimalValue(dt.Rows[0]["SkipCStoreSaleAndGSTRefund"]);
+                //txTotalSettlement.Text = GetDbDecimalValue(dt.Rows[0]["TotalSettlement"]);
+                //txtEFTNotification.Text = GetDbDecimalValue(dt.Rows[0]["EFTNotification"]);
+                txtOtherCharges.Text = GetDbDecimalValue(dt.Rows[0]["OtherCharges"]);
+                txtOtherCredits.Text = GetDbDecimalValue(dt.Rows[0]["OtherCredits"]);
+                txtCarWashRent.Text = GetDbDecimalValue(dt.Rows[0]["CarWashRent"]);
+                txtTotalGstpaidonRentable.Text = GetDbDecimalValue(dt.Rows[0]["TotalGstPaidOnRentableSales"]);
+                txtSkipRent.Text = GetDbDecimalValue(dt.Rows[0]["SkipRent"]);
+                txtSkipRentGst.Text = GetDbDecimalValue(dt.Rows[0]["SkipRentGST"]);
+                txtUberEatsRent.Text = GetDbDecimalValue(dt.Rows[0]["UberEatsRent"]);
+                txtUberEatsGst.Text = GetDbDecimalValue(dt.Rows[0]["UberEatsGst"]);
                 //txtInit.Text = dt.Rows[0]["DEOComment"].ToString();
-                txtDoordashRent.Text = dt.Rows[0]["DoordashRent"].ToString();
-                txtDoordashRentGst.Text = dt.Rows[0]["DoordashRentGst"].ToString();
-                txtSkipUber.Text = dt.Rows[0]["SkipUberDoordashAdjustments"].ToString();
-                //txtGSTFuelCommission.Text = dt.Rows[0]["GSTFuelCommission"].ToString();
-                txtSkpiCstoreGSTRefund.Text = dt.Rows[0]["DoordashCstoreSaleandGstRefund"].ToString();
-                txtTotalSettlement.Text = dt.Rows[0]["TotalSettlementfromPDI"].ToString();
-                txtEFTNotification.Text = dt.Rows[0]["EFTNotification"].ToString();
-                txtGrandTotalGSTPaid.Text = dt.Rows[0]["GrandTotalGSTPaid"].ToString();
-                txtSkipCstoresaleandGstRefund.Text = dt.Rows[0]["SkipCstoreSaleandGstRefund"].ToString();
-                txtUberCstoresaleandGstRefund.Text = dt.Rows[0]["UberCstoreSaleandGstRefund"].ToString();
+                txtDoordashRent.Text = GetDbDecimalValue(dt.Rows[0]["DoordashRent"]);
+                txtDoordashRentGst.Text = GetDbDecimalValue(dt.Rows[0]["DoordashRentGst"]);
+                txtSkipUber.Text = GetDbDecimalValue(dt.Rows[0]["SkipUberDoordashAdjustments"]);
+                //txtGSTFuelCommission.Text = GetDbDecimalValue(dt.Rows[0]["GSTFuelCommission"]);
+                txtSkpiCstoreGSTRefund.Text = GetDbDecimalValue(dt.Rows[0]["DoordashCstoreSaleandGstRefund"]);
+                txtTotalSettlement.Text = GetDbDecimalValue(dt.Rows[0]["TotalSettlementfromPDI"]);
+                txtEFTNotification.Text = GetDbDecimalValue(dt.Rows[0]["EFTNotification"]);
+                txtGrandTotalGSTPaid.Text = GetDbDecimalValue(dt.Rows[0]["GrandTotalGSTPaid"]);
+                txtSkipCstoresaleandGstRefund.Text = GetDbDecimalValue(dt.Rows[0]["SkipCstoreSaleandGstRefund"]);
+                txtUberCstoresaleandGstRefund.Text = GetDbDecimalValue(dt.Rows[0]["UberCstoreSaleandGstRefund"]);
             }
         }
         //protected void txtTotalGstpaidonRentable_TextChanged(object sender, EventArgs e)

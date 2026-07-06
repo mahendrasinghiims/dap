@@ -423,7 +423,14 @@
                     row1 = "";
                     var flag = 1;
                     for (var key in data) {
-                        row1 = "<tr><td><input type=checkbox id=chk1 onclick='calculateInvoiceAmount()'></td>";
+                        //row1 = "<tr><td><input type=checkbox id=chk1 onclick='calculateInvoiceAmount()'></td>";
+                        var isReconciled = data[key]["ReconcileStatus"] == "1";
+                        if (isReconciled) {
+                            row1 = "<tr><td><span class='label label-success'>Reconciled</span></td>";
+                        } else {
+                            row1 = "<tr><td><input type=checkbox id=chk1 onclick='calculateInvoiceAmount()'></td>";
+                        }
+
                         for (var k in data[key]) {
                             //row1 = row1 + '</td><td>' + data[key][k] + '</td>';
                             if (k === "SNo") {

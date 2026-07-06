@@ -454,18 +454,14 @@ namespace IMSDataProvider
                       }).ToList();
                 if (itemCategoryId == (int)ItemCategoryEnum.Lotto)
                 {
-                    bool containsItem = result.Any(item => item.Pk_ItemId == 29);
-                    if (containsItem)
-                    {
-                        var itemToRemove = result.Single(r => r.Pk_ItemId == 29);
-                        result.Remove(itemToRemove);
-                    }
+                    result.RemoveAll(r => LottoPhysicalInventoryMerge.IsMergeSource(r.Pk_ItemId));
                 }
                 int row = 0;
                 foreach (var item in result)
                 {
                     row++;
                     decimal val = item.UOMCompoundValue;
+                    decimal? mergeSourceItemId = LottoPhysicalInventoryMerge.GetMergeSource(item.Pk_ItemId);
                     // Getting Item Quantity
                     decimal stockInHand = 0M;
                     var itemInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.SiteId == SiteCode && cc.StockPointID == (int)StockPointEnum.Store).ToList();
@@ -532,61 +528,98 @@ namespace IMSDataProvider
                     var itemSoldInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.FrontOffice && cc.SiteId == SiteCode &&
                         cc.SalesDocDetailID != null && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
 
+                    var itemPhysicalInvetoryInfoMerged = mergeSourceItemId.HasValue
+                        ? db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == mergeSourceItemId.Value
+                       && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                       && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList()
+                        : new List<Tbl_PhysicalInventoryDetail>();
+                    var itemPhysicalInvetoryReturnMerged = mergeSourceItemId.HasValue
+                        ? db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == mergeSourceItemId.Value
+                    && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.Store && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                    && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(voucherDt)).ToList()
+                        : new List<Tbl_PhysicalInventoryDetail>();
+                    var itemPurchaseInvetoryInfoMerged = mergeSourceItemId.HasValue
+                        ? db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == mergeSourceItemId.Value
+                        && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode
+                        && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco || itemCategoryId == (int)ItemCategoryEnum.Lotto) ? (cc.InvoiceDetailID != null) : (cc.InvoiceDetailID != null))
+                    && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList()
+                        : new List<Tbl_ItemInventory>();
+                    var itemTransferredInfoMerged = mergeSourceItemId.HasValue
+                        ? db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == mergeSourceItemId.Value
+                        && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode
+                        && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco || itemCategoryId == (int)ItemCategoryEnum.Lotto) ? (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                    && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList()
+                        : new List<Tbl_ItemInventory>();
+                    var itemTransferredCurrentDateMerged = mergeSourceItemId.HasValue
+                       ? db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == mergeSourceItemId.Value
+                       && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode
+                       && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco || itemCategoryId == (int)ItemCategoryEnum.Lotto) ? (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                   && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(CurrentdateTime)).ToList()
+                       : new List<Tbl_ItemInventory>();
+                    var itemExternalTransferredCurrentDateMerged = mergeSourceItemId.HasValue
+                       ? db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == mergeSourceItemId.Value
+                       && cc.StockPointID == (int)StockPointEnum.Store && cc.SiteId == SiteCode
+                       && ((itemCategoryId == (int)ItemCategoryEnum.Tobacco || itemCategoryId == (int)ItemCategoryEnum.Lotto || itemCategoryId == (int)ItemCategoryEnum.Milk) ? (cc.InternalStockTransferDetailID != null || cc.InternalStockTransferDetailID != null) : (cc.InternalStockTransferDetailID != null))
+                   && EntityFunctions.TruncateTime(cc.ReferenceDate) == EntityFunctions.TruncateTime(CurrentdateTime) && (cc.StockTransferVoucherDetailID == null)).ToList()
+                       : new List<Tbl_ItemInventory>();
+
                     decimal BalanceQuantity = 0, PurchasedQuantity = 0M, TransferredQuantity = 0M, ExternalTransfer = 0M;
                     if (item.ItemCategoryId == (int)ItemCategoryEnum.Lotto)
                     {
-                        PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity); // Purchased
-                        TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                        PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) + itemPurchaseInvetoryInfoMerged.Sum(pp => pp.InwardQuantity);
+                        TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity) + itemTransferredInfoMerged.Sum(ss => ss.OutwardQuantity);
                     }
                     else
                     {
-                        PurchasedQuantity = itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) / item.UOMCompoundValue;// Purchased
-                        TransferredQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity) / item.UOMCompoundValue;//Transferred Quantity
+                        PurchasedQuantity = (itemPurchaseInvetoryInfo.Sum(pp => pp.InwardQuantity) + itemPurchaseInvetoryInfoMerged.Sum(pp => pp.InwardQuantity)) / item.UOMCompoundValue;
+                        TransferredQuantity = (itemTransferredInfo.Sum(ss => ss.OutwardQuantity) + itemTransferredInfoMerged.Sum(ss => ss.OutwardQuantity)) / item.UOMCompoundValue;
                     }
                     if (item.ItemCategoryId == (int)ItemCategoryEnum.Lotto)
                     {
-                        ExternalTransfer = itemExternalTransferredCurrentDate.Sum(ff => ff.OutwardQuantity);
+                        ExternalTransfer = itemExternalTransferredCurrentDate.Sum(ff => ff.OutwardQuantity) + itemExternalTransferredCurrentDateMerged.Sum(ff => ff.OutwardQuantity);
                     }
                     else
                     {
-                        ExternalTransfer = itemExternalTransferredCurrentDate.Sum(ff => ff.OutwardQuantity) / item.UOMCompoundValue;
+                        ExternalTransfer = (itemExternalTransferredCurrentDate.Sum(ff => ff.OutwardQuantity) + itemExternalTransferredCurrentDateMerged.Sum(ff => ff.OutwardQuantity)) / item.UOMCompoundValue;
                     }
                     //decimal SoldQuantity = itemSoldInvetoryInfo.Sum(ss => ss.OutwardQuantity) / item.UOMCompoundValue;//Sold
 
                     //stockInHand = itemPhysicalInvetoryInfo[0].Quantity; //lottoItemInfo.Sum(cc => cc.InwardQuantity) - itemInfo.Sum(cc => cc.OutwardQuantity);
                     decimal ReturnQuantity = 0, LastDayPhysicalQty = 0;
-                    if (itemPhysicalInvetoryInfo.Count > 0)
+                    decimal lastDayPhysicalTotal = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity) + itemPhysicalInvetoryInfoMerged.Sum(ii => ii.Quantity);
+                    if (lastDayPhysicalTotal > 0M)
                     {
                         if (item.UOMCompoundValue > 0M)
                             if (item.ItemCategoryId == (int)ItemCategoryEnum.Lotto)
-                                LastDayPhysicalQty = itemPhysicalInvetoryInfo[0].Quantity;
+                                LastDayPhysicalQty = lastDayPhysicalTotal;
                             else
-                                LastDayPhysicalQty = itemPhysicalInvetoryInfo[0].Quantity / item.UOMCompoundValue;
+                                LastDayPhysicalQty = lastDayPhysicalTotal / item.UOMCompoundValue;
                         else
-                            LastDayPhysicalQty = itemPhysicalInvetoryInfo[0].Quantity;
+                            LastDayPhysicalQty = lastDayPhysicalTotal;
                     }
-                    if (itemPhysicalInvetoryReturn.Count > 0)
+                    decimal returnTotal = itemPhysicalInvetoryReturn.Sum(ii => ii.ReturnQuantity) + itemPhysicalInvetoryReturnMerged.Sum(ii => ii.ReturnQuantity);
+                    if (returnTotal > 0M)
                     {
                         if (item.UOMCompoundValue > 0M)
                             if (item.ItemCategoryId == (int)ItemCategoryEnum.Lotto)
-                                ReturnQuantity = itemPhysicalInvetoryReturn[0].ReturnQuantity;
+                                ReturnQuantity = returnTotal;
                             else
-                                ReturnQuantity = itemPhysicalInvetoryReturn[0].ReturnQuantity / item.UOMCompoundValue;
+                                ReturnQuantity = returnTotal / item.UOMCompoundValue;
                         else
-                            ReturnQuantity = itemPhysicalInvetoryReturn[0].ReturnQuantity;
+                            ReturnQuantity = returnTotal;
                     }
                     //stockInHand= (itemPhysicalInvetoryInfo[0].Quantity + itemPhysicalInvetoryInfo[0].pu) - (itemModel.TransferredQuantity + itemModel.ReturnQuantity);
 
                     BalanceQuantity = (LastDayPhysicalQty + PurchasedQuantity) - (TransferredQuantity + ReturnQuantity + ExternalTransfer);
-                    if (itemTransferredCurrentDate.Count > 0)
+                    if (itemTransferredCurrentDate.Count > 0 || itemTransferredCurrentDateMerged.Count > 0)
                     {
                         if (item.ItemCategoryId != (int)ItemCategoryEnum.Lotto)
                         {
-                            item.VoucherQuantity = itemTransferredCurrentDate.Sum(tt => tt.OutwardQuantity) / item.UOMCompoundValue;// Current day Transfer Qty
+                            item.VoucherQuantity = (itemTransferredCurrentDate.Sum(tt => tt.OutwardQuantity) + itemTransferredCurrentDateMerged.Sum(tt => tt.OutwardQuantity)) / item.UOMCompoundValue;
                         }
                         else
                         {
-                            item.VoucherQuantity = itemTransferredCurrentDate.Sum(tt => tt.OutwardQuantity);// / item.UOMCompoundValue;// Current day Transfer Qty}
+                            item.VoucherQuantity = itemTransferredCurrentDate.Sum(tt => tt.OutwardQuantity) + itemTransferredCurrentDateMerged.Sum(tt => tt.OutwardQuantity);
                         }
                     }
                     else
@@ -599,12 +632,26 @@ namespace IMSDataProvider
                         var TotalitemActivation = new List<Tbl_LottoActivation>();
                         var itemActivationInfo1 = new List<Tbl_LottoActivation>();
                         var TotalitemActivation1 = new List<Tbl_LottoActivation>();
-                        if (item.Pk_ItemId == 30)
+                        if (item.Pk_ItemId == LottoPhysicalInventoryMerge.TwentyDollarTenPackItemId)
                         {
                             itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
-                            itemActivationInfo1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId - 1 && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
+                            itemActivationInfo1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == LottoPhysicalInventoryMerge.TwentyDollarFivePackItemId && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
                             TotalitemActivation = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
-                            TotalitemActivation1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId - 1 && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
+                            TotalitemActivation1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == LottoPhysicalInventoryMerge.TwentyDollarFivePackItemId && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
+                        }
+                        else if (item.Pk_ItemId == LottoPhysicalInventoryMerge.FiveDollarScratchLottoItemId)
+                        {
+                            itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
+                            itemActivationInfo1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == LottoPhysicalInventoryMerge.FiveDollarLotterySkuItemId && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
+                            TotalitemActivation = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
+                            TotalitemActivation1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == LottoPhysicalInventoryMerge.FiveDollarLotterySkuItemId && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
+                        }
+                        else if (item.Pk_ItemId == LottoPhysicalInventoryMerge.ThirtyDollarScratchLottoItemId)
+                        {
+                            itemActivationInfo = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
+                            itemActivationInfo1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == LottoPhysicalInventoryMerge.ThirtyDollarFivePackItemId && (cc.StrSessionDate == vtDate) && cc.SiteId == SiteCode).ToList();
+                            TotalitemActivation = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == item.Pk_ItemId && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
+                            TotalitemActivation1 = db.Tbl_LottoActivation.Where(cc => cc.Pk_ItemID == LottoPhysicalInventoryMerge.ThirtyDollarFivePackItemId && (cc.ActivationDate <= voucherDt) && cc.SiteId == SiteCode).ToList();
                         }
                         else
                         {
@@ -710,7 +757,7 @@ namespace IMSDataProvider
                     // Getting All Items With Existing Voucher Values, If Any.
                     foreach (var item in itemList)
                     {
-                        if (item.Pk_ItemId != 29)
+                        if (LottoPhysicalInventoryMerge.ShouldDisplayItem(item.Pk_ItemId))
                         {
                             ItemModel itemModel = new ItemModel();
                             itemModel.Pk_ItemId = item.Pk_ItemId;
@@ -736,10 +783,17 @@ namespace IMSDataProvider
                             }
                             DateTime dateTime = voucherDt.AddDays(-1);
                             DateTime dateTime1 = voucherDt.AddDays(-2);
+                            decimal? mergeSourceItemId = LottoPhysicalInventoryMerge.GetMergeSource(item.Pk_ItemId);
                             //Last Day physical Inventory Detail
                             var itemPhysicalInvetoryInfo = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
                             && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice && ii.tbl_PhysicalInventory.SiteId == SiteCode
                             && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList();
+
+                            var itemPhysicalInvetoryInfoMerged = mergeSourceItemId.HasValue
+                                ? db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == mergeSourceItemId.Value
+                                && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice && ii.tbl_PhysicalInventory.SiteId == SiteCode
+                                && EntityFunctions.TruncateTime(ii.PhysicalInventoryDocDate) == EntityFunctions.TruncateTime(dateTime)).ToList()
+                                : new List<Tbl_PhysicalInventoryDetail>();
 
                             var itemPhysicalInvetoryInfo1 = db.Tbl_PhysicalInventoryDetail.Where(ii => ii.Pk_ItemId == item.Pk_ItemId
                                          && ii.tbl_PhysicalInventory.StockPointID == (int)StockPointEnum.FrontOffice && ii.tbl_PhysicalInventory.SiteId == SiteCode
@@ -771,26 +825,41 @@ namespace IMSDataProvider
                                 || categoryId == (int)ItemCategoryEnum.Lotto) ?
                                 (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
                             && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
-                            // Sold Quantity Of EOD
-                            //var itemSoldInvetoryInfo = db.Tbl_ItemInventory.Where(cc => cc.Pk_ItemId == item.Pk_ItemId && cc.StockPointID == (int)StockPointEnum.FrontOffice &&
-                            //cc.SalesDocDetailID != null && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList();
 
-                            string sql = "";
-                            sql = "EXEC [dbo].[usp_GetItemSoldQty] '" + voucherDt.ToString("yyyy-MM-dd") + "','" + itemModel.Pk_ItemId + "','" + SiteCode + "'";
-                            DataTable dt = new DataTable();
-                            dt = ERPDAL.ShowResult.FetchDataTable(sql);
+                            var itemTransferredInfoMerged = mergeSourceItemId.HasValue
+                                ? db.Tbl_ItemInventory.Where(
+                                cc => cc.Pk_ItemId == mergeSourceItemId.Value
+                                && cc.StockPointID == (int)StockPointEnum.FrontOffice
+                                && cc.SiteId == SiteCode
+                                && ((categoryId == (int)ItemCategoryEnum.Tobacco
+                                || categoryId == (int)ItemCategoryEnum.Lotto) ?
+                                (cc.StockTransferVoucherDetailID != null || cc.StockTransferVoucherDetailID != null) : (cc.StockTransferVoucherDetailID != null))
+                            && EntityFunctions.TruncateTime(cc.ReferenceDate) == voucherDt).ToList()
+                                : new List<Tbl_ItemInventory>();
+
+                            // Sold Quantity Of EOD
+                            string sql = "EXEC [dbo].[usp_GetItemSoldQty] '" + voucherDt.ToString("yyyy-MM-dd") + "','" + itemModel.Pk_ItemId + "','" + SiteCode + "'";
+                            DataTable dt = ERPDAL.ShowResult.FetchDataTable(sql);
                             if (dt.Rows.Count > 0)
                             {
-                                itemModel.SoldQuantity = Convert.ToDecimal(dt.Rows[0]["Quantity"]);//Sold
+                                itemModel.SoldQuantity = Convert.ToDecimal(dt.Rows[0]["Quantity"]);
                             }
-                            //DataSet dsresign = db.ExecuteDataSet(CommandType.Text, sql);
+                            if (mergeSourceItemId.HasValue)
+                            {
+                                string sqlMerged = "EXEC [dbo].[usp_GetItemSoldQty] '" + voucherDt.ToString("yyyy-MM-dd") + "','" + mergeSourceItemId.Value + "','" + SiteCode + "'";
+                                DataTable dtMerged = ERPDAL.ShowResult.FetchDataTable(sqlMerged);
+                                if (dtMerged.Rows.Count > 0)
+                                {
+                                    itemModel.SoldQuantity += Convert.ToDecimal(dtMerged.Rows[0]["Quantity"]);
+                                }
+                            }
 
-                            itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity);
-                            itemModel.ReceivedStock = itemTransferredInfo.Sum(ss => ss.InwardQuantity);//Received Quantity
-                            itemModel.VoucherQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Transferred Quantity
+                            itemModel.ItemPhysicalQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity) + itemPhysicalInvetoryInfoMerged.Sum(ii => ii.Quantity);
+                            itemModel.ReceivedStock = itemTransferredInfo.Sum(ss => ss.InwardQuantity) + itemTransferredInfoMerged.Sum(ss => ss.InwardQuantity);
+                            itemModel.VoucherQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity) + itemTransferredInfoMerged.Sum(ss => ss.OutwardQuantity);
                                                                                                        //itemModel.SoldQuantity = itemTransferredInfo.Sum(ss => ss.OutwardQuantity);//Sold
-                            if (itemPhysicalInvetoryInfo.Count > 0)
-                            { itemModel.ItemQuantityForDayBefore = itemPhysicalInvetoryInfo[0].Quantity; }
+                            if (itemPhysicalInvetoryInfo.Count > 0 || itemPhysicalInvetoryInfoMerged.Count > 0)
+                            { itemModel.ItemQuantityForDayBefore = itemPhysicalInvetoryInfo.Sum(ii => ii.Quantity) + itemPhysicalInvetoryInfoMerged.Sum(ii => ii.Quantity); }
                             else
                                 itemModel.ItemQuantityForDayBefore = 0;
                             //itemModel.ItemQuantityForDayBefore = itemInvetoryInfo.Sum(cc => cc.InwardQuantity) - itemInvetoryInfo.Sum(cc => cc.OutwardQuantity);

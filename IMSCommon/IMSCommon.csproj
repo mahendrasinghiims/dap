@@ -87,6 +87,7 @@
     <Compile Include="LoanAccountDetailModel.cs" />
     <Compile Include="LoanAccountModel.cs" />
     <Compile Include="LottoryActivationModel.cs" />
+    <Compile Include="LottoPhysicalInventoryMerge.cs" />
     <Compile Include="MessageModel.cs" />
     <Compile Include="ModeOfPaymentModel.cs" />
     <Compile Include="OtherModel.cs" />
