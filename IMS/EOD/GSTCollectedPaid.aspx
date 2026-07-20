@@ -1,0 +1,198 @@
+<%@ Page Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true"
+    CodeBehind="GSTCollectedPaid.aspx.cs" Inherits="IMS.EOD.GSTCollectedPaid" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet"/>
+    <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    <script type="text/javascript" src="../Scripts/gstCollectedPaidEntry.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $('#fm_Datepicker').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
+            $('#to_Datepicker').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
+            if (typeof initSiteSelect === 'function') {
+                initSiteSelect();
+            }
+        });
+    </script>
+    <style type="text/css">
+        .gst-table { width: 100%; margin-bottom: 20px; }
+        .gst-table th, .gst-table td { border: 2px solid #000 !important; padding: 8px; vertical-align: middle; }
+        .gst-table thead th { background-color: #3c8dbc; color: #fff; text-align: center; }
+        .gst-table .amount { text-align: right; width: 160px; }
+        .gst-summary-row { font-size: 16px; font-weight: 700; margin: 15px 0; }
+        .gst-note { font-style: italic; color: #555; margin-top: 10px; }
+        .gst-locked { opacity: 0.85; }
+        .gst-locked #txtAdjustment { pointer-events: none; background-color: #f4f4f4; }
+        .gst-filter-row { margin-bottom: 12px; }
+        .gst-filter-label { display: block; font-weight: 600; margin-bottom: 4px; }
+        .gst-filter-actions { padding-top: 22px; }
+        #ddlSite + .select2-container { width: 100% !important; }
+        #ddlSite + .select2-container .select2-selection--multiple {
+            min-height: 34px;
+            max-height: 72px;
+            overflow-y: auto;
+        }
+        .gst-consolidated-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #3c8dbc;
+            margin-bottom: 10px;
+        }
+    </style>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="content-wrapper" style="min-height: 560px;">
+        <section class="content-header">
+            <h1><a href="Dashboard.aspx">Welcome To Retail ERP</a></h1>
+            <ol class="breadcrumb">
+                <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
+                <li class="active">GST Collected and Paid Entry</li>
+            </ol>
+        </section>
+        <section class="content">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border">
+                            <div class="row">
+                                <div class="col-sm-5">
+                                    <h3 class="box-title">GST Collected and Paid Entry</h3>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input id="chkToggle" checked type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-body" id="gstEntryForm">
+                            <input type="hidden" id="hd_ID" value="0" />
+                            <div class="row gst-filter-row">
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="ddlCompany">Company</label>
+                                    <select class="form-control" id="ddlCompany"></select>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="ddlSite">Site</label>
+                                    <select class="form-control" id="ddlSite" multiple="multiple"></select>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="ddlMonth">Month</label>
+                                    <select class="form-control" id="ddlMonth"></select>
+                                </div>
+                            </div>
+                            <div class="row gst-filter-row">
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="fm_Datepicker">From</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="fm_Datepicker" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="to_Datepicker">To</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="to_Datepicker" />
+                                </div>
+                                <div class="col-sm-4 gst-filter-actions">
+                                    <input type="button" id="btnLoad" onclick="loadData(); return false;" class="btn btn-primary" value="Load" />
+                                </div>
+                            </div>
+
+                            <div id="gstDataPanel">
+                            <div class="gst-consolidated-label" id="lblConsolidated" style="display:none;">Consolidated totals for selected sites</div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table gst-table">
+                                        <thead>
+                                            <tr><th style="width:40px">#</th><th>GST RECEIVED</th><th>GST Received</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Sales (Total) GST Collected</td>
+                                                <td class="amount"><input type="text" class="form-control gst-db-value gst-received" id="txtSalesGstCollected" readonly="readonly" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>PDI Calculations - Total GST Collected and received</td>
+                                                <td class="amount"><input type="text" class="form-control gst-db-value gst-received" id="txtPdiGstCollectedReceived" readonly="readonly" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Other Gst received</td>
+                                                <td class="amount"><input type="text" class="form-control gst-db-value gst-received" id="txtOtherGstReceived" readonly="readonly" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                                <td><strong>Total GST Received (1+2+3)</strong></td>
+                                                <td class="amount"><input type="text" class="form-control" id="txtTotalGstReceived" readonly="readonly" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table gst-table">
+                                        <thead>
+                                            <tr><th style="width:40px">#</th><th>GST PAID</th><th>GST Paid</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Invoices (Total) GST PAID</td>
+                                                <td class="amount"><input type="text" class="form-control gst-db-value gst-paid" id="txtInvoiceGstPaid" readonly="readonly" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>PDI Calculations - Total GST PAID</td>
+                                                <td class="amount"><input type="text" class="form-control gst-db-value gst-paid" id="txtPdiGstPaid" readonly="readonly" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Other Gst Paid</td>
+                                                <td class="amount"><input type="text" class="form-control gst-db-value gst-paid" id="txtOtherGstPaid" readonly="readonly" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                                <td><strong>Total Gst Paid (1+2+3)</strong></td>
+                                                <td class="amount"><input type="text" class="form-control" id="txtTotalGstPaid" readonly="readonly" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row gst-summary-row">
+                                <div class="col-sm-4">
+                                    <label>Total GST Payable</label>
+                                    <input type="text" class="form-control" id="txtTotalGstPayable" readonly="readonly" />
+                                    <small>(Total GST Received - Total Gst Paid)</small>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Adjustment</label>
+                                    <input type="text" class="form-control" id="txtAdjustment" value="0" onkeyup="calculateTotals()" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Total GST Paid</label>
+                                    <input type="text" class="form-control" id="txtNetGstPayable" readonly="readonly" />
+                                </div>
+                            </div>
+
+                            <p class="gst-note">GST amounts are loaded from database (same as GST Collected and Paid Report). Only Adjustment can be changed before submit.</p>
+                            <p class="gst-note">Note: All invoices entered as per date selection and all those invoices should be marked as GST PAID to Govt (Reconcile Status = Reconcile).</p>
+                            <p class="gst-note" id="submitNote" style="display:none;">This period has already been submitted and cannot be changed. Select a different date range to save new data. Super admin can update submitted periods.</p>
+
+                            <div class="row" style="margin-top: 20px;">
+                                <div class="col-sm-12">
+                                    <button type="button" id="btnSubmit" class="btn btn-success" onclick="saveRecord()">Submit</button>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script type="text/javascript">
+        var sessionSiteCode = '<%= Session["SId"] %>';
+        var sessionRoleId = '<%= Session["mRoleID"] %>';
+        var sessionEmployeeId = '<%= Session["EId"] %>';
+    </script>
+</asp:Content>

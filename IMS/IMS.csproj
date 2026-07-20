@@ -1346,6 +1346,7 @@
     <Content Include="EOD\FuelStatus.aspx" />
     <Content Include="EOD\FuelSurvey.aspx" />
     <Content Include="EOD\GSTPayable.aspx" />
+    <Content Include="EOD\GSTCollectedPaid.aspx" />
     <Content Include="EOD\Incomm.aspx" />
     <Content Include="EOD\InternalStockTransfer.aspx" />
     <Content Include="EOD\Invoice.aspx" />
@@ -1511,6 +1512,7 @@
     <Content Include="Report\CreditCardRecReport.aspx" />
     <Content Include="Report\CreditCardReport.aspx" />
     <Content Include="Report\CreditCardStatusRpt.aspx" />
+    <Content Include="Report\GSTCollectedPaidReport.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
     <Content Include="Report\DepartmentSalesReport.aspx" />
     <Content Include="Report\DoordashReport.aspx" />
@@ -2365,6 +2367,7 @@
     <Content Include="Scripts\CarWas.js" />
     <Content Include="Scripts\commonReport.js" />
     <Content Include="Scripts\gstPayable.js" />
+    <Content Include="Scripts\gstCollectedPaidEntry.js" />
     <Content Include="Scripts\jquery-ui.min-v1.11.4.js" />
     <Content Include="Scripts\jquery.min2.1.1.js" />
     <Content Include="Scripts\loanAccounts.js" />
@@ -2998,6 +3001,13 @@
     </Compile>
     <Compile Include="EOD\GSTPayable.aspx.designer.cs">
       <DependentUpon>GSTPayable.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\GSTCollectedPaid.aspx.cs">
+      <DependentUpon>GSTCollectedPaid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\GSTCollectedPaid.aspx.designer.cs">
+      <DependentUpon>GSTCollectedPaid.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\Incomm.aspx.cs">
       <DependentUpon>Incomm.aspx</DependentUpon>
@@ -3976,6 +3986,13 @@
     </Compile>
     <Compile Include="Report\CreditCardStatusRpt.aspx.designer.cs">
       <DependentUpon>CreditCardStatusRpt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\GSTCollectedPaidReport.aspx.cs">
+      <DependentUpon>GSTCollectedPaidReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\GSTCollectedPaidReport.aspx.designer.cs">
+      <DependentUpon>GSTCollectedPaidReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\CStoreSale.aspx.cs">
       <DependentUpon>CStoreSale.aspx</DependentUpon>

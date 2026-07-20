@@ -190,7 +190,36 @@ namespace IMSCommon
         PendingCreditCardRecReport = 108,
         BankCashReport = 115,
         CreditCardReport = 116,
+        GSTCollectedPaidDailyReport = 117,
+        GSTCollectedPaidMonthlyReport = 118,
     }
+
+    public class GSTCollectedPaidReportModel
+    {
+        public string CompanyName { get; set; }
+        public string SiteName { get; set; }
+        public string SiteCode { get; set; }
+        public bool IsConsolidated { get; set; }
+        public string StrFromDate { get; set; }
+        public string StrToDate { get; set; }
+        public string StrDate { get; set; }
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+
+        public decimal SalesGstCollected { get; set; }
+        public decimal PdiGstCollectedReceived { get; set; }
+        public decimal OtherGstReceived { get; set; }
+        public decimal TotalGstReceived { get; set; }
+
+        public decimal InvoiceGstPaid { get; set; }
+        public decimal PdiGstPaid { get; set; }
+        public decimal OtherGstPaid { get; set; }
+        public decimal TotalGstPaid { get; set; }
+
+        public decimal TotalGstPayable { get; set; }
+    }
+
     public class SkipSaleReportModel
     {
         public DateTime TransactionDate { get; set; }
