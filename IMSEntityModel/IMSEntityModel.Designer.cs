@@ -59134,6 +59134,30 @@ namespace IMSEntityModel
         private global::System.String _GeneralComment;
         partial void OnGeneralCommentChanging(global::System.String value);
         partial void OnGeneralCommentChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public Nullable<global::System.Decimal> InvoicePSTAmount
+        {
+            get
+            {
+                return _InvoicePSTAmount;
+            }
+            set
+            {
+                OnInvoicePSTAmountChanging(value);
+                ReportPropertyChanging("InvoicePSTAmount");
+                _InvoicePSTAmount = StructuralObject.SetValidValue(value, "InvoicePSTAmount");
+                ReportPropertyChanged("InvoicePSTAmount");
+                OnInvoicePSTAmountChanged();
+            }
+        }
+        private Nullable<global::System.Decimal> _InvoicePSTAmount;
+        partial void OnInvoicePSTAmountChanging(Nullable<global::System.Decimal> value);
+        partial void OnInvoicePSTAmountChanged();
 
         #endregion
 

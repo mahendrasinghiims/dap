@@ -177,6 +177,24 @@ namespace IMS.EOD
         protected global::AjaxControlToolkit.FilteredTextBoxExtender fteGstAmt;
 
         /// <summary>
+        /// txtInvPSTAmt control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtInvPSTAmt;
+
+        /// <summary>
+        /// ftePstAmt control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::AjaxControlToolkit.FilteredTextBoxExtender ftePstAmt;
+
+        /// <summary>
         /// txtTotalInvAmount control.
         /// </summary>
         /// <remarks>

@@ -27,7 +27,7 @@ namespace IMS.Report
                 if (Session["SId"] != null)
                 {
                     ddlSite.SelectedValue = Session["SId"].ToString();
-                    Query.FillDDNon(ddlVendor, "SELECT distinct tbl_vendor.VendorID,VendorName FROM tbl_Invoice INNER JOIN tbl_vendor ON tbl_Invoice.VendorId=tbl_vendor.VendorID WHERE tbl_Invoice.Siteid'" + ddlSite.SelectedValue + "' ORDER BY tbl_vendor.[VendorName]", "VendorName", "VendorId");
+                    Query.FillDDNon(ddlVendor, "SELECT distinct tbl_vendor.VendorID,VendorName FROM tbl_Invoice INNER JOIN tbl_vendor ON tbl_Invoice.VendorId=tbl_vendor.VendorID WHERE tbl_Invoice.Siteid='" + ddlSite.SelectedValue + "' ORDER BY tbl_vendor.[VendorName]", "VendorName", "VendorId");
                     ddlVendor.Items.Insert(0, new ListItem("---Select---", "0"));
                 }
                 else

@@ -348,6 +348,7 @@ namespace IMS.EOD
                 txtAddress.Text = model.Address;
                 txtInvAmt.Text = model.InvoiceAmount.ToString();
                 txtInvGSTAmt.Text = model.InvoiceGstAmount.ToString();
+                txtInvPSTAmt.Text = model.InvoicePstAmount.ToString();
                 txtTotalInvAmount.Text = model.InvoiceTotalAmount.ToString();
                 txtDrawerAmount.Text = model.AmountPaidByDrawer.ToString();
                 txtSafeAmount.Text = model.AmountPaidBySafe.ToString();
@@ -421,18 +422,22 @@ namespace IMS.EOD
             {
                 Label lblInvAmtF = (Label)gvInvoice.FooterRow.FindControl("lblInvAmtF");
                 Label lblInvGSTAmtF = (Label)gvInvoice.FooterRow.FindControl("lblInvGSTAmtF");
+                Label lblInvPSTAmtF = (Label)gvInvoice.FooterRow.FindControl("lblInvPSTAmtF");
                 Label lblTotalInvAmtF = (Label)gvInvoice.FooterRow.FindControl("lblTotalInvAmtF");
-                lblInvAmtF.Text = "0.00"; lblInvGSTAmtF.Text = "0.00"; lblTotalInvAmtF.Text = "0.00";
+                lblInvAmtF.Text = "0.00"; lblInvGSTAmtF.Text = "0.00"; lblInvPSTAmtF.Text = "0.00"; lblTotalInvAmtF.Text = "0.00";
                 foreach (GridViewRow rw in gvInvoice.Rows)
                 {
                     Label lblInvAmt = (Label)rw.FindControl("lblInvAmt");
                     Label lblInvGSTAmt = (Label)rw.FindControl("lblInvGSTAmt");
+                    Label lblInvPSTAmt = (Label)rw.FindControl("lblInvPSTAmt");
                     Label lblTotalInvAmt = (Label)rw.FindControl("lblTotalInvAmt");
                     if (lblInvAmt.Text.Trim() == "") lblInvAmt.Text = "0.00";
                     if (lblInvGSTAmt.Text.Trim() == "") lblInvGSTAmt.Text = "0.00";
+                    if (lblInvPSTAmt.Text.Trim() == "") lblInvPSTAmt.Text = "0.00";
                     if (lblTotalInvAmt.Text.Trim() == "") lblTotalInvAmt.Text = "0.00";
                     lblInvAmtF.Text = (Convert.ToDouble(lblInvAmtF.Text) + Convert.ToDouble(lblInvAmt.Text)).ToString("0.00");
                     lblInvGSTAmtF.Text = (Convert.ToDouble(lblInvGSTAmtF.Text) + Convert.ToDouble(lblInvGSTAmt.Text)).ToString("0.00");
+                    lblInvPSTAmtF.Text = (Convert.ToDouble(lblInvPSTAmtF.Text) + Convert.ToDouble(lblInvPSTAmt.Text)).ToString("0.00");
                     lblTotalInvAmtF.Text = (Convert.ToDouble(lblTotalInvAmtF.Text) + Convert.ToDouble(lblTotalInvAmt.Text)).ToString("0.00");
                 }
             }
@@ -514,11 +519,12 @@ namespace IMS.EOD
                 model.InvoiceId = InvoiceId;
                 model.CompanyId = companyId;
                 model.SiteId = Session["SId"].ToString();
-                decimal drawerAmout, safeAmount, invoiceAmount, invoiceGSTAmount, totalInvoiceAmount = 0M;
+                decimal drawerAmout, safeAmount, invoiceAmount, invoiceGSTAmount, invoicePSTAmount, totalInvoiceAmount = 0M;
                 decimal.TryParse(txtDrawerAmount.Text.Trim(), out drawerAmout);
                 decimal.TryParse(txtSafeAmount.Text.Trim(), out safeAmount);
                 decimal.TryParse(txtInvAmt.Text.Trim(), out invoiceAmount);
                 decimal.TryParse(txtInvGSTAmt.Text.Trim(), out invoiceGSTAmount);
+                decimal.TryParse(txtInvPSTAmt.Text.Trim(), out invoicePSTAmount);
                 decimal.TryParse(txtTotalInvAmount.Text.Trim(), out totalInvoiceAmount);
                 DateTime docDeliveryDate = DateTime.MinValue;
                 DateTime.TryParse(txtDlvDate.Text, out docDeliveryDate);
@@ -554,10 +560,12 @@ namespace IMS.EOD
                 }
                 decimal.TryParse(txtInvAmt.Text, out invoiceAmount);
                 decimal.TryParse(txtInvGSTAmt.Text, out invoiceGSTAmount);
+                decimal.TryParse(txtInvPSTAmt.Text, out invoicePSTAmount);
                 decimal.TryParse(txtTotalInvAmount.Text, out totalInvoiceAmount);
                 model.InvoiceAmount = invoiceAmount;
                 model.InvoiceTotalAmount = totalInvoiceAmount;
                 model.InvoiceGstAmount = invoiceGSTAmount;
+                model.InvoicePstAmount = invoicePSTAmount;
                 model.InitiateBy = _EmployeeId;
                 model.EODFileID = ddlInvoices.SelectedValue;
                 model.CreatedBy = Convert.ToInt32(Session["SNo"].ToString());
@@ -668,14 +676,26 @@ namespace IMS.EOD
         }
         protected void txtInvAmt_TextChanged(object sender, EventArgs e)
         {
-            if (txtInvAmt.Text.Trim() == "") txtInvAmt.Text = "0.00"; if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
-            txtTotalInvAmount.Text = (Convert.ToDouble(txtInvAmt.Text) + Convert.ToDouble(txtInvGSTAmt.Text)).ToString("0.00");
+            if (txtInvAmt.Text.Trim() == "") txtInvAmt.Text = "0.00";
+            if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
+            if (txtInvPSTAmt.Text.Trim() == "") txtInvPSTAmt.Text = "0.00";
+            txtTotalInvAmount.Text = (Convert.ToDouble(txtInvAmt.Text) + Convert.ToDouble(txtInvGSTAmt.Text) + Convert.ToDouble(txtInvPSTAmt.Text)).ToString("0.00");
         }
         protected void txtInvGSTAmt_TextChanged(object sender, EventArgs e)
         {
-            if (txtInvAmt.Text.Trim() == "") txtInvAmt.Text = "0.00"; if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
+            if (txtInvAmt.Text.Trim() == "") txtInvAmt.Text = "0.00";
+            if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
+            if (txtInvPSTAmt.Text.Trim() == "") txtInvPSTAmt.Text = "0.00";
             if (txtTotalInvAmount.Text.Trim() == "") txtTotalInvAmount.Text = "0.00";
-            txtInvAmt.Text = (Convert.ToDouble(txtTotalInvAmount.Text) - Convert.ToDouble(txtInvGSTAmt.Text)).ToString("0.00");
+            txtInvAmt.Text = (Convert.ToDouble(txtTotalInvAmount.Text) - Convert.ToDouble(txtInvGSTAmt.Text) - Convert.ToDouble(txtInvPSTAmt.Text)).ToString("0.00");
+        }
+        protected void txtInvPSTAmt_TextChanged(object sender, EventArgs e)
+        {
+            if (txtInvAmt.Text.Trim() == "") txtInvAmt.Text = "0.00";
+            if (txtInvGSTAmt.Text.Trim() == "") txtInvGSTAmt.Text = "0.00";
+            if (txtInvPSTAmt.Text.Trim() == "") txtInvPSTAmt.Text = "0.00";
+            if (txtTotalInvAmount.Text.Trim() == "") txtTotalInvAmount.Text = "0.00";
+            txtInvAmt.Text = (Convert.ToDouble(txtTotalInvAmount.Text) - Convert.ToDouble(txtInvGSTAmt.Text) - Convert.ToDouble(txtInvPSTAmt.Text)).ToString("0.00");
         }
         protected void gvInvoice_RowCommand(object sender, GridViewCommandEventArgs e)
         {

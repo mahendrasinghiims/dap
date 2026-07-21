@@ -2414,6 +2414,7 @@ warning 6002: The table/view 'RetailERPDb_Park.dbo.tbl_InventoryDetail' does not
           <Property Name="ReconcileStatus" Type="int" />
           <Property Name="Remark" Type="nvarchar(max)" />
           <Property Name="GeneralComment" Type="varchar(max)" />
+          <Property Name="InvoicePSTAmount" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Tbl_InvoiceDetail">
           <Key>
@@ -11242,6 +11243,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <NavigationProperty Name="Tbl_InvoiceDetail" Relationship="RetailERPModel.FK_Tbl_InvoiceDetail_tbl_Invoice" FromRole="tbl_Invoice" ToRole="Tbl_InvoiceDetail" />
           <NavigationProperty Name="Tbl_InvoiceDetailTwo" Relationship="RetailERPModel.FK_Tbl_InvoiceDetail_tbl_InvoiceTwo" FromRole="tbl_Invoice" ToRole="Tbl_InvoiceDetailTwo" />
           <Property Name="GeneralComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="InvoicePSTAmount" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Tbl_InvoiceDetail">
           <Key>
@@ -17557,6 +17559,7 @@ FROM [dbo].[vConsoFuel] AS [vConsoFuel]</DefiningQuery>
           <EntitySetMapping Name="tbl_Invoice">
             <EntityTypeMapping TypeName="RetailERPModel.tbl_Invoice">
               <MappingFragment StoreEntitySet="tbl_Invoice">
+                <ScalarProperty Name="InvoicePSTAmount" ColumnName="InvoicePSTAmount" />
                 <ScalarProperty Name="GeneralComment" ColumnName="GeneralComment" />
                 <ScalarProperty Name="Remark" ColumnName="Remark" />
                 <ScalarProperty Name="ReconcileStatus" ColumnName="ReconcileStatus" />

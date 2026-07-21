@@ -63,6 +63,7 @@ namespace IMSCommon
         public string VerifiedBy { get; set; }
         public decimal InvoiceAmount { get; set; }
         public decimal InvoiceGstAmount { get; set; }
+        public decimal InvoicePstAmount { get; set; }
         public decimal InvoiceTotalAmount { get; set; }
         public DateTime SessionEntryDate { get; set; }
         public bool IsCashPaid { get; set; }

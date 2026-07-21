@@ -127,6 +127,7 @@ namespace IMSDataProvider
                         tblInvoice.UpdatedDate = DateTime.Now;
                         tblInvoice.UpdatedBy = invoiceModel.InitiateBy;
                         tblInvoice.IsApproved = invoiceModel.IsApproved;
+                        tblInvoice.InvoicePSTAmount = invoiceModel.InvoicePstAmount;
                         if (invoiceModel.Status >= 0)
                             tblInvoice.Status = invoiceModel.Status;
                         tblInvoice.EODFileID = invoiceModel.EODFileID;
@@ -238,7 +239,7 @@ namespace IMSDataProvider
 
                             /**************** Inward Entry in Item Inventory  ****************/
                             /*****************************************************************/
-                            var ParentItem = db.tbl_Item.Where(cc => cc.Pk_ItemId == invoiceDtl.Pk_ItemId && cc.IsDeleted== false).ToList();
+                            var ParentItem = db.tbl_Item.Where(cc => cc.Pk_ItemId == invoiceDtl.Pk_ItemId && cc.IsDeleted == false).ToList();
                             int Parent = 0;
                             if (ParentItem.Count > 0)
                             {
@@ -506,7 +507,7 @@ namespace IMSDataProvider
             {
                 using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
                 {
-                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc =>cc.ReceiptDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
+                    List<InvoiceModel> result = db.tbl_Invoice.Where(cc => cc.ReceiptDate == sessionEntryDate && cc.SiteId == SiteCode).ToList()
                         .Select(cc => new InvoiceModel
                         {
                             InvoiceId = cc.InvoiceID,
@@ -553,6 +554,7 @@ namespace IMSDataProvider
                             VerifiedBy = cc.VerifiedBy,
                             InvoiceAmount = cc.InvoiceAmount,
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = Convert.ToDecimal(cc.InvoicePSTAmount),
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             IsCashPaid = cc.IsCashPaid,
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
@@ -641,6 +643,7 @@ namespace IMSDataProvider
                             VerifiedBy = cc.VerifiedBy,
                             InvoiceAmount = cc.InvoiceAmount,
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             IsCashPaid = cc.IsCashPaid,
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
@@ -932,7 +935,7 @@ namespace IMSDataProvider
                             App3Comment = cc.App3Comment,
                             App4Comment = cc.App4Comment,
                             App5Comment = cc.App5Comment,
-                            PrintComment = cc.PrintComment,                           
+                            PrintComment = cc.PrintComment,
                             PrintDate = cc.PrintDate ?? default(DateTime),
                             Status = cc.Status ?? 0,
                             ClaimFormNo = cc.ClaimFormNo,
@@ -945,7 +948,7 @@ namespace IMSDataProvider
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
                             AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
                             EODFileID = cc.EODFileID,
-                            GeneralComment=cc.GeneralComment,
+                            GeneralComment = cc.GeneralComment,
                             InvoiceModelList = cc.Tbl_InvoiceDetail.ToList().Select(ii => new InvoiceDetailModel
                             {
                                 InvoiceId = ii.InvoiceID,
@@ -1046,7 +1049,7 @@ namespace IMSDataProvider
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
                             AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
                             EODFileID = cc.EODFileID,
-                            AuditStatus=cc.AuditStatus??0,
+                            AuditStatus = cc.AuditStatus ?? 0,
                         }).FirstOrDefault();
                     return result;
                 }
