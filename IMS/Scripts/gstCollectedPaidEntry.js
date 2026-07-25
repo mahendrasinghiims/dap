@@ -187,8 +187,11 @@ function clearEntryForm(message) {
         OtherGstReceived: 0,
         InvoiceGstPaid: 0,
         PdiGstPaid: 0,
-        OtherGstPaid: 0
-    }, 0);
+        OtherGstPaid: 0,
+        InvoiceGstAdjusted: 0,
+        PdiGstAdjusted: 0,
+        OtherGstAdjusted: 0
+    });
     applyFormState(false, 0);
     $('#lblConsolidated').hide();
     if (message) {
@@ -210,12 +213,12 @@ function setFormLocked(locked, overlapMessage) {
     isFormLocked = locked;
     if (locked) {
         $('#gstDataPanel').addClass('gst-locked');
-        $('#txtAdjustment').prop('readonly', true);
+        $('.gst-adjust').prop('readonly', true);
         $('#btnSubmit').hide().prop('disabled', true);
         $('#submitNote').text(overlapMessage || 'This period has already been submitted and cannot be changed. Select a different date range to save new data.').show();
     } else {
         $('#gstDataPanel').removeClass('gst-locked');
-        $('#txtAdjustment').prop('readonly', false);
+        $('.gst-adjust').prop('readonly', false);
         $('#btnSubmit').show().prop('disabled', false);
         $('#submitNote').hide();
     }
@@ -278,27 +281,61 @@ function aggregateReportData(data) {
     return siteRows.length === 1 ? siteRows[0] : sumReportItems(siteRows);
 }
 
-function populateFromReport(item, adjustment) {
+function populateFromReport(item) {
+    var invoiceAdj = num(item.InvoiceGstAdjusted);
+    var pdiAdj = num(item.PdiGstAdjusted);
+    var otherAdj = num(item.OtherGstAdjusted);
+
+    // Saved entries store final paid (= base + adj). Fresh report rows have adj = 0.
+    var invoiceBase = num(item.InvoiceGstPaid) - invoiceAdj;
+    var pdiBase = num(item.PdiGstPaid) - pdiAdj;
+    var otherBase = num(item.OtherGstPaid) - otherAdj;
+
     $('#txtSalesGstCollected').val(fmt(item.SalesGstCollected));
     $('#txtPdiGstCollectedReceived').val(fmt(item.PdiGstCollectedReceived));
     $('#txtOtherGstReceived').val(fmt(item.OtherGstReceived));
-    $('#txtInvoiceGstPaid').val(fmt(item.InvoiceGstPaid));
-    $('#txtPdiGstPaid').val(fmt(item.PdiGstPaid));
-    $('#txtOtherGstPaid').val(fmt(item.OtherGstPaid));
-    $('#txtAdjustment').val(fmt(adjustment || 0));
+
+    $('#hdInvoiceGstPaidBase').val(fmt(invoiceBase));
+    $('#hdPdiGstPaidBase').val(fmt(pdiBase));
+    $('#hdOtherGstPaidBase').val(fmt(otherBase));
+
+    $('#txtInvoiceGstAdjustment').val(fmt(invoiceAdj));
+    $('#txtPdiGstAdjustment').val(fmt(pdiAdj));
+    $('#txtOtherGstAdjustment').val(fmt(otherAdj));
+
     calculateTotals();
 }
 
 function calculateTotals() {
-    var totalReceived = num($('#txtSalesGstCollected').val()) + num($('#txtPdiGstCollectedReceived').val()) + num($('#txtOtherGstReceived').val());
-    var totalPaid = num($('#txtInvoiceGstPaid').val()) + num($('#txtPdiGstPaid').val()) + num($('#txtOtherGstPaid').val());
+    var invoiceBase = num($('#hdInvoiceGstPaidBase').val());
+    var pdiBase = num($('#hdPdiGstPaidBase').val());
+    var otherBase = num($('#hdOtherGstPaidBase').val());
+
+    var invoiceAdj = num($('#txtInvoiceGstAdjustment').val());
+    var pdiAdj = num($('#txtPdiGstAdjustment').val());
+    var otherAdj = num($('#txtOtherGstAdjustment').val());
+
+    var invoicePaid = invoiceBase + invoiceAdj;
+    var pdiPaid = pdiBase + pdiAdj;
+    var otherPaid = otherBase + otherAdj;
+    var totalAdjustment = invoiceAdj + pdiAdj + otherAdj;
+    var totalPaid = invoicePaid + pdiPaid + otherPaid;
+
+    $('#txtInvoiceGstPaid').val(fmt(invoicePaid));
+    $('#txtPdiGstPaid').val(fmt(pdiPaid));
+    $('#txtOtherGstPaid').val(fmt(otherPaid));
+    $('#txtTotalGstAdjustment').val(fmt(totalAdjustment));
+    $('#txtTotalGstPaid').val(fmt(totalPaid));
+    $('#txtAdjustment').val(fmt(totalAdjustment));
+
+    var totalReceived = num($('#txtSalesGstCollected').val())
+        + num($('#txtPdiGstCollectedReceived').val())
+        + num($('#txtOtherGstReceived').val());
     var totalPayable = totalReceived - totalPaid;
-    var netPayable = totalPayable + num($('#txtAdjustment').val());
 
     $('#txtTotalGstReceived').val(fmt(totalReceived));
-    $('#txtTotalGstPaid').val(fmt(totalPaid));
     $('#txtTotalGstPayable').val(fmt(totalPayable));
-    $('#txtNetGstPayable').val(fmt(netPayable));
+    $('#txtNetGstPayable').val(fmt(totalPaid));
 }
 
 function getOverlapMessage(status) {
@@ -383,21 +420,44 @@ function loadData(keepLockState) {
 
                     var status = entryResponse && entryResponse.d ? $.parseJSON(entryResponse.d) : null;
                     var hasOverlap = status && status.HasOverlap;
-                    var adjustment = hasOverlap ? num(status.Adjustment) : 0;
                     var overlapMessage = getOverlapMessage(status);
 
-                    populateFromReport(reportItem, adjustment);
-                    setLoadingState(false);
-
-                    if (hasOverlap) {
-                        applyFormState(isPeriodLocked(status.IsSubmitted), status.ID, overlapMessage);
-                    } else {
-                        applyFormState(false, 0);
+                    if (hasOverlap && status.ID > 0) {
+                        $.ajax({
+                            type: 'POST',
+                            url: 'GSTCollectedPaid.aspx/GetGSTCollectedPaidEntryById',
+                            data: JSON.stringify({ id: status.ID }),
+                            contentType: 'application/json; charset=utf-8',
+                            dataType: 'json',
+                            cache: false,
+                            success: function (savedResponse) {
+                                if (requestId !== loadRequestId) return;
+                                var saved = savedResponse && savedResponse.d ? $.parseJSON(savedResponse.d) : null;
+                                if (saved && saved.ID > 0) {
+                                    populateFromReport(saved);
+                                } else {
+                                    populateFromReport(reportItem);
+                                }
+                                setLoadingState(false);
+                                applyFormState(isPeriodLocked(status.IsSubmitted), status.ID, overlapMessage);
+                            },
+                            error: function () {
+                                if (requestId !== loadRequestId) return;
+                                populateFromReport(reportItem);
+                                setLoadingState(false);
+                                applyFormState(isPeriodLocked(status.IsSubmitted), status.ID, overlapMessage);
+                            }
+                        });
+                        return;
                     }
+
+                    populateFromReport(reportItem);
+                    setLoadingState(false);
+                    applyFormState(false, 0);
                 },
                 error: function () {
                     if (requestId !== loadRequestId) return;
-                    populateFromReport(reportItem, 0);
+                    populateFromReport(reportItem);
                     applyFormState(false, 0);
                     setLoadingState(false);
                 }
@@ -451,7 +511,10 @@ function saveRecord() {
         OtherGstPaid: num($('#txtOtherGstPaid').val()),
         TotalGstPaid: num($('#txtTotalGstPaid').val()),
         TotalGstPayable: num($('#txtTotalGstPayable').val()),
-        Adjustment: num($('#txtAdjustment').val()),
+        InvoiceGstAdjusted: num($('#txtInvoiceGstAdjustment').val()),
+        PdiGstAdjusted: num($('#txtPdiGstAdjustment').val()),
+        OtherGstAdjusted: num($('#txtOtherGstAdjustment').val()),
+        Adjustment: num($('#txtTotalGstAdjustment').val()),
         NetGstPayable: num($('#txtNetGstPayable').val()),
         Remarks: ''
     };
@@ -470,11 +533,23 @@ function saveRecord() {
         contentType: 'application/json; charset=utf-8',
         dataType: 'json',
         success: function (response) {
-            var message = response && response.d ? $.parseJSON(response.d) : '';
+            var payload = null;
+            try {
+                payload = response && response.d ? $.parseJSON(response.d) : null;
+            } catch (e) {
+                payload = response && response.d ? response.d : null;
+            }
+
+            var message = payload && typeof payload === 'object' && payload.Result !== undefined
+                ? payload.Result
+                : payload;
+
             if (message === '1' || message === '2') {
-                alert(message === '1' ? 'Record saved successfully.' : 'Record updated successfully.');
+                alert(message === '1' ? 'Record saved successfully. Matching invoices marked as GST Paid.' : 'Record updated successfully. Matching invoices marked as GST Paid.');
+                var savedId = payload && payload.ID ? num(payload.ID) : (num($('#hd_ID').val()) || gstEntryId);
+                $('#hd_ID').val(savedId);
                 if (!isSuperAdmin()) {
-                    applyFormState(true, num($('#hd_ID').val()) || gstEntryId);
+                    applyFormState(true, savedId);
                 }
                 loadData();
             } else {

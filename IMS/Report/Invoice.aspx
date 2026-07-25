@@ -180,6 +180,11 @@
                                     <asp:Label ID="lblgvTotAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
+                            <asp:TemplateField HeaderText="GST Status">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblGstPaidStatus" runat="server" Text='<%# Eval("GstPaidStatus") %>'></asp:Label>
+                                </ItemTemplate>
+                            </asp:TemplateField>
                         </Columns>
 
                     </asp:GridView>

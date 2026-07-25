@@ -126,9 +126,9 @@ namespace IMS.EOD
                                 {
                                     CreditCardImportAMEX();
                                 }
-                                else if (typeCard.Trim() == "td")//TD
+                                else if (typeCard.ToLower().Contains("hinton"))//Hinton
                                 {
-                                    //ReadCSVFileofCrCard7(FilePath);
+                                    CreditCardImportHinton();
                                 }
                                 else if (typeCard.Trim() == "servus")//Servus
                                 {
@@ -674,6 +674,79 @@ namespace IMS.EOD
                 BindGridview();
             }
 
+        }
+        private void CreditCardImportHinton()
+        {
+            if (FileUpload1.HasFile)
+            {
+                List<CreditCardTransaction> csvData = new List<CreditCardTransaction>();
+
+                using (var reader = new StreamReader(FileUpload1.PostedFile.InputStream))
+                {
+                    string headerLine = reader.ReadLine(); // Read header
+                    if (headerLine != null)
+                    {
+                        while (!reader.EndOfStream)
+                    {
+                        string line = reader.ReadLine();
+                        if (!string.IsNullOrEmpty(line))
+                        {
+                            // Handle commas inside quotes
+                            string[] values = Regex.Split(line, ",(?=(?:[^\"]*\"[^\"]*\")*(?![^\"]*\"))");
+
+                            var transaction = new CreditCardTransaction
+                            {
+                                TransactionDate = values.Length > 2 ? values[2].Replace("\"", "") : "",
+                                Description = values.Length > 4 ? values[4].Replace("\"", "") : "",
+                                TransactionType = values.Length > 0 ? values[0].Replace("\"", "") : "",
+                                //BCredit = values.Length > 2 ? values[2].Replace("\"", "0") : "0",
+                                BDebit = values.Length > 6 ? values[6].Replace("\"", "0") : "0",
+                                BankRefNo = values.Length > 1 ? values[1].Replace("\"", "") : "",
+                                //BCheque = values.Length > 8 ? values[8].Replace("\"", "") : "",
+                                //VendorDesc = values.Length > 9 ? values[9].Replace("\"", "") : ""
+                            };
+
+                            csvData.Add(transaction);
+                        }
+                    }
+                   }
+                }
+
+                foreach (var item in csvData)
+                {
+                    try
+                    {
+
+
+                        // Insert into CreditCard table
+
+                        decimal crAmount = 0M, dbAmount = 0M;
+                        if (!string.IsNullOrEmpty(item.BDebit) && item.BDebit.Contains("-")) dbAmount = Convert.ToDecimal(item.BDebit);
+                        else
+                            crAmount = Convert.ToDecimal(item.BDebit);
+
+                        Query.ShowResult.DMLanguage(
+                            "INSERT INTO CreditCard " +
+                            "(TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, CrStatus,CreditBalance) " +
+                            "VALUES('" +
+                            item.TransactionDate + "','" + item.Description.Replace("'", "") + "',''," + crAmount + "," + dbAmount + ",'','0','" +
+                            ddlBank.SelectedValue + "','" +
+                            txtDate.Text + "','" +
+                            txtToDate.Text + "','" +
+                            DateTime.Now + "','" +
+                            item.AccountRtn + "','" +
+                            item.AccountNo + "','" +
+                            ddlType.SelectedValue + "','','" +
+                            item.BankRefNo.Replace("'", "") + "','0','" + txtCreditBalance.Text + "')");
+                    }
+                    catch (Exception ex)
+                    {
+
+                        throw;
+                    }
+                }
+                BindGridview();
+            }
         }
         private void CreditCardImportCIBC()
         {

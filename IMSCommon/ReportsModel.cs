@@ -192,6 +192,8 @@ namespace IMSCommon
         CreditCardReport = 116,
         GSTCollectedPaidDailyReport = 117,
         GSTCollectedPaidMonthlyReport = 118,
+        PSTCollectedPaidDailyReport = 119,
+        PSTCollectedPaidMonthlyReport = 120,
     }
 
     public class GSTCollectedPaidReportModel
@@ -218,6 +220,36 @@ namespace IMSCommon
         public decimal TotalGstPaid { get; set; }
 
         public decimal TotalGstPayable { get; set; }
+
+        public decimal InvoiceGstAdjust { get; set; }
+        public decimal PdiGstAdjust { get; set; }
+        public decimal OtherGstAdjust { get; set; }
+    }
+
+    public class PSTCollectedPaidReportModel
+    {
+        public string CompanyName { get; set; }
+        public string SiteName { get; set; }
+        public string SiteCode { get; set; }
+        public bool IsConsolidated { get; set; }
+        public string StrFromDate { get; set; }
+        public string StrToDate { get; set; }
+        public string StrDate { get; set; }
+        public int YearNumber { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+
+        public decimal SalesPstCollected { get; set; }
+        public decimal PdiPstCollectedReceived { get; set; }
+        public decimal OtherPstReceived { get; set; }
+        public decimal TotalPstReceived { get; set; }
+
+        public decimal InvoicePstPaid { get; set; }
+        public decimal PdiPstPaid { get; set; }
+        public decimal OtherPstPaid { get; set; }
+        public decimal TotalPstPaid { get; set; }
+
+        public decimal TotalPstPayable { get; set; }
     }
 
     public class SkipSaleReportModel

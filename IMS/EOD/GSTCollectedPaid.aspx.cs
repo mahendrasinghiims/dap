@@ -130,8 +130,14 @@ namespace IMS.EOD
                 return "Data is already saved for this site and date range. Duplicate records are not allowed.";
             }
 
+            // Return saved ID so UI can lock against the persisted entry
+            var responsePayload = new
+            {
+                Result = result,
+                ID = model.ID
+            };
             JavaScriptSerializer serializer = new JavaScriptSerializer();
-            string jsonData = serializer.Serialize(result);
+            string jsonData = serializer.Serialize(responsePayload);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
         }
@@ -227,12 +233,21 @@ namespace IMS.EOD
             model.PdiGstCollectedReceived = source.Sum(x => x.PdiGstCollectedReceived);
             model.OtherGstReceived = source.Sum(x => x.OtherGstReceived);
             model.TotalGstReceived = source.Sum(x => x.TotalGstReceived);
-            model.InvoiceGstPaid = source.Sum(x => x.InvoiceGstPaid);
-            model.PdiGstPaid = source.Sum(x => x.PdiGstPaid);
-            model.OtherGstPaid = source.Sum(x => x.OtherGstPaid);
-            model.TotalGstPaid = source.Sum(x => x.TotalGstPaid);
+
+            decimal invoiceAdj = model.InvoiceGstAdjusted;
+            decimal pdiAdj = model.PdiGstAdjusted;
+            decimal otherAdj = model.OtherGstAdjusted;
+
+            model.InvoiceGstPaid = source.Sum(x => x.InvoiceGstPaid) + invoiceAdj;
+            model.PdiGstPaid = source.Sum(x => x.PdiGstPaid) + pdiAdj;
+            model.OtherGstPaid = source.Sum(x => x.OtherGstPaid) + otherAdj;
+            model.InvoiceGstAdjusted = invoiceAdj;
+            model.PdiGstAdjusted = pdiAdj;
+            model.OtherGstAdjusted = otherAdj;
+            model.Adjustment = invoiceAdj + pdiAdj + otherAdj;
+            model.TotalGstPaid = model.InvoiceGstPaid + model.PdiGstPaid + model.OtherGstPaid;
             model.TotalGstPayable = model.TotalGstReceived - model.TotalGstPaid;
-            model.NetGstPayable = model.TotalGstPayable + model.Adjustment;
+            model.NetGstPayable = model.TotalGstPaid;
         }
     }
 }

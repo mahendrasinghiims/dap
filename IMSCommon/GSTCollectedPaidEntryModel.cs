@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace IMSCommon
 {
@@ -31,6 +32,13 @@ namespace IMSCommon
         public bool IsSubmitted { get; set; }
         public string InitiateBy { get; set; }
         public string Remarks { get; set; }
+        public decimal InvoiceGstAdjusted { get; set; }
+        public decimal PdiGstAdjusted { get; set; }
+        public decimal OtherGstAdjusted { get; set; }
+
+        public string StrFromDate { get; set; }
+        public string StrToDate { get; set; }
+        public int InvoiceCount { get; set; }
     }
 
     public class GSTCollectedPaidPeriodStatusModel
@@ -41,5 +49,35 @@ namespace IMSCommon
         public string SavedFromDate { get; set; }
         public string SavedToDate { get; set; }
         public decimal Adjustment { get; set; }
+    }
+
+    public class GSTCollectedPaidInvoiceModel
+    {
+        public decimal ID { get; set; }
+        public decimal GSTCollectedPaidID { get; set; }
+        public decimal InvoiceID { get; set; }
+        public string SiteId { get; set; }
+        public string SiteName { get; set; }
+        public DateTime? InvoiceDate { get; set; }
+        public string StrInvoiceDate { get; set; }
+        public string InvoiceNo { get; set; }
+        public decimal InvoiceGSTAmount { get; set; }
+        public decimal PaidGSTAmount { get; set; }
+        public string CompanyName { get; set; }
+        public string StrFromDate { get; set; }
+        public string StrToDate { get; set; }
+        public decimal Adjustment { get; set; }
+    }
+
+    public class GSTCollectedPaidSavedReportModel
+    {
+        public List<GSTCollectedPaidEntryModel> Entries { get; set; }
+        public List<GSTCollectedPaidInvoiceModel> Invoices { get; set; }
+
+        public GSTCollectedPaidSavedReportModel()
+        {
+            Entries = new List<GSTCollectedPaidEntryModel>();
+            Invoices = new List<GSTCollectedPaidInvoiceModel>();
+        }
     }
 }
