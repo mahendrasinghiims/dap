@@ -615,13 +615,13 @@ namespace IMSDataProvider
                 + (p.UberCstoreSaleandGstRefund ?? 0M));
 
             decimal pdiGstPaid = pdiRows.Sum(p => p.GrandTotalGSTPaid ?? 0M);
-
-            decimal otherGstReceived = db.tbl_CarWash
-                .Where(c => (c.SiteCode == siteCode)
-                    && c.Date.HasValue
-                    && c.Date.Value >= rangeStart && c.Date.Value <= rangeEnd)
-                .ToList()
-                .Sum(c => (c.GSTCollected ?? 0M) + (c.GSTOnAutomative ?? 0M) + (c.GSTOnOneMinCarWash ?? 0M));
+            decimal otherGstReceived = 0;
+            //decimal otherGstReceived = db.tbl_CarWash
+            //    .Where(c => (c.SiteCode == siteCode)
+            //        && c.Date.HasValue
+            //        && c.Date.Value >= rangeStart && c.Date.Value <= rangeEnd)
+            //    .ToList()
+            //    .Sum(c => (c.GSTCollected ?? 0M) + (c.GSTOnAutomative ?? 0M) + (c.GSTOnOneMinCarWash ?? 0M));
 
             // Exclude invoices already marked GST paid (saved with a GST Collected/Paid entry)
             decimal invoiceGstPaid = db.ExecuteStoreQuery<decimal?>(

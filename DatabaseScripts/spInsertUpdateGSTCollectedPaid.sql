@@ -30,7 +30,6 @@ BEGIN
 END
 GO
 
--- Allow multi-site (comma-separated) codes on entry records
 IF EXISTS (
     SELECT 1
     FROM sys.columns
@@ -40,6 +39,53 @@ IF EXISTS (
 )
 BEGIN
     ALTER TABLE dbo.tbl_GSTCollectedPaid ALTER COLUMN SiteCode NVARCHAR(500) NULL;
+END
+GO
+
+IF OBJECT_ID('dbo.tbl_GSTCollectedPaidInvoice', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.tbl_GSTCollectedPaidInvoice
+    (
+        ID DECIMAL(18, 0) IDENTITY(1, 1) NOT NULL PRIMARY KEY,
+        GSTCollectedPaidID DECIMAL(18, 0) NOT NULL,
+        InvoiceID DECIMAL(12, 0) NOT NULL,
+        SiteId VARCHAR(50) NULL,
+        InvoiceDate DATETIME NULL,
+        InvoiceNo VARCHAR(50) NULL,
+        InvoiceGSTAmount DECIMAL(12, 2) NULL,
+        PaidGSTAmount DECIMAL(12, 2) NULL,
+        CreatedDate DATETIME NULL DEFAULT(GETDATE())
+    );
+
+    CREATE INDEX IX_GSTCollectedPaidInvoice_GSTId
+        ON dbo.tbl_GSTCollectedPaidInvoice (GSTCollectedPaidID);
+
+    CREATE INDEX IX_GSTCollectedPaidInvoice_InvoiceID
+        ON dbo.tbl_GSTCollectedPaidInvoice (InvoiceID);
+END
+GO
+
+IF COL_LENGTH('dbo.tbl_Invoice', 'IsGSTPaid') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_Invoice ADD IsGSTPaid BIT NULL;
+END
+GO
+
+IF COL_LENGTH('dbo.tbl_GSTCollectedPaid', 'InvoiceGstAdjust') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_GSTCollectedPaid ADD InvoiceGstAdjust DECIMAL(18, 2) NULL;
+END
+GO
+
+IF COL_LENGTH('dbo.tbl_GSTCollectedPaid', 'PdiGstAdjust') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_GSTCollectedPaid ADD PdiGstAdjust DECIMAL(18, 2) NULL;
+END
+GO
+
+IF COL_LENGTH('dbo.tbl_GSTCollectedPaid', 'OtherGstAdjust') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_GSTCollectedPaid ADD OtherGstAdjust DECIMAL(18, 2) NULL;
 END
 GO
 
@@ -71,10 +117,28 @@ CREATE PROCEDURE dbo.spInsertUpdateGSTCollectedPaid
     @IsSubmitted BIT,
     @InitiateBy NVARCHAR(100),
     @Remarks NVARCHAR(500),
-    @Message NVARCHAR(255) OUTPUT
+    @InvoiceGstAdjust DECIMAL(18, 2) = 0,
+    @PdiGstAdjust DECIMAL(18, 2) = 0,
+    @OtherGstAdjust DECIMAL(18, 2) = 0,
+    @Message NVARCHAR(255) OUTPUT,
+    @OutID DECIMAL(18, 0) = NULL OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
+
+    DECLARE @GSTId DECIMAL(18, 0);
+
+    /* Split comma-separated site codes into a table variable */
+    DECLARE @Sites TABLE (SiteCode VARCHAR(50) PRIMARY KEY);
+    DECLARE @xml XML = CAST('<i>' + REPLACE(ISNULL(@SiteCode, ''), ',', '</i><i>') + '</i>' AS XML);
+
+    INSERT INTO @Sites (SiteCode)
+    SELECT DISTINCT LTRIM(RTRIM(T.c.value('.', 'VARCHAR(50)')))
+    FROM @xml.nodes('/i') T(c)
+    WHERE LTRIM(RTRIM(T.c.value('.', 'VARCHAR(50)'))) <> '';
+
+    /* Persist filtered invoices and mark tbl_Invoice.IsGSTPaid */
+    DECLARE @SaveInvoices BIT = 0;
 
     IF @ProcId = 1
     BEGIN
@@ -112,14 +176,18 @@ BEGIN
                 IsSubmitted = @IsSubmitted,
                 InitiateBy = @InitiateBy,
                 Remarks = @Remarks,
+                InvoiceGstAdjust = @InvoiceGstAdjust,
+                PdiGstAdjust = @PdiGstAdjust,
+                OtherGstAdjust = @OtherGstAdjust,
                 UpdatedDate = GETDATE()
             WHERE ID = @ExistingId;
 
+            SET @GSTId = @ExistingId;
+            SET @OutID = @ExistingId;
+            SET @SaveInvoices = 1;
             SET @Message = '2';
-            RETURN;
         END
-
-        IF EXISTS (
+        ELSE IF EXISTS (
             SELECT 1
             FROM dbo.tbl_GSTCollectedPaid
             WHERE SiteCode = @SiteCode
@@ -129,29 +197,35 @@ BEGIN
         )
         BEGIN
             SET @Message = '4';
+            SET @OutID = 0;
             RETURN;
         END
+        ELSE
+        BEGIN
+            INSERT INTO dbo.tbl_GSTCollectedPaid
+            (
+                CompanyName, SiteCode, FromDate, ToDate, MonthNo, MonthName, IsMonthly,
+                SalesGstCollected, PdiGstCollectedReceived, OtherGstReceived, TotalGstReceived,
+                InvoiceGstPaid, PdiGstPaid, OtherGstPaid, TotalGstPaid, TotalGstPayable,
+                Adjustment, NetGstPayable, IsSubmitted, InitiateBy, Remarks,
+                InvoiceGstAdjust, PdiGstAdjust, OtherGstAdjust, CreatedDate
+            )
+            VALUES
+            (
+                @CompanyName, @SiteCode, @FromDate, @ToDate, @MonthNo, @MonthName, @IsMonthly,
+                @SalesGstCollected, @PdiGstCollectedReceived, @OtherGstReceived, @TotalGstReceived,
+                @InvoiceGstPaid, @PdiGstPaid, @OtherGstPaid, @TotalGstPaid, @TotalGstPayable,
+                @Adjustment, @NetGstPayable, @IsSubmitted, @InitiateBy, @Remarks,
+                @InvoiceGstAdjust, @PdiGstAdjust, @OtherGstAdjust, GETDATE()
+            );
 
-        INSERT INTO dbo.tbl_GSTCollectedPaid
-        (
-            CompanyName, SiteCode, FromDate, ToDate, MonthNo, MonthName, IsMonthly,
-            SalesGstCollected, PdiGstCollectedReceived, OtherGstReceived, TotalGstReceived,
-            InvoiceGstPaid, PdiGstPaid, OtherGstPaid, TotalGstPaid, TotalGstPayable,
-            Adjustment, NetGstPayable, IsSubmitted, InitiateBy, Remarks, CreatedDate
-        )
-        VALUES
-        (
-            @CompanyName, @SiteCode, @FromDate, @ToDate, @MonthNo, @MonthName, @IsMonthly,
-            @SalesGstCollected, @PdiGstCollectedReceived, @OtherGstReceived, @TotalGstReceived,
-            @InvoiceGstPaid, @PdiGstPaid, @OtherGstPaid, @TotalGstPaid, @TotalGstPayable,
-            @Adjustment, @NetGstPayable, @IsSubmitted, @InitiateBy, @Remarks, GETDATE()
-        );
-
-        SET @Message = '1';
-        RETURN;
+            SET @GSTId = SCOPE_IDENTITY();
+            SET @OutID = @GSTId;
+            SET @SaveInvoices = 1;
+            SET @Message = '1';
+        END
     END
-
-    IF @ProcId = 2
+    ELSE IF @ProcId = 2
     BEGIN
         SELECT TOP 1 ID
         FROM dbo.tbl_GSTCollectedPaid
@@ -161,24 +235,27 @@ BEGIN
         ORDER BY ID DESC;
 
         SET @Message = '';
+        SET @OutID = 0;
         RETURN;
     END
-
-    IF @ProcId = 3
+    ELSE IF @ProcId = 3
     BEGIN
         SELECT
             ID, CompanyName, SiteCode, FromDate, ToDate, MonthNo, MonthName, IsMonthly,
             SalesGstCollected, PdiGstCollectedReceived, OtherGstReceived, TotalGstReceived,
             InvoiceGstPaid, PdiGstPaid, OtherGstPaid, TotalGstPaid, TotalGstPayable,
-            Adjustment, NetGstPayable, IsSubmitted, InitiateBy, Remarks
+            Adjustment, NetGstPayable, IsSubmitted, InitiateBy, Remarks,
+            ISNULL(InvoiceGstAdjust, 0) AS InvoiceGstAdjust,
+            ISNULL(PdiGstAdjust, 0) AS PdiGstAdjust,
+            ISNULL(OtherGstAdjust, 0) AS OtherGstAdjust
         FROM dbo.tbl_GSTCollectedPaid
         WHERE ID = @ID;
 
         SET @Message = '';
+        SET @OutID = @ID;
         RETURN;
     END
-
-    IF @ProcId = 4
+    ELSE IF @ProcId = 4
     BEGIN
         UPDATE dbo.tbl_GSTCollectedPaid
         SET
@@ -203,14 +280,18 @@ BEGIN
             IsSubmitted = @IsSubmitted,
             InitiateBy = @InitiateBy,
             Remarks = @Remarks,
+            InvoiceGstAdjust = @InvoiceGstAdjust,
+            PdiGstAdjust = @PdiGstAdjust,
+            OtherGstAdjust = @OtherGstAdjust,
             UpdatedDate = GETDATE()
         WHERE ID = @ID;
 
+        SET @GSTId = @ID;
+        SET @OutID = @ID;
+        SET @SaveInvoices = 1;
         SET @Message = '2';
-        RETURN;
     END
-
-    IF @ProcId = 5
+    ELSE IF @ProcId = 5
     BEGIN
         SELECT TOP 1
             ID, FromDate, ToDate, MonthNo, MonthName, IsMonthly,
@@ -223,23 +304,65 @@ BEGIN
         ORDER BY ID DESC;
 
         SET @Message = '';
+        SET @OutID = 0;
+        RETURN;
+    END
+    ELSE
+    BEGIN
+        SET @Message = 'Invalid ProcId';
+        SET @OutID = 0;
         RETURN;
     END
 
-    SET @Message = 'Invalid ProcId';
-END
-GO
+    IF @SaveInvoices = 1 AND @GSTId IS NOT NULL AND @GSTId > 0
+    BEGIN
+        /* Clear previous snapshot for this GST entry and unmark those invoices */
+        IF EXISTS (SELECT 1 FROM dbo.tbl_GSTCollectedPaidInvoice WHERE GSTCollectedPaidID = @GSTId)
+        BEGIN
+            UPDATE i
+            SET i.IsGSTPaid = 0
+            FROM dbo.tbl_Invoice i
+            INNER JOIN dbo.tbl_GSTCollectedPaidInvoice g ON g.InvoiceID = i.InvoiceID
+            WHERE g.GSTCollectedPaidID = @GSTId;
 
--- Optional cleanup for duplicate rows already inserted (keep lowest ID per site/period):
--- DELETE g
--- FROM dbo.tbl_GSTCollectedPaid g
--- INNER JOIN (
---     SELECT SiteCode, FromDate, ToDate, MIN(ID) AS KeepId
---     FROM dbo.tbl_GSTCollectedPaid
---     GROUP BY SiteCode, FromDate, ToDate
---     HAVING COUNT(*) > 1
--- ) d ON g.SiteCode = d.SiteCode
---    AND CONVERT(DATE, g.FromDate) = CONVERT(DATE, d.FromDate)
---    AND CONVERT(DATE, g.ToDate) = CONVERT(DATE, d.ToDate)
---    AND g.ID <> d.KeepId;
+            DELETE FROM dbo.tbl_GSTCollectedPaidInvoice
+            WHERE GSTCollectedPaidID = @GSTId;
+        END
+
+        /* Save filtered invoice list for selected site(s) + date range */
+        INSERT INTO dbo.tbl_GSTCollectedPaidInvoice
+        (
+            GSTCollectedPaidID,
+            InvoiceID,
+            SiteId,
+            InvoiceDate,
+            InvoiceNo,
+            InvoiceGSTAmount,
+            PaidGSTAmount,
+            CreatedDate
+        )
+        SELECT
+            @GSTId,
+            inv.InvoiceID,
+            inv.SiteId,
+            inv.InvoiceDate,
+            inv.InvoiceNo,
+            inv.InvoiceGSTAmount,
+            inv.InvoiceGSTAmount,
+            GETDATE()
+        FROM dbo.tbl_Invoice inv
+        INNER JOIN @Sites s ON s.SiteCode = inv.SiteId
+        WHERE CONVERT(DATE, inv.InvoiceDate) >= CONVERT(DATE, @FromDate)
+          AND CONVERT(DATE, inv.InvoiceDate) <= CONVERT(DATE, @ToDate)
+          AND ISNULL(inv.IsGSTPaid, 0) = 0
+          AND ISNULL(inv.InvoiceGSTAmount, 0) <> 0;
+
+        /* Mark invoices as GST paid to govt */
+        UPDATE i
+        SET i.IsGSTPaid = 1
+        FROM dbo.tbl_Invoice i
+        INNER JOIN dbo.tbl_GSTCollectedPaidInvoice g ON g.InvoiceID = i.InvoiceID
+        WHERE g.GSTCollectedPaidID = @GSTId;
+    END
+END
 GO

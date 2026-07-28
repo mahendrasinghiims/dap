@@ -1513,6 +1513,7 @@
     <Content Include="Report\CreditCardReport.aspx" />
     <Content Include="Report\CreditCardStatusRpt.aspx" />
     <Content Include="Report\GSTCollectedPaidReport.aspx" />
+    <Content Include="Report\PSTCollectedPaidReport.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
     <Content Include="Report\DepartmentSalesReport.aspx" />
     <Content Include="Report\DoordashReport.aspx" />
@@ -3993,6 +3994,13 @@
     </Compile>
     <Compile Include="Report\GSTCollectedPaidReport.aspx.designer.cs">
       <DependentUpon>GSTCollectedPaidReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\PSTCollectedPaidReport.aspx.cs">
+      <DependentUpon>PSTCollectedPaidReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\PSTCollectedPaidReport.aspx.designer.cs">
+      <DependentUpon>PSTCollectedPaidReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\CStoreSale.aspx.cs">
       <DependentUpon>CStoreSale.aspx</DependentUpon>
