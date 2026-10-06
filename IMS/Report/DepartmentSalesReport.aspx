@@ -381,7 +381,7 @@
             </section>
         </div>
 
-        <div id="vsLoading" class="vs-loading-overlay" aria-live="polite" aria-busy="true">
+        <%--<div id="vsLoading" class="vs-loading-overlay" aria-live="polite" aria-busy="true">
             <div class="vs-loading-box">
                 <div class="vs-loading-title">Report Processing</div>
                 <div class="vs-progress">
@@ -389,7 +389,7 @@
                 </div>
                 <div style="margin-top:10px; font-size:12px; color:#555;">Please wait while data is loading.</div>
             </div>
-        </div>
+        </div>--%>
 
         <script type="text/javascript">
             const tblElectronicSettlementDailyReportBody = $('#tblElectronicSettlementDailyReport tbody');

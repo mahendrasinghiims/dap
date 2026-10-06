@@ -15,11 +15,13 @@ namespace IMSCommon
         public string MonthName { get; set; }
         public bool IsMonthly { get; set; }
 
+        public decimal TotalSales { get; set; }
         public decimal SalesGstCollected { get; set; }
         public decimal PdiGstCollectedReceived { get; set; }
         public decimal OtherGstReceived { get; set; }
         public decimal TotalGstReceived { get; set; }
 
+        public decimal TotalInvoiceAmount { get; set; }
         public decimal InvoiceGstPaid { get; set; }
         public decimal PdiGstPaid { get; set; }
         public decimal OtherGstPaid { get; set; }
@@ -28,6 +30,9 @@ namespace IMSCommon
         public decimal TotalGstPayable { get; set; }
         public decimal Adjustment { get; set; }
         public decimal NetGstPayable { get; set; }
+
+        public DateTime? GstPaidDate { get; set; }
+        public string StrGstPaidDate { get; set; }
 
         public bool IsSubmitted { get; set; }
         public string InitiateBy { get; set; }

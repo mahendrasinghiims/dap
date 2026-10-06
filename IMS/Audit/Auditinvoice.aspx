@@ -105,7 +105,7 @@
                                     <asp:TextBox ID="txtAddress" runat="server" class="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="input-group">
                                     <span class="input-group-addon">Invoice Amount</span>
                                     <asp:TextBox ID="txtInvAmt" runat="server" class="form-control"
@@ -114,7 +114,7 @@
                                     <asp:FilteredTextBoxExtender ID="fteInvAmt" runat="server" TargetControlID="txtInvAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="input-group">
                                     <span class="input-group-addon">Invoice GST Amount</span>
                                     <asp:TextBox ID="txtInvGSTAmt" runat="server" class="form-control"
@@ -123,7 +123,16 @@
                                     <asp:FilteredTextBoxExtender ID="fteGstAmt" runat="server" TargetControlID="txtInvGSTAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <span class="input-group-addon">Invoice PST/LST Amount</span>
+                                    <asp:TextBox ID="txtInvPSTAmt" runat="server" class="form-control"
+                                        Style="text-align: right;" AutoPostBack="true"
+                                        OnTextChanged="txtInvPSTAmt_TextChanged"></asp:TextBox>
+                                    <asp:FilteredTextBoxExtender ID="ftePstAmt" runat="server" TargetControlID="txtInvPSTAmt" FilterType="Custom" FilterMode="ValidChars" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
                                 <div class="input-group">
                                     <span class="input-group-addon">Total Invoice Amount</span>
                                     <asp:TextBox ID="txtTotalInvAmount" runat="server" AutoPostBack="true"
@@ -389,6 +398,14 @@
                                             </ItemTemplate>
                                             <FooterTemplate>
                                                 <asp:Label ID="lblInvGSTAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Invoice PST/LST Amount">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblInvPSTAmt" runat="server" Text='<%# Eval("InvoicePstAmount") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:Label ID="lblInvPSTAmtF" runat="server" Style="font-weight: bold;"></asp:Label>
                                             </FooterTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Total Invoice Amount">

@@ -418,7 +418,7 @@
                                         GlbReport.GSTFuelCommision = parseFloat(GlbReport.GSTFuelCommision) + parseFloat(item.GSTFuelCommision);
                                         var row = '<tr>' +
                                             '<td  style="text-align:center">' + (index + 1) + '</td>' +
-                                            '<td  style="text-align:center"><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrSessionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrSessionDate + '</a></td>' +
+                                            '<td  style="text-align:center"><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrSessionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrSessionDate + '</a></td>' +
                                             '<td  style="text-align:center">' + item.SiteName + '</td>' +
                                             '<td  style="text-align:right">' + item.TotalFuelVolume.toFixed(2) + '</td>' +
                                             '<td style="text-align:right">' + item.TotalFuelSale.toFixed(2) + '</td>' +

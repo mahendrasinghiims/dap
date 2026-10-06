@@ -6,11 +6,12 @@
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet" />
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
-    <script type="text/javascript" src="../Scripts/gstCollectedPaidEntry.js"></script>
+    <script type="text/javascript" src="../Scripts/gstCollectedPaidEntry.js?v=20260801c"></script>
     <script type="text/javascript">
         $(function () {
             $('#fm_Datepicker').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
             $('#to_Datepicker').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
+            $('#txtGstPaidDate').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
             if (typeof initSiteSelect === 'function') {
                 initSiteSelect();
             }
@@ -194,25 +195,31 @@
                                             <tbody>
                                                 <tr>
                                                     <td>1</td>
+                                                    <td>Total Sales</td>
+                                                    <td class="amount">
+                                                        <input type="text" class="form-control gst-db-value" id="txtTotalSales" readonly="readonly" /></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
                                                     <td>Sales (Total) GST Collected</td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control gst-db-value gst-received" id="txtSalesGstCollected" readonly="readonly" /></td>
                                                 </tr>
                                                 <tr>
-                                                    <td>2</td>
+                                                    <td>3</td>
                                                     <td>PDI Calculations - Total GST Collected and received</td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control gst-db-value gst-received" id="txtPdiGstCollectedReceived" readonly="readonly" /></td>
                                                 </tr>
                                                 <tr>
-                                                    <td>3</td>
+                                                    <td>4</td>
                                                     <td>Other Gst received</td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control gst-db-value gst-received" id="txtOtherGstReceived" readonly="readonly" /></td>
                                                 </tr>
                                                 <tr>
                                                     <td></td>
-                                                    <td><strong>Total GST Received (1+2+3)</strong></td>
+                                                    <td><strong>Total GST Received (2+3+4)</strong></td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control" id="txtTotalGstReceived" readonly="readonly" /></td>
                                                 </tr>
@@ -232,6 +239,13 @@
                                             <tbody>
                                                 <tr>
                                                     <td>1</td>
+                                                    <td>Total Invoice Amount</td>
+                                                    <td class="amount"></td>
+                                                    <td class="amount">
+                                                        <input type="text" class="form-control gst-db-value" id="txtTotalInvoiceAmount" readonly="readonly" /></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
                                                     <td>Invoices (Total) GST PAID</td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control gst-adjust" id="txtInvoiceGstAdjustment" value="0.00" onkeyup="calculateTotals()" onchange="calculateTotals()" /></td>
@@ -239,7 +253,7 @@
                                                         <input type="text" class="form-control gst-db-value gst-paid" id="txtInvoiceGstPaid" readonly="readonly" /></td>
                                                 </tr>
                                                 <tr>
-                                                    <td>2</td>
+                                                    <td>3</td>
                                                     <td>PDI Calculations - Total GST PAID</td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control gst-adjust" id="txtPdiGstAdjustment" value="0.00" onkeyup="calculateTotals()" onchange="calculateTotals()" /></td>
@@ -247,7 +261,7 @@
                                                         <input type="text" class="form-control gst-db-value gst-paid" id="txtPdiGstPaid" readonly="readonly" /></td>
                                                 </tr>
                                                 <tr>
-                                                    <td>3</td>
+                                                    <td>4</td>
                                                     <td>Other Gst Paid</td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control gst-adjust" id="txtOtherGstAdjustment" value="0.00" onkeyup="calculateTotals()" onchange="calculateTotals()" /></td>
@@ -256,7 +270,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td></td>
-                                                    <td><strong>Total Gst Paid (1+2+3)</strong></td>
+                                                    <td><strong>Total Gst Paid (2+3+4)</strong></td>
                                                     <td class="amount">
                                                         <input type="text" class="form-control" id="txtTotalGstAdjustment" readonly="readonly" /></td>
                                                     <td class="amount">
@@ -273,13 +287,14 @@
                                         <input type="text" class="form-control" id="txtTotalGstPayable" readonly="readonly" />
                                         <small>(Total GST Received - Total Gst Paid)</small>
                                     </div>
-                                    <%--<div class="col-sm-4">
-                                        <label>Adjustment</label>
-                                        <input type="text" class="form-control" id="txtAdjustment" value="0" onkeyup="calculateTotals()" />
-                                    </div>--%>
                                     <div class="col-sm-4">
                                         <label>Total GST Paid</label>
-                                        <input type="text" class="form-control" id="txtNetGstPayable" readonly="readonly" />
+                                        <input type="text" class="form-control gst-adjust" id="txtNetGstPayable"
+                                            value="0.00" onkeyup="onNetGstPayableChanged()" onchange="onNetGstPayableChanged()" />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>GST Paid Date</label>
+                                        <input type="text" class="form-control" id="txtGstPaidDate" autocomplete="off" placeholder="dd-MMM-yyyy" />
                                     </div>
                                 </div>
                                 <input type="hidden" id="txtAdjustment" value="0" />

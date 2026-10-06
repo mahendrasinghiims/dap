@@ -4,90 +4,68 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-
-    <%-------------------  Toggle Reports-----------------%>
     <link type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
-    <%-------------------  Toggle Reports-----------------%>
-
-    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
-    <%-------------------  Export Reports-----------------%>
     <script type="text/javascript">
         $(function () {
-            $('#fm_Datepicker').datepicker({
-                autoclose: true,
-                format: 'dd-M-yyyy'
-            });
-            $('#to_Datepicker').datepicker({
-                autoclose: true,
-                format: 'dd-M-yyyy'
-            });
+            $('#fm_Datepicker').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
+            $('#to_Datepicker').datepicker({ autoclose: true, format: 'dd-M-yyyy' });
             initSiteSelect();
         });
     </script>
     <style type="text/css">
-        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
-            border-radius: 20px;
+        .toggle.ios, .toggle-on.ios, .toggle-off.ios { border-radius: 20px; }
+        .toggle.ios .toggle-handle { border-radius: 20px; }
+        .gst-header { margin-bottom: 15px; font-size: 14px; }
+        .gst-header span { display: inline-block; min-width: 120px; font-weight: 600; }
+        .gst-table { width: 100%; margin-bottom: 25px; }
+        .gst-table th, .gst-table td { border: 2px solid #000 !important; padding: 8px; }
+        .gst-table thead th { background-color: #3c8dbc; color: #fff; text-align: center; }
+        .gst-table .amount { text-align: right; }
+        .gst-summary { font-size: 16px; font-weight: 700; margin: 20px 0; }
+        .gst-note { font-style: italic; margin-top: 15px; color: #555; }
+        .report-block { margin-bottom: 35px; border-bottom: 1px dashed #ccc; padding-bottom: 20px; }
+        .gst-filter-row { margin-bottom: 12px; }
+        .gst-filter-row .gst-filter-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            padding-top: 0;
+            line-height: 1.4;
         }
-
-            .toggle.ios .toggle-handle {
-                border-radius: 20px;
-            }
-
-        table > thead:first-child > tr:first-child > th {
-            border-top: 2px solid #000000 !important;
-            border-top: 0px !important;
+        .gst-filter-row .form-control { height: 34px; }
+        #ddlSite + .select2-container { width: 100% !important; }
+        #ddlSite + .select2-container .select2-selection--multiple {
+            min-height: 34px;
+            max-height: 72px;
+            overflow-y: auto;
         }
-
-        .div1 {
-            height: 450px;
-            overflow: auto;
+        #ddlSite + .select2-container .select2-selection__choice {
+            margin-top: 4px;
+            margin-bottom: 2px;
         }
-
-        table th {
-            position: -webkit-sticky;
-            position: sticky;
-            top: 0;
+        .gst-filter-actions { padding-top: 22px; }
+        .gst-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 10px 0 15px;
+            padding: 8px 12px;
+            background: #f4f4f4;
+            border-left: 4px solid #3c8dbc;
         }
-
-        .thead1 {
-            border-top: 2px solid #000000 !important;
-            background-color: #3c8dbc !important;
-            color: #fff !important;
-            text-align: center;
+        .report-block.gst-consolidated {
+            border-bottom: 2px solid #3c8dbc;
+            background: #fafcff;
+            padding: 15px 10px 20px;
+            margin-bottom: 25px;
         }
-
-        .table-bordered1 thead tr th,
-        .table-bordered1 tbody tr th,
-        .table-bordered1 tfoot tr th,
-        .table-bordered1 thead tr td,
-        .table-bordered1 tbody tr td,
-        .table-bordered1 tfoot tr td {
-            border: 2px solid #000000 !important;
-        }
-
-        .tableAmount {
-            text-align: right;
-        }
-
-        #ddlSite + .select2-container {
-            width: 100% !important;
-        }
-
-            #ddlSite + .select2-container .select2-selection--multiple {
-                min-height: 34px;
-                max-height: 72px;
-                overflow-y: auto;
-            }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="content-wrapper" style="min-height: 560px;">
         <section class="content-header">
-            <h1>
-                <a href="Dashboard.aspx">Welcome To Retail ERP</a>
-            </h1>
+            <h1><a href="Dashboard.aspx">Welcome To Retail ERP</a></h1>
             <ol class="breadcrumb">
                 <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
                 <li class="active">PST Collected and Paid Report</li>
@@ -99,143 +77,49 @@
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <div class="row">
-                                <div class="col-sm-3">
-                                    <h3 class="box-title" style="padding: 4%;">PST Collected and Paid Report</h3>
+                                <div class="col-sm-4">
+                                    <h3 class="box-title">PST Collected and Paid Report</h3>
                                 </div>
                                 <div class="col-sm-1">
-                                    <input id="chkToggle" checked onchange="toggle_Report()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
+                                    <input id="chkToggle" checked onchange="bindTable()" type="checkbox" data-on="Month Wise" data-off="Day Wise" data-toggle="toggle" class="chkToggle" data-style="ios" />
                                 </div>
-                                <div class="col-sm-8" style="float: right">
+                                <div class="col-sm-7" style="float: right">
                                     <i style="font-size: 24px; float: right; color: #1d6f42" class="fa" id="btnExport">&#xf1c3;</i>
                                     <span style="width: 5px; float: right">&nbsp;</span>
                                     <i style="font-size: 24px; float: right; color: red" class="fa" id="print" onclick="printContent()">&#xf1c1;</i>
                                 </div>
                             </div>
                         </div>
-
                         <div class="box-body">
-                            <div class="col-md-12">
-                                <div class="row mb-3">
-                                    <br />
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="Company" title="Company" style="padding: 5px"
-                                            class="col-sm-2 col-form-label col-form-label-sm">
-                                            Company</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlCompany"></select>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="Site" title="Site" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Site</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlSite" multiple="multiple"></select>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="Month" title="Month" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">Month</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" id="ddlMonth"></select>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="From" title="From" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">From</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="fm_Datepicker" />
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
-                                        <label for="To" title="To" style="padding: 5px" class="col-sm-2 col-form-label col-form-label-sm">To</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" autocomplete="off" class="form-control form-control-sm" id="to_Datepicker" />
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-sm-4">
-                                        <div class="col-sm-10" style="margin-left: 17%;">
-                                            <input type="button" title="Search" id="btnSearch" onclick="bindTable()" class="btn btn-primary" value="Search" />
-                                        </div>
-                                    </div>
+                            <div class="row gst-filter-row">
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="ddlCompany">Company</label>
+                                    <select class="form-control" id="ddlCompany"></select>
                                 </div>
-                                <br />
-                                <div class="div1 table-responsive">
-                                    <div id="tbl_Month" class="tbl_Months">
-                                        <table id="tblPSTCollectedPaidMonthly" class="tableMonthly table table-striped table-hover table-bordered table1 table-bordered1 border-1">
-                                            <thead>
-                                                <tr>
-                                                    <th class="thead1">#</th>
-                                                    <th class="thead1">Year</th>
-                                                    <th class="thead1">Month</th>
-                                                    <th class="thead1">Site Name</th>
-                                                    <th class="thead1">Sales PST Collected</th>
-                                                    <th class="thead1">PDI PST Received</th>
-                                                    <th class="thead1">Other PST Received</th>
-                                                    <th class="thead1">Total PST Received</th>
-                                                    <th class="thead1">Invoice PST Paid</th>
-                                                    <th class="thead1">PDI PST Paid</th>
-                                                    <th class="thead1">Other PST Paid</th>
-                                                    <th class="thead1">Total PST Paid</th>
-                                                    <th class="thead1">Total PST Payable</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                            </tbody>
-                                            <tfoot>
-                                                <tr>
-                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong></td>
-                                                    <td class="tableAmount"><label id="lbl_M_SalesPstCollected"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_PdiPstCollectedReceived"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_OtherPstReceived"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_TotalPstReceived"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_InvoicePstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_PdiPstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_OtherPstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_TotalPstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_M_TotalPstPayable"></label></td>
-                                                </tr>
-                                            </tfoot>
-                                        </table>
-                                    </div>
-                                    <div id="tbl_Daily" class="tbl_Dailys">
-                                        <table id="tblPSTCollectedPaidDaily" class="tableDaily table table-striped table-hover table-bordered table1 table-bordered1 border-1">
-                                            <thead>
-                                                <tr>
-                                                    <th class="thead1">#</th>
-                                                    <th class="thead1">From</th>
-                                                    <th class="thead1">To</th>
-                                                    <th class="thead1">Site Name</th>
-                                                    <th class="thead1">Sales PST Collected</th>
-                                                    <th class="thead1">PDI PST Received</th>
-                                                    <th class="thead1">Other PST Received</th>
-                                                    <th class="thead1">Total PST Received</th>
-                                                    <th class="thead1">Invoice PST Paid</th>
-                                                    <th class="thead1">PDI PST Paid</th>
-                                                    <th class="thead1">Other PST Paid</th>
-                                                    <th class="thead1">Total PST Paid</th>
-                                                    <th class="thead1">Total PST Payable</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                            </tbody>
-                                            <tfoot>
-                                                <tr>
-                                                    <td colspan="4"><strong style="font-size: 18px; font-weight: 700">Total:</strong></td>
-                                                    <td class="tableAmount"><label id="lbl_D_SalesPstCollected"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_PdiPstCollectedReceived"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_OtherPstReceived"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_TotalPstReceived"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_InvoicePstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_PdiPstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_OtherPstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_TotalPstPaid"></label></td>
-                                                    <td class="tableAmount"><label id="lbl_D_TotalPstPayable"></label></td>
-                                                </tr>
-                                            </tfoot>
-                                        </table>
-                                    </div>
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="ddlSite">Site</label>
+                                    <select class="form-control" id="ddlSite" multiple="multiple"></select>
                                 </div>
-                                <p style="font-style: italic; color: #555; margin-top: 15px;">
-                                    Note: All invoices entered as per date selection and all those invoices should be marked as PST PAID to Govt (Reconcile Status = Reconcile).
-                                </p>
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="ddlMonth">Month</label>
+                                    <select class="form-control" id="ddlMonth"></select>
+                                </div>
                             </div>
+                            <div class="row gst-filter-row">
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="fm_Datepicker">From</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="fm_Datepicker" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="gst-filter-label" for="to_Datepicker">To</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="to_Datepicker" />
+                                </div>
+                                <div class="col-sm-4 gst-filter-actions">
+                                    <input type="button" id="btnSearch" onclick="bindTable(); return false;" class="btn btn-primary" value="Search" />
+                                </div>
+                            </div>
+                            <div id="reportContainer"></div>
+                            <p class="gst-note">Note: All invoices entered as per date selection and all those invoices should be marked as PST PAID to Govt (Reconcile Status = Reconcile).</p>
                         </div>
                     </div>
                 </div>
@@ -245,29 +129,13 @@
 
     <script type="text/javascript">
         var count = 0;
-        var tblMonthlyBody = $('#tblPSTCollectedPaidMonthly tbody');
-        var tblDailyBody = $('#tblPSTCollectedPaidDaily tbody');
-
-        var GlbReport = {
-            SalesPstCollected: 0,
-            PdiPstCollectedReceived: 0,
-            OtherPstReceived: 0,
-            TotalPstReceived: 0,
-            InvoicePstPaid: 0,
-            PdiPstPaid: 0,
-            OtherPstPaid: 0,
-            TotalPstPaid: 0,
-            TotalPstPayable: 0
-        };
 
         $(document).ready(function () {
-            reset();
-            showHideTables();
+            clearReport('Please select a company to view the report.');
             getCurrentMonthDateRange();
             getCompanyList();
             bindMonths();
             initSiteSelect();
-            toggle_Report();
 
             $('#ddlCompany').change(function () { getSiteByCompany(true); });
             $('#ddlMonth').change(function () {
@@ -280,23 +148,21 @@
                 $("#to_Datepicker").val(formatDate(lastDate));
                 bindTable();
             });
-
             $("#btnExport").click(function () {
                 if (!confirm("Are you sure you want to download this report?")) return false;
-                var isChecked = $("#chkToggle").is(':checked');
-                var table = isChecked
-                    ? document.getElementsByClassName("tableMonthly")
-                    : document.getElementsByClassName("tableDaily");
-                if (count > 0 && table && table[0]) {
-                    TableToExcel.convert(table[0], {
-                        name: isChecked ? 'PSTCollectedPaidMonthlyReport.xlsx' : 'PSTCollectedPaidDailyReport.xlsx',
-                        sheet: { name: 'PST Collected Paid' }
-                    });
+                var table = document.getElementById("pstExportTable");
+                if (count > 0 && table) {
+                    TableToExcel.convert(table, { name: 'PSTCollectedPaidReport.xlsx', sheet: { name: 'PST Report' } });
                 } else {
                     alert("NO RECORDS FOUND!");
                 }
             });
         });
+
+        function clearReport(message) {
+            count = 0;
+            $('#reportContainer').html('<p class="text-center">' + (message || 'NO RECORDS FOUND') + '</p>');
+        }
 
         function initSiteSelect() {
             var $ddl = $('#ddlSite');
@@ -342,197 +208,120 @@
             }
         }
 
-        function num(val) {
-            var parsed = parseFloat(val);
-            return isNaN(parsed) ? 0 : parsed;
-        }
+        function fmt(val) { return parseFloat(val || 0).toFixed(2); }
 
-        function fmt(val) {
-            return num(val).toFixed(2);
-        }
-
-        function formatAmount(amount) {
-            return parseFloat(amount || 0).toFixed(2);
-        }
-
-        function resetTotals() {
-            GlbReport.SalesPstCollected = 0;
-            GlbReport.PdiPstCollectedReceived = 0;
-            GlbReport.OtherPstReceived = 0;
-            GlbReport.TotalPstReceived = 0;
-            GlbReport.InvoicePstPaid = 0;
-            GlbReport.PdiPstPaid = 0;
-            GlbReport.OtherPstPaid = 0;
-            GlbReport.TotalPstPaid = 0;
-            GlbReport.TotalPstPayable = 0;
-        }
-
-        function reset() {
-            count = 0;
-            resetTotals();
-            tblMonthlyBody.empty();
-            tblDailyBody.empty();
-            $('#lbl_M_SalesPstCollected, #lbl_M_PdiPstCollectedReceived, #lbl_M_OtherPstReceived, #lbl_M_TotalPstReceived, #lbl_M_InvoicePstPaid, #lbl_M_PdiPstPaid, #lbl_M_OtherPstPaid, #lbl_M_TotalPstPaid, #lbl_M_TotalPstPayable').text('');
-            $('#lbl_D_SalesPstCollected, #lbl_D_PdiPstCollectedReceived, #lbl_D_OtherPstReceived, #lbl_D_TotalPstReceived, #lbl_D_InvoicePstPaid, #lbl_D_PdiPstPaid, #lbl_D_OtherPstPaid, #lbl_D_TotalPstPaid, #lbl_D_TotalPstPayable').text('');
-        }
-
-        function accumulate(item) {
-            GlbReport.SalesPstCollected += num(item.SalesPstCollected);
-            GlbReport.PdiPstCollectedReceived += num(item.PdiPstCollectedReceived);
-            GlbReport.OtherPstReceived += num(item.OtherPstReceived);
-            GlbReport.TotalPstReceived += num(item.TotalPstReceived);
-            GlbReport.InvoicePstPaid += num(item.InvoicePstPaid);
-            GlbReport.PdiPstPaid += num(item.PdiPstPaid);
-            GlbReport.OtherPstPaid += num(item.OtherPstPaid);
-            GlbReport.TotalPstPaid += num(item.TotalPstPaid);
-            GlbReport.TotalPstPayable += num(item.TotalPstPayable);
-        }
-
-        function renderFooter(prefix) {
-            $('#' + prefix + '_SalesPstCollected').text(formatAmount(GlbReport.SalesPstCollected));
-            $('#' + prefix + '_PdiPstCollectedReceived').text(formatAmount(GlbReport.PdiPstCollectedReceived));
-            $('#' + prefix + '_OtherPstReceived').text(formatAmount(GlbReport.OtherPstReceived));
-            $('#' + prefix + '_TotalPstReceived').text(formatAmount(GlbReport.TotalPstReceived));
-            $('#' + prefix + '_InvoicePstPaid').text(formatAmount(GlbReport.InvoicePstPaid));
-            $('#' + prefix + '_PdiPstPaid').text(formatAmount(GlbReport.PdiPstPaid));
-            $('#' + prefix + '_OtherPstPaid').text(formatAmount(GlbReport.OtherPstPaid));
-            $('#' + prefix + '_TotalPstPaid').text(formatAmount(GlbReport.TotalPstPaid));
-            $('#' + prefix + '_TotalPstPayable').text(formatAmount(GlbReport.TotalPstPayable));
-        }
-
-        function getSiteLabel(item) {
-            if (item.IsConsolidated) {
-                var companyName = $('#ddlCompany option:selected').text() || '';
-                return 'Consolidated' + (companyName && companyName !== 'Select an option' ? ' - ' + companyName : '');
-            }
-            return item.SiteName || item.SiteCode || '';
+        function buildReportBlock(item, index) {
+            var periodLabel = item.MonthName ? item.MonthName + ' ' + item.YearNumber : item.StrDate;
+            var companyName = $('#ddlCompany option:selected').text() || '';
+            var siteLabel = item.IsConsolidated
+                ? ('Consolidated' + (companyName && companyName !== 'Select an option' ? ' - ' + companyName : ''))
+                : (item.SiteName || '');
+            var blockClass = item.IsConsolidated ? 'report-block gst-consolidated' : 'report-block';
+            return '<div class="' + blockClass + '">' +
+                '<div class="gst-header">' +
+                '<div><span>Site:</span> ' + siteLabel + '</div>' +
+                '<div><span>Period:</span> ' + periodLabel + '</div>' +
+                '<div><span>Date:</span> ' + item.StrFromDate + ' to ' + item.StrToDate + '</div>' +
+                '</div>' +
+                '<div class="row">' +
+                '<div class="col-md-6">' +
+                '<table class="table gst-table"><thead><tr><th style="width:40px">#</th><th>PST RECEIVED</th><th style="width:140px">Amount</th></tr></thead><tbody>' +
+                '<tr><td>1</td><td>Sales (Total) PST Collected</td><td class="amount">' + fmt(item.SalesPstCollected) + '</td></tr>' +
+                '<tr><td>2</td><td>PDI Calculations - Total PST Collected and received</td><td class="amount">' + fmt(item.PdiPstCollectedReceived) + '</td></tr>' +
+                '<tr><td>3</td><td>Other Pst received</td><td class="amount">' + fmt(item.OtherPstReceived) + '</td></tr>' +
+                '<tr><td></td><td><strong>Total PST Received (1+2+3)</strong></td><td class="amount"><strong>' + fmt(item.TotalPstReceived) + '</strong></td></tr>' +
+                '</tbody></table></div>' +
+                '<div class="col-md-6">' +
+                '<table class="table gst-table"><thead><tr><th style="width:40px">#</th><th>PST PAID</th><th style="width:140px">Amount</th></tr></thead><tbody>' +
+                '<tr><td>1</td><td>Invoices (Total) PST PAID</td><td class="amount">' + fmt(item.InvoicePstPaid) + '</td></tr>' +
+                '<tr><td>2</td><td>PDI Calculations - Total PST PAID</td><td class="amount">' + fmt(item.PdiPstPaid) + '</td></tr>' +
+                '<tr><td>3</td><td>Other Pst Paid</td><td class="amount">' + fmt(item.OtherPstPaid) + '</td></tr>' +
+                '<tr><td></td><td><strong>Total Pst Paid (1+2+3)</strong></td><td class="amount"><strong>' + fmt(item.TotalPstPaid) + '</strong></td></tr>' +
+                '</tbody></table></div></div>' +
+                '<div class="gst-summary">Total PST Payable: ' + fmt(item.TotalPstPayable) + ' &nbsp; (Total PST Received - Total Pst Paid)</div>' +
+                '</div>';
         }
 
         function bindTable() {
             var companyVal = $('#ddlCompany').val();
             if (!companyVal) {
-                reset();
-                var msg = '<tr><td colspan="13" class="text-center">Please select a company to view the report.</td></tr>';
-                if ($("#chkToggle").is(':checked')) tblMonthlyBody.append(msg); else tblDailyBody.append(msg);
+                clearReport('Please select a company to view the report.');
                 return;
             }
 
             var siteCode = getSelectedSiteCodes();
             if (!siteCode) {
-                reset();
-                var msgSite = '<tr><td colspan="13" class="text-center">Please select at least one site.</td></tr>';
-                if ($("#chkToggle").is(':checked')) tblMonthlyBody.append(msgSite); else tblDailyBody.append(msgSite);
+                clearReport('Please select at least one site.');
                 return;
             }
 
             var isChecked = $("#chkToggle").is(':checked');
-            var fromDate = $("#fm_Datepicker").val();
-            var toDate = $("#to_Datepicker").val();
-            if (!fromDate || !toDate) {
-                reset();
-                var msgDate = '<tr><td colspan="13" class="text-center">Please select From and To dates.</td></tr>';
-                if (isChecked) tblMonthlyBody.append(msgDate); else tblDailyBody.append(msgDate);
+            var dataToSend = {
+                isMonthly: !!isChecked,
+                siteCode: siteCode,
+                fromDate: $("#fm_Datepicker").val(),
+                toDate: $("#to_Datepicker").val()
+            };
+            if (!dataToSend.fromDate || !dataToSend.toDate) {
+                clearReport('Please select From and To dates.');
                 return;
             }
-
-            reset();
-            showHideTables();
 
             $.ajax({
                 type: 'POST',
                 url: 'PSTCollectedPaidReport.aspx/GetPSTCollectedPaidReport',
-                data: JSON.stringify({
-                    isMonthly: !!isChecked,
-                    siteCode: siteCode,
-                    fromDate: fromDate,
-                    toDate: toDate
-                }),
+                data: JSON.stringify(dataToSend),
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
                 cache: false,
                 success: function (response) {
-                    if (response == null || response.d == null) {
-                        appendNoRecords(isChecked);
-                        return;
-                    }
+                    $('#reportContainer').empty();
+                    if (response != null && response.d != null) {
+                        var data = $.parseJSON(response.d);
+                        count = data.length;
+                        if (data.length > 0) {
+                            var html = '<table id="pstExportTable" style="display:none;"><tbody>';
+                            var hasConsolidated = false;
+                            var siteSectionStarted = false;
+                            var companyName = $('#ddlCompany option:selected').text() || '';
 
-                    var data = $.parseJSON(response.d);
-                    if (!data || data.length === 0) {
-                        appendNoRecords(isChecked);
-                        return;
-                    }
+                            $.each(data, function (index, item) {
+                                if (item.IsConsolidated && !hasConsolidated) {
+                                    $('#reportContainer').append('<div class="gst-section-title">Consolidated' + (companyName ? ' - ' + companyName : '') + '</div>');
+                                    hasConsolidated = true;
+                                }
+                                if (!item.IsConsolidated && hasConsolidated && !siteSectionStarted) {
+                                    $('#reportContainer').append('<div class="gst-section-title">Site Wise</div>');
+                                    siteSectionStarted = true;
+                                }
 
-                    count = data.length;
-                    $.each(data, function (index, item) {
-                        accumulate(item);
-                        if (isChecked) {
-                            tblMonthlyBody.append(
-                                '<tr>' +
-                                '<td>' + (index + 1) + '</td>' +
-                                '<td>' + (item.YearNumber || '') + '</td>' +
-                                '<td>' + (item.MonthName || '') + '</td>' +
-                                '<td>' + getSiteLabel(item) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.SalesPstCollected) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.PdiPstCollectedReceived) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.OtherPstReceived) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.TotalPstReceived) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.InvoicePstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.PdiPstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.OtherPstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.TotalPstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.TotalPstPayable) + '</td>' +
-                                '</tr>'
-                            );
+                                $('#reportContainer').append(buildReportBlock(item, index));
+                                html += '<tr><td colspan="3">' + (item.IsConsolidated ? ('Consolidated - ' + companyName) : ('Site: ' + (item.SiteName || ''))) + ' | Period: ' + (item.MonthName || item.StrDate) + '</td></tr>';
+                                html += '<tr><td>1</td><td>Sales PST Collected</td><td>' + fmt(item.SalesPstCollected) + '</td></tr>';
+                                html += '<tr><td>2</td><td>PDI PST Received</td><td>' + fmt(item.PdiPstCollectedReceived) + '</td></tr>';
+                                html += '<tr><td>3</td><td>Other PST Received</td><td>' + fmt(item.OtherPstReceived) + '</td></tr>';
+                                html += '<tr><td></td><td>Total PST Received</td><td>' + fmt(item.TotalPstReceived) + '</td></tr>';
+                                html += '<tr><td>1</td><td>Invoice PST Paid</td><td>' + fmt(item.InvoicePstPaid) + '</td></tr>';
+                                html += '<tr><td>2</td><td>PDI PST Paid</td><td>' + fmt(item.PdiPstPaid) + '</td></tr>';
+                                html += '<tr><td>3</td><td>Other PST Paid</td><td>' + fmt(item.OtherPstPaid) + '</td></tr>';
+                                html += '<tr><td></td><td>Total PST Paid</td><td>' + fmt(item.TotalPstPaid) + '</td></tr>';
+                                html += '<tr><td></td><td>Total PST Payable</td><td>' + fmt(item.TotalPstPayable) + '</td></tr>';
+                            });
+                            html += '</tbody></table>';
+                            $('#reportContainer').append(html);
                         } else {
-                            tblDailyBody.append(
-                                '<tr>' +
-                                '<td>' + (index + 1) + '</td>' +
-                                '<td>' + (item.StrFromDate || '') + '</td>' +
-                                '<td>' + (item.StrToDate || '') + '</td>' +
-                                '<td>' + getSiteLabel(item) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.SalesPstCollected) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.PdiPstCollectedReceived) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.OtherPstReceived) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.TotalPstReceived) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.InvoicePstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.PdiPstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.OtherPstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.TotalPstPaid) + '</td>' +
-                                '<td class="tableAmount">' + fmt(item.TotalPstPayable) + '</td>' +
-                                '</tr>'
-                            );
+                            clearReport('NO RECORDS FOUND');
                         }
-                    });
-
-                    renderFooter(isChecked ? 'lbl_M' : 'lbl_D');
+                    } else {
+                        clearReport('NO RECORDS FOUND');
+                    }
                 },
                 error: function (error) {
+                    count = 0;
                     console.log(error);
-                    appendNoRecords(isChecked);
+                    clearReport('Unable to load report. Please try again.');
                 }
             });
-        }
-
-        function appendNoRecords(isMonthly) {
-            count = 0;
-            var row = '<tr><td colspan="13" class="text-center">NO RECORDS FOUND</td></tr>';
-            if (isMonthly) tblMonthlyBody.append(row); else tblDailyBody.append(row);
-        }
-
-        function showHideTables() {
-            var isChecked = $("#chkToggle").is(':checked');
-            if (isChecked) {
-                $("#tbl_Month").show();
-                $("#tbl_Daily").hide();
-            } else {
-                $("#tbl_Month").hide();
-                $("#tbl_Daily").show();
-            }
-        }
-
-        function toggle_Report() {
-            showHideTables();
-            bindTable();
         }
 
         function bindMonths() {
@@ -546,11 +335,7 @@
 
         function getCurrentMonthDateRange() {
             $.ajax({
-                type: 'POST',
-                url: 'CashSettlement.aspx/GetCurrentMonthDateRange',
-                data: '{}',
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
+                type: 'POST', url: 'CashSettlement.aspx/GetCurrentMonthDateRange', data: {}, contentType: 'application/json; charset=utf-8', dataType: 'json',
                 success: function (response) {
                     if (response != null && response.d != null) {
                         var data = $.parseJSON(response.d);
@@ -563,20 +348,13 @@
 
         function getCompanyList() {
             $.ajax({
-                type: 'POST',
-                url: 'PSTCollectedPaidReport.aspx/GetCompanyForDropdown',
-                data: '{}',
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
+                type: 'POST', url: 'PSTCollectedPaidReport.aspx/GetCompanyForDropdown', data: {}, contentType: 'application/json; charset=utf-8', dataType: 'json',
                 success: function (response) {
-                    var dropdown = $('#ddlCompany');
-                    dropdown.empty().append($('<option>', { value: '', text: 'Select an option' }));
                     if (response != null && response.d != null) {
+                        var dropdown = $('#ddlCompany');
+                        dropdown.empty().append($('<option>', { value: '', text: 'Select an option' }));
                         $.each($.parseJSON(response.d), function (i, item) {
-                            dropdown.append($('<option>', {
-                                value: item.PayrollCompanyId,
-                                text: item.PayrollCompanyName
-                            }));
+                            dropdown.append($('<option>', { value: item.PayrollCompanyId, text: item.PayrollCompanyName }));
                         });
                     }
                 }
@@ -585,29 +363,31 @@
 
         function getSiteByCompany(autoLoad) {
             var companyName = $('#ddlCompany').val() || '';
-            if (!companyName) {
+            if (companyName == "") {
                 populateSiteDropdown([], false);
-                reset();
+                clearReport('Please select a company to view the report.');
                 return;
             }
 
             $.ajax({
-                type: 'POST',
-                url: 'PSTCollectedPaidReport.aspx/GetSiteByCompanyNameForDropdown',
+                type: 'POST', url: 'PSTCollectedPaidReport.aspx/GetSiteByCompanyNameForDropdown',
                 data: JSON.stringify({ companyName: companyName }),
-                contentType: 'application/json; charset=utf-8',
-                dataType: 'json',
+                contentType: 'application/json; charset=utf-8', dataType: 'json',
                 success: function (response) {
                     if (response != null && response.d != null) {
                         var sites = $.parseJSON(response.d);
                         populateSiteDropdown(sites, true);
-                        if (autoLoad) bindTable();
+                        if (autoLoad) {
+                            bindTable();
+                        }
                     } else {
                         populateSiteDropdown([], false);
+                        clearReport('No sites found for the selected company.');
                     }
                 },
                 error: function () {
                     populateSiteDropdown([], false);
+                    clearReport('Unable to load sites for the selected company.');
                 }
             });
         }
@@ -620,31 +400,12 @@
 
         function printContent() {
             if (!confirm("Are you sure you want to print this report?")) return false;
-            if (count <= 0) {
-                alert("NO RECORDS FOUND!");
-                return;
-            }
-
-            var isChecked = $("#chkToggle").is(':checked');
-            var table = isChecked
-                ? document.getElementsByClassName("tbl_Months")[0]
-                : document.getElementsByClassName("tbl_Dailys")[0];
-            var siteText = getSelectedSiteCodes() ? 'Selected Sites' : '';
-            var customHeading = (isChecked ? 'PST Collected and Paid Monthly Report' : 'PST Collected and Paid Daily Report')
-                + (siteText ? ' - ' + siteText : '');
-
-            var style = "<style>";
-            style += "table {width: 100%;font: 14px Calibri;}";
-            style += "table, th, td {border: solid 1px #DDD; border-collapse: collapse; padding: 2px 3px; text-align: center;}";
-            style += ".tableAmount {text-align: right;}";
-            style += "</style>";
-
+            if (count <= 0) { alert("NO RECORDS FOUND!"); return; }
+            var style = "<style>table{width:100%;font:12px Calibri;border-collapse:collapse;} td,th{border:1px solid #000;padding:6px;} .amount{text-align:right;}</style>";
             var win = window.open('', '', 'height=700,width=1000');
-            win.document.write(style);
-            win.document.write('<h3>' + customHeading + '</h3>');
-            win.document.write(table.innerHTML);
+            win.document.write(style + document.getElementById('reportContainer').innerHTML);
             win.document.close();
-            win.document.title = customHeading;
+            win.document.title = 'PST Collected and Paid Report';
             win.print();
             win.close();
         }

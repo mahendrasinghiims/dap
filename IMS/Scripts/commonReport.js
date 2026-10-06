@@ -127,30 +127,44 @@ function highlightRowReturn(element) {
  * Apply color coding to report difference cells:
  * - Red for negative differences (< 0)
  * - Green for positive differences (> 0)
+ * Multi-line cells (.val-row) are colored per line.
  * @param {HTMLElement} tableElement - The table element to process
  */
 window.applyReportNegativeDiffColors = function (tableElement) {
     if (!tableElement) return;
 
-    // Find all cells with class 'report-diff' in tbody and tfoot
+    function parseNumeric(text) {
+        if (text === null || text === undefined) return NaN;
+        var cleaned = ('' + text).replace(/[^0-9.-]/g, '');
+        // Prefer the first signed number (handles multi-value residue)
+        var match = cleaned.match(/-?\d+(\.\d+)?/);
+        if (!match) return NaN;
+        return parseFloat(match[0]);
+    }
+
+    function applyClass(el, value) {
+        el.classList.remove('diff-negative', 'diff-positive');
+        if (isNaN(value)) return;
+        if (value < 0) {
+            el.classList.add('diff-negative');
+        } else if (value > 0) {
+            el.classList.add('diff-positive');
+        }
+    }
+
     var diffCells = tableElement.querySelectorAll('tbody .report-diff, tfoot .report-diff');
 
     diffCells.forEach(function (cell) {
-        // Get the text content and parse as number
-        var textContent = cell.textContent || cell.innerText;
-        var value = parseFloat(textContent.replace(/[^0-9.-]/g, ''));
-
-        // Remove existing diff classes
-        cell.classList.remove('diff-negative', 'diff-positive');
-
-        // Apply appropriate class based on value
-        if (!isNaN(value)) {
-            if (value < 0) {
-                cell.classList.add('diff-negative');
-            } else if (value > 0) {
-                cell.classList.add('diff-positive');
-            }
+        var valRows = cell.querySelectorAll('.val-row');
+        if (valRows && valRows.length > 0) {
+            cell.classList.remove('diff-negative', 'diff-positive');
+            valRows.forEach(function (row) {
+                applyClass(row, parseNumeric(row.textContent || row.innerText));
+            });
+            return;
         }
+
+        applyClass(cell, parseNumeric(cell.textContent || cell.innerText));
     });
 };
 

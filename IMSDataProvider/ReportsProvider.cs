@@ -560,6 +560,8 @@ namespace IMSDataProvider
             decimal invoiceGstPaid = siteItems.Sum(x => x.InvoiceGstPaid);
             decimal pdiGstPaid = siteItems.Sum(x => x.PdiGstPaid);
             decimal otherGstPaid = siteItems.Sum(x => x.OtherGstPaid);
+            decimal totalSales = siteItems.Sum(x => x.TotalSales);
+            decimal totalInvoiceAmount = siteItems.Sum(x => x.TotalInvoiceAmount);
             decimal totalGstReceived = salesGstCollected + pdiGstCollectedReceived + otherGstReceived;
             decimal totalGstPaid = invoiceGstPaid + pdiGstPaid + otherGstPaid;
 
@@ -582,7 +584,9 @@ namespace IMSDataProvider
                 PdiGstPaid = pdiGstPaid,
                 OtherGstPaid = otherGstPaid,
                 TotalGstPaid = totalGstPaid,
-                TotalGstPayable = totalGstReceived - totalGstPaid
+                TotalGstPayable = totalGstReceived - totalGstPaid,
+                TotalSales = totalSales,
+                TotalInvoiceAmount = totalInvoiceAmount
             };
         }
 
@@ -608,11 +612,22 @@ namespace IMSDataProvider
                     && p.SaleDocDate >= rangeStart && p.SaleDocDate <= rangeEnd)
                 .ToList();
 
+            var tenderRows = db.TenderDetails
+               .Where(p => (p.SiteCode == siteCode)
+                   && p.SaleDocDate >= rangeStart && p.SaleDocDate <= rangeEnd)
+               .ToList();
+
+            //decimal pdiGstCollectedReceived = pdiRows.Sum(p =>
+            //    (p.GstReceivedOnFuelCommission ?? 0M)
+            //    + (p.SkipCstoreSaleandGstRefund ?? 0M)
+            //    + (p.DoordashCstoreSaleandGstRefund ?? 0M)
+            //    + (p.UberCstoreSaleandGstRefund ?? 0M));
+
             decimal pdiGstCollectedReceived = pdiRows.Sum(p =>
-                (p.GstReceivedOnFuelCommission ?? 0M)
-                + (p.SkipCstoreSaleandGstRefund ?? 0M)
-                + (p.DoordashCstoreSaleandGstRefund ?? 0M)
-                + (p.UberCstoreSaleandGstRefund ?? 0M));
+                 (p.TotalGstPaidOnRentableSales ?? 0M));
+
+            decimal TotalSale = tenderRows.Sum(p =>
+                 (p.CStoreSale ?? 0M));
 
             decimal pdiGstPaid = pdiRows.Sum(p => p.GrandTotalGSTPaid ?? 0M);
             decimal otherGstReceived = 0;
@@ -623,15 +638,52 @@ namespace IMSDataProvider
             //    .ToList()
             //    .Sum(c => (c.GSTCollected ?? 0M) + (c.GSTOnAutomative ?? 0M) + (c.GSTOnOneMinCarWash ?? 0M));
 
-            // Exclude invoices already marked GST paid (saved with a GST Collected/Paid entry)
-            decimal invoiceGstPaid = db.ExecuteStoreQuery<decimal?>(
-                @"SELECT SUM(ISNULL(InvoiceGSTAmount, 0))
-                  FROM dbo.tbl_Invoice
-                  WHERE SiteId = {0}
-                    AND CONVERT(DATE, InvoiceDate) >= {1}
-                    AND CONVERT(DATE, InvoiceDate) <= {2}
-                    AND ISNULL(IsGSTPaid, 0) = 0",
-                siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+            decimal invoiceGstPaid = 0M;
+            decimal invoiceAmount = 0M;
+            try
+            {
+                // Match Invoice Report (Invoice.aspx): only invoices that have a matching
+                // Purchase/Invoice EOD file and valid vendor/payment mode.
+                const string invoiceReportFilterSql = @"
+                  FROM dbo.tbl_Invoice t1
+                  INNER JOIN dbo.tbl_Vendor t2 ON t2.VendorID = t1.VendorID
+                  INNER JOIN dbo.ModeOfPayment t3 ON t3.ModeOfPaymentID = t2.MOPID
+                  INNER JOIN dbo.tbl_EODFile e
+                      ON e.PhysicalName = t1.InvoiceFileName
+                     AND e.siteid = t1.siteid
+                     AND CONVERT(DATE, e.InitDate) = CONVERT(DATE, t1.InvoiceDate)
+                  WHERE e.SaleType = 'Purchase/Invoice'
+                    AND t1.SiteId = {0}
+                    AND CONVERT(DATE, t1.InvoiceDate) >= {1}
+                    AND CONVERT(DATE, t1.InvoiceDate) <= {2}";
+
+                invoiceGstPaid = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(t1.InvoiceGSTAmount, 0))" + invoiceReportFilterSql,
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+
+                invoiceAmount = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(t1.InvoiceAmount, 0))" + invoiceReportFilterSql,
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+            }
+            catch
+            {
+                // Fallback: sum invoices by site/date only (same as previous behaviour)
+                invoiceGstPaid = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(InvoiceGSTAmount, 0))
+                      FROM dbo.tbl_Invoice
+                      WHERE SiteId = {0}
+                        AND CONVERT(DATE, InvoiceDate) >= {1}
+                        AND CONVERT(DATE, InvoiceDate) <= {2}",
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+
+                invoiceAmount = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(InvoiceAmount, 0))
+                      FROM dbo.tbl_Invoice
+                      WHERE SiteId = {0}
+                        AND CONVERT(DATE, InvoiceDate) >= {1}
+                        AND CONVERT(DATE, InvoiceDate) <= {2}",
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+            }
 
             decimal totalGstReceived = salesGstCollected + pdiGstCollectedReceived + otherGstReceived;
             decimal totalGstPaid = invoiceGstPaid + pdiGstPaid;
@@ -656,7 +708,9 @@ namespace IMSDataProvider
                 PdiGstPaid = pdiGstPaid,
                 OtherGstPaid = 0,
                 TotalGstPaid = totalGstPaid,
-                TotalGstPayable = totalGstReceived - totalGstPaid
+                TotalGstPayable = totalGstReceived - totalGstPaid,
+                TotalSales = TotalSale,
+                TotalInvoiceAmount= invoiceAmount
             };
         }
         #endregion
@@ -1454,6 +1508,51 @@ namespace IMSDataProvider
 
 
         #region [Get Timesheet Report]
+
+        /// <summary>
+        /// Hours are stored as HH.MM (e.g. 8.30 = 8 hours 30 minutes), not decimal hours.
+        /// </summary>
+        private static int HhMmToMinutes(decimal hhmm)
+        {
+            bool negative = hhmm < 0;
+            hhmm = Math.Abs(hhmm);
+            int hours = (int)Math.Truncate(hhmm);
+            int minutes = (int)Math.Round((hhmm - hours) * 100m, MidpointRounding.AwayFromZero);
+            if (minutes > 59)
+                minutes = 59;
+            int total = hours * 60 + minutes;
+            return negative ? -total : total;
+        }
+
+        private static decimal MinutesToHhMm(int totalMinutes)
+        {
+            bool negative = totalMinutes < 0;
+            totalMinutes = Math.Abs(totalMinutes);
+            int hours = totalMinutes / 60;
+            int minutes = totalMinutes % 60;
+            decimal result = hours + (minutes / 100m);
+            return negative ? -result : result;
+        }
+
+        private static decimal AddHhMm(decimal a, decimal b)
+        {
+            return MinutesToHhMm(HhMmToMinutes(a) + HhMmToMinutes(b));
+        }
+
+        private static decimal SubtractHhMm(decimal a, decimal b)
+        {
+            return MinutesToHhMm(HhMmToMinutes(a) - HhMmToMinutes(b));
+        }
+
+        private static string FormatHhMm(decimal hhmm)
+        {
+            int totalMinutes = Math.Abs(HhMmToMinutes(hhmm));
+            int hours = totalMinutes / 60;
+            int minutes = totalMinutes % 60;
+            string value = hours + "." + minutes.ToString("00");
+            return hhmm < 0 ? "-" + value : value;
+        }
+
         /// <summary>
         /// Get Timesheet Report
         /// </summary>
@@ -1528,8 +1627,8 @@ namespace IMSDataProvider
                                     timesheetDetail.ShiftName = employeeTimeSheet.ShiftName;
                                     timesheetDetail.Timings = employeeTimeSheet.Timings;
                                     timesheetDetail.Hours = employeeTimeSheet.Hours;
-                                    workingHours = workingHours + employeeTimeSheet.Hours;
-                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    workingHours = AddHhMm(workingHours, employeeTimeSheet.Hours);
+                                    timesheetDetail.StrHours = FormatHhMm(employeeTimeSheet.Hours);
                                     timesheetDetail.SiteCode = employeeTimeSheet.SiteCode;
                                     timesheetDetail.Remark = employeeTimeSheet.Remark;
                                     timesheetDetail.CompanyName = employeeTimeSheet.CompanyName;
@@ -1553,8 +1652,8 @@ namespace IMSDataProvider
                                 timesheetDetail.RowRank = e;
                                 doBlankEntry = false;
                             }
-                            if (workingHours > timesheetDetail.BusinessHours)
-                                timesheetDetail.HoursDifference = workingHours - timesheetDetail.BusinessHours;
+                            if (HhMmToMinutes(workingHours) > HhMmToMinutes(timesheetDetail.BusinessHours))
+                                timesheetDetail.HoursDifference = SubtractHhMm(workingHours, timesheetDetail.BusinessHours);
                             timesheetDetail.WorkingHours = workingHours;
                             result.TimesheetDetail.Add(timesheetDetail);
                         }
@@ -1630,8 +1729,8 @@ namespace IMSDataProvider
                                     timesheetDetail.ShiftName = employeeTimeSheet.ShiftName;
                                     timesheetDetail.Timings = employeeTimeSheet.Timings;
                                     timesheetDetail.Hours = employeeTimeSheet.Hours;
-                                    workingHours = workingHours + employeeTimeSheet.Hours;
-                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    workingHours = AddHhMm(workingHours, employeeTimeSheet.Hours);
+                                    timesheetDetail.StrHours = FormatHhMm(employeeTimeSheet.Hours);
                                     timesheetDetail.SiteCode = employeeTimeSheet.SiteCode;
                                     timesheetDetail.Remark = employeeTimeSheet.Remark;
                                     timesheetDetail.CompanyName = employeeTimeSheet.CompanyName;
@@ -1655,8 +1754,8 @@ namespace IMSDataProvider
                                 timesheetDetail.RowRank = e;
                                 doBlankEntry = false;
                             }
-                            if (workingHours > timesheetDetail.BusinessHours)
-                                timesheetDetail.HoursDifference = workingHours - timesheetDetail.BusinessHours;
+                            if (HhMmToMinutes(workingHours) > HhMmToMinutes(timesheetDetail.BusinessHours))
+                                timesheetDetail.HoursDifference = SubtractHhMm(workingHours, timesheetDetail.BusinessHours);
                             timesheetDetail.WorkingHours = workingHours;
                             result.TimesheetDetail.Add(timesheetDetail);
                         }
@@ -1913,8 +2012,8 @@ namespace IMSDataProvider
                                     timesheetDetail.ShiftName = employeeTimeSheet.ShiftName;
                                     timesheetDetail.Timings = employeeTimeSheet.Timings;
                                     timesheetDetail.Hours = employeeTimeSheet.Hours;
-                                    workingHours = workingHours + employeeTimeSheet.Hours;
-                                    timesheetDetail.StrHours = employeeTimeSheet.Hours.ToString();
+                                    workingHours = AddHhMm(workingHours, employeeTimeSheet.Hours);
+                                    timesheetDetail.StrHours = FormatHhMm(employeeTimeSheet.Hours);
                                     timesheetDetail.SiteCode = employeeTimeSheet.SiteCode;
                                     timesheetDetail.Remark = employeeTimeSheet.Remark;
                                     timesheetDetail.CompanyName = employeeTimeSheet.CompanyName;
@@ -1938,8 +2037,8 @@ namespace IMSDataProvider
                                 timesheetDetail.RowRank = e;
                                 doBlankEntry = false;
                             }
-                            if (workingHours > timesheetDetail.BusinessHours)
-                                timesheetDetail.HoursDifference = workingHours - timesheetDetail.BusinessHours;
+                            if (HhMmToMinutes(workingHours) > HhMmToMinutes(timesheetDetail.BusinessHours))
+                                timesheetDetail.HoursDifference = SubtractHhMm(workingHours, timesheetDetail.BusinessHours);
                             timesheetDetail.WorkingHours = workingHours;
                             result.TimesheetDetail.Add(timesheetDetail);
                         }

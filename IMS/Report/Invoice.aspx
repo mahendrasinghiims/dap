@@ -1,60 +1,44 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controls/IMS.Master" AutoEventWireup="true" CodeBehind="Invoice.aspx.cs" Inherits="IMS.Report.Invoice" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">    
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        .invoice-grid-scroll {
+            max-height: 700px;
+            overflow: auto;
+            width: 100%;
+        }
+
+        .invoice-grid-scroll table {
+            width: 100%;
+            margin-bottom: 0;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .invoice-grid-scroll table th {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background-color: #3c8dbc !important;
+            color: #fff !important;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .invoice-grid-scroll table td {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            vertical-align: middle;
+        }
+
+        .invoice-grid-scroll table th,
+        .invoice-grid-scroll table td {
+            box-sizing: border-box;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <script type="text/javascript">
-        var GridId = "<%=GridView1.ClientID %>";
-        var ScrollHeight = 700;
-        window.onload = function () {
-            var grid = document.getElementById(GridId);
-            var gridWidth = grid.offsetWidth;
-            var gridHeight = grid.offsetHeight;
-            var headerCellWidths = new Array();
-            for (var i = 0; i < grid.getElementsByTagName("TH").length; i++) {
-                headerCellWidths[i] = grid.getElementsByTagName("TH")[i].offsetWidth;
-            }
-            grid.parentNode.appendChild(document.createElement("div"));
-            var parentDiv = grid.parentNode;
-
-            var table = document.createElement("table");
-            for (i = 0; i < grid.attributes.length; i++) {
-                if (grid.attributes[i].specified && grid.attributes[i].name != "id") {
-                    table.setAttribute(grid.attributes[i].name, grid.attributes[i].value);
-                }
-            }
-            table.style.cssText = grid.style.cssText;
-            table.style.width = gridWidth + "px";
-            table.appendChild(document.createElement("tbody"));
-            table.getElementsByTagName("tbody")[0].appendChild(grid.getElementsByTagName("TR")[0]);
-            var cells = table.getElementsByTagName("TH");
-
-            var gridRow = grid.getElementsByTagName("TR")[0];
-            for (var i = 0; i < cells.length; i++) {
-                var width;
-                if (headerCellWidths[i] > gridRow.getElementsByTagName("TD")[i].offsetWidth) {
-                    width = headerCellWidths[i];
-                }
-                else {
-                    width = gridRow.getElementsByTagName("TD")[i].offsetWidth;
-                }
-                cells[i].style.width = parseInt(width - 3) + "px";
-                gridRow.getElementsByTagName("TD")[i].style.width = parseInt(width - 3) + "px";
-            }
-            parentDiv.removeChild(grid);
-
-            var dummyHeader = document.createElement("div");
-            dummyHeader.appendChild(table);
-            parentDiv.appendChild(dummyHeader);
-            var scrollableDiv = document.createElement("div");
-            if (parseInt(gridHeight) > ScrollHeight) {
-                gridWidth = parseInt(gridWidth) + 17;
-            }
-            scrollableDiv.style.cssText = "overflow:auto;height:" + ScrollHeight + "px;width:" + gridWidth + "px";
-            scrollableDiv.appendChild(grid);
-            parentDiv.appendChild(scrollableDiv);
-        }
-    </script>
     <div class="content-wrapper">
         <ol class="breadcrumb">
             <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
@@ -131,32 +115,33 @@
                     </div>
                 </div>
                 <div class="col-md-12" style="padding-top: 4px;">
-                    <asp:GridView ID="GridView1" Width="1200px" Height="10px" ShowHeader="true" ShowFooter="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                    <div class="invoice-grid-scroll">
+                    <asp:GridView ID="GridView1" Width="100%" ShowHeader="true" ShowFooter="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
                         <EmptyDataTemplate>
                             <div class="text-center">No record found</div>
                         </EmptyDataTemplate>
                         <Columns>
-                            <asp:TemplateField HeaderText="SNo">
+                            <asp:TemplateField HeaderText="SNo" HeaderStyle-Width="50px" ItemStyle-Width="50px">
                                 <ItemTemplate>
-                                    <asp:Label ID="lblSNo" runat="server" Width="50px" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                    <asp:Label ID="lblSNo" runat="server" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Mode Of Payment">
+                            <asp:TemplateField HeaderText="Mode Of Payment" HeaderStyle-Width="120px" ItemStyle-Width="120px">
                                 <ItemTemplate>
-                                    <asp:Label ID="lblMOP" runat="server" Width="150px" Text='<%# Eval("ModeOfPaymentName") %>'></asp:Label>
+                                    <asp:Label ID="lblMOP" runat="server" Text='<%# Eval("ModeOfPaymentName") %>'></asp:Label>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="File">
+                            <asp:TemplateField HeaderText="File" HeaderStyle-Width="120px" ItemStyle-Width="120px">
                                 <ItemTemplate>
                                     <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank"><%# Eval("InvoiceFileName") %></a>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:BoundField HeaderText="Invoice No" DataField="InvoiceNo" />
-                            <asp:BoundField HeaderText="Invoice Date" DataField="InvoiceDate" />
-                            <asp:BoundField HeaderText="Receipt No" DataField="ReceiptNo" />
-                            <asp:BoundField HeaderText="Receipt Date" DataField="ReceiptDate" />
-                            <asp:BoundField HeaderText="Vendor Name" DataField="VendorId" />
-                            <asp:TemplateField HeaderText="Amount">
+                            <asp:BoundField HeaderText="Invoice No" DataField="InvoiceNo" HeaderStyle-Width="100px" ItemStyle-Width="100px" />
+                            <asp:BoundField HeaderText="Invoice Date" DataField="InvoiceDate" HeaderStyle-Width="100px" ItemStyle-Width="100px" />
+                            <asp:BoundField HeaderText="Receipt No" DataField="ReceiptNo" HeaderStyle-Width="100px" ItemStyle-Width="100px" />
+                            <asp:BoundField HeaderText="Receipt Date" DataField="ReceiptDate" HeaderStyle-Width="100px" ItemStyle-Width="100px" />
+                            <asp:BoundField HeaderText="Vendor Name" DataField="VendorId" HeaderStyle-Width="140px" ItemStyle-Width="140px" />
+                            <asp:TemplateField HeaderText="Amount" HeaderStyle-Width="90px" ItemStyle-Width="90px" ItemStyle-HorizontalAlign="Right" FooterStyle-HorizontalAlign="Right">
                                 <ItemTemplate>
                                     <asp:Label ID="lblgvInvAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoiceAmount") %>'></asp:Label>
                                 </ItemTemplate>
@@ -164,7 +149,7 @@
                                     <asp:Label ID="lblgvInvAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="GST Amount">
+                            <asp:TemplateField HeaderText="GST Amount" HeaderStyle-Width="90px" ItemStyle-Width="90px" ItemStyle-HorizontalAlign="Right" FooterStyle-HorizontalAlign="Right">
                                 <ItemTemplate>
                                     <asp:Label ID="lblgvGSTAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoiceGSTAmount") %>'></asp:Label>
                                 </ItemTemplate>
@@ -172,7 +157,15 @@
                                     <asp:Label ID="lblgvGSTAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Total Amount" HeaderStyle-Width="120px">
+                            <asp:TemplateField HeaderText="PST Amount" HeaderStyle-Width="90px" ItemStyle-Width="90px" ItemStyle-HorizontalAlign="Right" FooterStyle-HorizontalAlign="Right">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblgvPSTAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoicePSTAmount") %>'></asp:Label>
+                                </ItemTemplate>
+                                <FooterTemplate>
+                                    <asp:Label ID="lblgvPSTAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
+                                </FooterTemplate>
+                            </asp:TemplateField>
+                            <asp:TemplateField HeaderText="Total Amount" HeaderStyle-Width="100px" ItemStyle-Width="100px" ItemStyle-HorizontalAlign="Right" FooterStyle-HorizontalAlign="Right">
                                 <ItemTemplate>
                                     <asp:Label ID="lblgvTotAmt" runat="server" CssClass="report-diff" Text='<%# Eval("InvoiceTotalAmount") %>'></asp:Label>
                                 </ItemTemplate>
@@ -180,7 +173,7 @@
                                     <asp:Label ID="lblgvTotAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="GST Status">
+                            <asp:TemplateField HeaderText="GST Status" HeaderStyle-Width="90px" ItemStyle-Width="90px">
                                 <ItemTemplate>
                                     <asp:Label ID="lblGstPaidStatus" runat="server" Text='<%# Eval("GstPaidStatus") %>'></asp:Label>
                                 </ItemTemplate>
@@ -188,6 +181,7 @@
                         </Columns>
 
                     </asp:GridView>
+                    </div>
                 </div>
                 <div class="col-md-12" style="padding-top: 4px;">
                     <div class="col-md-4" style="text-align: center">

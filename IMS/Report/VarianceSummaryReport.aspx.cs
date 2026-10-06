@@ -33,6 +33,17 @@ namespace IMS.Report
             report = new ReportsProvider();
         }
 
+        /// <summary>
+        /// Allows other report pages to reuse BuildVarianceSummaryRowsForSite with a shared provider.
+        /// </summary>
+        public static void EnsureReportProvider(IReport reportProvider)
+        {
+            if (reportProvider != null)
+                report = reportProvider;
+            else if (report == null)
+                report = new ReportsProvider();
+        }
+
         [WebMethod]
         public static string GetVarianceSummaryReport(string siteCode, string fromDate, string toDate)
         {
@@ -44,6 +55,29 @@ namespace IMS.Report
             startDt = startDt.Date;
             endDt = endDt.Date;
             if (endDt < startDt) return Serialize(rows);
+
+            if (report == null)
+                report = new ReportsProvider();
+
+            rows = BuildVarianceSummaryRowsForSite(siteCode, string.Empty, startDt, endDt);
+            return Serialize(rows);
+        }
+
+        /// <summary>
+        /// Builds variance summary rows for one site and date range (shared by single-site and all-sites reports).
+        /// </summary>
+        public static List<VarianceSummaryReportModel> BuildVarianceSummaryRowsForSite(string siteCode, string siteName, DateTime startDt, DateTime endDt)
+        {
+            var rows = new List<VarianceSummaryReportModel>();
+            if (string.IsNullOrWhiteSpace(siteCode))
+                return rows;
+
+            if (report == null)
+                report = new ReportsProvider();
+
+            startDt = startDt.Date;
+            endDt = endDt.Date;
+            if (endDt < startDt) return rows;
 
             try
             {
@@ -81,10 +115,10 @@ namespace IMS.Report
                 var bankDrops = report.GetBankReceiveReport(ReportTypeEnum.BankDropDailyReport, siteCode, startDt, endDt) ?? new List<BankReceiveReportModel>();
                 var bankDropsByDate = bankDrops
                     .Where(x => !string.IsNullOrEmpty(x.StrTransactionDate))
-                    .GroupBy(x => 
+                    .GroupBy(x =>
                     {
                         DateTime.TryParseExact(x.StrTransactionDate, "dd-MMM-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime d);
-                        return d.Date; 
+                        return d.Date;
                     })
                     .ToDictionary(g => g.Key, g => g.Sum(x => x.SumOfDifference));
 
@@ -107,6 +141,8 @@ namespace IMS.Report
                     {
                         ReportName = "Variance Summary Report",
                         StrDate = dt.ToString("dd-MMM-yyyy", CultureInfo.InvariantCulture),
+                        SiteName = siteName ?? string.Empty,
+                        SiteCode = siteCode ?? string.Empty
                     };
 
                     var rowDateForLinks = dt; // always use the grid's first-column date for hyperlinks
@@ -169,11 +205,10 @@ namespace IMS.Report
                     {
                         row.ElectronicDifferencePOS = settleDay.DifferencePOS;
                         row.ElectronicDifferenceSettlements = settleDay.DifferenceSettlements;
-                        row.EftNotification= settleDay.DifferenceEFTNotifications;
-                        //row.ElectronicSumOfDiff = settleDay.DifferencePOS + settleDay.DifferenceSettlements;
+                        row.EftNotification = settleDay.DifferenceEFTNotifications;
                     }
 
-                    // Bank drop + Lotto online: placeholders (kept for screenshot-format parity)
+                    // Bank drop + Lotto online
                     row.BankDropName = string.Empty;
                     row.BankDropDifference = Convert.ToDecimal(bankDropDiff);
 
@@ -189,7 +224,7 @@ namespace IMS.Report
                         Math.Abs(row.InventoryFrontOfficeDifference) +
                         Math.Abs(row.MilkDifference) +
                         Math.Abs(row.WwfDifference) +
-                        Math.Abs(row.EftNotification) + Math.Abs(row.ElectronicDifferencePOS)+ Math.Abs(row.ElectronicDifferenceSettlements) +
+                        Math.Abs(row.EftNotification) + Math.Abs(row.ElectronicDifferencePOS) + Math.Abs(row.ElectronicDifferenceSettlements) +
                         Math.Abs(row.BankDropDifference) +
                         Math.Abs(row.LottoOnlineDifferenceSold) +
                         Math.Abs(row.LottoOnlineDifferencePayout);
@@ -202,14 +237,14 @@ namespace IMS.Report
                 // return what we have (or empty list) without throwing to the client
             }
 
-            return Serialize(rows);
+            return rows;
         }
 
         private class CategoryWiseDisplayResult
         {
             public string NamesHtml { get; set; } = string.Empty;
             public string DiffsHtml { get; set; } = string.Empty;
-            public decimal SumAbsDiff { get; set; } 
+            public decimal SumAbsDiff { get; set; }
         }
 
         private static CategoryWiseDisplayResult BuildCategoryWiseDisplay(
@@ -256,7 +291,13 @@ namespace IMS.Report
                         .Append(HttpUtility.HtmlEncode(itemText))
                         .Append(string.IsNullOrWhiteSpace(url) ? "" : "</a>")
                         .Append("</div>");
-                    diffs.Append("<div class='val-row'>")
+                    diffs.Append("<div class='val-row")
+                        .Append(it.DifferenceQuantity < 0 ? " diff-negative" : (it.DifferenceQuantity > 0 ? " diff-positive" : ""))
+                        .Append("'")
+                        .Append(it.DifferenceQuantity < 0
+                            ? " style='color:red !important;font-weight:700;'"
+                            : (it.DifferenceQuantity > 0 ? " style='color:green !important;font-weight:700;'" : ""))
+                        .Append(">")
                         .Append(it.DifferenceQuantity.ToString("0.##", inv))
                         .Append("</div>");
 

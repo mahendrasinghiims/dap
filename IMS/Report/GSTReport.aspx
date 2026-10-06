@@ -532,11 +532,11 @@
                                             '<td>' + item.SiteName + '</td>' +
                                             '<td class="tableAmount"><a id="aid" href="../EOD/TenderDetails_Park.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.TotalSaleExcludeGST.toFixed(2) + '</a></td>' +
                                             '<td class="tableAmount"><a id="aid" href="../EOD/Carwash.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + parseFloat(item.TotalCarWashSale).toFixed(2) + '</a></td>' +
-                                            '<td class="tableAmount"><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</a></td>' +
+                                            '<td class="tableAmount"><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + parseFloat(item.TotalFuelCommission).toFixed(2) + '</a></td>' +
                                             '<td class="tableAmount"><a id="aid" href="../EOD/TenderDetails_Park.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + parseFloat(item.TotalGSTReceivedOnSale).toFixed(2) + '</a></td>' +
-                                            '<td class="tableAmount"><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + parseFloat(item.TotalGSTReceivedOnFuelCommission).toFixed(2) + '</a></td>' +
+                                            '<td class="tableAmount"><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank">' + parseFloat(item.TotalGSTReceivedOnFuelCommission).toFixed(2) + '</a></td>' +
                                             '<td class="tableAmount">' + parseFloat(item.TotalGSTPaidOnInvoice).toFixed(2) + '</td>' +
-                                            '<td class="tableAmount"><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank"> ' + parseFloat(item.TotalGSTPaidOnRent).toFixed(2) + '</a></td>' +
+                                            '<td class="tableAmount"><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrDate + '&sid=' + item.SiteCode + '" target="_blank"> ' + parseFloat(item.TotalGSTPaidOnRent).toFixed(2) + '</a></td>' +
                                             '<td class="tableAmount">' + parseFloat(item.TotalGSTPaid).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.TotalGSTReceived).toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + parseFloat(item.TotalGSTBalance).toFixed(2) + '</td>' +

@@ -181,16 +181,21 @@ function getSiteByCompany(autoLoad) {
 }
 
 function clearEntryForm(message) {
+    $('#txtNetGstPayable').data('userEdited', false);
     populateFromReport({
+        TotalSales: 0,
         SalesGstCollected: 0,
         PdiGstCollectedReceived: 0,
         OtherGstReceived: 0,
+        TotalInvoiceAmount: 0,
         InvoiceGstPaid: 0,
         PdiGstPaid: 0,
         OtherGstPaid: 0,
         InvoiceGstAdjusted: 0,
         PdiGstAdjusted: 0,
-        OtherGstAdjusted: 0
+        OtherGstAdjusted: 0,
+        NetGstPayable: 0,
+        TotalGstPaid: 0
     });
     applyFormState(false, 0);
     $('#lblConsolidated').hide();
@@ -214,11 +219,13 @@ function setFormLocked(locked, overlapMessage) {
     if (locked) {
         $('#gstDataPanel').addClass('gst-locked');
         $('.gst-adjust').prop('readonly', true);
+        $('#txtGstPaidDate').prop('disabled', true);
         $('#btnSubmit').hide().prop('disabled', true);
         $('#submitNote').text(overlapMessage || 'This period has already been submitted and cannot be changed. Select a different date range to save new data.').show();
     } else {
         $('#gstDataPanel').removeClass('gst-locked');
         $('.gst-adjust').prop('readonly', false);
+        $('#txtGstPaidDate').prop('disabled', false);
         $('#btnSubmit').show().prop('disabled', false);
         $('#submitNote').hide();
     }
@@ -244,18 +251,22 @@ function applyFormState(locked, entryId, overlapMessage) {
 
 function sumReportItems(items) {
     var agg = {
+        TotalSales: 0,
         SalesGstCollected: 0,
         PdiGstCollectedReceived: 0,
         OtherGstReceived: 0,
+        TotalInvoiceAmount: 0,
         InvoiceGstPaid: 0,
         PdiGstPaid: 0,
         OtherGstPaid: 0
     };
 
     $.each(items, function (i, item) {
+        agg.TotalSales += num(item.TotalSales);
         agg.SalesGstCollected += num(item.SalesGstCollected);
         agg.PdiGstCollectedReceived += num(item.PdiGstCollectedReceived);
         agg.OtherGstReceived += num(item.OtherGstReceived);
+        agg.TotalInvoiceAmount += num(item.TotalInvoiceAmount);
         agg.InvoiceGstPaid += num(item.InvoiceGstPaid);
         agg.PdiGstPaid += num(item.PdiGstPaid);
         agg.OtherGstPaid += num(item.OtherGstPaid);
@@ -282,6 +293,7 @@ function aggregateReportData(data) {
 }
 
 function populateFromReport(item) {
+    item = item || {};
     var invoiceAdj = num(item.InvoiceGstAdjusted);
     var pdiAdj = num(item.PdiGstAdjusted);
     var otherAdj = num(item.OtherGstAdjusted);
@@ -291,9 +303,11 @@ function populateFromReport(item) {
     var pdiBase = num(item.PdiGstPaid) - pdiAdj;
     var otherBase = num(item.OtherGstPaid) - otherAdj;
 
+    $('#txtTotalSales').val(fmt(item.TotalSales));
     $('#txtSalesGstCollected').val(fmt(item.SalesGstCollected));
     $('#txtPdiGstCollectedReceived').val(fmt(item.PdiGstCollectedReceived));
     $('#txtOtherGstReceived').val(fmt(item.OtherGstReceived));
+    $('#txtTotalInvoiceAmount').val(fmt(item.TotalInvoiceAmount));
 
     $('#hdInvoiceGstPaidBase').val(fmt(invoiceBase));
     $('#hdPdiGstPaidBase').val(fmt(pdiBase));
@@ -303,10 +317,87 @@ function populateFromReport(item) {
     $('#txtPdiGstAdjustment').val(fmt(pdiAdj));
     $('#txtOtherGstAdjustment').val(fmt(otherAdj));
 
-    calculateTotals();
+    var paidDate = item.StrGstPaidDate || '';
+    if (!paidDate && !$('#txtGstPaidDate').val()) {
+        paidDate = formatDate(new Date());
+    }
+    if (paidDate) {
+        $('#txtGstPaidDate').val(paidDate);
+    }
+
+    // Editable Total GST Paid: prefer saved NetGstPayable, else calculated line total
+    var hasSavedNet = Object.prototype.hasOwnProperty.call(item, 'NetGstPayable')
+        && item.NetGstPayable !== null && item.NetGstPayable !== '';
+    $('#txtNetGstPayable').data('userEdited', hasSavedNet);
+
+    calculateTotals({ syncNetPaid: !hasSavedNet });
+    if (hasSavedNet) {
+        $('#txtNetGstPayable').val(fmt(num(item.NetGstPayable)));
+        refreshPayableFromNetPaid();
+    }
 }
 
-function calculateTotals() {
+// Live report drives totals when available; otherwise keep saved entry values.
+function mergeSavedWithLiveReport(saved, reportItem) {
+    saved = saved || {};
+    var live = reportItem || {};
+    var invoiceAdj = num(saved.InvoiceGstAdjusted);
+    var pdiAdj = num(saved.PdiGstAdjusted);
+    var otherAdj = num(saved.OtherGstAdjusted);
+
+    var liveInvoiceBase = num(live.InvoiceGstPaid);
+    var livePdiBase = num(live.PdiGstPaid);
+    var liveOtherBase = num(live.OtherGstPaid);
+    var liveHasData =
+        liveInvoiceBase !== 0 || livePdiBase !== 0 || liveOtherBase !== 0 ||
+        num(live.TotalSales) !== 0 || num(live.SalesGstCollected) !== 0 ||
+        num(live.PdiGstCollectedReceived) !== 0 || num(live.TotalInvoiceAmount) !== 0 ||
+        num(live.TotalGstPaid) !== 0;
+
+    // Saved paid fields are already base + adjustment
+    var invoicePaid = liveHasData ? (liveInvoiceBase + invoiceAdj) : num(saved.InvoiceGstPaid);
+    var pdiPaid = liveHasData ? (livePdiBase + pdiAdj) : num(saved.PdiGstPaid);
+    var otherPaid = liveHasData ? (liveOtherBase + otherAdj) : num(saved.OtherGstPaid);
+    var lineTotalPaid = invoicePaid + pdiPaid + otherPaid;
+    var savedNet = (saved.NetGstPayable !== undefined && saved.NetGstPayable !== null)
+        ? num(saved.NetGstPayable)
+        : num(saved.TotalGstPaid);
+
+    return {
+        TotalSales: liveHasData ? live.TotalSales : saved.TotalSales,
+        SalesGstCollected: liveHasData ? live.SalesGstCollected : saved.SalesGstCollected,
+        PdiGstCollectedReceived: liveHasData ? live.PdiGstCollectedReceived : saved.PdiGstCollectedReceived,
+        OtherGstReceived: liveHasData ? live.OtherGstReceived : saved.OtherGstReceived,
+        TotalInvoiceAmount: liveHasData ? live.TotalInvoiceAmount : saved.TotalInvoiceAmount,
+        InvoiceGstPaid: invoicePaid,
+        PdiGstPaid: pdiPaid,
+        OtherGstPaid: otherPaid,
+        TotalGstPaid: lineTotalPaid,
+        NetGstPayable: savedNet || lineTotalPaid,
+        InvoiceGstAdjusted: invoiceAdj,
+        PdiGstAdjusted: pdiAdj,
+        OtherGstAdjusted: otherAdj,
+        Remarks: saved.Remarks || '',
+        StrGstPaidDate: saved.StrGstPaidDate || ''
+    };
+}
+
+function onNetGstPayableChanged() {
+    $('#txtNetGstPayable').data('userEdited', true);
+    refreshPayableFromNetPaid();
+}
+
+function refreshPayableFromNetPaid() {
+    var totalReceived = num($('#txtSalesGstCollected').val())
+        + num($('#txtPdiGstCollectedReceived').val())
+        + num($('#txtOtherGstReceived').val());
+    var netPaid = num($('#txtNetGstPayable').val());
+    $('#txtTotalGstReceived').val(fmt(totalReceived));
+    $('#txtTotalGstPayable').val(fmt(totalReceived - netPaid));
+}
+
+function calculateTotals(options) {
+    options = options || {};
     var invoiceBase = num($('#hdInvoiceGstPaidBase').val());
     var pdiBase = num($('#hdPdiGstPaidBase').val());
     var otherBase = num($('#hdOtherGstPaidBase').val());
@@ -328,14 +419,12 @@ function calculateTotals() {
     $('#txtTotalGstPaid').val(fmt(totalPaid));
     $('#txtAdjustment').val(fmt(totalAdjustment));
 
-    var totalReceived = num($('#txtSalesGstCollected').val())
-        + num($('#txtPdiGstCollectedReceived').val())
-        + num($('#txtOtherGstReceived').val());
-    var totalPayable = totalReceived - totalPaid;
+    // Editable Total GST Paid: auto-sync from line total unless user/saved override
+    if (options.syncNetPaid || !$('#txtNetGstPayable').data('userEdited')) {
+        $('#txtNetGstPayable').val(fmt(totalPaid));
+    }
 
-    $('#txtTotalGstReceived').val(fmt(totalReceived));
-    $('#txtTotalGstPayable').val(fmt(totalPayable));
-    $('#txtNetGstPayable').val(fmt(totalPaid));
+    refreshPayableFromNetPaid();
 }
 
 function getOverlapMessage(status) {
@@ -393,12 +482,14 @@ function loadData(keepLockState) {
             }
 
             var data = $.parseJSON(response.d);
-            var reportItem = aggregateReportData(data);
+                var reportItem = aggregateReportData(data);
             if (!reportItem) {
                 reportItem = {
+                    TotalSales: 0,
                     SalesGstCollected: 0,
                     PdiGstCollectedReceived: 0,
                     OtherGstReceived: 0,
+                    TotalInvoiceAmount: 0,
                     InvoiceGstPaid: 0,
                     PdiGstPaid: 0,
                     OtherGstPaid: 0,
@@ -434,7 +525,7 @@ function loadData(keepLockState) {
                                 if (requestId !== loadRequestId) return;
                                 var saved = savedResponse && savedResponse.d ? $.parseJSON(savedResponse.d) : null;
                                 if (saved && saved.ID > 0) {
-                                    populateFromReport(saved);
+                                    populateFromReport(mergeSavedWithLiveReport(saved, reportItem));
                                 } else {
                                     populateFromReport(reportItem);
                                 }
@@ -491,7 +582,16 @@ function saveRecord() {
         return;
     }
 
+    var gstPaidDate = ($('#txtGstPaidDate').val() || '').trim();
+    if (!gstPaidDate) {
+        alert('Please enter GST Paid Date.');
+        $('#txtGstPaidDate').focus();
+        return;
+    }
+
     calculateTotals();
+    // Keep the editable Total GST Paid the user entered (do not overwrite)
+    refreshPayableFromNetPaid();
 
     var model = {
         ID: num($('#hd_ID').val()),
@@ -506,6 +606,8 @@ function saveRecord() {
         PdiGstCollectedReceived: num($('#txtPdiGstCollectedReceived').val()),
         OtherGstReceived: num($('#txtOtherGstReceived').val()),
         TotalGstReceived: num($('#txtTotalGstReceived').val()),
+        TotalSales: num($('#txtTotalSales').val()),
+        TotalInvoiceAmount: num($('#txtTotalInvoiceAmount').val()),
         InvoiceGstPaid: num($('#txtInvoiceGstPaid').val()),
         PdiGstPaid: num($('#txtPdiGstPaid').val()),
         OtherGstPaid: num($('#txtOtherGstPaid').val()),
@@ -516,6 +618,8 @@ function saveRecord() {
         OtherGstAdjusted: num($('#txtOtherGstAdjustment').val()),
         Adjustment: num($('#txtTotalGstAdjustment').val()),
         NetGstPayable: num($('#txtNetGstPayable').val()),
+        GstPaidDate: gstPaidDate,
+        StrGstPaidDate: gstPaidDate,
         Remarks: ''
     };
 

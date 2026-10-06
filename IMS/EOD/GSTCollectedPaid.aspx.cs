@@ -47,6 +47,7 @@ namespace IMS.EOD
         [WebMethod]
         public static string GetGSTCollectedPaidReport(bool isMonthly, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null)
         {
+            EnsureProviders();
             ReportTypeEnum reportType = isMonthly
                 ? ReportTypeEnum.GSTCollectedPaidMonthlyReport
                 : ReportTypeEnum.GSTCollectedPaidDailyReport;
@@ -60,6 +61,7 @@ namespace IMS.EOD
         [WebMethod]
         public static string GetCompanyForDropdown()
         {
+            EnsureProviders();
             List<SiteCompanyModel> result = report.GetSiteCompanyForDropdown();
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
@@ -70,6 +72,7 @@ namespace IMS.EOD
         [WebMethod]
         public static string GetSiteByCompanyNameForDropdown(string companyName = "")
         {
+            EnsureProviders();
             List<SiteCommonModel> result = !string.IsNullOrWhiteSpace(companyName)
                 ? report.GetSiteByCompanyNameForDropdown(companyName)
                 : new List<SiteCommonModel>();
@@ -82,6 +85,7 @@ namespace IMS.EOD
         [WebMethod]
         public static string GetGSTCollectedPaidPeriodStatus(string siteCode, DateTime fromDate, DateTime toDate)
         {
+            EnsureProviders();
             GSTCollectedPaidEntryModel overlapping = gstCollectedPaidEntry.GetOverlappingSubmittedEntry(siteCode, fromDate, toDate);
             GSTCollectedPaidPeriodStatusModel status = new GSTCollectedPaidPeriodStatusModel
             {
@@ -102,7 +106,14 @@ namespace IMS.EOD
         [WebMethod]
         public static string GetGSTCollectedPaidEntryById(decimal id)
         {
+            EnsureProviders();
             GSTCollectedPaidEntryModel result = gstCollectedPaidEntry.GetEntryById(id);
+            if (result != null && result.ID > 0)
+            {
+                // Refresh Total Sales / Invoice Amount / GST bases from live report;
+                // keep saved adjustments.
+                ApplyReportValuesFromDatabase(result);
+            }
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             string jsonData = serializer.Serialize(result);
             HttpContext.Current.Response.ContentType = "application/json";
@@ -112,6 +123,7 @@ namespace IMS.EOD
         [WebMethod]
         public static string SaveUpdateGSTCollectedPaidEntry(GSTCollectedPaidEntryModel model)
         {
+            EnsureProviders();
             bool isSuperAdmin = IsSuperAdmin();
             string resolveError = ResolveExistingEntry(model, isSuperAdmin);
             if (!string.IsNullOrEmpty(resolveError))
@@ -140,6 +152,14 @@ namespace IMS.EOD
             string jsonData = serializer.Serialize(responsePayload);
             HttpContext.Current.Response.ContentType = "application/json";
             return jsonData;
+        }
+
+        private static void EnsureProviders()
+        {
+            if (report == null)
+                report = new ReportsProvider();
+            if (gstCollectedPaidEntry == null)
+                gstCollectedPaidEntry = new GSTCollectedPaidProvider();
         }
 
         private static string ResolveExistingEntry(GSTCollectedPaidEntryModel model, bool isSuperAdmin)
@@ -202,6 +222,9 @@ namespace IMS.EOD
 
         private static void ApplyReportValuesFromDatabase(GSTCollectedPaidEntryModel model)
         {
+            // Keep editable Total GST Paid from form / saved row
+            decimal preservedNetGstPaid = model.NetGstPayable;
+
             ReportTypeEnum reportType = model.IsMonthly
                 ? ReportTypeEnum.GSTCollectedPaidMonthlyReport
                 : ReportTypeEnum.GSTCollectedPaidDailyReport;
@@ -229,10 +252,12 @@ namespace IMS.EOD
                 return;
             }
 
+            model.TotalSales = source.Sum(x => x.TotalSales);
             model.SalesGstCollected = source.Sum(x => x.SalesGstCollected);
             model.PdiGstCollectedReceived = source.Sum(x => x.PdiGstCollectedReceived);
             model.OtherGstReceived = source.Sum(x => x.OtherGstReceived);
             model.TotalGstReceived = source.Sum(x => x.TotalGstReceived);
+            model.TotalInvoiceAmount = source.Sum(x => x.TotalInvoiceAmount);
 
             decimal invoiceAdj = model.InvoiceGstAdjusted;
             decimal pdiAdj = model.PdiGstAdjusted;
@@ -246,8 +271,12 @@ namespace IMS.EOD
             model.OtherGstAdjusted = otherAdj;
             model.Adjustment = invoiceAdj + pdiAdj + otherAdj;
             model.TotalGstPaid = model.InvoiceGstPaid + model.PdiGstPaid + model.OtherGstPaid;
-            model.TotalGstPayable = model.TotalGstReceived - model.TotalGstPaid;
-            model.NetGstPayable = model.TotalGstPaid;
+            // Total GST Paid (NetGstPayable) is editable on the form — keep posted/saved value
+            if (preservedNetGstPaid != 0M)
+                model.NetGstPayable = preservedNetGstPaid;
+            else
+                model.NetGstPayable = model.NetGstPayable;
+            model.TotalGstPayable = model.TotalGstReceived - model.NetGstPayable;
         }
     }
 }

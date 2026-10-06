@@ -243,7 +243,19 @@ namespace IMS.EOD
             txtParticular.Text = (GridView1.SelectedRow.FindControl("lblParticular") as Label).Text;
             disText();
             FillSite(txtCreditNo.Text);
-            ddlBank.SelectedValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField).Value;
+            string bankValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField)?.Value;
+
+            if (!string.IsNullOrEmpty(bankValue) &&
+                ddlBank.Items.FindByValue(bankValue) != null)
+            {
+                ddlBank.SelectedValue = bankValue;
+            }
+            else
+            {
+                // Handle invalid value
+                ddlBank.SelectedIndex = 0; // Optional
+            }
+            //ddlBank.SelectedValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField).Value;
             btnSubmit.Style["display"] = "none";
             btnUpdate.Style["display"] = "inline-block";
             btnDelete.Style["display"] = "inline-block";

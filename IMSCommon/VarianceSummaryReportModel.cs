@@ -5,6 +5,7 @@ namespace IMSCommon
     public class VarianceSummaryReportModel
     {
         public string SiteName { get; set; } = string.Empty;
+        public string SiteCode { get; set; } = string.Empty;
         public string ReportName { get; set; } = string.Empty;
         public string StrDate { get; set; } = string.Empty;
 

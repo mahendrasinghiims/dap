@@ -1525,7 +1525,7 @@
                                 }
 
                                 var settlementId = data[key]["ParkTenderID"];
-                                var url = "../EOD/TenderDetails_Park_PDI.aspx?sid=" + sid + "&tid=" + encodeURIComponent(settlementId);
+                                var url = "../EOD/ElectronicSettlement_PDI.aspx?sid=" + sid + "&tid=" + encodeURIComponent(settlementId);
 
                                 row1 += '<td>' + data[key]["SaleDocDate"] + '</td>';
                                 row1 += '<td>' + data[key]["FInalSettlement"] + '</td>';

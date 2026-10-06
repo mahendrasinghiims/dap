@@ -413,7 +413,7 @@
 
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
+                                            '<td><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
                                             '<td>' + item.SiteName + '</td>' +
                                             '<td class="tableAmount">' + item.TotalDailyRent.toFixed(2) + '</td>' +
                                             '<td class="tableAmount">' + item.GrandTotalGSTPaid.toFixed(2) + '</td>' +

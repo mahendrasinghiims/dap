@@ -1245,7 +1245,7 @@ namespace IMS.EOD
                         {
                             HyperLink link = new HyperLink();
                             link.Text = id;
-                            link.NavigateUrl = $"../EOD/TenderDetails_Park_PDI.aspx?tid={id}&dt={transactionDate}&sid={siteId}";
+                            link.NavigateUrl = $"../EOD/ElectronicSettlement_PDI.aspx?tid={id}&dt={transactionDate}&sid={siteId}";
                             link.Target = "_blank";
 
                             ph.Controls.Add(link);

@@ -224,6 +224,8 @@ namespace IMSCommon
         public decimal InvoiceGstAdjust { get; set; }
         public decimal PdiGstAdjust { get; set; }
         public decimal OtherGstAdjust { get; set; }
+        public decimal TotalSales { get; set; }
+        public decimal TotalInvoiceAmount { get; set; }
     }
 
     public class PSTCollectedPaidReportModel

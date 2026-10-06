@@ -943,7 +943,7 @@
 
                                             var row = '<tr>' +
                                                 '<td>' + (index + 1) + '</td>' +
-                                                '<td><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrSessionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrSessionDate + '</a></td>' +
+                                                '<td><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrSessionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrSessionDate + '</a></td>' +
                                                 '<td>' + item.SiteName + '</td>' +
                                                 '<td class="tableAmount FuelSale">' + parseFloat(item.FuelSale).toFixed(2) + '</td>' +
                                                 '<td class="tableAmount TotalPOS">' + parseFloat(item.TotalPOSVal).toFixed(2) + '</td>' +
@@ -975,7 +975,7 @@
                                                 '<td class="tableAmount OtherCredits">' + parseFloat(item.OtherCredits).toFixed(2) + '</td>' +
                                                 '<td class="tableAmount TotalSettlementfromPDI">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</td>' +
                                                 //'<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
-                                                '<td class="tableAmount EFTNotification">' + '<a href="../EOD/TenderDetails_Park_PDI.aspx?sid=' + encodeURIComponent(item.SiteCode) +
+                                                '<td class="tableAmount EFTNotification">' + '<a href="../EOD/ElectronicSettlement_PDI.aspx?sid=' + encodeURIComponent(item.SiteCode) +
                                                 '&dt=' + encodeURIComponent(item.StrSessionDate) +
                                                 '" target="_blank" class="settlement-link">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</a></td>' +
                                                 '<td class="tableAmount TotalDailyRent">' + parseFloat(item.TotalDailyRent).toFixed(2) + '</td>' +

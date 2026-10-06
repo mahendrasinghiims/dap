@@ -147,14 +147,18 @@
 
                     /* VarianceSummaryReport: make negative Difference explicitly red */
                     .report-diff.diff-negative,
-                    .report-diff.diff-negative * {
+                    .report-diff.diff-negative *,
+                    .report-diff .val-row.diff-negative,
+                    .report-diff .val-row.diff-negative * {
                         color: red !important;
                         font-weight: 700;
                     }
 
                     /* VarianceSummaryReport: make positive Difference explicitly green */
                     .report-diff.diff-positive,
-                    .report-diff.diff-positive * {
+                    .report-diff.diff-positive *,
+                    .report-diff .val-row.diff-positive,
+                    .report-diff .val-row.diff-positive * {
                         color: green !important;
                         font-weight: 700;
                     }
@@ -389,6 +393,52 @@
                 return n !== 0;
             }
 
+            // Colors difference values red (negative) / green (positive).
+            // Styles are written inline with !important so print/export windows and
+            // late-loading stylesheets cannot override them.
+            function applyVarianceDiffColors(tableEl) {
+                if (!tableEl) return;
+
+                function parseNumeric(text) {
+                    if (text === null || text === undefined) return NaN;
+                    var match = ('' + text).replace(/[^0-9.\-]/g, '').match(/-?\d+(\.\d+)?/);
+                    return match ? parseFloat(match[0]) : NaN;
+                }
+
+                function clear(el) {
+                    if (el.classList) el.classList.remove('diff-negative', 'diff-positive');
+                    el.style.removeProperty('color');
+                    el.style.removeProperty('font-weight');
+                }
+
+                function paint(el, value) {
+                    clear(el);
+                    if (isNaN(value) || value === 0) return;
+                    var color = value < 0 ? 'red' : 'green';
+                    if (el.classList) el.classList.add(value < 0 ? 'diff-negative' : 'diff-positive');
+                    el.style.setProperty('color', color, 'important');
+                    el.style.setProperty('font-weight', '700', 'important');
+                    var inner = el.querySelectorAll('a, span, div, label, b, strong');
+                    for (var i = 0; i < inner.length; i++) {
+                        inner[i].style.setProperty('color', color, 'important');
+                    }
+                }
+
+                var cells = tableEl.querySelectorAll('tbody .report-diff, tfoot .report-diff');
+                for (var c = 0; c < cells.length; c++) {
+                    var cell = cells[c];
+                    var valRows = cell.querySelectorAll('.val-row');
+                    if (valRows.length > 0) {
+                        clear(cell);
+                        for (var r = 0; r < valRows.length; r++) {
+                            paint(valRows[r], parseNumeric(valRows[r].textContent || valRows[r].innerText));
+                        }
+                    } else {
+                        paint(cell, parseNumeric(cell.textContent || cell.innerText));
+                    }
+                }
+            }
+
             function bindTable() {
                 reset();
                 tblBody.empty();
@@ -463,9 +513,9 @@
                                         '<td class="cell-multiline">' + fmtText(item.WwfItemName) + '</td>' +
                                         '<td class="tableAmount report-diff cell-multiline diff-col">' + (parseFloat(item.WwfDifference || 0) !== 0 ? '<a href="../PhysInventory/PhyInvWWF.aspx?EODDt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtText(item.WwfDifferenceText || fmtNum(item.WwfDifference)) + '</a>' : fmtText(item.WwfDifferenceText || fmtNum(item.WwfDifference))) + '</td>' +
 
-                                        '<td class="tableAmount report-diff">' + (parseFloat(item.ElectronicDifferencePOS || 0) !== 0 ? '<a href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtNum(item.ElectronicDifferencePOS) + '</a>' : fmtNum(item.ElectronicDifferencePOS)) + '</td>' +
-                                        '<td class="tableAmount report-diff">' + (parseFloat(item.ElectronicDifferenceSettlements || 0) !== 0 ? '<a href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtNum(item.ElectronicDifferenceSettlements) + '</a>' : fmtNum(item.ElectronicDifferenceSettlements)) + '</td>' +
-                                        '<td class="tableAmount report-diff">' + (parseFloat(item.EftNotification || 0) !== 0 ? '<a href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtNum(item.EftNotification) + '</a>' : fmtNum(item.EftNotification)) + '</td>' +
+                                        '<td class="tableAmount report-diff">' + (parseFloat(item.ElectronicDifferencePOS || 0) !== 0 ? '<a href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtNum(item.ElectronicDifferencePOS) + '</a>' : fmtNum(item.ElectronicDifferencePOS)) + '</td>' +
+                                        '<td class="tableAmount report-diff">' + (parseFloat(item.ElectronicDifferenceSettlements || 0) !== 0 ? '<a href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtNum(item.ElectronicDifferenceSettlements) + '</a>' : fmtNum(item.ElectronicDifferenceSettlements)) + '</td>' +
+                                        '<td class="tableAmount report-diff">' + (parseFloat(item.EftNotification || 0) !== 0 ? '<a href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrDate + '&sid=' + siteId + '" target="_blank" style="color:inherit; text-decoration:underline;">' + fmtNum(item.EftNotification) + '</a>' : fmtNum(item.EftNotification)) + '</td>' +
                                         //'<td class="tableAmount report-diff">' + fmtNum(item.EftNotification) + '</td>' +
 
                                         '<td>' + fmtText(item.BankDropName) + '</td>' +
@@ -483,9 +533,7 @@
                                 count = displayedCount;
                                 if (displayedCount > 0) {
                                     $("#lbl_TotalSumDiff").text(fmtNum(totalSumDiff));
-                                    if (window.applyReportNegativeDiffColors) {
-                                        window.applyReportNegativeDiffColors(tbl[0]);
-                                    }
+                                    applyVarianceDiffColors(tbl[0]);
                                 } else {
                                     $("#lbl_TotalSumDiff").text("");
                                     tblBody.append('<tr><td colspan="21" class="text-center">NO RECORDS FOUND</td></tr>');
@@ -572,8 +620,12 @@
                     style += "table {width: 100%; font: 12px Calibri; table-layout: fixed; }";
                     style += "table, th, td {border: solid 1px #DDD; border-collapse: collapse; padding: 2px 3px; text-align: center; white-space: nowrap;}";
                     style += "th {background-color: #f2f2f2; color: black; }";
+                    style += ".report-diff.diff-negative, .report-diff.diff-negative *, .report-diff .val-row.diff-negative, .report-diff .val-row.diff-negative * { color: red !important; font-weight: 700; }";
+                    style += ".report-diff.diff-positive, .report-diff.diff-positive *, .report-diff .val-row.diff-positive, .report-diff .val-row.diff-positive * { color: green !important; font-weight: 700; }";
                     style += "@media print { @page { size: landscape; margin: 0.25in; } }";
                     style += "</style>";
+
+                    applyVarianceDiffColors(table);
 
                     let content = "<html><head><title>" + heading + "</title>" + style + "</head><body>";
                     content += "<h2 style='text-align:center;'>" + heading + "</h2>";
@@ -583,6 +635,7 @@
                     const win = window.open('', '', 'height=800,width=1200');
                     win.document.write(content);
                     win.document.close();
+                    applyVarianceDiffColors(win.document.querySelector('.tableVarianceSummary'));
                     win.focus();
                     win.print();
                     win.close();

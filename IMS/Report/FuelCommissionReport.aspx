@@ -458,7 +458,7 @@
                                     GlbReport.GstReceivedOnFuelCommission = parseFloat(GlbReport.GstReceivedOnFuelCommission) + parseFloat(item.GstReceivedOnFuelCommission);
                                     var row = '<tr>' +
                                         '<td>' + (index + 1) + '</td>' +
-                                        '<td><a id="aid" href="../EOD/TenderDetails_Park_PDI.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
+                                        '<td><a id="aid" href="../EOD/ElectronicSettlement_PDI.aspx?dt=' + item.StrTransactionDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
                                         '<td>' + item.SiteName + '</td>' +
                                         '<td class="tableAmount">' + item.TotalFuelVolume.toFixed(2) + '</td>' +
                                         '<td class="tableAmount">' + parseFloat(item.TotalFuelSale).toFixed(2) + '</td>' +

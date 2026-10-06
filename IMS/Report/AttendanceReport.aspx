@@ -519,22 +519,23 @@
 
                                     for (let k = 1; k <= data.EmployeeList.length; k++) {
                                         let empData = rowDate.filter(c => c.RowRank === k);
-                                        totalHours[k - 1] += parseFloat(empData[0].StrHours || 0);
+                                        totalHours[k - 1] += convertToMinutes(empData[0].StrHours);
                                         bodyRows += '<td style="width: 60px; min-width: 60px; max-width: 60px;">' + empData[0].Timings + '</td>';
                                         bodyRows += '<td style="width: 60px; min-width: 60px; max-width: 60px;">' + empData[0].StrHours + '</td>';
                                     }
 
-                                    //totalWorkingHours += parseFloat(rowDate[rowDate.length - 1].WorkingHours || 0);
-                                    totalWorkingHours += convertToMinutes(rowDate[rowDate.length - 1].WorkingHours);
-                                    totalBusinessHours += parseFloat(data.TimesheetDetail[0].BusinessHours || 0);
-                                    if (parseFloat(rowDate[rowDate.length - 1].WorkingHours) > 0) {
-                                        totalDiff += parseFloat(data.TimesheetDetail[0].BusinessHours || 0) - parseFloat(rowDate[rowDate.length - 1].WorkingHours || 0);
+                                    let dayWorkingMins = convertToMinutes(rowDate[rowDate.length - 1].WorkingHours);
+                                    let dayBusinessMins = convertToMinutes(data.TimesheetDetail[0].BusinessHours);
+                                    totalWorkingHours += dayWorkingMins;
+                                    totalBusinessHours += dayBusinessMins;
+                                    if (dayWorkingMins > 0) {
+                                        totalDiff += dayWorkingMins - dayBusinessMins;
                                     }
 
                                     bodyRows += '<td>-</td>'; // Placeholder for Total Hours
-                                    bodyRows += '<td>' + rowDate[rowDate.length - 1].WorkingHours + '</td>';
-                                    bodyRows += '<td>' + data.TimesheetDetail[0].BusinessHours + '</td>';
-                                    bodyRows += '<td>' + (parseFloat(rowDate[rowDate.length - 1].WorkingHours || 0) - parseFloat(data.TimesheetDetail[0].BusinessHours || 0)).toFixed(2) + '</td>';
+                                    bodyRows += '<td>' + convertMinutesToHours(dayWorkingMins) + '</td>';
+                                    bodyRows += '<td>' + convertMinutesToHours(dayBusinessMins) + '</td>';
+                                    bodyRows += '<td>' + convertMinutesToHours(dayWorkingMins - dayBusinessMins) + '</td>';
                                     bodyRows += '<td>' + rowDate[rowDate.length - 1].Remark + '</td>';
                                     bodyRows += '</tr>';
                                 }
@@ -542,12 +543,12 @@
                                 // Add Total Row
                                 let totalRow = '<tr><td colspan="2" style="font-weight: bold;">Total</td>';
                                 totalHours.forEach((total) => {
-                                    totalRow += '<td colspan="2" style="font-weight: bold; text-align: right;">' + total.toFixed(2) + '</td>';
+                                    totalRow += '<td colspan="2" style="font-weight: bold; text-align: right;">' + convertMinutesToHours(total) + '</td>';
                                 });
                                 totalRow += '<td>-</td>';
                                 totalRow += '<td style="font-weight: bold;">' + totalWorkingHoursStr + '</td>';
-                                totalRow += '<td style="font-weight: bold;">' + totalBusinessHours.toFixed(2) + '</td>';
-                                totalRow += '<td style="font-weight: bold;">' + totalDiff.toFixed(2) + '</td><td></td></tr>';
+                                totalRow += '<td style="font-weight: bold;">' + convertMinutesToHours(totalBusinessHours) + '</td>';
+                                totalRow += '<td style="font-weight: bold;">' + convertMinutesToHours(totalDiff) + '</td><td></td></tr>';
 
                                 bodyRows += totalRow;
 
@@ -565,36 +566,46 @@
                 });
             }
         }
+        // Hours are stored as HH.MM (e.g. 8.30 = 8h 30m), not decimal hours.
         function convertToMinutes(timeVal) {
             if (timeVal == null || timeVal === "") return 0;
 
-            // Convert to string
+            let negative = false;
             let timeStr = timeVal.toString().trim();
-
             if (timeStr === "" || timeStr === "0") return 0;
+            if (timeStr.charAt(0) === '-') {
+                negative = true;
+                timeStr = timeStr.substring(1);
+            }
 
             const parts = timeStr.split('.');
-            const hours = parseInt(parts[0]) || 0;
+            const hours = parseInt(parts[0], 10) || 0;
             let minutes = 0;
 
             if (parts.length > 1) {
                 const minutePart = parts[1];
                 if (minutePart.length === 1) {
-                    // e.g. "5.5" means 5 hours 30 minutes
-                    minutes = parseInt(minutePart) * 6;
+                    // JSON may shorten 8.30 to 8.3 → treat as 30 minutes
+                    minutes = parseInt(minutePart, 10) * 10;
                 } else {
-                    // e.g. "5.30" means 5 hours 30 minutes
-                    minutes = parseInt(minutePart.padEnd(2, '0').slice(0, 2)) || 0;
+                    minutes = parseInt(minutePart.padEnd(2, '0').slice(0, 2), 10) || 0;
+                    if (minutes > 59) {
+                        minutes = Math.round(parseFloat('0.' + minutePart) * 60);
+                    }
                 }
             }
 
-            return hours * 60 + minutes;
+            const total = hours * 60 + minutes;
+            return negative ? -total : total;
         }
 
         function convertMinutesToHours(totalMinutes) {
+            const negative = totalMinutes < 0;
+            totalMinutes = Math.abs(totalMinutes);
             const h = Math.floor(totalMinutes / 60);
             const m = totalMinutes % 60;
-            return h + "." + (m < 10 ? "0" + m : m);
+            const value = h + '.' + (m < 10 ? '0' + m : m);
+            return negative ? '-' + value : value;
         }
 
         function formatAmount(inputValue) {
