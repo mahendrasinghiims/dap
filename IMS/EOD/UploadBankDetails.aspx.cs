@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.Common;
 using System.Data.OleDb;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -125,7 +126,8 @@ namespace IMS.EOD
                 }
                 else if (ddlBank.SelectedItem.Text.Contains("Scotia"))
                 {
-                    ScotiaBankImport();
+                    if (!ScotiaBankImport())
+                        return;
                 }
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('File Upload Successfully.');", true);
             }
@@ -208,26 +210,35 @@ namespace IMS.EOD
                 {
                     int filetype = Convert.ToInt32(rbstatus.SelectedValue);
                     List<Transaction> csvData = new List<Transaction>();
-                    using (var reader = new StreamReader(FileUpload1.PostedFile.InputStream))
+                    using (TextFieldParser parser = new TextFieldParser(FileUpload1.PostedFile.InputStream))
                     {
-                        while (!reader.EndOfStream)
-                        {
-                            string line = reader.ReadLine();
-                            if (!string.IsNullOrWhiteSpace(line))
-                            {
-                                string[] values = line.Split(',');
+                        parser.TextFieldType = FieldType.Delimited;
+                        parser.SetDelimiters(",");
+                        parser.HasFieldsEnclosedInQuotes = true;
 
-                                if (values.Length >= 4) // Check minimum required columns
-                                {
-                                    csvData.Add(new Transaction
-                                    {
-                                        TransactionDate = values[0],
-                                        ExtendedText = values[1].Replace("'", ""),
-                                        DebitAmount = values[2],
-                                        CreditAmount = values[3]
-                                    });
-                                }
-                            }
+                        while (!parser.EndOfData)
+                        {
+                            string[] values = parser.ReadFields();
+                            if (values == null || values.Length < 4)
+                                continue;
+
+                            string rawDate = (values[0] ?? "").Trim().Trim('"');
+                            if (rawDate.Equals("Date", StringComparison.OrdinalIgnoreCase))
+                                continue;
+                            if (string.IsNullOrWhiteSpace(rawDate) || !rawDate.Any(char.IsDigit))
+                                continue;
+
+                            // Quoted descriptions can contain a comma, for example
+                            // "CORE-MARK INTERNATIONAL,". Keep that text in one column,
+                            // and drop only a trailing separator comma.
+                            string description = (values[1] ?? "").Replace("'", "").Trim().Trim('"').Trim().TrimEnd(',').Trim();
+                            csvData.Add(new Transaction
+                            {
+                                TransactionDate = rawDate,
+                                ExtendedText = description,
+                                DebitAmount = (values[2] ?? "").Trim(),
+                                CreditAmount = (values[3] ?? "").Trim()
+                            });
                         }
                     }
 
@@ -338,61 +349,142 @@ namespace IMS.EOD
             }
         }
 
-        private void ScotiaBankImport()
+        // Month names only. Numeric Scotia dates are parsed below so 08-12-2026
+        // cannot be read as day/month.
+        private static readonly string[] ScotiaNamedDateFormats = new[]
+        {
+            "dd-MMM-yyyy", "d-MMM-yyyy",
+            "dd MMM yyyy", "d MMM yyyy",
+            "MMM d, yyyy", "MMM dd, yyyy"
+        };
+
+        private static bool TryParseScotiaDate(string raw, out DateTime date)
+        {
+            date = default(DateTime);
+            if (string.IsNullOrWhiteSpace(raw))
+                return false;
+
+            string text = raw.Trim().Trim('"').Trim('\'').Replace("\u00A0", " ").Replace("\uFEFF", "").Trim();
+            int space = text.IndexOf(' ');
+            if (space > 0)
+                text = text.Substring(0, space).Trim();
+
+            string[] parts = text.Split(new[] { '/', '-' }, StringSplitOptions.None);
+            if (parts.Length == 3
+                && int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out int a)
+                && int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out int b)
+                && int.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out int c))
+            {
+                int year;
+                int month;
+                int day;
+                if (parts[0].Length == 4)
+                {
+                    year = a;
+                    month = b;
+                    day = c;
+                }
+                else
+                {
+                    // Scotia CSV is month/day/year: 8/31/26 and 08-12-2026.
+                    // If the first number cannot be a month, the row is day/month/year.
+                    month = a;
+                    day = b;
+                    year = c;
+                    if (month > 12 && day >= 1 && day <= 12)
+                    {
+                        int swap = month;
+                        month = day;
+                        day = swap;
+                    }
+                    if (year < 100)
+                        year += 2000;
+                }
+
+                if (year >= 1900 && year <= 2100 && month >= 1 && month <= 12 && day >= 1 && day <= DateTime.DaysInMonth(year, month))
+                {
+                    date = new DateTime(year, month, day);
+                    return true;
+                }
+                return false;
+            }
+
+            return DateTime.TryParseExact(text, ScotiaNamedDateFormats, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date);
+        }
+
+        private bool ScotiaBankImport()
         {
             try
             {
-                if (FileUpload1.HasFile)
+                if (!FileUpload1.HasFile)
+                    return true;
+
+                List<Transaction> csvData = new List<Transaction>();
+                int filetype = Convert.ToInt32(rbstatus.SelectedValue);
+                using (TextFieldParser parser = new TextFieldParser(FileUpload1.PostedFile.InputStream))
                 {
-                    List<Transaction> csvData = new List<Transaction>();
-                    int filetype = Convert.ToInt32(rbstatus.SelectedValue);
-                    using (TextFieldParser parser = new TextFieldParser(FileUpload1.PostedFile.InputStream))
+                    parser.TextFieldType = FieldType.Delimited;
+                    parser.SetDelimiters(",");
+                    parser.HasFieldsEnclosedInQuotes = true;
+
+                    while (!parser.EndOfData)
                     {
-                        parser.TextFieldType = FieldType.Delimited;
-                        parser.SetDelimiters(",");
-                        parser.HasFieldsEnclosedInQuotes = true;
+                        string[] values = parser.ReadFields();
+                        if (values == null || values.Length < 6)
+                            continue;
 
-                        string[] headers = parser.ReadFields(); // Read and skip header
+                        string rawDate = (values[0] ?? "").Trim().Trim('"');
+                        if (rawDate.Equals("Date", StringComparison.OrdinalIgnoreCase))
+                            continue;
+                        if (string.IsNullOrWhiteSpace(rawDate) || !rawDate.Any(char.IsDigit))
+                            continue;
 
-                        while (!parser.EndOfData)
+                        DateTime txnDate;
+                        if (!TryParseScotiaDate(rawDate, out txnDate))
                         {
-                            string[] values = parser.ReadFields();
-                            if (values.Length >= 6)
-                            {
-                                var transaction = new Transaction
-                                {
-                                    TransactionDate = values[0],
-                                    ExtendedText = values[1].Replace("'", ""),
-                                    VendorDesc = values[2],
-                                    TransactionType = values[3],
-                                    Amount = values[4],
-                                    PrincipalBalanceAmount = values[5]
-                                };
-                                csvData.Add(transaction);
-                            }
+                            string shown = rawDate.Replace("'", "").Replace("\"", "").Replace("\r", " ").Replace("\n", " ");
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Unrecognized date " + shown + " in the Scotia file. Expected M/d/yy, such as 8/31/26.');", true);
+                            return false;
                         }
+
+                        csvData.Add(new Transaction
+                        {
+                            TransactionDate = txnDate.ToString("yyyyMMdd", CultureInfo.InvariantCulture),
+                            ExtendedText = values[1].Replace("'", ""),
+                            VendorDesc = values[2],
+                            TransactionType = values[3],
+                            Amount = values[4],
+                            PrincipalBalanceAmount = values[5]
+                        });
+                    }
+                }
+
+                if (csvData.Count == 0)
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('No transactions found in the Scotia file.');", true);
+                    return false;
+                }
+
+                foreach (var item in csvData)
+                {
+                    decimal cramount = 0M, dbamount = 0M, PrincipalBalanceAmount = 0M;
+
+                    if (!string.IsNullOrWhiteSpace(item.Amount) && decimal.TryParse(item.Amount, out decimal amt))
+                    {
+                        if (amt > 0)
+                            cramount = amt;
+                        else
+                            dbamount = amt;
                     }
 
-                    foreach (var item in csvData)
-                    {
-                        decimal cramount = 0M, dbamount = 0M, PrincipalBalanceAmount = 0M;
+                    if (!string.IsNullOrWhiteSpace(item.PrincipalBalanceAmount))
+                        decimal.TryParse(item.PrincipalBalanceAmount, out PrincipalBalanceAmount);
 
-                        if (!string.IsNullOrWhiteSpace(item.Amount) && decimal.TryParse(item.Amount, out decimal amt))
-                        {
-                            if (amt > 0)
-                                cramount = amt;
-                            else
-                                dbamount = amt;
-                        }
-
-                        if (!string.IsNullOrWhiteSpace(item.PrincipalBalanceAmount))
-                            decimal.TryParse(item.PrincipalBalanceAmount, out PrincipalBalanceAmount);
-
-                        string sql = $@"
+                    string sql = $@"
                         INSERT INTO BankTrans 
                         (TransactionDate, Description, VendorDesc, BDebit, BCredit, BCheque, SiteId, Bank, FromDt, ToDt, CreateDt, AccountRtn, AccountNo, TransactionType, CustomerRefNo, BankRefNo, PrincipalBalanceAmount,FileType) 
                         VALUES (
-                        '{item.TransactionDate}', 
+                        CONVERT(datetime, '{item.TransactionDate}', 112), 
                         '{item.ExtendedText?.Replace("'", "''")}', 
                         '{item.VendorDesc?.Replace("'", "''")}', 
                         {Math.Abs(dbamount)}, 
@@ -410,15 +502,17 @@ namespace IMS.EOD
                         'NA', 
                         {PrincipalBalanceAmount},{filetype})";
 
-                        Query.ShowResult.DMLanguage(sql);
-                    }
-
-                    BindGridview();
+                    Query.ShowResult.DMLanguage(sql);
                 }
+
+                BindGridview();
+                return true;
             }
             catch (Exception ex)
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Invalid File Format.');", true);
+                string detail = (ex.Message ?? "").Replace("'", "").Replace("\"", "").Replace("\r", " ").Replace("\n", " ");
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Invalid File Format. " + detail + "');", true);
+                return false;
             }
         }
 

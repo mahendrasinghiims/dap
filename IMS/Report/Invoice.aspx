@@ -85,7 +85,13 @@
                                     <asp:DropDownList ID="ddlVendor" runat="server" class="form-control" CssClass="form-control"></asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-8">
+                             <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i>Cash Vendor</i></span>
+                                   <asp:CheckBox id="chkCash" runat="server"/>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
                                 <asp:Button ID="btnView" runat="server" Text="View" OnClick="btnView_Click" CssClass="btn btn-primary" />
                             </div>
 
@@ -173,11 +179,20 @@
                                     <asp:Label ID="lblgvTotAmtF" runat="server" CssClass="report-diff" Text=""></asp:Label>
                                 </FooterTemplate>
                             </asp:TemplateField>
+                            <asp:TemplateField HeaderText="Cash Amount" HeaderStyle-Width="100px" ItemStyle-Width="100px" ItemStyle-HorizontalAlign="Right" FooterStyle-HorizontalAlign="Right">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblcashAmt" runat="server" CssClass="report-diff" Text='<%# Eval("CashAmount") %>'></asp:Label>
+                                </ItemTemplate>
+                                <FooterTemplate>
+                                    <asp:Label ID="lblTotcashAmt" runat="server" CssClass="report-diff" Text=""></asp:Label>
+                                </FooterTemplate>
+                            </asp:TemplateField>
                             <asp:TemplateField HeaderText="GST Status" HeaderStyle-Width="90px" ItemStyle-Width="90px">
                                 <ItemTemplate>
                                     <asp:Label ID="lblGstPaidStatus" runat="server" Text='<%# Eval("GstPaidStatus") %>'></asp:Label>
                                 </ItemTemplate>
                             </asp:TemplateField>
+                            <asp:BoundField HeaderText="Reconcile Status" DataField="RecStatus" HeaderStyle-Width="140px" ItemStyle-Width="140px" />
                         </Columns>
 
                     </asp:GridView>

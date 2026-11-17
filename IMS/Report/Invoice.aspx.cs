@@ -73,7 +73,7 @@ namespace IMS.Report
                     //{
                     //    strBuilder.Append("SELECT [InvoiceNo],convert(varchar(15),[InvoiceDate],106) AS [InvoiceDate],convert(varchar(15),[ReceiptDate], 106) AS[ReceiptDate],[ReceiptNo],[dbo].[udf_VendorById](t1.[VendorID]) AS[VendorID],[InvoiceAmount],[InvoiceGSTAmount],InvoicePSTAmount,[InvoiceTotalAmount],[InvoiceID],t2.MOPID,t3.ModeOfPaymentName, t1.InvoiceFileName, e.SaleLink" + gstStatusCol + " FROM[tbl_Invoice] t1 Join tbl_Vendor t2 on t2.VendorID = t1.VendorID JOIN ModeOfPayment t3 on t3.ModeOfPaymentID = t2.MOPID INNER JOIN tbl_EODFile e on e.PhysicalName=t1.InvoiceFileName and e.siteid=t1.siteid and e.InitDate=t1.InvoiceDate WHERE SaleType='Purchase/Invoice' AND [InvoiceDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' AND t1.SiteId='" + ddlSite.SelectedValue + "' ORDER BY [InvoiceDate],[InvoiceNo]");
                     //}
-                    strBuilder.Append("EXEC usp_GetInvoiceReport '"+Convert.ToDateTime(txtDate.Text) + "','" + Convert.ToDateTime(txtToDate.Text)+ "','" + ddlSite.SelectedValue + "','" + ddlVendor.SelectedValue + "'");
+                    strBuilder.Append("EXEC usp_GetInvoiceReport '"+Convert.ToDateTime(txtDate.Text) + "','" + Convert.ToDateTime(txtToDate.Text)+ "','" + ddlSite.SelectedValue + "','" + ddlVendor.SelectedValue + "','"+Convert.ToInt32(chkCash.Checked)+"'");
                     //strBuilder.Append("SELECT convert(varchar(15),[SaleDocDate],106) AS [SaleDocDate],[Bank],[Particular],[ActualBankDropAmount],[BankDropID] FROM [tbl_EODBankDrop] WHERE [SaleDocDate] BETWEEN '" + _employeeId[1].ToString() + "' AND '" + _employeeId[2].ToString() + "'");
                     string sqlQuery = strBuilder.ToString();
                     using (SqlCommand command = new SqlCommand(sqlQuery, con))
@@ -88,13 +88,15 @@ namespace IMS.Report
                             Label lblgvGSTAmtF = (Label)GridView1.FooterRow.FindControl("lblgvGSTAmtF");
                             Label lblgvTotAmtF = (Label)GridView1.FooterRow.FindControl("lblgvTotAmtF");
                             Label lblgvPSTAmtF = (Label)GridView1.FooterRow.FindControl("lblgvPSTAmtF");
-                            double invAmt = 0.00, invGST = 0.00, invTot = 0.00, invPST=0.00;
+                            Label lblTotcashAmt = (Label)GridView1.FooterRow.FindControl("lblTotcashAmt");
+                            double invAmt = 0.00, invGST = 0.00, invTot = 0.00, invPST=0.00, invcashamt = 0.00;
                             foreach (GridViewRow rw in GridView1.Rows)
                             {
                                 Label lblgvInvAmt = (Label)rw.FindControl("lblgvInvAmt");
                                 Label lblgvGSTAmt = (Label)rw.FindControl("lblgvGSTAmt");
                                 Label lblgvPSTAmt = (Label)rw.FindControl("lblgvPSTAmt");
                                 Label lblgvTotAmt = (Label)rw.FindControl("lblgvTotAmt");
+                                Label lblcashAmt = (Label)rw.FindControl("lblcashAmt");
                                 lblgvInvAmt.Text = lblgvInvAmt.Text.Trim() != "" ? lblgvInvAmt.Text : "0.00";
                                 lblgvGSTAmt.Text = lblgvGSTAmt.Text.Trim() != "" ? lblgvGSTAmt.Text : "0.00";
                                 lblgvTotAmt.Text = lblgvTotAmt.Text.Trim() != "" ? lblgvTotAmt.Text : "0.00";
@@ -103,11 +105,13 @@ namespace IMS.Report
                                 invGST += Convert.ToDouble(lblgvGSTAmt.Text);
                                 invTot += Convert.ToDouble(lblgvTotAmt.Text);
                                 invPST += Convert.ToDouble(lblgvPSTAmt.Text);
+                                invcashamt += Convert.ToDouble(lblcashAmt.Text);
                             }
                             lblgvInvAmtF.Text = invAmt.ToString("0.00");
                             lblgvGSTAmtF.Text = invGST.ToString("0.00");
                             lblgvPSTAmtF.Text = invPST.ToString("0.00");
                             lblgvTotAmtF.Text = invTot.ToString("0.00");
+                            lblTotcashAmt.Text = invcashamt.ToString("0.00");
                         }
                         else
                         {

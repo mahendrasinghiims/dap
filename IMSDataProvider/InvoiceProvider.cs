@@ -458,6 +458,7 @@ namespace IMSDataProvider
                             VerifiedBy = cc.VerifiedBy,
                             InvoiceAmount = cc.InvoiceAmount,
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             IsCashPaid = cc.IsCashPaid,
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
@@ -867,6 +868,7 @@ namespace IMSDataProvider
                             VerifiedBy = cc.VerifiedBy,
                             InvoiceAmount = cc.InvoiceAmount,
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             IsCashPaid = cc.IsCashPaid,
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
@@ -943,6 +945,108 @@ namespace IMSDataProvider
                             VerifiedBy = cc.VerifiedBy,
                             InvoiceAmount = cc.InvoiceAmount,
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
+                            InvoiceTotalAmount = cc.InvoiceTotalAmount,
+                            IsCashPaid = cc.IsCashPaid,
+                            AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
+                            AmountPaidBySafe = cc.AmountPaidBySafe ?? 0M,
+                            EODFileID = cc.EODFileID,
+                            GeneralComment = cc.GeneralComment,
+                            InvoiceModelList = cc.Tbl_InvoiceDetail.ToList().Select(ii => new InvoiceDetailModel
+                            {
+                                InvoiceId = ii.InvoiceID,
+                                InvoiceDetailId = ii.InvoiceDetailID,
+                                EntryDate = ii.EntryDate ?? default(DateTime),
+                                Pk_ItemId = ii.Pk_ItemId,
+                                UOMId = ii.UOMID ?? 0,
+                                UOMValue = ii.UOMValue,
+                                UOMCompoundValue = ii.UOMCompoundValue ?? 0M,
+                                ItemName = ii.tbl_Item.Item,
+                                ItemCategoryName = ii.tbl_Item.Tbl_ItemCategory.ItemCategoryName,
+                                UOM = ii.tbl_Item.UOM,
+                                UOMName = ii.tbl_UOMMaster.UOMName,
+                                Quantity = ii.UOMCompoundValue.HasValue ? (ii.Qty.Value / ii.UOMCompoundValue.Value) : (ii.Qty ?? 0M),
+                                OrderedQunatity = ii.OrderedQuantity ?? 0M,
+                                //OrderedQunatity = ii.UOMCompoundValue.HasValue ? (ii.OrderedQuantity.Value / ii.UOMCompoundValue.Value) : (ii.OrderedQuantity ?? 0M),
+                                Rate = ii.Rate ?? 0M,
+                                Amount = ii.Amount ?? 0M,
+                                GST = ii.GST ?? 0M,
+                                TotalAmount = ii.TotAmount ?? 0M,
+                                IsShortage = ii.IsShortage,
+                                ClaimNo = ii.ClaimNo,
+                                ClaimDate = ii.ClaimDate ?? default(DateTime),
+                                RecievedQty = ii.RecievedQty ?? 0M,
+                                //RecievedQty = ii.RecievedQty.HasValue && ii.UOMCompoundValue.HasValue ? (ii.RecievedQty.Value / ii.UOMCompoundValue.Value) : (ii.RecievedQty ?? 0M),
+                                ClaimedAmount = ii.ClaimedAmount ?? 0M,
+                                ClaimedGST = ii.ClaimedGST ?? 0M,
+                                ClaimedTotalAmount = ii.ClaimedTotalAmount ?? 0M,
+                                DifferenceQty = ii.OrderedQuantity - ii.RecievedQty ?? 0M,
+                            }).ToList(),
+                        }).FirstOrDefault();
+                    return result;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+                //string errorMsg = ex.Message; return new InvoiceModel();
+            }
+        }
+        public InvoiceModel GetInvoicesDetailByInvoiceId(decimal invoiceId)
+        {
+            try
+            {
+                using (RetailERPEntitiesPark db = new RetailERPEntitiesPark())
+                {
+                    InvoiceModel result = db.tbl_Invoice.Where(cc => cc.InvoiceID == invoiceId).ToList()
+                        .Select(cc => new InvoiceModel
+                        {
+                            InvoiceId = cc.InvoiceID,
+                            InvoiceFileName = cc.InvoiceFileName,
+                            SNo = cc.SNo,
+                            CompanyId = cc.CompId,
+                            SiteId = cc.SiteId,
+                            ReceiptNo = cc.ReceiptNo,
+                            ReceiptDate = cc.ReceiptDate,
+                            StrReceiptDate = cc.StrReceiptDate,
+                            PONo = cc.PONo,
+                            PODate = cc.PODate ?? default(DateTime),
+                            InvoiceNo = cc.InvoiceNo,
+                            InvoiceDate = cc.InvoiceDate,
+
+                            DeliveryDocumentNo = cc.DlvDocNo,
+                            DeliveryDocumentDate = cc.DlvDocDate ?? default(DateTime),
+                            VendorId = cc.VendorID,
+                            Vendor = cc.tbl_Vendor.VendorName,
+                            Address = cc.Address,
+                            InitiateBy = cc.InitiateBy,
+                            InitiateDate = cc.InitiateDate,
+                            SessionEntryDate = cc.EntryDate,
+                            InitiateComment = cc.InitiateComment,
+                            App1 = cc.App1,
+                            App2 = cc.App2,
+                            App3 = cc.App3,
+                            App4 = cc.App4,
+                            App5 = cc.App5,
+                            App1Date = cc.App1Date ?? default(DateTime),
+                            App2Date = cc.App2Date ?? default(DateTime),
+                            App3Date = cc.App3Date ?? default(DateTime),
+                            App4Date = cc.App4Date ?? default(DateTime),
+                            App5Date = cc.App5Date ?? default(DateTime),
+                            App1Comment = cc.App1Comment,
+                            App2Comment = cc.App2Comment,
+                            App3Comment = cc.App3Comment,
+                            App4Comment = cc.App4Comment,
+                            App5Comment = cc.App5Comment,
+                            PrintComment = cc.PrintComment,
+                            PrintDate = cc.PrintDate ?? default(DateTime),
+                            Status = cc.Status ?? 0,
+                            ClaimFormNo = cc.ClaimFormNo,
+                            CheckedBy = cc.CheckedBy,
+                            VerifiedBy = cc.VerifiedBy,
+                            InvoiceAmount = cc.InvoiceAmount,
+                            InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             IsCashPaid = cc.IsCashPaid,
                             AmountPaidByDrawer = cc.AmountPaidByDrawer ?? 0M,
@@ -1253,6 +1357,7 @@ namespace IMSDataProvider
                            VerifiedBy = cc.VerifiedBy,
                            InvoiceAmount = cc.InvoiceAmount,
                            InvoiceGstAmount = cc.InvoiceGSTAmount,
+                           InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
                            InvoiceTotalAmount = cc.InvoiceTotalAmount,
                            InvoiceModelList = cc.Tbl_InvoiceDetail.Select(ii => new InvoiceDetailModel
                            {
@@ -1352,6 +1457,7 @@ namespace IMSDataProvider
                             VerifiedBy = cc.VerifiedBy,
                             InvoiceAmount = cc.InvoiceAmount,
                             InvoiceGstAmount = cc.InvoiceGSTAmount,
+                            InvoicePstAmount = cc.InvoicePSTAmount ?? 0M,
                             InvoiceTotalAmount = cc.InvoiceTotalAmount,
                             InvoiceModelList = cc.Tbl_InvoiceDetail.Select(ii => new InvoiceDetailModel
                             {

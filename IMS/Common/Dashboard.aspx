@@ -1894,10 +1894,40 @@
                 });
             }
 
+            function parseEntryDate(value) {
+                if (!value) return null;
+                const parsed = new Date(value.trim());
+                return isNaN(parsed.getTime()) ? null : parsed;
+            }
+
+            function restrictNextDateWhilePending(entryBox, lastBox) {
+                if (!entryBox) return;
+                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
+                clickableElements.forEach(function (element) {
+                    if (element.classList.contains('no-date-check') ||
+                        element.closest('#<%= gvReturnPhysicalInventory.ClientID %>') ||
+                        element.id === entryBox.id) {
+                        return;
+                    }
+                    element.addEventListener("click", function (event) {
+                        if (($("#ContentPlaceHolder1_hdnwork").val() || "0") === "0")
+                            return;
+                        const entered = parseEntryDate(entryBox.value);
+                        const last = lastBox ? parseEntryDate(lastBox.value) : null;
+                        if (entered && (!last || entered > last)) {
+                            event.preventDefault();
+                            alert("Please clear the pending workflows and then process the data for the next date.");
+                            return false;
+                        }
+                    });
+                });
+            }
+
             if (role === "1") {
                 const txtLastDate = document.getElementById('<%= txtDEOEntryDate.ClientID %>');
-            attachValidation(txtLastDate);
-        }
+                attachValidation(txtLastDate);
+                restrictNextDateWhilePending(txtLastDate, document.getElementById('<%= txtDEOLastEntryDate.ClientID %>'));
+            }
         else if (role === "2") {
             const txtLastDate = document.getElementById('<%= txtdate.ClientID %>');
                 attachValidation(txtLastDate);

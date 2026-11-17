@@ -617,27 +617,21 @@ namespace IMSDataProvider
                    && p.SaleDocDate >= rangeStart && p.SaleDocDate <= rangeEnd)
                .ToList();
 
-            //decimal pdiGstCollectedReceived = pdiRows.Sum(p =>
-            //    (p.GstReceivedOnFuelCommission ?? 0M)
-            //    + (p.SkipCstoreSaleandGstRefund ?? 0M)
-            //    + (p.DoordashCstoreSaleandGstRefund ?? 0M)
-            //    + (p.UberCstoreSaleandGstRefund ?? 0M));
 
             decimal pdiGstCollectedReceived = pdiRows.Sum(p =>
                  (p.TotalGstPaidOnRentableSales ?? 0M));
 
             decimal TotalSale = tenderRows.Sum(p =>
                  (p.CStoreSale ?? 0M));
+            if (salesGstCollected == 0)
+            {
+                 salesGstCollected = tenderRows.Sum(p =>
+                    (p.GSTCollected ?? 0M));
+            }
 
             decimal pdiGstPaid = pdiRows.Sum(p => p.GrandTotalGSTPaid ?? 0M);
             decimal otherGstReceived = 0;
-            //decimal otherGstReceived = db.tbl_CarWash
-            //    .Where(c => (c.SiteCode == siteCode)
-            //        && c.Date.HasValue
-            //        && c.Date.Value >= rangeStart && c.Date.Value <= rangeEnd)
-            //    .ToList()
-            //    .Sum(c => (c.GSTCollected ?? 0M) + (c.GSTOnAutomative ?? 0M) + (c.GSTOnOneMinCarWash ?? 0M));
-
+            
             decimal invoiceGstPaid = 0M;
             decimal invoiceAmount = 0M;
             try
@@ -792,8 +786,11 @@ namespace IMSDataProvider
             decimal invoicePstPaid = siteItems.Sum(x => x.InvoicePstPaid);
             decimal pdiPstPaid = siteItems.Sum(x => x.PdiPstPaid);
             decimal otherPstPaid = siteItems.Sum(x => x.OtherPstPaid);
-            decimal totalPstReceived = salesPstCollected + pdiPstCollectedReceived + otherPstReceived;
-            decimal totalPstPaid = invoicePstPaid + pdiPstPaid + otherPstPaid;
+            decimal totalSales = siteItems.Sum(x => x.TotalSales);
+            decimal totalInvoiceAmount = siteItems.Sum(x => x.TotalInvoiceAmount);
+            // Report rows: (2) Sales PST Collected + (3) Other PST received. PDI is not a line on this report.
+            decimal totalPstReceived = salesPstCollected + otherPstReceived;
+            decimal totalPstPaid = invoicePstPaid + otherPstPaid;
 
             return new PSTCollectedPaidReportModel
             {
@@ -814,7 +811,9 @@ namespace IMSDataProvider
                 PdiPstPaid = pdiPstPaid,
                 OtherPstPaid = otherPstPaid,
                 TotalPstPaid = totalPstPaid,
-                TotalPstPayable = totalPstReceived - totalPstPaid
+                TotalPstPayable = totalPstReceived - totalPstPaid,
+                TotalSales = totalSales,
+                TotalInvoiceAmount = totalInvoiceAmount
             };
         }
 
@@ -829,29 +828,72 @@ namespace IMSDataProvider
             DateTime rangeStart = fromDate.Date;
             DateTime rangeEnd = toDate.Date;
 
-            decimal salesPstCollected = db.tbl_CStorPark
-                .Where(c => c.SiteId == siteCode
+            decimal salesPstCollected = db.TenderDetails
+                .Where(c => c.SiteCode == siteCode
                     && c.SaleDocDate >= rangeStart && c.SaleDocDate <= rangeEnd)
                 .ToList()
                 .Sum(c => c.PSTCollected ?? 0M);
 
             // PDI / Tender PST collected (legacy TenderDetail when available for site)
-            decimal pdiPstCollectedReceived = db.TenderDetails
+            var tenderRows = db.TenderDetails
                 .Where(p => p.SiteCode == siteCode
                     && p.SaleDocDate >= rangeStart && p.SaleDocDate <= rangeEnd)
-                .ToList()
-                .Sum(p => p.PSTCollected ?? 0M);
+                .ToList();
 
-            decimal invoicePstPaid = db.ExecuteStoreQuery<decimal?>(
-                @"SELECT SUM(ISNULL(InvoicePSTAmount, 0))
-                  FROM dbo.tbl_Invoice
-                  WHERE SiteId = {0}
-                    AND CONVERT(DATE, InvoiceDate) >= {1}
-                    AND CONVERT(DATE, InvoiceDate) <= {2}",
-                siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+            decimal pdiPstCollectedReceived = tenderRows.Sum(p => p.PSTCollected ?? 0M);
+            decimal totalSales = tenderRows.Sum(p => p.CStoreSale ?? 0M);
 
-            decimal totalPstReceived = salesPstCollected + pdiPstCollectedReceived;
-            decimal totalPstPaid = invoicePstPaid;
+            decimal invoicePstPaid = 0M;
+            decimal invoiceAmount = 0M;
+            try
+            {
+                // Match Invoice Report (Invoice.aspx): only invoices that have a matching
+                // Purchase/Invoice EOD file and valid vendor/payment mode.
+                const string invoiceReportFilterSql = @"
+                  FROM dbo.tbl_Invoice t1
+                  INNER JOIN dbo.tbl_Vendor t2 ON t2.VendorID = t1.VendorID
+                  INNER JOIN dbo.ModeOfPayment t3 ON t3.ModeOfPaymentID = t2.MOPID
+                  INNER JOIN dbo.tbl_EODFile e
+                      ON e.PhysicalName = t1.InvoiceFileName
+                     AND e.siteid = t1.siteid
+                     AND CONVERT(DATE, e.InitDate) = CONVERT(DATE, t1.InvoiceDate)
+                  WHERE e.SaleType = 'Purchase/Invoice'
+                    AND t1.SiteId = {0}
+                    AND CONVERT(DATE, t1.InvoiceDate) >= {1}
+                    AND CONVERT(DATE, t1.InvoiceDate) <= {2}";
+
+                invoicePstPaid = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(t1.InvoicePSTAmount, 0))" + invoiceReportFilterSql,
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+
+                invoiceAmount = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(t1.InvoiceTotalAmount, 0))" + invoiceReportFilterSql,
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+            }
+            catch
+            {
+                invoicePstPaid = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(InvoicePSTAmount, 0))
+                      FROM dbo.tbl_Invoice
+                      WHERE SiteId = {0}
+                        AND CONVERT(DATE, InvoiceDate) >= {1}
+                        AND CONVERT(DATE, InvoiceDate) <= {2}",
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+
+                invoiceAmount = db.ExecuteStoreQuery<decimal?>(
+                    @"SELECT SUM(ISNULL(InvoiceTotalAmount, 0))
+                      FROM dbo.tbl_Invoice
+                      WHERE SiteId = {0}
+                        AND CONVERT(DATE, InvoiceDate) >= {1}
+                        AND CONVERT(DATE, InvoiceDate) <= {2}",
+                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+            }
+
+            decimal otherPstReceived = 0M;
+            decimal otherPstPaid = 0M;
+            // Report rows: (2) Sales PST Collected + (3) Other PST received.
+            decimal totalPstReceived = salesPstCollected + otherPstReceived;
+            decimal totalPstPaid = invoicePstPaid + otherPstPaid;
 
             return new PSTCollectedPaidReportModel
             {
@@ -867,13 +909,15 @@ namespace IMSDataProvider
                     : string.Empty,
                 SalesPstCollected = salesPstCollected,
                 PdiPstCollectedReceived = pdiPstCollectedReceived,
-                OtherPstReceived = 0,
+                OtherPstReceived = otherPstReceived,
                 TotalPstReceived = totalPstReceived,
                 InvoicePstPaid = invoicePstPaid,
                 PdiPstPaid = 0,
-                OtherPstPaid = 0,
+                OtherPstPaid = otherPstPaid,
                 TotalPstPaid = totalPstPaid,
-                TotalPstPayable = totalPstReceived - totalPstPaid
+                TotalPstPayable = totalPstReceived - totalPstPaid,
+                TotalSales = totalSales,
+                TotalInvoiceAmount = invoiceAmount
             };
         }
         #endregion
@@ -2247,21 +2291,41 @@ namespace IMSDataProvider
                           new SqlParameter {ParameterName="@id",Value=id},
                           new SqlParameter{ ParameterName="@OpeningBalance",Value=OpeningBalance}
                     };
-            var _proc = @"sp_BankCashReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@id,@OpeningBalance";
-            return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+            string[] allowedSiteCodes = { "40116", "40127", "40145", "40133" };
+
+            if (allowedSiteCodes.Contains(siteCode))
+            {
+                // For specific SiteCodes
+                var _proc = @"sp_BankCashReportwithoutbanlbal 
+                      @spTypeId,@SiteCode,@EmployeeId,
+                      @FromDate,@ToDate,@id,@OpeningBalance";
+
+                return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+            }
+            else
+            {
+                // For all other SiteCodes
+                var _proc = @"sp_BankCashReport
+                      @spTypeId,@SiteCode,@EmployeeId,
+                      @FromDate,@ToDate,@id,@OpeningBalance";
+
+                return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+            }
         }
-        public List<PnlReport> GetSitePnLReport(string siteCode, int year = 0, int month = 0)
+        public List<PnlReport> GetSitePnLReport(string siteCode, DateTime fromDate, DateTime toDate)
         {
             try
             {
                 var sqlparams = new SqlParameter[]
                 {
-                    new SqlParameter("@SiteCode", siteCode),
-                    new SqlParameter("@Year", year),
-                    new SqlParameter("@Month", month)
+                    new SqlParameter("@SiteCode", SqlDbType.VarChar, 100) { Value = (object)siteCode ?? DBNull.Value },
+                    new SqlParameter("@Year", SqlDbType.Int) { Value = 0 },
+                    new SqlParameter("@Month", SqlDbType.Int) { Value = 0 },
+                    new SqlParameter("@FromDate", SqlDbType.Date) { Value = fromDate.Date },
+                    new SqlParameter("@ToDate", SqlDbType.Date) { Value = toDate.Date }
                 };
 
-                string _proc = "EXEC GetPnLReportData @SiteCode, @Year,@Month";
+                string _proc = "EXEC GetPnLReportData @SiteCode, @Year, @Month, @FromDate, @ToDate";
 
                 var result = ExecuteSQLQueryToList<PnlReport>(_proc, sqlparams);
                 return result ?? new List<PnlReport>();

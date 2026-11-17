@@ -73,9 +73,13 @@
     <Compile Include="FrontOfficePhysicalInventoryDetailModel.cs" />
     <Compile Include="FrontOfficePhysicalInventoryModel.cs" />
     <Compile Include="GSTPayableModel.cs" />
+    <Compile Include="PSTPayableModel.cs" />
     <Compile Include="GSTCollectedPaidEntryModel.cs" />
+    <Compile Include="PSTCollectedPaidEntryModel.cs" />
     <Compile Include="Interfaces\IGSTPayable.cs" />
+    <Compile Include="Interfaces\IPSTPayable.cs" />
     <Compile Include="Interfaces\IGSTCollectedPaidEntry.cs" />
+    <Compile Include="Interfaces\IPSTCollectedPaidEntry.cs" />
     <Compile Include="Interfaces\ILoanAccount.cs" />
     <Compile Include="Interfaces\IReport.cs" />
     <Compile Include="Interfaces\ISmokeMargin.cs" />

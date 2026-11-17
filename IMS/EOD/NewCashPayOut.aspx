@@ -14,26 +14,25 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
-    <%--<asp:ScriptManager ID="ScriptManager1" runat="server">
-    </asp:ScriptManager>--%>
     <asp:UpdatePanel ID="pnl" runat="server">
         <ContentTemplate>
-            <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
-                <section class="content-header">
-                    <h1>
-                        <a href="#">Cash Payout</a>
-                        <%--<small>Preview</small>--%>
-                    </h1>
-                    <ol class="breadcrumb">
-                        <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
-                        <%--<li><a href="#">Forms</a></li>--%>
-                        <li class="active">Cash Payout</li>
-                    </ol>
-                </section>
-                <section class="content">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="box box-primary">
+
+            <section class="content-header">
+                <h1>
+                    <a href="#">Cash Payout</a>
+                    <%--<small>Preview</small>--%>
+                </h1>
+                <ol class="breadcrumb">
+                    <li><a href="../Common/Dashboard.aspx"><i class="fa fa-home"></i>Home</a></li>
+                    <%--<li><a href="#">Forms</a></li>--%>
+                    <li class="active">Cash Payout</li>
+                </ol>
+            </section>
+            <section class="content">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="box box-primary">
+                            <div class="content-wrapper" style="min-height: 560px;" id="form" runat="server">
                                 <div class="box-header with-border">
                                     <div class="col-md-3">
                                         <div class="input-group date">
@@ -367,62 +366,42 @@
                                         <div class="col-md-12">
                                             G =((Cash Sale + Cash Received) –(Total Internal Payout + USD Received))
 
-
-
-
                                         </div>
                                     </div>
                                 </div>
                                 <!-- /.box-header -->
-                                <div class="box-body">
-                                    <div class="col-md-12">
-                                        <%-- <div class="input-group">--%>
-                                        <%-- <asp:Panel ID="pnlImg" runat="server" class="form-control" Style="height: 60px; overflow: auto;">
-                                            <asp:DataList ID="dlImg" runat="server" RepeatColumns="4">
-                                                <ItemTemplate>
-                                                    <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
-                                                        <%--<asp:Image ID="imgCashReceived" runat="server" ImageUrl="~/images/m.jpg"></asp:Image>
-                                                        <asp:Label ID="Label1" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
-                                                    </a>
-                                                </ItemTemplate>
-                                            </asp:DataList>
-                                        </asp:Panel>--%>
-                                        <asp:Panel ID="Panel1" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
-                                            <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
-                                                <ItemTemplate>
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td colspan="2">
-                                                                <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
-                                                                    <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
-                                                                </a>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </ItemTemplate>
-                                            </asp:DataList>
-                                        </asp:Panel>
-                                    </div>
-                                    <%-- </div>--%>
-                                    <div class="col-md-1"></div>
-                                    <div class="col-md-4" style="display: none;">
-                                        <div class="input-group">
-                                            <span class="input-group-addon"><i><b>Actual Bank Deposit</b></i></span>
-                                            <asp:TextBox ID="txtActualBankDeposite" AutoPostBack="true" runat="server" class="form-control" Style="text-align: right; font-weight: bold;" ReadOnly="true"></asp:TextBox>
-                                            <asp:FilteredTextBoxExtender ID="fteABD" runat="server" TargetControlID="txtActualBankDeposite" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
-                                        </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="col-md-12">
+                                    <asp:Panel ID="Panel1" runat="server" class="form-control" Style="height: 50px; overflow: auto;">
+                                        <asp:DataList ID="dlImg" runat="server" RepeatColumns="4" CellSpacing="2" RepeatLayout="Table">
+                                            <ItemTemplate>
+                                                <table class="table">
+                                                    <tr>
+                                                        <td colspan="2">
+                                                            <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
+                                                                <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("SaleLink") %>'></asp:Label>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </ItemTemplate>
+                                        </asp:DataList>
+                                    </asp:Panel>
+                                </div>
+                                <%-- </div>--%>
+                                <div class="col-md-1"></div>
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i><b>Actual Bank Deposit</b></i></span>
+                                        <asp:TextBox ID="txtActualBankDeposite" AutoPostBack="true" runat="server" class="form-control" Style="text-align: right; font-weight: bold;" ReadOnly="true"></asp:TextBox>
+                                        <asp:FilteredTextBoxExtender ID="fteABD" runat="server" TargetControlID="txtActualBankDeposite" FilterMode="ValidChars" FilterType="Custom" ValidChars="0123456789."></asp:FilteredTextBoxExtender>
                                     </div>
                                 </div>
-                                <div class="box-body">
-                                    <%--<div class="col-md-12">
-                                        <asp:Panel ID="pCSIn" runat="server" class="form-control" Style="min-height: 480px;" GroupingText="Internal Cash Pay Out">
+                            </div>
 
-                                            <hr />
-                                            <div class="col-md-12">
-                                            </div>
-                                            
-                                        </asp:Panel>
-                                    </div>--%>
+                            <div class="content-wrapper" style="min-height: 560px;" id="Div1" runat="server">
+                                <div class="box-body">
                                     <div class="col-md-12" style="display: none;">
                                         <asp:Panel ID="pCSEx" runat="server" class="form-control" Style="min-height: 230px;" GroupingText="External Cash Pay Out">
                                             <div class="col-md-12">
@@ -554,7 +533,7 @@
                             </div>
                         </div>
                     </div>
-                </section>
+            </section>
             </div>
             </div>           
             </div>           

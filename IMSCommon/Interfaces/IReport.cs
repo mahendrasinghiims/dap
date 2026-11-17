@@ -219,7 +219,7 @@ namespace IMSCommon.Interfaces
         List<LoanAccountReportModel> GetLoanAccountReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<BankReceiveReportModel> GetBankReceiveReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);
         List<BankRecReportModel> GetBankCashReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null, int id = 0,string OpeningBalance = "0");
-        List<PnlReport> GetSitePnLReport(string siteCode, int year = 0, int month=0);
+        List<PnlReport> GetSitePnLReport(string siteCode, DateTime fromDate, DateTime toDate);
         List<SiteCommonModel> GetSiteByEmployeeAttendance(int companyId = 0, int year = 0, int month = 0);
         List<CreditCardRecReportModel> GetPendingCreditCardRecReport(string CrCardNm, DateTime? fromDate = null, DateTime? toDate = null);
         List<CreditCardRecReportModel> GetCreditCardRecReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null);

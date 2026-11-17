@@ -252,6 +252,9 @@ namespace IMSCommon
         public decimal TotalPstPaid { get; set; }
 
         public decimal TotalPstPayable { get; set; }
+
+        public decimal TotalSales { get; set; }
+        public decimal TotalInvoiceAmount { get; set; }
     }
 
     public class SkipSaleReportModel
@@ -570,6 +573,8 @@ namespace IMSCommon
         public string CashPaidToEmmployeeName { get; set; }
         public decimal SumOfCashPaidToEmployee { get; set; }
         public decimal CashPaidToEmployee { get; set; }
+        public decimal EODCashpayoutId { get; set; }
+        public string InitiateBy { get; set; }
     }
     public class SiteHoursReportModel
     {
@@ -768,6 +773,18 @@ namespace IMSCommon
         public decimal FromBank { get; set; }
         public decimal ToBank { get; set; }
 
+    }
+    public class SitePnLSectionModel
+    {
+        public bool IsConsolidated { get; set; }
+        public string SiteCode { get; set; }
+        public string SiteName { get; set; }
+        public List<PnlReport> Rows { get; set; }
+
+        public SitePnLSectionModel()
+        {
+            Rows = new List<PnlReport>();
+        }
     }
     public class CreditCardRecReportModel
     {

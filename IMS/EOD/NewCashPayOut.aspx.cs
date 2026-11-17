@@ -106,7 +106,7 @@ namespace IMS.EOD
                         string param2Value = Request.QueryString["sid"];
                         Session["SId"] = param2Value;
                         string param3Value = Request.QueryString["id"];
-                        string param4Value = Request.QueryString["loginid"];//InitiateBy
+                        string param4Value = Request.QueryString["loginid"]?? Session["EId"].ToString();//InitiateBy
                         Session["EId"] = param4Value;
                         _sessionEntryDate = Convert.ToDateTime(param1Value);
                         _CashPayoutId = Convert.ToDecimal(param3Value);
@@ -266,6 +266,7 @@ namespace IMS.EOD
                 if (Session["mRoleID"].ToString() != "8")
                 {
                     form.Style["pointer-events"] = "none";
+                    Div1.Style["pointer-events"] = "none";
                 }
             }
         }

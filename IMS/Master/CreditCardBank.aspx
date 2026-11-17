@@ -75,7 +75,7 @@
                                 OnClick="btnAdd_Click"></asp:Button>
                             <asp:Button ID="btnUpdate" runat="server" Text="Update" class="btn btn-info" OnClick="btnUpdate_Click"
                                 Style="display: none;"></asp:Button>
-                            <asp:Button ID="btnDel" runat="server" Text="Delete" class="btn btn-danger" Style="display: none;"
+                            <asp:Button ID="btnDel" runat="server" Text="Delete" class="btn btn-danger" Style="display: none;" Visible="false"
                                 OnClick="btnDel_Click" OnClientClick="return confirm('Are you sure you want to delete...!')"></asp:Button>
                             &nbsp;&nbsp;
                         <asp:Label ID="lblMsg" runat="server" Style="color: Red; font-weight: bold;"></asp:Label>

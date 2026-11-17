@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -238,9 +239,14 @@ namespace IMS.EOD
             }
             txtCreditNm.Text = (GridView1.SelectedRow.FindControl("lblCrCardNm") as Label).Text;
             txtCreditNo.Text = (GridView1.SelectedRow.FindControl("lblCrCardNo") as Label).Text;
-            txtEDate.Text = (GridView1.SelectedRow.FindControl("lblExpDt") as Label).Text.Replace(" ", "-");
+            string dateText = (GridView1.SelectedRow.FindControl("hfgExpDt") as HiddenField)?.Value;
+            if (string.IsNullOrWhiteSpace(dateText))
+                dateText = (GridView1.SelectedRow.FindControl("lblExpDt") as Label)?.Text;
             txtSecurityNo.Text = (GridView1.SelectedRow.FindControl("lblSCode") as Label).Text;
             txtParticular.Text = (GridView1.SelectedRow.FindControl("lblParticular") as Label).Text;
+            txtEDate.Text = TryParseExpiryDate(dateText, out DateTime expDate)
+                ? expDate.ToString("dd-MMM-yyyy", CultureInfo.InvariantCulture)
+                : string.Empty;
             disText();
             FillSite(txtCreditNo.Text);
             string bankValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField)?.Value;
@@ -297,13 +303,23 @@ namespace IMS.EOD
         {
             if (ddlBank.SelectedIndex > 0 && txtCreditNm.Text.Trim() != "" && txtCreditNo.Text.Trim() != "")
             {
+                string expDateSql = "NULL";
+                if (!string.IsNullOrWhiteSpace(txtEDate.Text))
+                {
+                    if (!TryParseExpiryDate(txtEDate.Text, out DateTime expDate))
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please enter a valid expiry date.');", true);
+                        return;
+                    }
+                    expDateSql = "'" + expDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "'";
+                }
                 if (rbActive.Checked)
                 {
-                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='" + txtParticular.Text + "',ExpDate='"+txtEDate.Text+"',Bank='"+ddlBank.SelectedValue+"' WHERE [SNo]='" + hfSNo.Value + "'");
+                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='" + txtParticular.Text + "',ExpDate=" + expDateSql + ",Bank='" +ddlBank.SelectedValue+"' WHERE [SNo]='" + hfSNo.Value + "'");
                 }
                 else
                 {
-                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='" + txtParticular.Text + "',ExpDate='" + txtEDate.Text + "',Bank='" + ddlBank.SelectedValue + "' WHERE [SNo]='" + hfSNo.Value + "'");
+                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='" + txtParticular.Text + "',ExpDate=" + expDateSql + ",Bank='" + ddlBank.SelectedValue + "' WHERE [SNo]='" + hfSNo.Value + "'");
                 }
                 Query.ShowResult.DMLanguage("DELETE FROM [tbl_SiteCreditCardMapping] WHERE [CreditCardNo]='" + txtCreditNo.Text + "'");
                 foreach (ListItem item in chkSiteList.Items)
@@ -385,6 +401,54 @@ namespace IMS.EOD
         protected void rbInActive_CheckedChanged(object sender, EventArgs e)
         {
             BindGridview();
+        }
+
+        private static readonly string[] ExpiryDateFormats =
+        {
+            "dd-MMM-yyyy",
+            "d-MMM-yyyy",
+            "dd-MMMM-yyyy",
+            "d-MMMM-yyyy",
+            "dd/MM/yyyy",
+            "d/M/yyyy",
+            "dd-MM-yyyy",
+            "d-M-yyyy",
+            "MM/dd/yyyy",
+            "M/d/yyyy",
+            "yyyy-MM-dd",
+            "yyyy/MM/dd",
+            "dd/MM/yyyy HH:mm:ss",
+            "dd/MM/yyyy hh:mm:ss tt",
+            "dd/MM/yyyy h:mm:ss tt",
+            "dd-MM-yyyy HH:mm:ss",
+            "dd-MM-yyyy hh:mm:ss tt",
+            "dd-MM-yyyy h:mm:ss tt",
+            "M/d/yyyy h:mm:ss tt",
+            "M/d/yyyy hh:mm:ss tt",
+            "MM/dd/yyyy h:mm:ss tt",
+            "MM/dd/yyyy hh:mm:ss tt",
+            "yyyy-MM-dd HH:mm:ss",
+            "yyyy-MM-dd hh:mm:ss tt",
+            "dd MMM yyyy",
+            "d MMM yyyy",
+            "dd MMM yyyy HH:mm:ss",
+            "dd MMM yyyy hh:mm:ss tt"
+        };
+
+        private static bool TryParseExpiryDate(string raw, out DateTime date)
+        {
+            date = default(DateTime);
+            if (string.IsNullOrWhiteSpace(raw) || raw.IndexOf('*') >= 0)
+                return false;
+
+            string trimmed = raw.Trim();
+            if (DateTime.TryParseExact(trimmed, ExpiryDateFormats, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date))
+                return true;
+            if (DateTime.TryParseExact(trimmed, ExpiryDateFormats, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out date))
+                return true;
+            if (DateTime.TryParse(trimmed, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out date))
+                return true;
+            return DateTime.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date);
         }
     }
 }

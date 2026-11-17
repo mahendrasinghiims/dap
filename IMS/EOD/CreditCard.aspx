@@ -155,7 +155,8 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="Expiry Date">
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblExpDt" runat="server" Text='<%# Eval("ExpDate") %>'></asp:Label>
+                                                        <asp:Label ID="lblExpDt" runat="server" Text='<%# Eval("ExpDate", "{0:dd-MMM-yyyy}") %>'></asp:Label>
+                                                        <asp:HiddenField ID="hfgExpDt" runat="server" Value='<%# Eval("ExpDate", "{0:dd-MMM-yyyy}") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="Security No">

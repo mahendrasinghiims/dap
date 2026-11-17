@@ -327,7 +327,14 @@ namespace IMS.EOD
         {
             if (ViewState["_InvoiceId"] != null)
                 decimal.TryParse(ViewState["_InvoiceId"].ToString(), out InvoiceId);
-            InvoiceModel model = new InvoiceProvider().GetInvoicesByInvoiceId(InvoiceId, Session["SId"].ToString());
+            string siteid = Session["SId"].ToString();
+            InvoiceModel model = new InvoiceModel();
+            if (!string.IsNullOrEmpty(siteid) && siteid != "0")
+                model = new InvoiceProvider().GetInvoicesByInvoiceId(InvoiceId, siteid);
+            else
+            {
+                model = new InvoiceProvider().GetInvoicesDetailByInvoiceId(InvoiceId);
+            }
             if (model != null)
             {
                 BindInvoiceDropdown();

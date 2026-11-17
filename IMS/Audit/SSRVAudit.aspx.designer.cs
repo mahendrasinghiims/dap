@@ -15,6 +15,41 @@ namespace IMS.Audit
     {
 
         /// <summary>
+        /// lblDateFrom control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblDateFrom;
+
+        /// <summary>
+        /// txtDateFrom control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.TextBox txtDateFrom;
+
+        /// <summary>
+        /// lblDateTo control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblDateTo;
+
+        /// <summary>
+        /// txtToDate control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.TextBox txtToDate;
+
+        /// <summary>
+        /// btnApply control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Button btnApply;
+
+        /// <summary>
+        /// btnReset control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Button btnReset;
+
+        /// <summary>
+        /// lblFilterMsg control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblFilterMsg;
+
+        /// <summary>
         /// pCS control.
         /// </summary>
         /// <remarks>

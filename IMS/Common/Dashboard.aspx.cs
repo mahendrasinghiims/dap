@@ -5,6 +5,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Web.UI;
 using PayrollDataAccess;
@@ -121,6 +122,8 @@ namespace IMS.Common
                                 dvDEOLastSalesEntry.Style["display"] = "inline-block";
                                 dvDEOSalesEntry.Style["display"] = "inline-block";
                                 dvDEOLastSalesEntry.Visible = dvDEOSalesEntry.Visible = txtDEOLastEntryDate.Visible = txtDEOEntryDate.Visible = true;
+                                if (workflowcount > 0)
+                                    ClearAdvancedEntryDate();
                                 DEODateBind();
                                 if (!string.IsNullOrWhiteSpace(txtDEOLastEntryDate.Text))
                                     _StrSessionEntryDate = txtDEOLastEntryDate.Text;
@@ -1156,13 +1159,92 @@ namespace IMS.Common
             Session["SId"] = ddlSite.SelectedValue.ToString();
         }
 
+        private int CountPendingWorkflows()
+        {
+            string employeeId = Session["EId"].ToString().Replace("'", "''");
+            int roleId = Convert.ToInt32(Session["mRoleID"]);
+            string siteId = Session["SId"].ToString().Replace("'", "''");
+            string[] commands = new string[]
+            {
+                "EXEC [dbo].[usp_GetCurrentStatus] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetCurrentStatusBankDrops] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetPhysicalInventoryReturn] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetCurrentInvoiceStatus] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetAuditDEOSalesList] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetOtherInventoryReturn] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetReturnInvoice] '" + employeeId + "'," + roleId + ",'" + siteId + "'",
+                "EXEC [dbo].[usp_GetCreditInvoice] '" + employeeId + "'," + roleId + ",'" + siteId + "'"
+            };
+
+            int count = 0;
+            foreach (string command in commands)
+            {
+                DataTable pending = Query.ShowResult.FetchDataTable(command);
+                if (pending != null && pending.Rows.Count > 0)
+                    count++;
+            }
+            return count;
+        }
+
+        private DateTime? LastEntryDate()
+        {
+            string siteId = Session["SId"].ToString().Replace("'", "''");
+            string roleId = Session["mRoleID"].ToString().Replace("'", "''");
+            DataTable last = Query.ShowResult.FetchDataTable("EXEC usp_GetLastDateEntry '" + siteId + "','" + roleId + "'");
+            DateTime parsed;
+            if (last != null && last.Rows.Count > 0 && TryParseEntryDate(Convert.ToString(last.Rows[0]["SaleDate"]), out parsed))
+                return parsed.Date;
+            return null;
+        }
+
+        private static bool TryParseEntryDate(string text, out DateTime date)
+        {
+            date = DateTime.MinValue;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+            text = text.Trim();
+            return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date)
+                || DateTime.TryParse(text, out date);
+        }
+
+        private bool BlocksNextEntryDate(string selectedText)
+        {
+            int pending = CountPendingWorkflows();
+            hdnwork.Value = pending.ToString();
+            if (pending <= 0)
+                return false;
+
+            DateTime selected;
+            if (!TryParseEntryDate(selectedText, out selected))
+                return false;
+
+            DateTime? lastEntry = LastEntryDate();
+            return !lastEntry.HasValue || selected.Date > lastEntry.Value.Date;
+        }
+
+        private void ClearAdvancedEntryDate()
+        {
+            if (Session["DEODt"] == null)
+                return;
+
+            DateTime sessionDate;
+            DateTime? lastEntry = LastEntryDate();
+            if (TryParseEntryDate(Session["DEODt"].ToString(), out sessionDate)
+                && (!lastEntry.HasValue || sessionDate.Date > lastEntry.Value.Date))
+            {
+                Session["DEODt"] = null;
+                txtDEOEntryDate.Text = "";
+            }
+        }
+
         protected void txtDEOEntryDate_TextChanged(object sender, EventArgs e)
         {
             if (txtDEOEntryDate.Text.Trim() != "")
             {
-                if (Convert.ToInt32(hdnwork.Value) > 0)
+                if (BlocksNextEntryDate(txtDEOEntryDate.Text))
                 {
                     txtDEOEntryDate.Text = "";
+                    Session["DEODt"] = null;
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please clear the pending workflows and then process the data for the next date.');", true);
                     return;
                 }
@@ -1254,9 +1336,10 @@ namespace IMS.Common
                     DateTime dtlastentry = Convert.ToDateTime(dtPreviousDate.Rows[0]["SaleDocDate"].ToString());
                     if (Convert.ToDateTime(txtdate.Text.Trim()) > dtlastentry)
                     {
-                        if (Convert.ToInt32(hdnwork.Value) > 0)
+                        if (BlocksNextEntryDate(txtdate.Text))
                         {
                             txtdate.Text = "";
+                            Session["EODDt"] = null;
                             ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Please clear the pending workflows and then process the data for the next date.');", true);
                             return;
                         }
@@ -1334,14 +1417,12 @@ namespace IMS.Common
         {
             if (Session["mRoleID"].ToString().Trim() == "2")
             {
-                Session["EODDt"] = txtEntDate.Text;
                 txtdate.Text = txtEntDate.Text;
                 txtdate_TextChanged(null, null);
                 mpeChange.Hide();
             }
             if (Session["mRoleID"].ToString().Trim() == "1")
             {
-                Session["DEODt"] = txtEntDate.Text;
                 txtDEOEntryDate.Text = txtEntDate.Text;
                 txtDEOEntryDate_TextChanged(null, null);
                 mpeChange.Hide();

@@ -412,7 +412,7 @@
                                         GlbReport.CashPaidToEmployee = parseFloat(GlbReport.CashPaidToEmployee) + parseFloat(item.CashPaidToEmployee);
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td><a id="aid" href="../EOD/NewCashPayOut.aspx?dt=' + item.StrTransactionDocDate + '&sid=' + item.SiteCode + '" target="_blank">' + item.StrTransactionDocDate + '</a></td>' +
+                                            '<td><a id="aid" href="../EOD/NewCashPayOut.aspx?dt=' + item.StrTransactionDocDate + '&sid=' + item.SiteCode + '&id=' + item.EODCashpayoutId + '&loginid=' + item.InitiateBy+'" target="_blank">' + item.StrTransactionDocDate + '</a></td>' +
                                             '<td class="TotalVolume PaymentBy">' + item.PaymentBy + '</td>' +
                                             '<td class="TotalVolume PaymentBy">' + item.PaymentType + '</td>' +
                                             '<td class="tableAmount CashPaidToEmmployeeName">' + item.CashPaidToEmmployeeName + '</td>' +

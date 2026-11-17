@@ -210,7 +210,25 @@
 
         function fmt(val) { return parseFloat(val || 0).toFixed(2); }
 
+        function amount(val) {
+            var n = parseFloat(val);
+            return isNaN(n) ? 0 : n;
+        }
+
+        // Visible PST RECEIVED rows: (2) Sales PST Collected + (3) Other Pst received.
+        function totalPstReceived23(item) {
+            return amount(item.SalesPstCollected) + amount(item.OtherPstReceived);
+        }
+
+        // Visible PST PAID rows: (2) Invoices PST PAID + (3) Other Pst Paid.
+        function totalPstPaid23(item) {
+            return amount(item.InvoicePstPaid) + amount(item.OtherPstPaid);
+        }
+
         function buildReportBlock(item, index) {
+            var receivedTotal = totalPstReceived23(item);
+            var paidTotal = totalPstPaid23(item);
+            var payableTotal = receivedTotal - paidTotal;
             var periodLabel = item.MonthName ? item.MonthName + ' ' + item.YearNumber : item.StrDate;
             var companyName = $('#ddlCompany option:selected').text() || '';
             var siteLabel = item.IsConsolidated
@@ -226,19 +244,21 @@
                 '<div class="row">' +
                 '<div class="col-md-6">' +
                 '<table class="table gst-table"><thead><tr><th style="width:40px">#</th><th>PST RECEIVED</th><th style="width:140px">Amount</th></tr></thead><tbody>' +
-                '<tr><td>1</td><td>Sales (Total) PST Collected</td><td class="amount">' + fmt(item.SalesPstCollected) + '</td></tr>' +
-                '<tr><td>2</td><td>PDI Calculations - Total PST Collected and received</td><td class="amount">' + fmt(item.PdiPstCollectedReceived) + '</td></tr>' +
+                '<tr><td>1</td><td>Total Sales</td><td class="amount">' + fmt(item.TotalSales) + '</td></tr>' +
+                '<tr><td>2</td><td>Sales (Total) PST Collected</td><td class="amount">' + fmt(item.SalesPstCollected) + '</td></tr>' +
+               /* '<tr><td>3</td><td>PDI Calculations - Total PST Collected and received</td><td class="amount">' + fmt(item.PdiPstCollectedReceived) + '</td></tr>' +*/
                 '<tr><td>3</td><td>Other Pst received</td><td class="amount">' + fmt(item.OtherPstReceived) + '</td></tr>' +
-                '<tr><td></td><td><strong>Total PST Received (1+2+3)</strong></td><td class="amount"><strong>' + fmt(item.TotalPstReceived) + '</strong></td></tr>' +
+                '<tr><td></td><td><strong>Total PST Received (2+3)</strong></td><td class="amount"><strong>' + fmt(receivedTotal) + '</strong></td></tr>' +
                 '</tbody></table></div>' +
                 '<div class="col-md-6">' +
                 '<table class="table gst-table"><thead><tr><th style="width:40px">#</th><th>PST PAID</th><th style="width:140px">Amount</th></tr></thead><tbody>' +
-                '<tr><td>1</td><td>Invoices (Total) PST PAID</td><td class="amount">' + fmt(item.InvoicePstPaid) + '</td></tr>' +
-                '<tr><td>2</td><td>PDI Calculations - Total PST PAID</td><td class="amount">' + fmt(item.PdiPstPaid) + '</td></tr>' +
+                '<tr><td>1</td><td>Total Invoice Amount</td><td class="amount">' + fmt(item.TotalInvoiceAmount) + '</td></tr>' +
+                '<tr><td>2</td><td>Invoices (Total) PST PAID</td><td class="amount">' + fmt(item.InvoicePstPaid) + '</td></tr>' +
+                /*'<tr><td>3</td><td>PDI Calculations - Total PST PAID</td><td class="amount">' + fmt(item.PdiPstPaid) + '</td></tr>' +*/
                 '<tr><td>3</td><td>Other Pst Paid</td><td class="amount">' + fmt(item.OtherPstPaid) + '</td></tr>' +
-                '<tr><td></td><td><strong>Total Pst Paid (1+2+3)</strong></td><td class="amount"><strong>' + fmt(item.TotalPstPaid) + '</strong></td></tr>' +
+                '<tr><td></td><td><strong>Total Pst Paid (2+3)</strong></td><td class="amount"><strong>' + fmt(paidTotal) + '</strong></td></tr>' +
                 '</tbody></table></div></div>' +
-                '<div class="gst-summary">Total PST Payable: ' + fmt(item.TotalPstPayable) + ' &nbsp; (Total PST Received - Total Pst Paid)</div>' +
+                '<div class="gst-summary">Total PST Payable: ' + fmt(payableTotal) + ' &nbsp; (Total PST Received - Total Pst Paid)</div>' +
                 '</div>';
         }
 
@@ -286,6 +306,9 @@
                             var companyName = $('#ddlCompany option:selected').text() || '';
 
                             $.each(data, function (index, item) {
+                                var receivedTotal = totalPstReceived23(item);
+                                var paidTotal = totalPstPaid23(item);
+                                var payableTotal = receivedTotal - paidTotal;
                                 if (item.IsConsolidated && !hasConsolidated) {
                                     $('#reportContainer').append('<div class="gst-section-title">Consolidated' + (companyName ? ' - ' + companyName : '') + '</div>');
                                     hasConsolidated = true;
@@ -297,15 +320,15 @@
 
                                 $('#reportContainer').append(buildReportBlock(item, index));
                                 html += '<tr><td colspan="3">' + (item.IsConsolidated ? ('Consolidated - ' + companyName) : ('Site: ' + (item.SiteName || ''))) + ' | Period: ' + (item.MonthName || item.StrDate) + '</td></tr>';
-                                html += '<tr><td>1</td><td>Sales PST Collected</td><td>' + fmt(item.SalesPstCollected) + '</td></tr>';
-                                html += '<tr><td>2</td><td>PDI PST Received</td><td>' + fmt(item.PdiPstCollectedReceived) + '</td></tr>';
+                                html += '<tr><td>1</td><td>Total Sales</td><td>' + fmt(item.TotalSales) + '</td></tr>';
+                                html += '<tr><td>2</td><td>Sales PST Collected</td><td>' + fmt(item.SalesPstCollected) + '</td></tr>';
                                 html += '<tr><td>3</td><td>Other PST Received</td><td>' + fmt(item.OtherPstReceived) + '</td></tr>';
-                                html += '<tr><td></td><td>Total PST Received</td><td>' + fmt(item.TotalPstReceived) + '</td></tr>';
-                                html += '<tr><td>1</td><td>Invoice PST Paid</td><td>' + fmt(item.InvoicePstPaid) + '</td></tr>';
-                                html += '<tr><td>2</td><td>PDI PST Paid</td><td>' + fmt(item.PdiPstPaid) + '</td></tr>';
+                                html += '<tr><td></td><td>Total PST Received (2+3)</td><td>' + fmt(receivedTotal) + '</td></tr>';
+                                html += '<tr><td>1</td><td>Total Invoice Amount</td><td>' + fmt(item.TotalInvoiceAmount) + '</td></tr>';
+                                html += '<tr><td>2</td><td>Invoice PST Paid</td><td>' + fmt(item.InvoicePstPaid) + '</td></tr>';
                                 html += '<tr><td>3</td><td>Other PST Paid</td><td>' + fmt(item.OtherPstPaid) + '</td></tr>';
-                                html += '<tr><td></td><td>Total PST Paid</td><td>' + fmt(item.TotalPstPaid) + '</td></tr>';
-                                html += '<tr><td></td><td>Total PST Payable</td><td>' + fmt(item.TotalPstPayable) + '</td></tr>';
+                                html += '<tr><td></td><td>Total PST Paid (2+3)</td><td>' + fmt(paidTotal) + '</td></tr>';
+                                html += '<tr><td></td><td>Total PST Payable</td><td>' + fmt(payableTotal) + '</td></tr>';
                             });
                             html += '</tbody></table>';
                             $('#reportContainer').append(html);

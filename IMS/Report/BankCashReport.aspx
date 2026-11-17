@@ -72,6 +72,12 @@
             color: #fff !important;
         }
 
+        .invoice-id-links a {
+            display: inline-block;
+            margin: 0 4px;
+            white-space: nowrap;
+        }
+
         .table-bordered1 thead tr th,
         .table-bordered1 tbody tr th,
         .table-bordered1 tfoot tr th,
@@ -107,6 +113,10 @@
             margin-bottom: 8px;
             font-weight: bold;
             color: #3c8dbc;
+        }
+
+        .disputed-section-title {
+            color: #c0392b;
         }
     </style>
 </asp:Content>
@@ -228,6 +238,30 @@
                                         </table>
                                     </div>
                                 </div>
+                                <h4 class="unrec-section-title disputed-section-title">Disputed Records (DirConcile is Disputed Reconciled)</h4>
+                                <div class="div1 table-responsive">
+                                    <div id="tbl_DailyDisputed" class="tbl_Dailys">
+                                        <table id="tblDailyDisputedReport" class="tableDaily table table-striped table-hover table-bordered table1 table-bordered1 border-1">
+                                            <thead>
+                                                <tr>
+                                                    <th class="thead1" style="text-align: center;">#</th>
+                                                    <th class="thead1" style="text-align: center;">Date</th>
+                                                    <th class="thead1" style="text-align: center;">Site</th>
+                                                    <th class="thead1" style="text-align: center;">Description</th>
+                                                    <th class="thead1" style="text-align: center;">Inflow</th>
+                                                    <th class="thead1" style="text-align: center;">Outflow</th>
+                                                    <th class="thead1" style="text-align: center;">BankDropId</th>
+                                                    <th class="thead1" style="text-align: center;">InvoiceId</th>
+                                                    <th class="thead1" style="text-align: center;">SattlementNo</th>
+                                                    <th class="thead1" style="text-align: center;">DirConcile</th>
+                                                    <th class="thead1" style="text-align: center;">Locate</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                                 <h4 class="unrec-section-title">Direct Reconcile Records (DirConcile is Null or Direct Reconciled)</h4>
                                 <div class="div1 table-responsive">
                                     <div id="tbl_DailyUnRec" class="tbl_Dailys">
@@ -271,6 +305,8 @@
         const tblDailyReport = $("#tblDailyReport");
         const tblDailyUnRecReportBody = $('#tblDailyUnRecReport tbody');
         const tblDailyUnRecReport = $("#tblDailyUnRecReport");
+        const tblDailyDisputedReportBody = $('#tblDailyDisputedReport tbody');
+        const tblDailyDisputedReport = $("#tblDailyDisputedReport");
         var GlbReport = {
             usdReceive: 0,
             usdDeposit: 0,
@@ -322,6 +358,36 @@
             }
             return false;
         }
+        function isDisputedGridRow(item) {
+            if (!item || item.DirConcile === null || item.DirConcile === undefined) {
+                return false;
+            }
+            var normalized = String(item.DirConcile).trim().toLowerCase();
+            return normalized === 'disputed reconciled' || normalized === 'disputed';
+        }
+        function buildInvoiceIdLinks(invoiceIds, transactionDate, siteId) {
+            if (invoiceIds === null || invoiceIds === undefined) {
+                return '';
+            }
+            var raw = String(invoiceIds).trim();
+            if (raw === '' || raw.toLowerCase() === 'null') {
+                return '';
+            }
+            var parts = raw.split(',');
+            var links = [];
+            for (var i = 0; i < parts.length; i++) {
+                var invoiceId = $.trim(parts[i]);
+                if (!invoiceId) {
+                    continue;
+                }
+                if (invoiceId === '0') {
+                    links.push('0');
+                    continue;
+                }
+                links.push('<a href="../EOD/Invoice.aspx?EODDt=' + transactionDate + '&VId=' + invoiceId + '&SId=' + siteId + '" target="_blank">' + invoiceId + '</a>');
+            }
+            return '<span class="invoice-id-links">' + links.join(', ') + '</span>';
+        }
         function bindMainDailyReport(data) {
             tblDailyReportBody.empty();
             if (!data || data.length === 0) {
@@ -362,7 +428,7 @@
                     '<td style="text-align: center;">' + item.RNetAmount + '</td>' +
                     '<td style="text-align: center;">' + item.Diff + '</td>' +
                     '<td style="text-align:center"><a id="aid" href="../EOD/BankDrops.aspx?vid=' + item.BankDropId + '&SId=' + item.SiteId + '" target="_blank">' + item.BankDropId + '</a></td>' +
-                    '<td style="text-align:center"><a href="../EOD/Invoice.aspx?EODDt=' + item.StrTransactionDate + '&VId=' + item.InvoiceId + '&SId=' + item.SiteId + '" target="_blank">' + item.InvoiceId + '</a></td>' +
+                    '<td style="text-align:center">' + buildInvoiceIdLinks(item.InvoiceId, item.StrTransactionDate, item.SiteId) + '</td>' +
                     '<td style="text-align:center"><a id="aid" href="../EOD/TenderDetailsNew.aspx?tid=' + item.SattlementNo + '&sid=' + item.SiteId + '&dt=' + item.StrTransactionDate + '" target="_blank">' + item.SattlementNo + '</a></td>' +
                     '<td style="text-align: center;">' + item.TotalAmt + '</td>' +
                     '<td style="text-align: center;">' + item.SetDiff + '</td>' +
@@ -400,6 +466,12 @@
             $(document).on('click', '#tblDailyUnRecReport tbody tr.unrec-data-row', function () {
                 var rowIndex = $(this).attr('data-row-index');
                 $('#tblDailyUnRecReport tbody tr').removeClass('row-selected');
+                $(this).addClass('row-selected');
+                highlightMainReportRow(rowIndex);
+            });
+            $(document).on('click', '#tblDailyDisputedReport tbody tr.unrec-data-row', function () {
+                var rowIndex = $(this).attr('data-row-index');
+                $('#tblDailyDisputedReport tbody tr').removeClass('row-selected');
                 $(this).addClass('row-selected');
                 highlightMainReportRow(rowIndex);
             });
@@ -504,10 +576,12 @@
                     success: function (response) {
                         reset();
                         tblDailyUnRecReportBody.empty();
+                        tblDailyDisputedReportBody.empty();
                         if (response != null && response.d != null) {
                             var data = response.d;
                             data = $.parseJSON(data);
                             bindMainDailyReport(data);
+                            bindDisputedTable(data);
                             bindUnReconciledTable(data);
                         }
                     },
@@ -519,6 +593,41 @@
             }
             else {
                 alert("Please select from date ,todate");
+            }
+        }
+        function bindDisputedTable(data) {
+            tblDailyDisputedReportBody.empty();
+            if (!data || data.length === 0) {
+                tblDailyDisputedReportBody.append('<tr>' +
+                    '<td colspan="11" class="text-center"> NO DISPUTED RECORDS FOUND </td>' +
+                    '</tr>');
+                return;
+            }
+            var disputedCount = 0;
+            $.each(data, function (index, item) {
+                if (!isDisputedGridRow(item)) {
+                    return;
+                }
+                disputedCount++;
+                var row = '<tr class="unrec-data-row" data-row-index="' + index + '">' +
+                    '<td style="text-align: center;">' + disputedCount + '</td>' +
+                    '<td style="text-align:center">' + item.StrTransactionDate + '</td>' +
+                    '<td style="text-align: center;">' + item.SiteName + '</td>' +
+                    '<td style="text-align: center;">' + item.Description + '</td>' +
+                    '<td class="tableAmount">' + parseFloat(item.BCredit).toFixed(2) + '</td>' +
+                    '<td style="text-align: center;">' + parseFloat(item.BDebit).toFixed(2) + '</td>' +
+                    '<td style="text-align: center;">' + item.BankDropId + '</td>' +
+                    '<td style="text-align: center;">' + buildInvoiceIdLinks(item.InvoiceId, item.StrTransactionDate, item.SiteId) + '</td>' +
+                    '<td style="text-align: center;">' + item.SattlementNo + '</td>' +
+                    '<td style="text-align: center;">' + item.DirConcile + '</td>' +
+                    '<td style="text-align: center;"><a href="javascript:void(0);" class="locate-row-link" data-row-index="' + index + '">Locate in report</a></td>' +
+                    '</tr>';
+                tblDailyDisputedReportBody.append(row);
+            });
+            if (disputedCount === 0) {
+                tblDailyDisputedReportBody.append('<tr>' +
+                    '<td colspan="11" class="text-center"> NO DISPUTED RECORDS FOUND </td>' +
+                    '</tr>');
             }
         }
         function bindUnReconciledTable(data) {
@@ -544,7 +653,7 @@
                     '<td class="tableAmount">' + parseFloat(item.BCredit).toFixed(2) + '</td>' +
                     '<td style="text-align: center;">' + parseFloat(item.BDebit).toFixed(2) + '</td>' +
                     '<td style="text-align: center;">' + item.BankDropId + '</td>' +
-                    '<td style="text-align: center;">' + item.InvoiceId + '</td>' +
+                    '<td style="text-align: center;">' + buildInvoiceIdLinks(item.InvoiceId, item.StrTransactionDate, item.SiteId) + '</td>' +
                     '<td style="text-align: center;">' + item.SattlementNo + '</td>' +
                     '<td style="text-align: center;">' + item.DirConcile + '</td>' +
                     '<td style="text-align: center;"><a href="javascript:void(0);" class="locate-row-link" data-row-index="' + index + '">Locate in report</a></td>' +
@@ -563,6 +672,14 @@
             e.stopPropagation();
             var rowIndex = $(this).attr('data-row-index');
             $('#tblDailyUnRecReport tbody tr').removeClass('row-selected');
+            $(this).closest('tr').addClass('row-selected');
+            highlightMainReportRow(rowIndex);
+        });
+        $(document).on('click', '#tblDailyDisputedReport .locate-row-link', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var rowIndex = $(this).attr('data-row-index');
+            $('#tblDailyDisputedReport tbody tr').removeClass('row-selected');
             $(this).closest('tr').addClass('row-selected');
             highlightMainReportRow(rowIndex);
         });
@@ -615,6 +732,7 @@
             tblMonthlyReportBody.empty();
             tblDailyReportBody.empty();
             tblDailyUnRecReportBody.empty();
+            tblDailyDisputedReportBody.empty();
             reset();
             showHideTables()
             if ($("#fm_Datepicker").val() !== "" && $("#fm_Datepicker").val() !== "") {

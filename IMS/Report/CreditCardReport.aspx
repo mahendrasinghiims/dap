@@ -72,6 +72,12 @@
             color: #fff !important;
         }
 
+        .invoice-id-links a {
+            display: inline-block;
+            margin: 0 4px;
+            white-space: nowrap;
+        }
+
         .table-bordered1 thead tr th,
         .table-bordered1 tbody tr th,
         .table-bordered1 tfoot tr th,
@@ -219,7 +225,7 @@
                                         </table>
                                     </div>
                                 </div>
-                                <h4 class="unrec-section-title">Direct Reconcile Records (DirConcile is Null or Direct Reconciled)</h4>
+                                <h4 class="unrec-section-title">Direct Reconcile Records (DirConcile is Null or Direct)</h4>
                                 <div class="div1 table-responsive">
                                     <div id="tbl_DailyUnRec" class="tbl_Dailys">
                                         <table id="tblDailyUnRecReport" class="tableDaily table table-striped table-hover table-bordered table1 table-bordered1 border-1">
@@ -306,12 +312,34 @@
                 if (trimmed === '' || trimmed.toLowerCase() === 'null') {
                     return true;
                 }
-                var normalized = trimmed.toLowerCase();
-                if (normalized === 'direct reconciled' || normalized === 'direct reconcile') {
+                if (trimmed.toLowerCase() === 'direct') {
                     return true;
                 }
             }
             return false;
+        }
+        function buildInvoiceIdLinks(invoiceIds, transactionDate, siteId) {
+            if (invoiceIds === null || invoiceIds === undefined) {
+                return '';
+            }
+            var raw = String(invoiceIds).trim();
+            if (raw === '' || raw.toLowerCase() === 'null') {
+                return '';
+            }
+            var parts = raw.split(',');
+            var links = [];
+            for (var i = 0; i < parts.length; i++) {
+                var invoiceId = $.trim(parts[i]);
+                if (!invoiceId) {
+                    continue;
+                }
+                if (invoiceId === '0') {
+                    links.push('0');
+                    continue;
+                }
+                links.push('<a href="../EOD/Invoice.aspx?EODDt=' + transactionDate + '&VId=' + invoiceId + '&SId=' + siteId + '" target="_blank">' + invoiceId + '</a>');
+            }
+            return '<span class="invoice-id-links">' + links.join(', ') + '</span>';
         }
         function bindMainDailyReport(data) {
             tblDailyReportBody.empty();
@@ -336,7 +364,7 @@
                     '<td style="text-align: center;">' + item.Description + '</td>' +
                     '<td class="tableAmount">' + parseFloat(item.BCredit).toFixed(2) + '</td>' +
                     '<td style="text-align: center;">' + parseFloat(item.BDebit).toFixed(2) + '</td>' +
-                    '<td style="text-align:center"><a href="../EOD/Invoice.aspx?EODDt=' + item.StrTransactionDate + '&VId=' + item.InvoiceId + '&SId=' + item.SiteId + '" target="_blank">' + item.InvoiceId + '</a></td>' +
+                    '<td style="text-align:center">' + buildInvoiceIdLinks(item.InvoiceId, item.StrTransactionDate, item.SiteId) + '</td>' +
                     '<td style="text-align:center"><a id="aid" href="../EOD/CreditCardExp.aspx?sno=' + item.CreditCardExp + '" target="_blank">' + item.CreditCardExp + '</a></td>' +
                     '<td style="text-align:center"><a id="aid" href="../EOD/CreditCardPayment.aspx?sno=' + item.CCBankPayment + '" target="_blank">' + item.CCBankPayment + '</a></td>' +
                     '<td style="text-align: center;">' + item.DirConcile + '</td>' +
@@ -374,7 +402,7 @@
                     '<td style="text-align: center;">' + item.Description + '</td>' +
                     '<td class="tableAmount">' + parseFloat(item.BCredit).toFixed(2) + '</td>' +
                     '<td style="text-align: center;">' + parseFloat(item.BDebit).toFixed(2) + '</td>' +
-                    '<td style="text-align: center;">' + item.InvoiceId + '</td>' +
+                    '<td style="text-align: center;">' + buildInvoiceIdLinks(item.InvoiceId, item.StrTransactionDate, item.SiteId) + '</td>' +
                     '<td style="text-align: center;">' + item.CreditCardExp + '</td>' +
                     '<td style="text-align: center;">' + item.CCBankPayment + '</td>' +
                     '<td style="text-align: center;">' + item.DirConcile + '</td>' +

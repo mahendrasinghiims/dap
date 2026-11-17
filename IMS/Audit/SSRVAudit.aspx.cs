@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -27,23 +28,28 @@ namespace IMS.Audit
         private int _EveningFuelSurvey = 0;
         decimal ConsolidateId = 0M;
         CommonModel model = new CommonModel();
+        private const string SessionDateFromKey = "SSRVAuditDateFrom";
+        private const string SessionDateToKey = "SSRVAuditDateTo";
+        private static readonly string[] DateFormats = {
+            "dd-MMM-yyyy", "d-MMM-yyyy", "dd-MMMM-yyyy", "d-MMMM-yyyy",
+            "dd-MMM-yy", "d-MMM-yy", "dd MMM yyyy", "d MMM yyyy",
+            "dd-MM-yyyy", "d-M-yyyy", "dd/MM/yyyy", "d/M/yyyy",
+            "dd/MMM/yyyy", "d/MMM/yyyy", "MM/dd/yyyy", "M/d/yyyy",
+            "yyyy-MM-dd", "yyyy/MM/dd"
+        };
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["mRoleID"]!=null && Session["mRoleID"].ToString() == "3")
             {
                 db = new SqlDatabase(System.Configuration.ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ToString());
+                RegisterDatePicker();
                 if (!IsPostBack)
                 {
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                    sql = "";
-                    sql = "EXEC [dbo].[usp_GetAuditStatus] '"+ Session["SId"].ToString()+ "'";
-                    DataSet ds = Query.ShowResult.FetchDataSet(sql);
-                    BindBankPayOut(ds.Tables[1]);
-                    BindCashPayOut(ds.Tables[0]);
-                    BindPhysicalInventory(ds.Tables[2]);
-                    BindInvoiceList(ds.Tables[3]);
-                    BindOtherInventory(ds.Tables[4]);
-                    BindMiscDocument(ds.Tables[5]);
+                    RestoreFilterFromSession();
+                    LoadAudit();
+                    SetFilterMessage();
                     Session["AuditType"] = "ssvr";
                     if(PreviousPage!=null && PreviousPage.IsCrossPagePostBack)
                     {
@@ -56,53 +62,217 @@ namespace IMS.Audit
                 Response.Redirect("../Common/Dashboard.aspx");
             }
         }
+
+        private void RegisterDatePicker()
+        {
+            string script = "if(window.jQuery&&jQuery.fn.datepicker){jQuery('#txtDateFrom,#txtToDate').datepicker({autoclose:true,format:'dd-M-yyyy',todayHighlight:true});}";
+            ClientScript.RegisterStartupScript(GetType(), "ssrvAuditDatePicker", script, true);
+        }
+
+        protected void btnApply_Click(object sender, EventArgs e)
+        {
+            string fromText = txtDateFrom.Text.Trim();
+            string toText = txtToDate.Text.Trim();
+            DateTime fromDate;
+            DateTime toDate;
+            bool hasFrom = TryParseFilterDate(fromText, out fromDate);
+            bool hasTo = TryParseFilterDate(toText, out toDate);
+
+            if (fromText.Length > 0 && !hasFrom)
+            {
+                ShowFilterError("Date From is not a valid date. Use dd-MMM-yyyy, for example 16-Oct-2026.");
+                RebindSavedFilter(fromText, toText);
+                return;
+            }
+            if (toText.Length > 0 && !hasTo)
+            {
+                ShowFilterError("Date To is not a valid date. Use dd-MMM-yyyy, for example 16-Oct-2026.");
+                RebindSavedFilter(fromText, toText);
+                return;
+            }
+            if (hasFrom && hasTo && fromDate.Date > toDate.Date)
+            {
+                ShowFilterError("Date From cannot be later than Date To.");
+                RebindSavedFilter(fromText, toText);
+                return;
+            }
+
+            if (hasFrom)
+                fromText = fromDate.ToString("dd-MMM-yyyy");
+            if (hasTo)
+                toText = toDate.ToString("dd-MMM-yyyy");
+            txtDateFrom.Text = fromText;
+            txtToDate.Text = toText;
+            Session[SessionDateFromKey] = fromText;
+            Session[SessionDateToKey] = toText;
+            LoadAudit();
+            SetFilterMessage();
+        }
+
+        private void ShowFilterError(string message)
+        {
+            lblFilterMsg.ForeColor = Color.DarkRed;
+            lblFilterMsg.Text = message;
+        }
+
+        private void RebindSavedFilter(string typedFrom, string typedTo)
+        {
+            RestoreFilterFromSession();
+            LoadAudit();
+            txtDateFrom.Text = typedFrom;
+            txtToDate.Text = typedTo;
+        }
+
+        protected void btnReset_Click(object sender, EventArgs e)
+        {
+            txtDateFrom.Text = "";
+            txtToDate.Text = "";
+            lblFilterMsg.Text = "";
+            Session.Remove(SessionDateFromKey);
+            Session.Remove(SessionDateToKey);
+            LoadAudit();
+        }
+
+        private void RestoreFilterFromSession()
+        {
+            if (Session[SessionDateFromKey] != null)
+                txtDateFrom.Text = Session[SessionDateFromKey].ToString();
+            if (Session[SessionDateToKey] != null)
+                txtToDate.Text = Session[SessionDateToKey].ToString();
+        }
+
+        private void LoadAudit()
+        {
+            sql = "EXEC [dbo].[usp_GetAuditStatus] '" + Session["SId"].ToString() + "'";
+            DataSet ds = Query.ShowResult.FetchDataSet(sql);
+            DateTime fromDate;
+            DateTime toDate;
+            DateTime? from = TryParseFilterDate(txtDateFrom.Text, out fromDate) ? fromDate : (DateTime?)null;
+            DateTime? to = TryParseFilterDate(txtToDate.Text, out toDate) ? toDate : (DateTime?)null;
+
+            BindCashPayOut(FilterByDate(ds.Tables[0], from, to));
+            BindBankPayOut(FilterByDate(ds.Tables[1], from, to));
+            BindPhysicalInventory(FilterByDate(ds.Tables[2], from, to));
+            BindInvoiceList(FilterByDate(ds.Tables[3], from, to));
+            BindOtherInventory(FilterByDate(ds.Tables[4], from, to));
+            BindMiscDocument(FilterByDate(ds.Tables[5], from, to));
+        }
+
+        private void SetFilterMessage()
+        {
+            DateTime fromDate;
+            DateTime toDate;
+            bool hasFrom = TryParseFilterDate(txtDateFrom.Text, out fromDate);
+            bool hasTo = TryParseFilterDate(txtToDate.Text, out toDate);
+            if (!hasFrom && !hasTo)
+            {
+                lblFilterMsg.Text = "";
+                return;
+            }
+
+            int count = gvCS3.Rows.Count + gvCS2.Rows.Count + gvPhysicalInventory.Rows.Count
+                + gvInvoiceList.Rows.Count + gvOtherInventory.Rows.Count + gvMiscDocument.Rows.Count;
+            string range = (hasFrom ? fromDate.ToString("dd-MMM-yyyy") : "start")
+                + " to "
+                + (hasTo ? toDate.ToString("dd-MMM-yyyy") : "end");
+            if (count == 0)
+            {
+                lblFilterMsg.ForeColor = Color.DarkRed;
+                lblFilterMsg.Text = "No records found for " + range + ".";
+            }
+            else
+            {
+                lblFilterMsg.ForeColor = Color.DarkGreen;
+                lblFilterMsg.Text = "Showing " + count + " records for " + range + ".";
+            }
+        }
+
+        private DataTable FilterByDate(DataTable source, DateTime? from, DateTime? to)
+        {
+            if (source == null)
+                return source;
+            if (!from.HasValue && !to.HasValue)
+                return source;
+
+            string column = null;
+            if (source.Columns.Contains("TransactionDocDate"))
+                column = "TransactionDocDate";
+            else if (source.Columns.Contains("ReceiptDate"))
+                column = "ReceiptDate";
+
+            if (column == null)
+                return source;
+
+            DataTable filtered = source.Clone();
+            foreach (DataRow row in source.Rows)
+            {
+                DateTime rowDate;
+                if (!TryGetRowDate(row[column], out rowDate))
+                    continue;
+                if (from.HasValue && rowDate.Date < from.Value.Date)
+                    continue;
+                if (to.HasValue && rowDate.Date > to.Value.Date)
+                    continue;
+                filtered.ImportRow(row);
+            }
+            return filtered;
+        }
+
+        private bool TryGetRowDate(object value, out DateTime date)
+        {
+            date = DateTime.MinValue;
+            if (value == null || value == DBNull.Value)
+                return false;
+            if (value is DateTime)
+            {
+                date = (DateTime)value;
+                return true;
+            }
+            return TryParseFilterDate(Convert.ToString(value), out date);
+        }
+
+        private bool TryParseFilterDate(string text, out DateTime date)
+        {
+            date = DateTime.MinValue;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            text = text.Trim().TrimStart('-');
+            if (DateTime.TryParseExact(text, DateFormats, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date))
+                return true;
+            if (DateTime.TryParse(text, CultureInfo.GetCultureInfo("en-GB"), DateTimeStyles.AllowWhiteSpaces, out date))
+                return true;
+            return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date);
+        }
         void BindBankPayOut(DataTable dt)
         {
-            if (dt.Rows.Count > 0)
-            {
-                gvCS2.DataSource = dt;
-                gvCS2.DataBind();
-            }
+            gvCS2.DataSource = dt;
+            gvCS2.DataBind();
         }
         void BindCashPayOut(DataTable dt)
         {
-            if (dt.Rows.Count > 0)
-            {
-                gvCS3.DataSource = dt;
-                gvCS3.DataBind();
-            }
+            gvCS3.DataSource = dt;
+            gvCS3.DataBind();
         }
         void BindPhysicalInventory(DataTable dt)
         {
-            if (dt.Rows.Count > 0)
-            {
-                gvPhysicalInventory.DataSource = dt;
-                gvPhysicalInventory.DataBind();
-            }
+            gvPhysicalInventory.DataSource = dt;
+            gvPhysicalInventory.DataBind();
         }
         void BindInvoiceList(DataTable dt)
         {
-            if (dt.Rows.Count > 0)
-            {
-                gvInvoiceList.DataSource = dt;
-                gvInvoiceList.DataBind();
-            }
+            gvInvoiceList.DataSource = dt;
+            gvInvoiceList.DataBind();
         }
         void BindOtherInventory(DataTable dt)
         {
-            if (dt.Rows.Count > 0)
-            {
-                gvOtherInventory.DataSource = dt;
-                gvOtherInventory.DataBind();
-            }
+            gvOtherInventory.DataSource = dt;
+            gvOtherInventory.DataBind();
         }
         void BindMiscDocument(DataTable dt)
         {
-            if (dt.Rows.Count > 0)
-            {
-                gvMiscDocument.DataSource = dt;
-                gvMiscDocument.DataBind();
-            }
+            gvMiscDocument.DataSource = dt;
+            gvMiscDocument.DataBind();
         }
     }
 }
