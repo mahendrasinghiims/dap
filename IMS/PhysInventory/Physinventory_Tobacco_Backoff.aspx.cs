@@ -51,15 +51,15 @@ namespace IMS.PhysInventory
                         btnApproved.Style["display"] = "none";
                     btnReturn.Style["display"] = "none";
                     lblMsg.Text = "";
-                    if (Session["EODDt"].ToString() != "")
+                    if (Session["EODDt"] != null && Session["EODDt"].ToString() != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }                   
+                    }
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                     }
-                    if (Request.QueryString["EODDt"] != null)
+                    if (!string.IsNullOrEmpty(Request.QueryString["EODDt"]))
                     {
                         txtDate.Text = Request.QueryString["EODDt"].ToString();
                     }
@@ -71,7 +71,15 @@ namespace IMS.PhysInventory
                         _EmployeeId = Session["EId"].ToString();
                     BindSubCategory();
                     gvbind();
-                    BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Tobacco, 0, 0);
+                    if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                    {
+                        
+                        BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Tobacco, 0, 0, Request.QueryString["SiteId"]);
+                    }
+                    else
+                    {
+                        BindMilkGrid(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Tobacco, 0, 0, Session["SId"].ToString());
+                    }
                     btnSubmit.Visible = true;
                     BindEODfile();
                 }
@@ -80,8 +88,17 @@ namespace IMS.PhysInventory
         }
         public void BindEODfile()
         {
+            string siteId = "";
+            if (Session["SId"] != null)
+            {
+                siteId = Session["SId"].ToString();
+            }
+            if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+            {
+                siteId = Request.QueryString["SiteId"];
+            }
             string saleType = "Tobacco";
-            List<EODFileModel> result = new SalesDocProvider().GetEodPurchaseFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), "Tobacco", Session["SId"].ToString());
+            List<EODFileModel> result = new SalesDocProvider().GetEodPurchaseFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), "Tobacco", siteId);
             dlImg.DataSource = result;
             dlImg.DataBind();
         }
@@ -92,18 +109,18 @@ namespace IMS.PhysInventory
                         (Session["VId"].ToString(), Session["SId"].ToString(), ItemCategoryEnum.Tobacco, StockPointEnum.Store);
         }
 
-        private void BindMilkGrid(DateTime dt, int _CategoryId, int subCategoryId = 0, int subSubCategoryId = 0)
+        private void BindMilkGrid(DateTime dt, int _CategoryId, int subCategoryId = 0, int subSubCategoryId = 0,string siteId="0")
         {
             try
             {
                 dt = dt.Date;
-                var voucherRecord = new PhysicalInventoryProvider().GetPhysicalInventoryVoucherTobacco(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Tobacco, Session["SId"].ToString());
+                var voucherRecord = new PhysicalInventoryProvider().GetPhysicalInventoryVoucherTobacco(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Tobacco,siteId);
 
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
-                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
+                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + siteId + "'");
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");
@@ -120,6 +137,7 @@ namespace IMS.PhysInventory
                                 //TextBox txtValueSold = (TextBox)rw.FindControl("txtValueSold");
                                 ((TextBox)rw.FindControl("txtVolume")).Enabled = false;
                                 ((TextBox)rw.FindControl("txtReturnQuantity")).Enabled = false;
+                                btnUpdate.Enabled = false;
                             }
                         }
                     }
@@ -277,7 +295,15 @@ namespace IMS.PhysInventory
                 physicalInventoryModel.App3 = txtApp3.Text;
                 physicalInventoryModel.Status = 0;
                 int screenMsgCode = new PhysicalInventoryProvider().SavePhysicalInventoryVoucher(physicalInventoryModel, (int)ItemCategoryEnum.Tobacco);
-                BindMilkGrid(physicalInventoryDocDate, Convert.ToInt32((int)ItemCategoryEnum.Tobacco));
+                if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                {
+
+                    BindMilkGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.Tobacco, 0, 0, Request.QueryString["SiteId"]);
+                }
+                else
+                {
+                    BindMilkGrid(physicalInventoryDocDate, (int)ItemCategoryEnum.Tobacco, 0, 0, Session["SId"].ToString());
+                }                
                 tran.Commit(); contran.Close();
                 //lblMsg.Text = ScreenMessage.GetScreenMessage(screenMsgCode);
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "err_msg", "alert('Record saved successfully');", true);
@@ -306,7 +332,14 @@ namespace IMS.PhysInventory
             });
             CommonFunctions.BindDropDownGeneric(lstSubSubCategory, "SubSubCategoryId", "SubSubCategoryName", ddlSubSubCat);
             BindSubSubCategory();
-            BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, subCategoryId, 0);
+            if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+            {
+                BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, subCategoryId, 0, Request.QueryString["SiteId"]);               
+            }
+            else
+            {
+                BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, subCategoryId, 0, Session["SId"].ToString());                
+            }            
         }
         protected void ddlSubSubCat_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -314,7 +347,16 @@ namespace IMS.PhysInventory
             if (!DateTime.TryParse(txtDate.Text, out dt)) dt = DateTime.Now;
             int subSubCategoryId = 0;
             int.TryParse(ddlSubSubCat.SelectedValue, out subSubCategoryId);
-            BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, 0, subSubCategoryId);
+            if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+            {
+
+                BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, 0, 0, Request.QueryString["SiteId"]);
+            }
+            else
+            {
+                BindMilkGrid(dt, (int)ItemCategoryEnum.Tobacco, 0, 0, Session["SId"].ToString());
+            }
+            
         }
         protected void gvFuel_RowCommand(object sender, GridViewCommandEventArgs e)
         {

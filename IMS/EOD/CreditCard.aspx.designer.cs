@@ -42,6 +42,15 @@ namespace IMS.EOD
         protected global::System.Web.UI.WebControls.TextBox txtCreditNm;
 
         /// <summary>
+        /// ddlformat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlformat;
+
+        /// <summary>
         /// txtCreditNo control.
         /// </summary>
         /// <remarks>

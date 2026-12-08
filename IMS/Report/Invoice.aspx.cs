@@ -36,7 +36,7 @@ namespace IMS.Report
                     Query.FillDDNon(ddlVendor, "SELECT distinct tbl_vendor.VendorID,VendorName FROM tbl_Invoice INNER JOIN tbl_vendor ON tbl_Invoice.VendorId=tbl_vendor.VendorID ORDER BY [VendorName]", "VendorName", "VendorId");
                     ddlVendor.Items.Insert(0, new ListItem("---Select---", "0"));
                 }
-                if(Session["mRoleID"]!=null && Session["mRoleID"].ToString()=="2")
+                if (Session["mRoleID"] != null && Session["mRoleID"].ToString() == "2")
                 {
                     company.Visible = false;
                     bindSite(Session["SId"].ToString());
@@ -53,7 +53,7 @@ namespace IMS.Report
         }
         protected void btnView_Click(object sender, EventArgs e)
         {
-            if (ddlSite.SelectedValue!=null && txtDate.Text.Trim() != "" && txtToDate.Text.Trim() != "")
+            if (ddlSite.SelectedValue != null && txtDate.Text.Trim() != "" && txtToDate.Text.Trim() != "")
             {
                 lblSite.Text = ddlSite.SelectedItem.Text + "(" + txtDate.Text + " to " + txtToDate.Text + ")";
                 DataTable dt = new DataTable();
@@ -73,7 +73,16 @@ namespace IMS.Report
                     //{
                     //    strBuilder.Append("SELECT [InvoiceNo],convert(varchar(15),[InvoiceDate],106) AS [InvoiceDate],convert(varchar(15),[ReceiptDate], 106) AS[ReceiptDate],[ReceiptNo],[dbo].[udf_VendorById](t1.[VendorID]) AS[VendorID],[InvoiceAmount],[InvoiceGSTAmount],InvoicePSTAmount,[InvoiceTotalAmount],[InvoiceID],t2.MOPID,t3.ModeOfPaymentName, t1.InvoiceFileName, e.SaleLink" + gstStatusCol + " FROM[tbl_Invoice] t1 Join tbl_Vendor t2 on t2.VendorID = t1.VendorID JOIN ModeOfPayment t3 on t3.ModeOfPaymentID = t2.MOPID INNER JOIN tbl_EODFile e on e.PhysicalName=t1.InvoiceFileName and e.siteid=t1.siteid and e.InitDate=t1.InvoiceDate WHERE SaleType='Purchase/Invoice' AND [InvoiceDate] BETWEEN '" + txtDate.Text + "' AND '" + txtToDate.Text + "' AND t1.SiteId='" + ddlSite.SelectedValue + "' ORDER BY [InvoiceDate],[InvoiceNo]");
                     //}
-                    strBuilder.Append("EXEC usp_GetInvoiceReport '"+Convert.ToDateTime(txtDate.Text) + "','" + Convert.ToDateTime(txtToDate.Text)+ "','" + ddlSite.SelectedValue + "','" + ddlVendor.SelectedValue + "','"+Convert.ToInt32(chkCash.Checked)+"'");
+                    string InvoiceType = "";
+                    if (chkinvoice.Items.Cast<ListItem>().All(item => item.Selected))
+                    {
+                        InvoiceType = "All";
+                    }
+                    else
+                    {
+                        InvoiceType = chkinvoice.SelectedValue;
+                    }
+                    strBuilder.Append("EXEC usp_GetInvoiceReport '" + Convert.ToDateTime(txtDate.Text) + "','" + Convert.ToDateTime(txtToDate.Text) + "','" + ddlSite.SelectedValue + "','" + ddlVendor.SelectedValue + "','" + Convert.ToInt32(chkCash.Checked) + "','" + InvoiceType + "'");
                     //strBuilder.Append("SELECT convert(varchar(15),[SaleDocDate],106) AS [SaleDocDate],[Bank],[Particular],[ActualBankDropAmount],[BankDropID] FROM [tbl_EODBankDrop] WHERE [SaleDocDate] BETWEEN '" + _employeeId[1].ToString() + "' AND '" + _employeeId[2].ToString() + "'");
                     string sqlQuery = strBuilder.ToString();
                     using (SqlCommand command = new SqlCommand(sqlQuery, con))
@@ -89,18 +98,38 @@ namespace IMS.Report
                             Label lblgvTotAmtF = (Label)GridView1.FooterRow.FindControl("lblgvTotAmtF");
                             Label lblgvPSTAmtF = (Label)GridView1.FooterRow.FindControl("lblgvPSTAmtF");
                             Label lblTotcashAmt = (Label)GridView1.FooterRow.FindControl("lblTotcashAmt");
-                            double invAmt = 0.00, invGST = 0.00, invTot = 0.00, invPST=0.00, invcashamt = 0.00;
+                            double invAmt = 0.00, invGST = 0.00, invTot = 0.00, invPST = 0.00, invcashamt = 0.00;
+                            bool bothInvoiceTypes = string.Equals(InvoiceType, "All", StringComparison.OrdinalIgnoreCase);
                             foreach (GridViewRow rw in GridView1.Rows)
                             {
+                                if (rw.RowType != DataControlRowType.DataRow)
+                                    continue;
+
                                 Label lblgvInvAmt = (Label)rw.FindControl("lblgvInvAmt");
                                 Label lblgvGSTAmt = (Label)rw.FindControl("lblgvGSTAmt");
                                 Label lblgvPSTAmt = (Label)rw.FindControl("lblgvPSTAmt");
                                 Label lblgvTotAmt = (Label)rw.FindControl("lblgvTotAmt");
                                 Label lblcashAmt = (Label)rw.FindControl("lblcashAmt");
-                                lblgvInvAmt.Text = lblgvInvAmt.Text.Trim() != "" ? lblgvInvAmt.Text : "0.00";
-                                lblgvGSTAmt.Text = lblgvGSTAmt.Text.Trim() != "" ? lblgvGSTAmt.Text : "0.00";
-                                lblgvTotAmt.Text = lblgvTotAmt.Text.Trim() != "" ? lblgvTotAmt.Text : "0.00";
-                                lblgvPSTAmt.Text = lblgvPSTAmt.Text.Trim() != "" ? lblgvPSTAmt.Text : "0.00";
+
+                                lblgvInvAmt.Text = string.IsNullOrWhiteSpace(lblgvInvAmt.Text) ? "0.00" : lblgvInvAmt.Text.Trim();
+                                lblgvGSTAmt.Text = string.IsNullOrWhiteSpace(lblgvGSTAmt.Text) ? "0.00" : lblgvGSTAmt.Text.Trim();
+                                lblgvTotAmt.Text = string.IsNullOrWhiteSpace(lblgvTotAmt.Text) ? "0.00" : lblgvTotAmt.Text.Trim();
+                                lblgvPSTAmt.Text = string.IsNullOrWhiteSpace(lblgvPSTAmt.Text) ? "0.00" : lblgvPSTAmt.Text.Trim();
+                                lblcashAmt.Text = string.IsNullOrWhiteSpace(lblcashAmt.Text) ? "0.00" : lblcashAmt.Text.Trim();
+
+                                string invType = rw.Cells.Count > 15 ? HttpUtility.HtmlDecode(rw.Cells[15].Text).Trim() : "";
+                                bool isCredit = string.Equals(invType, "Credit", StringComparison.OrdinalIgnoreCase);
+                                if (isCredit)
+                                {
+                                    rw.CssClass = "credit-invoice-row";
+                                    rw.BackColor = System.Drawing.ColorTranslator.FromHtml("#ff9999");
+                                    foreach (TableCell cell in rw.Cells)
+                                        cell.BackColor = System.Drawing.ColorTranslator.FromHtml("#ff9999");
+                                }
+
+                                if (isCredit && bothInvoiceTypes)
+                                    continue;
+
                                 invAmt += Convert.ToDouble(lblgvInvAmt.Text);
                                 invGST += Convert.ToDouble(lblgvGSTAmt.Text);
                                 invTot += Convert.ToDouble(lblgvTotAmt.Text);
@@ -155,7 +184,7 @@ namespace IMS.Report
         }
         private void bindSite(string selectedVal)
         {
-            Query.FillDDNon(ddlSite, "EXEC usp_GetSiteBySiteID '" + selectedVal + "'", "SiteName", "SiteCode");            
+            Query.FillDDNon(ddlSite, "EXEC usp_GetSiteBySiteID '" + selectedVal + "'", "SiteName", "SiteCode");
         }
         protected void btnExportToExcel_Click(object sender, EventArgs e)
         {
@@ -184,7 +213,7 @@ namespace IMS.Report
         protected void ddlSite_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (Session["SId"] != null)
-            {                
+            {
                 Query.FillDDNon(ddlVendor, "SELECT distinct tbl_vendor.VendorID,VendorName FROM tbl_Invoice INNER JOIN tbl_vendor ON tbl_Invoice.VendorId=tbl_vendor.VendorID WHERE tbl_Invoice.Siteid='" + ddlSite.SelectedValue + "' ORDER BY tbl_vendor.[VendorName]", "VendorName", "VendorId");
                 ddlVendor.Items.Insert(0, new ListItem("---Select---", "0"));
             }

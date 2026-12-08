@@ -72,7 +72,9 @@
     <Compile Include="CSStoreProvider.cs" />
     <Compile Include="FrontOfficePhysicalInventoryProvider.cs" />
     <Compile Include="GSTPayableProvider.cs" />
+    <Compile Include="PSTPayableProvider.cs" />
     <Compile Include="GSTCollectedPaidProvider.cs" />
+    <Compile Include="PSTCollectedPaidProvider.cs" />
     <Compile Include="InvoiceProvider.cs" />
     <Compile Include="ItemCategoryProvider.cs" />
     <Compile Include="LedgerProvider.cs" />

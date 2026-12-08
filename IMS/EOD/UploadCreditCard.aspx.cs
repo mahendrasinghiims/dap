@@ -35,7 +35,7 @@ namespace IMS.EOD
                 }
                 else
                 {
-                    Query.FillDDNon(ddlType, "SELECT CrCardNm AS CrCardNm FROM [CreditCardMaster] ORDER BY [CrCardNm]", "Particular", "CrCardNm");
+                    Query.FillDDNon(ddlType, "SELECT CrCardNm AS CrCardNm,Particular FROM [CreditCardMaster] ORDER BY [CrCardNm]", "Particular", "CrCardNm");
                     ddlType.Items.Insert(0, new ListItem("---Select---", "0"));
                 }
                 BindGridview();
@@ -62,6 +62,27 @@ namespace IMS.EOD
                 con.Close();
             }
         }
+        private void BindLastUplodedGridview()
+        {
+            string CS = ConfigurationManager.ConnectionStrings["SwiftIMSPark"].ConnectionString;
+            using (SqlConnection con = new SqlConnection(CS))
+            {
+                SqlCommand cmd;
+                cmd = new SqlCommand("sp_GetLastuplodedCreditCardData", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                string[] typeCard = ddlType.SelectedValue.Split('_');
+                typeCard[0] = typeCard[0].ToString().Replace("CIB", "CIBC").Replace("WAL", "Wallmart");
+                cmd.Parameters.AddWithValue("@TYPE_NAME", SqlDbType.VarChar).Value = typeCard[0].ToString().Trim();
+                cmd.Parameters.AddWithValue("@FromDate", SqlDbType.VarChar).Value = txtDate.Text.Trim();
+                cmd.Parameters.AddWithValue("@ToDate", SqlDbType.VarChar).Value = txtToDate.Text.Trim();
+                cmd.Parameters.AddWithValue("@SiteId", SqlDbType.VarChar).Value = "0";
+                cmd.Parameters.AddWithValue("@CreditCardNo", SqlDbType.VarChar).Value = ddlType.SelectedValue;
+                con.Open();
+                gvLastUploded.DataSource = cmd.ExecuteReader();
+                gvLastUploded.DataBind();
+                con.Close();
+            }
+        }
         protected void btnUpload_Click(object sender, EventArgs e)
         {
             try
@@ -78,9 +99,14 @@ namespace IMS.EOD
                         string FolderPath = "~/FileUpload/BankDetail/";
 
                         string FilePath = string.Concat(Server.MapPath(FolderPath + RandomName + FileName));
-
                         string[] filenames = Directory.GetFiles(Server.MapPath("~/FileUpload/BankDetail/"));
 
+                        DataTable uploadfile = Query.ShowResult.FetchDataTable("SELECT isnull(uploadid,0)uploadid FROM CreditCardMaster WHERE [CrCardNo]='" + ddlType.SelectedValue + "'");
+                        int fileformat = 0;
+                        if (uploadfile.Rows.Count > 0)
+                        {
+                            fileformat = Convert.ToInt32(uploadfile.Rows[0]["uploadid"]);
+                        }
                         if (filenames.Length > 0)
                         {
                             foreach (string filename in filenames)
@@ -97,36 +123,36 @@ namespace IMS.EOD
                             {
                                 FileUpload1.PostedFile.SaveAs(FilePath);
                                 string typeCard = ddlType.SelectedItem.Text.ToLower();
-                                if (typeCard.Contains("atb"))//ATB
+                                if(fileformat==1) //(typeCard.Contains("atb"))//ATB
                                 {
                                     CreditCardImport();
 
                                 }
-                                else if (typeCard.Contains("scotia"))//CIBC
+                                else if (fileformat == 2)// (typeCard.Contains("scotia"))//scotia
                                 {
                                     CreditCardScotiaImport();
                                 }
-                                else if (typeCard.Contains("cibc"))//CIBC
+                                else if (fileformat == 3)//(typeCard.Contains("cibc"))//CIBC
                                 {
                                     CreditCardImportCIBC();
                                 }
-                                else if (typeCard.Contains("pc") || typeCard.Contains("president choice"))//PC
+                                else if (fileformat == 4) //(typeCard.Contains("pc") || typeCard.Contains("president choice"))//PC
                                 {
                                     CreditCardImportpresident();
                                 }
-                                else if (typeCard.Contains("rbc") || typeCard.Contains("rbc dap"))//RBCC
+                                else if (fileformat == 5) //(typeCard.Contains("rbc") || typeCard.Contains("rbc dap"))//RBCC
                                 {
                                     CreditCardImportRBC();
                                 }
-                                else if (typeCard.Contains("wallmart"))//Wallmart
+                                else if (fileformat == 6) //(typeCard.Contains("wallmart"))//Wallmart
                                 {
                                     WallmartCreditCardImport();
                                 }
-                                else if (typeCard.Contains("amex"))//AMEX
+                                else if (fileformat == 7) //(typeCard.Contains("amex"))//AMEX
                                 {
                                     CreditCardImportAMEX();
                                 }
-                                else if (typeCard.ToLower().Contains("hinton"))//Hinton
+                                else if (fileformat == 8) //(typeCard.ToLower().Contains("hinton"))//Hinton
                                 {
                                     CreditCardImportHinton();
                                 }
@@ -223,6 +249,7 @@ namespace IMS.EOD
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             BindGridview();
+            BindLastUplodedGridview();
         }
         protected void btnClear_Click(object sender, EventArgs e)
         {
@@ -303,7 +330,8 @@ namespace IMS.EOD
                     {
 
                         decimal crAmount = 0M, dbAmount = 0M;
-                        if (!string.IsNullOrEmpty(item.BDebit) && item.BDebit.Contains("-")) dbAmount = Convert.ToDecimal(item.BDebit);
+                        if (!string.IsNullOrEmpty(item.BDebit) && item.BDebit.Contains("-")) 
+                            dbAmount = Convert.ToDecimal(item.BDebit);
                         else
                             crAmount = Convert.ToDecimal(item.BDebit);
 

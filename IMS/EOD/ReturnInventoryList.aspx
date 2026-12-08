@@ -28,7 +28,10 @@
                                     <table class="table">
                                         <tr>
                                             <td colspan="2">
-                                                <a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                <%--<a href='../../FileUpload/<%# Eval("SaleLink") %>' target="_blank">
+                                                    <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
+                                                </a>--%>
+                                                <a href='<%# IMS.OneDriveApiUploader.GetDownloadUrl(Eval("SaleLink").ToString()) %>' target="_blank">
                                                     <asp:Label ID="lblSaleLink" runat="server" Text='<%# Eval("PhysicalName") %>'></asp:Label>
                                                 </a>
                                             </td>
@@ -58,7 +61,7 @@
                                         <asp:BoundField HeaderText="Store" DataField="StockPointName" />
                                         <asp:BoundField HeaderText="SiteName" DataField="SiteName" />
                                         <asp:BoundField HeaderText="Item Name" DataField="ItemDescript" />
-                                        <asp:BoundField HeaderText="Actual Return Quantity" DataField="ReturnQuantityActual" />                                        
+                                        <asp:BoundField HeaderText="Actual Return Quantity" DataField="ReturnQuantityActual" />
                                         <asp:BoundField HeaderText="Settled Quantity" DataField="SetteleQty" />
                                         <asp:BoundField HeaderText="Bal Return Quantity" DataField="ReturnQuantity" />
                                         <asp:TemplateField HeaderText="Settle Quantity">

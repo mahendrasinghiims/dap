@@ -73,6 +73,61 @@
         .tableAmount {
             text-align: right; /* Set the alignment to right */
         }
+
+        .vs-loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, .65);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vs-loading-overlay.is-active {
+            display: flex;
+        }
+
+        .vs-loading-box {
+            width: 420px;
+            max-width: calc(100vw - 32px);
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .vs-loading-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .vs-progress {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .vs-progress > div {
+            height: 100%;
+            width: 40%;
+            background: #3c8dbc;
+            border-radius: 999px;
+            animation: vs-indeterminate 1.1s infinite ease-in-out;
+        }
+
+        @keyframes vs-indeterminate {
+            0% {
+                transform: translateX(-120%);
+            }
+
+            100% {
+                transform: translateX(280%);
+            }
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -558,6 +613,7 @@
             var category = $("#ddlCategory").val();
             var subcategory = $("#ddlSubCategory").val();
             var stockpoint = $("#ddlStockPoint").val();
+            var company = $("#ddlCompany").val();
             if (stockpoint == '') { stockpoint = 0; }
             if (category == '') { category = 0; }
             var role = '<%=Session["mRoleID"]%>';
@@ -568,7 +624,6 @@
             else {
                 siteId = ($("#ddlSite").val() || "0");
             }
-            $("#vsLoading").addClass("is-active");
             var dataToSend = {
                 fromDate: fDate,
                 toDate: tDate,
@@ -576,9 +631,11 @@
                 type: reportType,
                 ItemCategory: category,
                 StockPointID: stockpoint,
-                subcategory: subcategory
+                subcategory: subcategory,
+                company: company
             };
             if (fDate !== "" && tDate !== "") {
+                $("#vsLoading").addClass("is-active");
                 if (reportType == 1) {
                     $.ajax({
                         type: 'POST',
@@ -641,6 +698,9 @@
                         contentType: 'application/json; charset=utf-8',
                         dataType: 'json',
                         async: true,
+                        complete: function () {
+                            $("#vsLoading").removeClass("is-active");
+                        },
                         success: function (response) {
                             reset();
                             tblYearlyReportBody.empty();
@@ -694,6 +754,9 @@
                         contentType: 'application/json; charset=utf-8',
                         dataType: 'json',
                         async: true,
+                        complete: function () {
+                            $("#vsLoading").removeClass("is-active");
+                        },
                         success: function (response) {
                             reset();
                             tblDailyReportBody.empty();
@@ -737,9 +800,10 @@
                                         else if (item.ItemCategoryName == "Milk") {
                                             url = "../PhysInventory/PhyInvMilk.aspx";
                                         }
+                                        var linkSiteId = item.SiteId || (siteId && siteId !== '0' ? siteId : '');
                                         var row = '<tr>' +
                                             '<td>' + (index + 1) + '</td>' +
-                                            '<td><a id="aid" href="' + url + '?EODDt=' + item.StrTransactionDate + '"&SiteId=' + item.SiteId + ' target="_blank">' + item.StrTransactionDate + '</a></td>' +
+                                            '<td><a id="aid" href="' + url + '?EODDt=' + encodeURIComponent(item.StrTransactionDate || '') + '&SiteId=' + encodeURIComponent(linkSiteId) + '&sid=' + encodeURIComponent(linkSiteId) + '" target="_blank">' + item.StrTransactionDate + '</a></td>' +
                                             '<td>' + item.StockPointName + '</td>' +
                                             '<td>' + item.ItemCategoryName + '</td>' +
                                             '<td>' + item.Item + '</td>' +

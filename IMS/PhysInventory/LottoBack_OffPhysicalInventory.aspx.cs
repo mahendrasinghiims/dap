@@ -89,8 +89,11 @@ namespace IMS.PhysInventory
         }
         public void BindEODfile()
         {
+            string loadSiteId = Session["SId"].ToString();
+            if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                loadSiteId = Request.QueryString["SiteId"];
             string saleType = "Lotto";
-            List<EODFileModel> result = new SalesDocProvider().GetEodPurchaseFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), "Lotto", Session["SId"].ToString());
+            List<EODFileModel> result = new SalesDocProvider().GetEodPurchaseFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), "Lotto", loadSiteId);
             dlImg.DataSource = result;
             dlImg.DataBind();
         }
@@ -107,14 +110,17 @@ namespace IMS.PhysInventory
                 dt = dt.Date;
                 string siteId = "0";
                 _CategoryId = (int)ItemCategoryEnum.Lotto;
-                var voucherRecord = new LottoryProvider().GetLottoBackOffPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Lotto, Session["SId"].ToString());
+                string loadSiteId = Session["SId"].ToString();
+                if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                    loadSiteId = Request.QueryString["SiteId"];
+                var voucherRecord = new LottoryProvider().GetLottoBackOffPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.Lotto, loadSiteId);
 
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId != 20)
                                                       && LottoPhysicalInventoryMerge.ShouldDisplayItem(cc.Pk_ItemId)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
-                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
+                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + loadSiteId + "'");
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");

@@ -26,6 +26,8 @@ namespace IMS.EOD
                 Query.FillDDNon(ddlBank, "SELECT [BankId],[BankName] FROM [tbl_CreditCardBank] ORDER BY [BankName]", "BankName", "BankId");
                 ddlBank.Items.Insert(0, new ListItem("---Select---", "0"));
 
+                Query.FillDDNon(ddlformat, "SELECT UploadID,UploadFormat FROM tbl_UploadFormat ORDER BY UploadFormat", "UploadFormat", "UploadID");
+                ddlformat.Items.Insert(0, new ListItem("---Select---", "0"));
                 //Query.FillDDNon(ddlSite, "EXEC usp_GetSiteByCompanyID '0'", "SiteName", "SiteCode");
                 //ddlSite.Items.Insert(0, new ListItem("---Select---", "0"));
 
@@ -70,7 +72,7 @@ namespace IMS.EOD
             //}
             //else
             //{
-                ConsoTable = Query.ShowResult.FetchDataTable("SELECT [SNo],[dbo].[udf_Comp]([Companuy]) AS [CompanuyNm],[Companuy],[dbo].[udf_Site]([SiteId]) AS [SiteId],[SiteId] AS [SiteIds],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],CASE WHEN [CardStatus]=0 then 'InActive' ELSE 'Active' END CardStatus,[Particular] FROM [CreditCardMaster] WHERE CardStatus='" + status + "'");
+                ConsoTable = Query.ShowResult.FetchDataTable("SELECT CM.[SNo],[dbo].[udf_Comp](CM.[Companuy]) AS [CompanuyNm],CM.[Companuy],[dbo].[udf_Site](CM.[SiteId]) AS [SiteId],CM.[SiteId] AS [SiteIds],CM.[CrCardNm],CM.[CrCardNo],CM.[Bank],CM.[CreateDt],CM.[ExpDate],CM.[SCode],CASE WHEN CM.[CardStatus]=0 then 'InActive' ELSE 'Active' END CardStatus,CM.[Particular],ISNULL(CM.[UploadID],0) AS [UploadID],ISNULL(UF.[UploadFormat],'') AS [UploadFormat] FROM [CreditCardMaster] CM LEFT JOIN [tbl_UploadFormat] UF ON CM.[UploadID]=UF.[UploadID] WHERE CM.CardStatus='" + status + "'");
             //}
             if (ConsoTable != null && ConsoTable.Rows.Count > 0)
             {
@@ -145,8 +147,8 @@ namespace IMS.EOD
                 {
                     status = 0;
                 }
-                if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular]) " +
-                    "VALUES('0','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "'," + status + ",'" + txtParticular.Text + "')"))
+                if (Query.ShowResult.DMLanguage("INSERT INTO [CreditCardMaster]([SiteId],[CrCardNm],[CrCardNo],[Bank],[CreateDt],[ExpDate],[SCode],[CardStatus],[Particular],[UploadID]) " +
+                    "VALUES('0','" + txtCreditNm.Text.Trim() + "','" + txtCreditNo.Text.Trim() + "','" + ddlBank.SelectedValue + "','" + DateTime.Now.ToString("dd-MMM-yyyy") + "','" + txtEDate.Text + "','" + txtSecurityNo.Text.Trim() + "'," + status + ",'" + txtParticular.Text + "'," + SelectedUploadId() + ")"))
                 {
                     foreach (ListItem item in chkSiteList.Items)
                     {
@@ -261,6 +263,16 @@ namespace IMS.EOD
                 // Handle invalid value
                 ddlBank.SelectedIndex = 0; // Optional
             }
+            string uploadValue = (GridView1.SelectedRow.FindControl("hfgUploadID") as HiddenField)?.Value;
+            if (!string.IsNullOrEmpty(uploadValue) &&
+                ddlformat.Items.FindByValue(uploadValue) != null)
+            {
+                ddlformat.SelectedValue = uploadValue;
+            }
+            else
+            {
+                ddlformat.SelectedIndex = 0;
+            }
             //ddlBank.SelectedValue = (GridView1.SelectedRow.FindControl("hfgBank") as HiddenField).Value;
             btnSubmit.Style["display"] = "none";
             btnUpdate.Style["display"] = "inline-block";
@@ -315,11 +327,11 @@ namespace IMS.EOD
                 }
                 if (rbActive.Checked)
                 {
-                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='" + txtParticular.Text + "',ExpDate=" + expDateSql + ",Bank='" +ddlBank.SelectedValue+"' WHERE [SNo]='" + hfSNo.Value + "'");
+                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=1,[Particular]='" + txtParticular.Text + "',ExpDate=" + expDateSql + ",Bank='" +ddlBank.SelectedValue+"',UploadID=" + SelectedUploadId() + " WHERE [SNo]='" + hfSNo.Value + "'");
                 }
                 else
                 {
-                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='" + txtParticular.Text + "',ExpDate=" + expDateSql + ",Bank='" + ddlBank.SelectedValue + "' WHERE [SNo]='" + hfSNo.Value + "'");
+                    Query.ShowResult.DMLanguage("UPDATE [CreditCardMaster] SET [CardStatus]=0,[Particular]='" + txtParticular.Text + "',ExpDate=" + expDateSql + ",Bank='" + ddlBank.SelectedValue + "',UploadID=" + SelectedUploadId() + " WHERE [SNo]='" + hfSNo.Value + "'");
                 }
                 Query.ShowResult.DMLanguage("DELETE FROM [tbl_SiteCreditCardMapping] WHERE [CreditCardNo]='" + txtCreditNo.Text + "'");
                 foreach (ListItem item in chkSiteList.Items)
@@ -365,6 +377,8 @@ namespace IMS.EOD
         public void clearText()
         {
             ddlBank.SelectedIndex = 0;
+            if (ddlformat.Items.Count > 0)
+                ddlformat.SelectedIndex = 0;
             txtCreditNm.Text = "";
             txtCreditNo.Text = "";
             txtEDate.Text = "";
@@ -401,6 +415,13 @@ namespace IMS.EOD
         protected void rbInActive_CheckedChanged(object sender, EventArgs e)
         {
             BindGridview();
+        }
+
+        private string SelectedUploadId()
+        {
+            if (ddlformat.SelectedIndex > 0 && int.TryParse(ddlformat.SelectedValue, out int uploadId))
+                return uploadId.ToString();
+            return "0";
         }
 
         private static readonly string[] ExpiryDateFormats =

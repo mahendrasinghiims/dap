@@ -977,7 +977,7 @@
                                                 //'<td class="tableAmount EFTNotification">' + parseFloat(item.EFTNotification).toFixed(2) + '</td>' +
                                                 '<td class="tableAmount EFTNotification">' + '<a href="../EOD/ElectronicSettlement_PDI.aspx?sid=' + encodeURIComponent(item.SiteCode) +
                                                 '&dt=' + encodeURIComponent(item.StrSessionDate) +
-                                                '" target="_blank" class="settlement-link">' + parseFloat(item.TotalSettlementfromPDI).toFixed(2) + '</a></td>' +
+                                                '" target="_blank" class="settlement-link">' + parseFloat(item.EFTNotification).toFixed(2) + '</a></td>' +
                                                 '<td class="tableAmount TotalDailyRent">' + parseFloat(item.TotalDailyRent).toFixed(2) + '</td>' +
                                                 '<td class="tableAmount TotalDailyCharges">' + parseFloat(item.TotalDailyCharges).toFixed(2) + '</td>' +
                                                 '<td class="tableAmount TotalDailyCredits">' + parseFloat(item.TotalDailyCredits).toFixed(2) + '</td>' +

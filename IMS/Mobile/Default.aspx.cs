@@ -39,20 +39,13 @@ namespace IMS.Mobile
                         {
                             if (dt.Rows.Count > 0)
                             {
-                                //Session["EmpNm"] = dt.Rows[0]["EmpName"].ToString();
-                                //Session["mRoleID"] = dt.Rows[0]["RoleId"].ToString();
-                                //Session["mDesig"] = dt.Rows[0]["DesignationId"].ToString();
-                                //Session["VId"] = dt.Rows[0]["CompId"].ToString();//CompanyId/Brand Master
-                                //Session["VName"] = dt.Rows[0]["VendorName"].ToString();
                                 Session["SId"] = dt.Rows[0]["SiteId"].ToString();
                                 Session["SNm"] = dt.Rows[0]["SiteNm"].ToString();
-                                Session["EId"] = dt.Rows[0]["EmpId"].ToString();
-                                //Session["SiteInfo"] = dt.Rows[0]["SiteInfo"].ToString();
+                                Session["EId"] = dt.Rows[0]["EmpId"].ToString();                                
                                 Session["SNo"] = dt.Rows[0]["SNo"].ToString();
                                 Session["UserId"] = dt.Rows[0]["UserId"].ToString();
                                 Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
-                                //Session["EODDt"] = null;
-                                //Session["DEODt"] = null;
+                                Session["mobileuser"] = "1";
                                 Response.Redirect("CreditCardVoucher.aspx");
                                    
                             }

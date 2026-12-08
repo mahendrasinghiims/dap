@@ -121,15 +121,12 @@ D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\IMSEntityModel.dll.con
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\IMSEntityModel.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\IMSEntityModel.pdb
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\AjaxControlToolkit.dll
-D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\DocumentFormat.OpenXml.dll
-D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\DocumentFormat.OpenXml.Framework.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\EntityFramework.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\EntityFramework.SqlServer.dll
-D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\DocumentFormat.OpenXml.xml
-D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\DocumentFormat.OpenXml.Framework.xml
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\EntityFramework.xml
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\bin\Release\EntityFramework.SqlServer.xml
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\obj\Release\IMSEntityModel.csproj.CoreCompileInputs.cache
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\obj\Release\IMSEntityModel.csproj.CopyComplete
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\obj\Release\IMSEntityModel.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\obj\Release\IMSEntityModel.pdb
+D:\DAP\ERP\park\RetailERP_Park\IMSEntityModel\obj\Release\IMSEntityModel.csproj.AssemblyReference.cache

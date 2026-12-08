@@ -24,6 +24,15 @@ namespace IMS.Common
         protected global::System.Web.UI.WebControls.HiddenField hdnwork;
 
         /// <summary>
+        /// hdnDeoCutoff control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnDeoCutoff;
+
+        /// <summary>
         /// dvEODLast control.
         /// </summary>
         /// <remarks>

@@ -1,4 +1,5 @@
 ﻿using Data_Access;
+using IMS.Helpers;
 using IMSCommon;
 using IMSDataProvider;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
@@ -48,8 +49,9 @@ namespace IMS.Audit
                 {
                     Session["Datetime"] = System.DateTime.Now.ToString("yyyy-MM-dd");
                     RestoreFilterFromSession();
-                    LoadAudit();
+                    string notice = LoadAudit();
                     SetFilterMessage();
+                    ShowPendingAuditNotice(notice);
                     Session["AuditType"] = "ssvr";
                     if(PreviousPage!=null && PreviousPage.IsCrossPagePostBack)
                     {
@@ -105,8 +107,9 @@ namespace IMS.Audit
             txtToDate.Text = toText;
             Session[SessionDateFromKey] = fromText;
             Session[SessionDateToKey] = toText;
-            LoadAudit();
+            string notice = LoadAudit();
             SetFilterMessage();
+            ShowPendingAuditNotice(notice);
         }
 
         private void ShowFilterError(string message)
@@ -130,7 +133,7 @@ namespace IMS.Audit
             lblFilterMsg.Text = "";
             Session.Remove(SessionDateFromKey);
             Session.Remove(SessionDateToKey);
-            LoadAudit();
+            ShowPendingAuditNotice(LoadAudit());
         }
 
         private void RestoreFilterFromSession()
@@ -141,7 +144,14 @@ namespace IMS.Audit
                 txtToDate.Text = Session[SessionDateToKey].ToString();
         }
 
-        private void LoadAudit()
+        private void ShowPendingAuditNotice(string notice)
+        {
+            if (string.IsNullOrEmpty(notice))
+                return;
+            ShowFilterError(notice);
+        }
+
+        private string LoadAudit()
         {
             sql = "EXEC [dbo].[usp_GetAuditStatus] '" + Session["SId"].ToString() + "'";
             DataSet ds = Query.ShowResult.FetchDataSet(sql);
@@ -149,6 +159,7 @@ namespace IMS.Audit
             DateTime toDate;
             DateTime? from = TryParseFilterDate(txtDateFrom.Text, out fromDate) ? fromDate : (DateTime?)null;
             DateTime? to = TryParseFilterDate(txtToDate.Text, out toDate) ? toDate : (DateTime?)null;
+            string notice = LimitToPendingAudit(ref from, ref to);
 
             BindCashPayOut(FilterByDate(ds.Tables[0], from, to));
             BindBankPayOut(FilterByDate(ds.Tables[1], from, to));
@@ -156,6 +167,38 @@ namespace IMS.Audit
             BindInvoiceList(FilterByDate(ds.Tables[3], from, to));
             BindOtherInventory(FilterByDate(ds.Tables[4], from, to));
             BindMiscDocument(FilterByDate(ds.Tables[5], from, to));
+            return notice;
+        }
+
+        private string LimitToPendingAudit(ref DateTime? from, ref DateTime? to)
+        {
+            DateTime pending;
+            if (!AuditDateGate.IsEnabled || Session["SId"] == null || !AuditDateGate.TryGetEarliestPending(Session["SId"].ToString(), out pending))
+                return null;
+
+            DateTime allowed = AuditDateGate.AllowedThrough(pending);
+            if (from.HasValue && from.Value.Date > allowed.Date)
+            {
+                from = pending.Date;
+                to = allowed.Date;
+                txtDateFrom.Text = pending.ToString("dd-MMM-yyyy");
+                txtToDate.Text = allowed.ToString("dd-MMM-yyyy");
+                Session[SessionDateFromKey] = txtDateFrom.Text;
+                Session[SessionDateToKey] = txtToDate.Text;
+                return AuditDateGate.PendingMessage(pending);
+            }
+            if (!to.HasValue || to.Value.Date > allowed.Date)
+            {
+                bool askedLater = to.HasValue && to.Value.Date > allowed.Date;
+                to = allowed.Date;
+                if (askedLater)
+                {
+                    txtToDate.Text = allowed.ToString("dd-MMM-yyyy");
+                    Session[SessionDateToKey] = txtToDate.Text;
+                }
+                return AuditDateGate.PendingMessage(pending);
+            }
+            return null;
         }
 
         private void SetFilterMessage()

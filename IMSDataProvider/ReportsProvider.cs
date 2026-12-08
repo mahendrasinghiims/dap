@@ -642,10 +642,13 @@ namespace IMSDataProvider
                   FROM dbo.tbl_Invoice t1
                   INNER JOIN dbo.tbl_Vendor t2 ON t2.VendorID = t1.VendorID
                   INNER JOIN dbo.ModeOfPayment t3 ON t3.ModeOfPaymentID = t2.MOPID
-                  INNER JOIN dbo.tbl_EODFile e
-                      ON e.PhysicalName = t1.InvoiceFileName
-                     AND e.siteid = t1.siteid
-                     AND CONVERT(DATE, e.InitDate) = CONVERT(DATE, t1.InvoiceDate)
+                  INNER JOIN dbo.tbl_EODFile e				  
+					ON
+					(
+						t1.EODFileID = CAST(e.EODFileID AS VARCHAR(50))
+						OR t1.EODFileID = e.FileGroupNumber
+					)
+					AND t1.SiteId = e.SiteId
                   WHERE e.SaleType = 'Purchase/Invoice'
                     AND t1.SiteId = {0}
                     AND CONVERT(DATE, t1.InvoiceDate) >= {1}
@@ -661,22 +664,22 @@ namespace IMSDataProvider
             }
             catch
             {
-                // Fallback: sum invoices by site/date only (same as previous behaviour)
-                invoiceGstPaid = db.ExecuteStoreQuery<decimal?>(
-                    @"SELECT SUM(ISNULL(InvoiceGSTAmount, 0))
-                      FROM dbo.tbl_Invoice
-                      WHERE SiteId = {0}
-                        AND CONVERT(DATE, InvoiceDate) >= {1}
-                        AND CONVERT(DATE, InvoiceDate) <= {2}",
-                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+                //// Fallback: sum invoices by site/date only (same as previous behaviour)
+                //invoiceGstPaid = db.ExecuteStoreQuery<decimal?>(
+                //    @"SELECT SUM(ISNULL(InvoiceGSTAmount, 0))
+                //      FROM dbo.tbl_Invoice
+                //      WHERE SiteId = {0}
+                //        AND CONVERT(DATE, InvoiceDate) >= {1}
+                //        AND CONVERT(DATE, InvoiceDate) <= {2}",
+                //    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
 
-                invoiceAmount = db.ExecuteStoreQuery<decimal?>(
-                    @"SELECT SUM(ISNULL(InvoiceAmount, 0))
-                      FROM dbo.tbl_Invoice
-                      WHERE SiteId = {0}
-                        AND CONVERT(DATE, InvoiceDate) >= {1}
-                        AND CONVERT(DATE, InvoiceDate) <= {2}",
-                    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
+                //invoiceAmount = db.ExecuteStoreQuery<decimal?>(
+                //    @"SELECT SUM(ISNULL(InvoiceAmount, 0))
+                //      FROM dbo.tbl_Invoice
+                //      WHERE SiteId = {0}
+                //        AND CONVERT(DATE, InvoiceDate) >= {1}
+                //        AND CONVERT(DATE, InvoiceDate) <= {2}",
+                //    siteCode, rangeStart, rangeEnd).FirstOrDefault() ?? 0M;
             }
 
             decimal totalGstReceived = salesGstCollected + pdiGstCollectedReceived + otherGstReceived;
@@ -1128,7 +1131,7 @@ namespace IMSDataProvider
             return ExecuteSQLQueryToList<T>(_proc, sqlparams);
         }
         private List<T> ExecuteInventoryCommonReportProcedure<T>(ReportTypeEnum reportType, string siteCode = "", string empId = "",
-                                                       DateTime? fromDate = null, DateTime? toDate = null, int ItemCategory = 0, int StockPointID = 0, int subcategory = 0) where T : class
+                                                       DateTime? fromDate = null, DateTime? toDate = null, int ItemCategory = 0, int StockPointID = 0, int subcategory = 0,string company="0") where T : class
         {
             var sqlparams = new SqlParameter[]{
                           new SqlParameter {ParameterName="@spTypeId",Value=(int)reportType},
@@ -1138,10 +1141,20 @@ namespace IMSDataProvider
                           new SqlParameter {ParameterName="@ToDate",Value=toDate},
                           new SqlParameter {ParameterName="@ItemCategory",Value=ItemCategory},
                           new SqlParameter {ParameterName="@StockPointID",Value=StockPointID},
-                          new SqlParameter {ParameterName="@SubItemCategory",Value=subcategory}
+                          new SqlParameter {ParameterName="@SubItemCategory",Value=subcategory},
+                          new SqlParameter {ParameterName="@Company",Value=company}
                     };
-            var _proc = @"Get_InventoryReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@ItemCategory,@StockPointID,@SubItemCategory";
-            return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+            var _proc = @"Get_InventoryReport @spTypeId,@SiteCode,@EmployeeId,@FromDate,@ToDate,@ItemCategory,@StockPointID,@SubItemCategory,@Company";
+            int? previousTimeout = this.Database.CommandTimeout;
+            this.Database.CommandTimeout = 180;
+            try
+            {
+                return ExecuteSQLQueryToList<T>(_proc, sqlparams);
+            }
+            finally
+            {
+                this.Database.CommandTimeout = previousTimeout;
+            }
         }
         #endregion
 
@@ -2165,7 +2178,7 @@ namespace IMSDataProvider
         /// <param name="fromDate"></param>
         /// <param name="toDate"></param>
         /// <returns></returns>
-        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null, int ItemCategoryId = 0, int StockPointID = 0, int subcategory = 0)
+        public List<InventoryReportModel> GetInventoryReport(ReportTypeEnum reportType, string siteCode = "", DateTime? fromDate = null, DateTime? toDate = null, int ItemCategoryId = 0, int StockPointID = 0, int subcategory = 0,string company="0")
         {
             try
             {
@@ -2174,18 +2187,18 @@ namespace IMSDataProvider
                 // This code will get Inventory Monthly Report
                 if (reportType == ReportTypeEnum.InventoryMonthlyReport)
                 {
-                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory, company);
                     return result;
                 }
                 //Inventory Yearly Report
                 else if (reportType == ReportTypeEnum.InventoryYearlyReport)
                 {
-                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(reportType, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory, company);
                     return result;
                 }
                 else
                     // This code will get Inventory Daily Report
-                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory);
+                    result = ExecuteInventoryCommonReportProcedure<InventoryReportModel>(ReportTypeEnum.InventoryDailyReport, siteCode, "", fromDate, toDate, ItemCategoryId, StockPointID, subcategory, company);
                 return result;
             }
             catch (Exception ex)

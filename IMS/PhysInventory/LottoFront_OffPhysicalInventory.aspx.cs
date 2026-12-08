@@ -53,15 +53,15 @@ namespace IMS.PhysInventory
                         btnApproved.Style["display"] = "none";
                     btnReturn.Style["display"] = "none";
                     lblMsg.Text = "";
-                    if (Session["EODDt"].ToString() != "")
+                    if (Session["EODDt"] != null && Session["EODDt"].ToString() != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }                    
+                    }
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                     }
-                    if (Request.QueryString["EODDt"] != null)
+                    if (!string.IsNullOrEmpty(Request.QueryString["EODDt"]))
                     {
                         txtDate.Text = Request.QueryString["EODDt"].ToString();
                     }
@@ -83,8 +83,11 @@ namespace IMS.PhysInventory
         }
         public void BindEODfile()
         {
+            string loadSiteId = Session["SId"].ToString();
+            if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                loadSiteId = Request.QueryString["SiteId"];
             string saleType = "Lotto";
-            List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            List<EODFileModel> result = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), loadSiteId);
             dlImg.DataSource = result;
             dlImg.DataBind();
         }
@@ -99,14 +102,17 @@ namespace IMS.PhysInventory
             try
             {
                 dt = dt.Date;
-                var voucherRecord = new LottoryProvider().GetLottoPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId, Session["SId"].ToString());
+                string loadSiteId = Session["SId"].ToString();
+                if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                    loadSiteId = Request.QueryString["SiteId"];
+                var voucherRecord = new LottoryProvider().GetLottoPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId, loadSiteId);
                 // var voucherRecord1 = new FrontOfficePhysicalInventoryProvider().GetPhysicalInventoryForFrontEndVoucher(Convert.ToDateTime(txtDate.Text), _CategoryId);
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => LottoPhysicalInventoryMerge.ShouldDisplayItem(cc.Pk_ItemId)
                                                       && (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
-                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + Session["SId"].ToString() + "'");
+                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','" + loadSiteId + "'");
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");

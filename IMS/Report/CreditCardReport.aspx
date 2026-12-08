@@ -212,8 +212,8 @@
                                                     <th class="thead1" style="text-align: center;">Date</th>
                                                     <th class="thead1" style="text-align: center;">Site</th>
                                                     <th class="thead1" style="text-align: center;">Description</th>
-                                                    <th class="thead1" style="text-align: center;">Inflow</th>                                                    
-                                                    <th class="thead1" style="text-align: center;">Outflow</th>
+                                                    <th class="thead1" style="text-align: center;">Outflow</th>                                                    
+                                                    <th class="thead1" style="text-align: center;">Inflow</th>
                                                     <th class="thead1" style="text-align: center;">InvoiceId</th>    
                                                     <th class="thead1" style="text-align: center;">Credit Card Exp</th>                                                                                        
                                                     <th class="thead1" style="text-align: center;">CC(Bank Payment)</th>
@@ -235,8 +235,8 @@
                                                     <th class="thead1" style="text-align: center;">Date</th>
                                                     <th class="thead1" style="text-align: center;">Site</th>
                                                     <th class="thead1" style="text-align: center;">Description</th>
-                                                    <th class="thead1" style="text-align: center;">Inflow</th>
                                                     <th class="thead1" style="text-align: center;">Outflow</th>
+                                                    <th class="thead1" style="text-align: center;">Inflow</th>
                                                     <th class="thead1" style="text-align: center;">InvoiceId</th>
                                                     <th class="thead1" style="text-align: center;">Credit Card Exp</th>
                                                     <th class="thead1" style="text-align: center;">CC(Bank Payment)</th>

@@ -62,16 +62,16 @@ D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCom
 D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CopyComplete
 D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.dll
 D:\Unilink\Working Project\DAP Project\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.pdb
-D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.dll.config
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.pdb
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.AssemblyReference.cache
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.dll
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.pdb
+D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\IMSCommon.dll.config
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\AjaxControlToolkit.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.SqlServer.dll
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.xml
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\bin\Debug\EntityFramework.SqlServer.xml
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CoreCompileInputs.cache
-D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.dll
-D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.pdb
-d:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.AssemblyReference.cache
 D:\DAP\ERP\park\RetailERP_Park\IMSCommon\obj\Debug\IMSCommon.csproj.CopyComplete

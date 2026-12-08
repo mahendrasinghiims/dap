@@ -50,15 +50,15 @@ namespace IMS.PhysInventory
                         btnApproved.Style["display"] = "none";
                     btnReturn.Style["display"] = "none";
                     lblMsg.Text = "";
-                    if (Session["EODDt"].ToString() != "")
+                    if (Session["EODDt"] != null && Session["EODDt"].ToString() != "")
                     {
                         txtDate.Text = Session["EODDt"].ToString();
-                    }                    
+                    }
                     else
                     {
                         txtDate.Text = DateTime.Now.ToString("dd-MMM-yyyy");
                     }
-                    if (Request.QueryString["EODDt"] != null)
+                    if (!string.IsNullOrEmpty(Request.QueryString["EODDt"]))
                     {
                         txtDate.Text = Request.QueryString["EODDt"].ToString();
                     }
@@ -79,11 +79,16 @@ namespace IMS.PhysInventory
         }
         public void BindEODfile()
         {
+            
+            string loadSiteId = Session["SId"].ToString();
+            if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                loadSiteId = Request.QueryString["SiteId"];
+
             string SurveyShift = "EOD Reconciliation";
-            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            List<EODFileModel> result1 = new SalesDocProvider().GetEodFileLinksByDateSurveyShift(SurveyShift, Convert.ToDateTime(txtDate.Text), loadSiteId);
 
             string saleType = "Merchandise Sales";
-            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), Session["SId"].ToString());
+            List<EODFileModel> result2 = new SalesDocProvider().GetEodFileLinksByDate(saleType, Convert.ToDateTime(txtDate.Text), loadSiteId);
 
             List<EODFileModel> combinedResult = result1.Concat(result2).ToList();
             dlImg.DataSource = combinedResult;
@@ -108,13 +113,16 @@ namespace IMS.PhysInventory
             try
             {
                 dt = dt.Date;
-                var voucherRecord = new PhysicalInventoryProvider().GetPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.ECigarette, Session["SId"].ToString());
+                string loadSiteId = Session["SId"].ToString();
+                if (!string.IsNullOrEmpty(Request.QueryString["SiteId"]))
+                    loadSiteId = Request.QueryString["SiteId"];
+                var voucherRecord = new PhysicalInventoryProvider().GetPhysicalInventoryVoucher(Convert.ToDateTime(txtDate.Text), (int)ItemCategoryEnum.ECigarette, loadSiteId);
 
                 Pk_SalesDocId = voucherRecord.PhysicalInventoryId;
                 gvFuel.DataSource = voucherRecord.PhysicalInventoryVoucherItemList.Where(cc => (cc.SubCategoryId == subCategoryId || subCategoryId == 0)
                                                       && (cc.SubSubCategoryId == subSubCategoryId || subSubCategoryId == 0)).ToList(); ;
                 gvFuel.DataBind();
-                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','"+Session["SId"].ToString()+"'");
+                DataTable dtCon = Query.ShowResult.FetchDataTable("EXEC usp_GetConsolidateStatus '" + txtDate.Text + "','"+ loadSiteId + "'");
                 if (voucherRecord.PhysicalInventoryVoucherItemList.Count > 0)
                 {
                     TextBox txtFVolume = (TextBox)gvFuel.FooterRow.FindControl("lblFVolume");

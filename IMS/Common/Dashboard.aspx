@@ -55,6 +55,7 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="hdnwork" runat="server" Value="0" />
+    <asp:HiddenField ID="hdnDeoCutoff" runat="server" Value="" />
     <script src="../Scripts/jquery.min2.1.1.js" type="text/javascript"></script>
     <div class="content-wrapper" style="height: 2500px;">
         <div class="box-header with-border">
@@ -217,7 +218,7 @@
                             <!-- /.box-header -->
                             <div class="box-body">
                                 <div class="table-responsive" style="height: 150px; overflow: scroll;">
-                                    <asp:GridView ID="gvPaperStatus" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered table-striped">
+                                    <asp:GridView ID="gvPaperStatus" ShowHeaderWhenEmpty="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered table-striped" OnRowDataBound="gvPaperStatus_RowDataBound">
                                         <Columns>
                                             <asp:TemplateField HeaderText="SNo">
                                                 <ItemTemplate>
@@ -557,6 +558,7 @@
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:BoundField HeaderText="Status" DataField="Status" />
+                                        <asp:BoundField HeaderText="Type" DataField="InvType" />
                                     </Columns>
                                 </asp:GridView>
                             </div>
@@ -623,12 +625,7 @@
                                             <tr>
                                                 <td style="text-align: left;"><a href="../PhysInventory/PhyInventoryTobaccoBackOfficeReport.aspx?CategoryId=7&SubCategortId=0">E-Cigarette	</a>
                                                 </td>
-                                            </tr>
-                                            <%-- <tr>
-                                            <td style="text-align: left;">
-                                                <a href="../PhysInventory/E-CigrateReport.aspx?CategoryId=7">E-Cigarette	</a>
-                                            </td>
-                                        </tr>--%>
+                                            </tr>                                            
                                         </tbody>
                                     </table>
                                 </div>
@@ -678,60 +675,7 @@
                 <br />
                 <br />
                 <br />
-                <br />
-
-
-
-                <%--<div class="col-md-12">
-                    <asp:Panel ID="pCSEx" runat="server" class="form-control" Style="min-height: 200px;"
-                        GroupingText="Daily Sales">
-                        <div class="row">
-                            <div class="col-lg-3 col-xs-6">
-                                <div class="small-box bg-aqua" style="text-align: center; height: 30px; width: 150px;">
-                                    <a href="../EOD/FuelStatus.aspx" class="small-box-footer">Fuel Sale &nbsp;&nbsp;<asp:Label
-                                        ID="lblFuelCount" runat="server" Text="(0)"></asp:Label>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-green" style="text-align: center; height: 30px; width: 150px;">
-                                    <a href="../EOD/TobaccoStatus.aspx" class="small-box-footer">Tobacco Sale &nbsp;&nbsp;<asp:Label
-                                        ID="lblTobaccoCount" runat="server" Text="(0)"></asp:Label></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <div class="small-box bg-red" style="text-align: center; height: 30px; width: 150px;">
-                                    <a href="../EOD/LottoStatus.aspx" class="small-box-footer">Lotto Sale &nbsp;&nbsp;<asp:Label
-                                        ID="lblLottoCount" runat="server" Text="(0)"></asp:Label></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <div class="small-box bg-orange" style="text-align: center; height: 30px; width: 150px;">
-                                    <a href="../EOD/MilkStatus.aspx" class="small-box-footer">Milk Sale &nbsp;&nbsp;<asp:Label
-                                        ID="lblMilkCount" runat="server" Text="(0)"></asp:Label></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-3 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-yellow" style="text-align: center; height: 30px; width: 150px;">
-                                    <a href="../EOD/OtherStatus.aspx" class="small-box-footer">Other Sale &nbsp;&nbsp;<asp:Label
-                                        ID="lblOtherCount" runat="server" Text="(0)"></asp:Label></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-blue" style="text-align: center; height: 30px; width: 150px;">
-                                    <a href="../EOD/TenderStatus.aspx" class="small-box-footer">Tender Sale &nbsp;&nbsp;<asp:Label
-                                        ID="lblTenderCount" runat="server"></asp:Label></a>
-                                </div>
-                            </div>                            
-                        </div>
-
-                    </asp:Panel>
-                </div>--%>
+                <br />                
                 <br />
                 <br />
                 <br />
@@ -783,152 +727,7 @@
                             </asp:TemplateField>
                         </Columns>
                     </asp:GridView>
-                </div>
-                <%--<div class="col-md-12">
-                    <asp:Panel ID="pnlToday" runat="server" class="form-control" Style="min-height: 440px;">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <strong style="font-size: 20px">Monthly Sale</strong>
-
-                            </div>
-                            <div class="col-md-6">
-                                <strong style="font-size: 20px; float: right; color: Red;">
-                                    <asp:Label ID="lblGrandTotalOfSale" runat="server"></asp:Label>
-                                </strong>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div style="text-align: right;" class="col-lg-12 col-xs-6">
-                                <asp:Label ID="lblTotalDonut" runat="server" Style="color: Red; font-size: 20px;"></asp:Label>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <div class="small-box bg-aqua">
-                                    <a href="#" class="small-box-footer">Fuel Sale </a>
-                                    <div class="inner" style="height: 120px; width: 130px; overflow: auto">
-                                       
-                                        <center>
-                                            <asp:Label ID="lblFuelSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
-                                        </center>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-green">
-                                    <a href="#" class="small-box-footer">Tobacco Sale </a>
-                                    <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                       
-                                        <center>
-                                            <asp:Label ID="lblTobaccoSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
-                                        </center>
-                                    </div>
-                                   
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <div class="small-box bg-red">
-                                    <a href="#" class="small-box-footer">Lotto Sale </a>
-                                    <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                       
-                                        <center>
-                                            <asp:Label ID="lblLottoSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
-                                        </center>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <div class="small-box bg-orange">
-                                    <a href="#" class="small-box-footer">Milk Sale </a>
-                                    <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        
-                                        <center>
-                                            <asp:Label ID="lblMilkSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
-                                        </center>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-3 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-yellow">
-                                    <a href="#" class="small-box-footer">Other Sale </a>
-                                    <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                      
-                                        <center>
-                                            <asp:Label ID="lblOtherSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
-                                        </center>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-blue">
-                                    <a href="#" class="small-box-footer">Tender Sale </a>
-                                    <div class="inner" style="text-align: center; height: 120px; width: 130px; overflow: auto">
-                                        
-                                        <center>
-                                            <asp:Label ID="lblTenderSaleAmount" runat="server" Style="font-size: 25px; font-weight: 600; margin-top: 50%"></asp:Label>
-                                        </center>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-xs-6">
-                                <!-- small box -->
-                                <div class="small-box bg-aqua">
-                                    <div class="inner" style="text-align: center;">
-                                        <table width="100%">
-                                            <tr>
-                                                <td>
-                                                    <h5>
-                                                        <a href="../EOD/CashPayoutStatus.aspx" target="_blank" style="color: White;">
-                                                            <asp:Label ID="Label27" runat="server" Text="Cash Payout"></asp:Label></a></h5>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group has-success" id="dvOk" runat="server" style="display: none;">
-                                                        <label class="control-label" for="inputSuccess">
-                                                            <i class="fa fa-check" style="font-size: 20px;"></i>
-                                                        </label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <h5>
-                                                        <a href="../EOD/BankDropsStatus.aspx" target="_blank" style="color: White;">
-                                                            <asp:Label ID="Label28" runat="server" Text="Bank Drops"></asp:Label></a></h5>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group has-success" id="dvOk2" runat="server" style="display: none;">
-                                                        <label class="control-label" for="inputSuccess">
-                                                            <i class="fa fa-check" style="font-size: 20px;"></i>
-                                                        </label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <a href="../EOD/SettlementAdviceStatus.aspx" target="_blank" style="color: White;">
-                                                        <asp:Label ID="Label29" runat="server" Text="Settlement Advice"></asp:Label></a>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group has-success" id="dvOk3" runat="server" style="display: none;">
-                                                        <label class="control-label" for="inputSuccess">
-                                                            <i class="fa fa-check" style="font-size: 20px;"></i>
-                                                        </label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </asp:Panel>
-                </div>--%>
+                </div>                
             </div>
             <div class="col-lg-4 col-xs-6">
                 <div class="row">
@@ -1307,135 +1106,10 @@
                         </div>
                         <!-- /.box -->
                     </div>
-                </div>
-                <%-- <div class="row">
-                    <div class="col-lg-12 col-xs-12">
-                        <!-- TABLE: LATEST ORDERS -->
-                        <div class="box box-info">
-                            <div class="box-header with-border">
-                                <h5 class="box-title">Weekly Sales</h5>
-                                <div class="box-tools pull-right">                                   
-                                </div>
-                            </div>
-                            <!-- /.box-header -->
-                            <div class="box-body">
-                                <div class="table-responsive">
-                                    <table class="table no-margin">
-                                        <thead>
-                                            <tr>
-                                                <th style="text-align: center;">Content
-                                                </th>
-                                                <th style="text-align: center;">Sales
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            
-                <tr>
-                    <td style="text-align: left;">Gross Fuel Sale ($)
-                    </td>
-                    <td style="text-align: right;">
-                        <asp:Label ID="lblGrossFuelDoll" runat="server"></asp:Label>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;">Tobacco Gross Sale
-                    </td>
-                    <td style="text-align: right;">
-                        <asp:Label ID="lblTobaccoGross" runat="server"></asp:Label>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;">Lotto Gross Sale
-                    </td>
-                    <td style="text-align: right;">
-                        <asp:Label ID="lblLottoGross" runat="server"></asp:Label>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;">Milk Gross Sale
-                    </td>
-                    <td style="text-align: right;">
-                        <asp:Label ID="lblMilkGross" runat="server"></asp:Label>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;">Tender Gross Sale
-                    </td>
-                    <td style="text-align: right;">
-                        <asp:Label ID="lblTendetGross" runat="server"></asp:Label>
-                    </td>
-                </tr>
-                </tbody>
-                                    </table>                                    
-            </div>
-            <!-- /.table-responsive -->
-    </div>
-
-    </div>
-                        <!-- /.box -->
-    </div>
-                </div>
-                <div class="box box-success">
-                    <!-- /.box-header -->
-                    <div class="box-header with-border">
-                        <h3 class="box-title">Monthly Sale ( In % )</h3>
-                        <asp:Label ID="lblTotalDonut1" runat="server" Style="color: Red; font-size: 20px; display: none;"></asp:Label>
-                    </div>
-                    <div class="box-body">
-                        <div class="row">
-                            <div class="col-md-8">
-                                <div class="chart-responsive">
-                                    <canvas id="pieChart" height="200"></canvas>
-                                </div>
-                                <!-- ./chart-responsive -->
-                            </div>
-                            <!-- /.col -->
-                            <div class="col-md-4">
-                                <ul class="chart-legend clearfix">
-                                    <li><i class="fa fa-circle-o text-aqua"></i>Fuel</li>
-                                    <li><i class="fa fa-circle-o text-green"></i>Tobacco</li>
-                                    <li><i class="fa fa-circle-o text-red"></i>Lotto</li>
-                                    <li><i class="fa fa-circle-o text-orange"></i>Milk</li>
-                                    <li><i class="fa fa-circle-o text-yellow"></i>C-Store</li>
-                                </ul>
-                            </div>
-                            <!-- /.col -->
-
-                        </div>
-                        <!-- /.row -->
-                    </div>
-                    <!-- /.box-body -->
-                </div>
-                --%>
+                </div>                
                 <br />
                 <br />
 
-
-                <!-- /.box -->
-                <!-- BAR CHART -->
-                <%--<div class="box box-success" style="display: none;">
-                    <div class="box-header with-border">
-                        <h3 class="box-title">Bar Chart of Sales</h3>
-                        <div class="box-tools pull-right">
-                        </div>
-                        <div class="box-tools pull-right">
-                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
-                                <i class="fa fa-minus"></i>
-                            </button>
-                            <button type="button" class="btn btn-box-tool" data-widget="remove">
-                                <i class="fa fa-times"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="box-body">
-                        <div class="chart">
-                            <canvas id="barChart" style="height: 230px"></canvas>
-                        </div>
-                    </div>
-                    <!-- /.box-body -->
-                </div>--%>
-                <!-- /.box -->
             </div>
             <div class="row col-md-12" style="display: none;">
                 <div class="col-lg-3 col-xs-6">
@@ -1630,151 +1304,7 @@
     <script src="../dist/js/app.min.js"></script>
     <!-- AdminLTE for demo purposes -->
     <script src="../dist/js/demo.js"></script>
-    <!-- page script -->
-    <%-- <script>
-        $(function () {
-
-            /* ChartJS
-            * -------
-            * Here we will create a few charts using ChartJS
-            */
-
-            //-------------
-            //- PIE CHART -
-            //-------------
-            // Get context with jQuery - using jQuery's .get() method.
-            var pieChartCanvas = $("#pieChart").get(0).getContext("2d");
-            var pieChart = new Chart(pieChartCanvas);
-
-            var PieData = [<% String[] abc = getChartData(); %>
-                {
-                    value: <%=  abc[0] %>,
-                    color: "#00C0EF",
-                    highlight: "#00C0EF",
-                    label: "Fuel"//"Chrome"
-                },
-                {
-                    value: <%=  abc[1] %>,//500,
-                    color: "#00A65A",
-                    highlight: "#00A65A",
-                    label: "Tobacco"
-                },
-                {
-                    value:  <%=  abc[2] %>,//400,
-                    color: "#DD4B39",
-                    highlight: "#DD4B39",
-                    label: "Lotto"
-                },
-                {
-                    value:  <%=  abc[3] %>,//600,
-                    color: "#FF851B",
-                    highlight: "#FF851B",
-                    label: "Milk"
-                },
-                {
-                    value:  <%=  abc[4] %>,//300,
-                    color: "#F39C12",
-                    highlight: "#F39C12",
-                    label: "C-Store"
-                }
-            ];
-
-            var pieOptions = {
-                //Boolean - Whether we should show a stroke on each segment
-                segmentShowStroke: true,
-                //String - The colour of each segment stroke
-                segmentStrokeColor: "#fff",
-                //Number - The width of each segment stroke
-                segmentStrokeWidth: 2,
-                //Number - The percentage of the chart that we cut out of the middle
-                percentageInnerCutout: 50, // This is 0 for Pie charts
-                //Number - Amount of animation steps
-                animationSteps: 100,
-                //String - Animation easing effect
-                animationEasing: "easeOutBounce",
-                //Boolean - Whether we animate the rotation of the Doughnut
-                animateRotate: true,
-                //Boolean - Whether we animate scaling the Doughnut from the centre
-                animateScale: false,
-                //Boolean - whether to make the chart responsive to window resizing
-                responsive: true,
-                // Boolean - whether to maintain the starting aspect ratio or not when responsive, if set to false, will take up entire container
-                maintainAspectRatio: true,
-                //String - A legend template
-
-            };
-            //Create pie or douhnut chart
-            // You can switch between pie and douhnut using the method below.
-            pieChart.Doughnut(PieData, pieOptions);
-
-
-            //-------------
-            //- BAR CHART -
-            //-------------
-            var areaChartData = {
-                labels: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                datasets: [
-                    {
-                        label: "Electronics",
-                        fillColor: "rgba(210, 214, 222, 1)",
-                        strokeColor: "rgba(210, 214, 222, 1)",
-                        pointColor: "rgba(210, 214, 222, 1)",
-                        pointStrokeColor: "#c1c7d1",
-                        pointHighlightFill: "#fff",
-                        pointHighlightStroke: "rgba(220,220,220,1)",
-                        data: [65, 59, 80, 81, 56, 55, 40]
-                    },
-                    {
-                        label: "Digital Goods",
-                        fillColor: "rgba(60,141,188,0.9)",
-                        strokeColor: "rgba(60,141,188,0.8)",
-                        pointColor: "#3b8bba",
-                        pointStrokeColor: "rgba(60,141,188,1)",
-                        pointHighlightFill: "#fff",
-                        pointHighlightStroke: "rgba(60,141,188,1)",
-                        data: [28, 48, 40, 19, 86, 27, 90]
-                    }
-                ]
-            };
-            var barChartCanvas = $("#barChart").get(0).getContext("2d");
-            var barChart = new Chart(barChartCanvas);
-            var barChartData = areaChartData;
-            barChartData.datasets[1].fillColor = "#00a65a";
-            barChartData.datasets[1].strokeColor = "#00a65a";
-            barChartData.datasets[1].pointColor = "#00a65a";
-            var barChartOptions = {
-                //Boolean - Whether the scale should start at zero, or an order of magnitude down from the lowest value
-                scaleBeginAtZero: true,
-                //Boolean - Whether grid lines are shown across the chart
-                scaleShowGridLines: true,
-                //String - Colour of the grid lines
-                scaleGridLineColor: "rgba(0,0,0,.05)",
-                //Number - Width of the grid lines
-                scaleGridLineWidth: 1,
-                //Boolean - Whether to show horizontal lines (except X axis)
-                scaleShowHorizontalLines: true,
-                //Boolean - Whether to show vertical lines (except Y axis)
-                scaleShowVerticalLines: true,
-                //Boolean - If there is a stroke on each bar
-                barShowStroke: true,
-                //Number - Pixel width of the bar stroke
-                barStrokeWidth: 2,
-                //Number - Spacing between each of the X value sets
-                barValueSpacing: 5,
-                //Number - Spacing between data sets within X values
-                barDatasetSpacing: 1,
-                //String - A legend template
-
-                //Boolean - whether to make the chart responsive
-                responsive: true,
-                maintainAspectRatio: true
-            };
-
-            barChartOptions.datasetFill = false;
-            barChart.Bar(barChartData, barChartOptions);
-
-        });
-    </script>--%>
+    <!-- page script -->    
     <script>
         $(function () {
             //Initialize Select2 Elements
@@ -1896,7 +1426,12 @@
 
             function parseEntryDate(value) {
                 if (!value) return null;
-                const parsed = new Date(value.trim());
+                var text = value.trim();
+                var months = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+                var match = text.match(/^(\d{1,2})[-\/]([A-Za-z]{3})[-\/](\d{4})$/);
+                if (match && months[match[2].toLowerCase()] !== undefined)
+                    return new Date(parseInt(match[3], 10), months[match[2].toLowerCase()], parseInt(match[1], 10));
+                var parsed = new Date(text);
                 return isNaN(parsed.getTime()) ? null : parsed;
             }
 
@@ -1913,10 +1448,16 @@
                         if (($("#ContentPlaceHolder1_hdnwork").val() || "0") === "0")
                             return;
                         const entered = parseEntryDate(entryBox.value);
-                        const last = lastBox ? parseEntryDate(lastBox.value) : null;
-                        if (entered && (!last || entered > last)) {
+                        const cutoff = lastBox ? parseEntryDate(lastBox.value) : null;
+                        if (!entered)
+                            return;
+                        entered.setHours(0, 0, 0, 0);
+                        const limit = cutoff || new Date();
+                        limit.setHours(0, 0, 0, 0);
+                        if (entered > limit) {
                             event.preventDefault();
-                            alert("Please clear the pending workflows and then process the data for the next date.");
+                            var pendingText = cutoff ? cutoff.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).replace(/ /g, "-") : "the earliest pending date";
+                            alert("DEO entries are still pending. The earliest pending date is " + pendingText + ". Complete that date before starting a later date.");
                             return false;
                         }
                     });
@@ -1926,7 +1467,7 @@
             if (role === "1") {
                 const txtLastDate = document.getElementById('<%= txtDEOEntryDate.ClientID %>');
                 attachValidation(txtLastDate);
-                restrictNextDateWhilePending(txtLastDate, document.getElementById('<%= txtDEOLastEntryDate.ClientID %>'));
+                restrictNextDateWhilePending(txtLastDate, document.getElementById('<%= hdnDeoCutoff == null ? "" : hdnDeoCutoff.ClientID %>'));
             }
         else if (role === "2") {
             const txtLastDate = document.getElementById('<%= txtdate.ClientID %>');
@@ -1936,108 +1477,5 @@
                 restrictForRole3();
             }
         });
-    </script>
-
-    <%--<script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function () {
-            var role = '<%= Session["mRoleID"].ToString() %>'
-            if (role === "1") {
-                const txtLastDate = document.getElementById('<%= txtDEOEntryDate.ClientID %>');
-
-                function isValidDate(dateString) {
-                    // Check for different valid date formats
-                    const datePattern = /^\d{2}-[A-Za-z]{3}-\d{4}$/; // Example: 30-Dec-2024
-                    if (datePattern.test(dateString)) {
-                        // Parse the date using the specified format
-                        const date = new Date(dateString);
-                        return !isNaN(date.getTime());
-                    }
-
-                    // Additional validation for other formats like YYYY-MM-DD or MM/DD/YYYY
-                    const standardDatePattern = /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/;
-                    if (standardDatePattern.test(dateString)) {
-                        const date = new Date(dateString);
-                        return !isNaN(date.getTime());
-                    }
-
-                    // If none of the patterns match, return false
-                    return false;
-                }
-
-                function validateDateInput(event) {
-                    const dateValue = txtLastDate.value.trim();
-
-                    if (!dateValue) {
-                        alert("Please enter a date before proceeding.");
-                        event.preventDefault(); // Prevent the default action
-                        return false;
-                    }
-
-                    if (!isValidDate(dateValue)) {
-                        alert("Please enter a valid date in the format DD-MMM-YYYY, YYYY-MM-DD, or MM/DD/YYYY.");
-                        event.preventDefault(); // Prevent the default action
-                        return false;
-                    }
-
-                    // If date is valid, allow the action
-                    return true;
-                }
-
-                // Attach the validation to all buttons and links
-                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
-                clickableElements.forEach(function (element) {
-                    element.addEventListener("click", validateDateInput);
-                });
-            }
-
-            else if (role === "2") {
-                const txtLastDate = document.getElementById('<%= txtdate.ClientID %>');
-                function isValidDate(dateString) {
-                    // Check for different valid date formats
-                    const datePattern = /^\d{2}-[A-Za-z]{3}-\d{4}$/; // Example: 30-Dec-2024
-                    if (datePattern.test(dateString)) {
-                        // Parse the date using the specified format
-                        const date = new Date(dateString);
-                        return !isNaN(date.getTime());
-                    }
-
-                    // Additional validation for other formats like YYYY-MM-DD or MM/DD/YYYY
-                    const standardDatePattern = /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/;
-                    if (standardDatePattern.test(dateString)) {
-                        const date = new Date(dateString);
-                        return !isNaN(date.getTime());
-                    }
-
-                    // If none of the patterns match, return false
-                    return false;
-                }
-
-                function validateDateInput(event) {
-                    const dateValue = txtLastDate.value.trim();
-
-                    if (!dateValue) {
-                        alert("Please enter a date before proceeding.");
-                        event.preventDefault(); // Prevent the default action
-                        return false;
-                    }
-
-                    if (!isValidDate(dateValue)) {
-                        alert("Please enter a valid date in the format DD-MMM-YYYY, YYYY-MM-DD, or MM/DD/YYYY.");
-                        event.preventDefault(); // Prevent the default action
-                        return false;
-                    }
-
-                    // If date is valid, allow the action
-                    return true;
-                }
-
-                // Attach the validation to all buttons and links
-                const clickableElements = document.querySelectorAll('a, button, input[type="button"], input[type="submit"]');
-                clickableElements.forEach(function (element) {
-                    element.addEventListener("click", validateDateInput);
-                });
-            }
-            else { }
-        });
-    </script>--%>
+    </script>    
 </asp:Content>

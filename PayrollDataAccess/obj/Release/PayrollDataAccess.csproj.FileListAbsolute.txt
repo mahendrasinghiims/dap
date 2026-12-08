@@ -43,7 +43,6 @@ D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Release\EntityFramework.dll
 D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Release\EntityFramework.SqlServer.dll
 D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Release\EntityFramework.xml
 D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\bin\Release\EntityFramework.SqlServer.xml
-D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Release\PayrollDataAccess.csproj.AssemblyReference.cache
 D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Release\PayrollDataAccess.csproj.CoreCompileInputs.cache
 D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Release\PayrollDataAccess.csproj.CopyComplete
 D:\DAP\ERP\park\RetailERP_Park\PayrollDataAccess\obj\Release\PayrollDataAccess.dll

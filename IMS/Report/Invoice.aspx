@@ -36,6 +36,10 @@
         .invoice-grid-scroll table td {
             box-sizing: border-box;
         }
+
+        .invoice-grid-scroll tr.credit-invoice-row td {
+            background-color: #ff9999 !important;
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -89,6 +93,16 @@
                                 <div class="input-group">
                                     <span class="input-group-addon"><i>Cash Vendor</i></span>
                                    <asp:CheckBox id="chkCash" runat="server"/>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i>Invoice Type</i></span>
+                                   <asp:CheckBoxList id="chkinvoice" runat="server" RepeatDirection="Horizontal">                                       
+                                       <asp:ListItem Selected="True" Value="PurchaseInvoice">Purchase Invoice</asp:ListItem>
+                                       <asp:ListItem Selected="True" Value="OtherInvoice">Credit Invoice</asp:ListItem>
+                                    </asp:CheckBoxList>
+                                    
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -193,6 +207,7 @@
                                 </ItemTemplate>
                             </asp:TemplateField>
                             <asp:BoundField HeaderText="Reconcile Status" DataField="RecStatus" HeaderStyle-Width="140px" ItemStyle-Width="140px" />
+                            <asp:BoundField HeaderText="Invoice Type" DataField="InvType" HeaderStyle-Width="140px" ItemStyle-Width="140px" />
                         </Columns>
 
                     </asp:GridView>

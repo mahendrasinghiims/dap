@@ -192,6 +192,33 @@
                                         </Columns>
                                     </asp:GridView>
                                 </div>
+                                <div>
+                                    Uploded Data
+                                </div>
+                                <div style="width: 100%; overflow: scroll; max-height: 700px">
+                                    <asp:GridView ID="gvLastUploded" Width="100%" Height="150px" ShowHeader="true" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">
+                                        <EmptyDataTemplate>
+                                            <div class="text-center">No record found</div>
+                                        </EmptyDataTemplate>
+                                        <Columns>
+                                            <asp:TemplateField HeaderText="SNo">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="lblSNo" runat="server" Width="50px" Text='<%# Container.DataItemIndex+1 %>'></asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:BoundField HeaderText="Bank Name" DataField="Bank" />
+                                            <asp:BoundField HeaderText="Transaction Date" DataField="TransactionDate" />
+                                            <asp:BoundField HeaderText="Description" DataField="Description" />
+                                            <asp:BoundField HeaderText="Vendor Name" DataField="VendorDesc" HeaderStyle-Wrap="false" FooterStyle-Wrap="false" ItemStyle-Wrap="false" />
+                                            <asp:BoundField HeaderText="Debit" DataField="BDebit" />
+                                            <asp:BoundField HeaderText="Credit" DataField="BCredit" />
+                                            <asp:BoundField HeaderText="Cheque No" DataField="BCheque" />
+                                            <asp:BoundField HeaderText="Account No" DataField="AccountNo" />
+                                            <asp:BoundField HeaderText="Bank Ref No" DataField="BankRefNo" />
+                                            <asp:BoundField HeaderText="USDReceive" DataField="USDReceive" />
+                                        </Columns>
+                                    </asp:GridView>
+                                </div>
                             </div>
                     </div>
                 </div>

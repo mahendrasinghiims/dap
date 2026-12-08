@@ -24,6 +24,9 @@ BEGIN
         IsSubmitted BIT NULL,
         InitiateBy NVARCHAR(100) NULL,
         Remarks NVARCHAR(500) NULL,
+        TotalSales DECIMAL(18, 2) NULL,
+        TotalInvoiceAmount DECIMAL(18, 2) NULL,
+        GstPaidDate DATETIME NULL,
         CreatedDate DATETIME NULL DEFAULT(GETDATE()),
         UpdatedDate DATETIME NULL
     );
@@ -89,6 +92,24 @@ BEGIN
 END
 GO
 
+IF COL_LENGTH('dbo.tbl_GSTCollectedPaid', 'TotalSales') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_GSTCollectedPaid ADD TotalSales DECIMAL(18, 2) NULL;
+END
+GO
+
+IF COL_LENGTH('dbo.tbl_GSTCollectedPaid', 'TotalInvoiceAmount') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_GSTCollectedPaid ADD TotalInvoiceAmount DECIMAL(18, 2) NULL;
+END
+GO
+
+IF COL_LENGTH('dbo.tbl_GSTCollectedPaid', 'GstPaidDate') IS NULL
+BEGIN
+    ALTER TABLE dbo.tbl_GSTCollectedPaid ADD GstPaidDate DATETIME NULL;
+END
+GO
+
 IF OBJECT_ID('dbo.spInsertUpdateGSTCollectedPaid', 'P') IS NOT NULL
     DROP PROCEDURE dbo.spInsertUpdateGSTCollectedPaid;
 GO
@@ -120,6 +141,9 @@ CREATE PROCEDURE dbo.spInsertUpdateGSTCollectedPaid
     @InvoiceGstAdjust DECIMAL(18, 2) = 0,
     @PdiGstAdjust DECIMAL(18, 2) = 0,
     @OtherGstAdjust DECIMAL(18, 2) = 0,
+    @TotalSales DECIMAL(18, 2) = 0,
+    @TotalInvoiceAmount DECIMAL(18, 2) = 0,
+    @GstPaidDate DATETIME = NULL,
     @Message NVARCHAR(255) OUTPUT,
     @OutID DECIMAL(18, 0) = NULL OUTPUT
 AS
@@ -179,6 +203,9 @@ BEGIN
                 InvoiceGstAdjust = @InvoiceGstAdjust,
                 PdiGstAdjust = @PdiGstAdjust,
                 OtherGstAdjust = @OtherGstAdjust,
+                TotalSales = @TotalSales,
+                TotalInvoiceAmount = @TotalInvoiceAmount,
+                GstPaidDate = @GstPaidDate,
                 UpdatedDate = GETDATE()
             WHERE ID = @ExistingId;
 
@@ -208,7 +235,7 @@ BEGIN
                 SalesGstCollected, PdiGstCollectedReceived, OtherGstReceived, TotalGstReceived,
                 InvoiceGstPaid, PdiGstPaid, OtherGstPaid, TotalGstPaid, TotalGstPayable,
                 Adjustment, NetGstPayable, IsSubmitted, InitiateBy, Remarks,
-                InvoiceGstAdjust, PdiGstAdjust, OtherGstAdjust, CreatedDate
+                InvoiceGstAdjust, PdiGstAdjust, OtherGstAdjust, TotalSales, TotalInvoiceAmount, GstPaidDate, CreatedDate
             )
             VALUES
             (
@@ -216,7 +243,7 @@ BEGIN
                 @SalesGstCollected, @PdiGstCollectedReceived, @OtherGstReceived, @TotalGstReceived,
                 @InvoiceGstPaid, @PdiGstPaid, @OtherGstPaid, @TotalGstPaid, @TotalGstPayable,
                 @Adjustment, @NetGstPayable, @IsSubmitted, @InitiateBy, @Remarks,
-                @InvoiceGstAdjust, @PdiGstAdjust, @OtherGstAdjust, GETDATE()
+                @InvoiceGstAdjust, @PdiGstAdjust, @OtherGstAdjust, @TotalSales, @TotalInvoiceAmount, @GstPaidDate, GETDATE()
             );
 
             SET @GSTId = SCOPE_IDENTITY();
@@ -247,7 +274,10 @@ BEGIN
             Adjustment, NetGstPayable, IsSubmitted, InitiateBy, Remarks,
             ISNULL(InvoiceGstAdjust, 0) AS InvoiceGstAdjust,
             ISNULL(PdiGstAdjust, 0) AS PdiGstAdjust,
-            ISNULL(OtherGstAdjust, 0) AS OtherGstAdjust
+            ISNULL(OtherGstAdjust, 0) AS OtherGstAdjust,
+            ISNULL(TotalSales, 0) AS TotalSales,
+            ISNULL(TotalInvoiceAmount, 0) AS TotalInvoiceAmount,
+            GstPaidDate
         FROM dbo.tbl_GSTCollectedPaid
         WHERE ID = @ID;
 
@@ -283,6 +313,9 @@ BEGIN
             InvoiceGstAdjust = @InvoiceGstAdjust,
             PdiGstAdjust = @PdiGstAdjust,
             OtherGstAdjust = @OtherGstAdjust,
+            TotalSales = @TotalSales,
+            TotalInvoiceAmount = @TotalInvoiceAmount,
+            GstPaidDate = @GstPaidDate,
             UpdatedDate = GETDATE()
         WHERE ID = @ID;
 
@@ -341,6 +374,7 @@ BEGIN
             PaidGSTAmount,
             CreatedDate
         )
+        /* Same invoice set as Invoice Report (Invoice.aspx) / GSTCollectedPaidReport */
         SELECT
             @GSTId,
             inv.InvoiceID,
@@ -352,7 +386,14 @@ BEGIN
             GETDATE()
         FROM dbo.tbl_Invoice inv
         INNER JOIN @Sites s ON s.SiteCode = inv.SiteId
-        WHERE CONVERT(DATE, inv.InvoiceDate) >= CONVERT(DATE, @FromDate)
+        INNER JOIN dbo.tbl_Vendor v ON v.VendorID = inv.VendorID
+        INNER JOIN dbo.ModeOfPayment mop ON mop.ModeOfPaymentID = v.MOPID
+        INNER JOIN dbo.tbl_EODFile e
+            ON e.PhysicalName = inv.InvoiceFileName
+           AND e.siteid = inv.siteid
+           AND CONVERT(DATE, e.InitDate) = CONVERT(DATE, inv.InvoiceDate)
+        WHERE e.SaleType = 'Purchase/Invoice'
+          AND CONVERT(DATE, inv.InvoiceDate) >= CONVERT(DATE, @FromDate)
           AND CONVERT(DATE, inv.InvoiceDate) <= CONVERT(DATE, @ToDate)
           AND ISNULL(inv.IsGSTPaid, 0) = 0
           AND ISNULL(inv.InvoiceGSTAmount, 0) <> 0;

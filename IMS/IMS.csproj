@@ -152,6 +152,7 @@
       <HintPath>..\packages\Microsoft.Bcl.TimeProvider.8.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="netstandard" />
     <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Extensions.Caching.Abstractions.2.1.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
     </Reference>
@@ -1190,6 +1191,8 @@
     <Content Include="Audit\AuditTobacco.aspx" />
     <Content Include="Audit\AuditUberSale.aspx" />
     <Content Include="Audit\AuditWetStockEntry.aspx" />
+    <Content Include="Audit\BulkDEOAuditApprove.aspx" />
+    <Content Include="Audit\BulkPhysicalInventoryApprove.aspx" />
     <Content Include="Audit\CRPAudit.aspx" />
     <Content Include="Audit\DeoAudit.aspx" />
     <Content Include="Audit\EntryForm.aspx" />
@@ -1347,6 +1350,7 @@
     <Content Include="EOD\FuelSurvey.aspx" />
     <Content Include="EOD\GSTPayable.aspx" />
     <Content Include="EOD\GSTCollectedPaid.aspx" />
+    <Content Include="EOD\PSTCollectedPaid.aspx" />
     <Content Include="EOD\Incomm.aspx" />
     <Content Include="EOD\InternalStockTransfer.aspx" />
     <Content Include="EOD\Invoice.aspx" />
@@ -1446,6 +1450,7 @@
     <Content Include="Master\Country.aspx" />
     <Content Include="Master\CreditCardBank.aspx" />
     <Content Include="Master\CreditCardUserMaster.aspx" />
+    <Content Include="Master\UploadFormat.aspx" />
     <Content Include="Master\Department.aspx" />
     <Content Include="Master\Designation.aspx" />
     <Content Include="Master\FormMaster.aspx" />
@@ -1508,10 +1513,13 @@
     <Content Include="Report\CompanyReport.aspx" />
     <Content Include="Report\CompositeSale.aspx" />
     <Content Include="Report\CreditCardPaymentReport.aspx" />
+    <Content Include="Report\CreditCardVoucherReport.aspx" />
     <Content Include="Report\CreditCardReconsilationReport.aspx" />
     <Content Include="Report\CreditCardRecReport.aspx" />
     <Content Include="Report\CreditCardReport.aspx" />
     <Content Include="Report\CreditCardStatusRpt.aspx" />
+    <Content Include="Report\GSTCollectedPaidEntryReport.aspx" />
+    <Content Include="Report\PSTCollectedPaidEntryReport.aspx" />
     <Content Include="Report\GSTCollectedPaidReport.aspx" />
     <Content Include="Report\PSTCollectedPaidReport.aspx" />
     <Content Include="Report\CStoreSale.aspx" />
@@ -1524,6 +1532,7 @@
     <Content Include="Report\FuelCommissionReport.aspx" />
     <Content Include="Report\FuelConsolidation.aspx" />
     <Content Include="Report\VarianceSummaryReport.aspx" />
+    <Content Include="Report\VarianceSummaryAllSitesReport.aspx" />
     <Content Include="js\jquery-ui.min-v1.11.4.js" />
     <Content Include="js\moment.min2.11.2.js" />
     <Content Include="js\raphael-min2.1.0.js" />
@@ -2336,6 +2345,7 @@
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.css" />
     <Content Include="plugins\timepicker\bootstrap-timepicker.min.js" />
     <Content Include="Report\GSTPayableReport.aspx" />
+    <Content Include="Report\PSTPayableReport.aspx" />
     <Content Include="Report\GSTReport.aspx" />
     <Content Include="Report\InventoryReport.aspx" />
     <Content Include="Report\InventoryRpt.aspx" />
@@ -2369,6 +2379,7 @@
     <Content Include="Scripts\commonReport.js" />
     <Content Include="Scripts\gstPayable.js" />
     <Content Include="Scripts\gstCollectedPaidEntry.js" />
+    <Content Include="Scripts\pstCollectedPaidEntry.js" />
     <Content Include="Scripts\jquery-ui.min-v1.11.4.js" />
     <Content Include="Scripts\jquery.min2.1.1.js" />
     <Content Include="Scripts\loanAccounts.js" />
@@ -2676,6 +2687,20 @@
     </Compile>
     <Compile Include="Audit\AuditWetStockEntry.aspx.designer.cs">
       <DependentUpon>AuditWetStockEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Audit\BulkDEOAuditApprove.aspx.cs">
+      <DependentUpon>BulkDEOAuditApprove.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Audit\BulkDEOAuditApprove.aspx.designer.cs">
+      <DependentUpon>BulkDEOAuditApprove.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Audit\BulkPhysicalInventoryApprove.aspx.cs">
+      <DependentUpon>BulkPhysicalInventoryApprove.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Audit\BulkPhysicalInventoryApprove.aspx.designer.cs">
+      <DependentUpon>BulkPhysicalInventoryApprove.aspx</DependentUpon>
     </Compile>
     <Compile Include="Audit\CRPAudit.aspx.cs">
       <DependentUpon>CRPAudit.aspx</DependentUpon>
@@ -3009,6 +3034,13 @@
     </Compile>
     <Compile Include="EOD\GSTCollectedPaid.aspx.designer.cs">
       <DependentUpon>GSTCollectedPaid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EOD\PSTCollectedPaid.aspx.cs">
+      <DependentUpon>PSTCollectedPaid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EOD\PSTCollectedPaid.aspx.designer.cs">
+      <DependentUpon>PSTCollectedPaid.aspx</DependentUpon>
     </Compile>
     <Compile Include="EOD\Incomm.aspx.cs">
       <DependentUpon>Incomm.aspx</DependentUpon>
@@ -3388,6 +3420,7 @@
     <Compile Include="error.aspx.designer.cs">
       <DependentUpon>error.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Helper\AuditDateGate.cs" />
     <Compile Include="Helper\CommonFunctions.cs" />
     <Compile Include="Helper\Logger.cs" />
     <Compile Include="Helper\ScreenMessage.cs" />
@@ -3517,6 +3550,13 @@
     </Compile>
     <Compile Include="Master\CreditCardUserMaster.aspx.designer.cs">
       <DependentUpon>CreditCardUserMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Master\UploadFormat.aspx.cs">
+      <DependentUpon>UploadFormat.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\UploadFormat.aspx.designer.cs">
+      <DependentUpon>UploadFormat.aspx</DependentUpon>
     </Compile>
     <Compile Include="Master\Department.aspx.cs">
       <DependentUpon>Department.aspx</DependentUpon>
@@ -3855,12 +3895,33 @@
     <Compile Include="Report\AttendanceReport.aspx.designer.cs">
       <DependentUpon>AttendanceReport.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Report\GSTCollectedPaidEntryReport.aspx.cs">
+      <DependentUpon>GSTCollectedPaidEntryReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\GSTCollectedPaidEntryReport.aspx.designer.cs">
+      <DependentUpon>GSTCollectedPaidEntryReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\PSTCollectedPaidEntryReport.aspx.cs">
+      <DependentUpon>PSTCollectedPaidEntryReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\PSTCollectedPaidEntryReport.aspx.designer.cs">
+      <DependentUpon>PSTCollectedPaidEntryReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Report\VarianceSummaryReport.aspx.cs">
       <DependentUpon>VarianceSummaryReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Report\VarianceSummaryReport.aspx.designer.cs">
       <DependentUpon>VarianceSummaryReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\VarianceSummaryAllSitesReport.aspx.cs">
+      <DependentUpon>VarianceSummaryAllSitesReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\VarianceSummaryAllSitesReport.aspx.designer.cs">
+      <DependentUpon>VarianceSummaryAllSitesReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\BankBook.aspx.cs">
       <DependentUpon>BankBook.aspx</DependentUpon>
@@ -3959,6 +4020,13 @@
     </Compile>
     <Compile Include="Report\CreditCardPaymentReport.aspx.designer.cs">
       <DependentUpon>CreditCardPaymentReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\CreditCardVoucherReport.aspx.cs">
+      <DependentUpon>CreditCardVoucherReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\CreditCardVoucherReport.aspx.designer.cs">
+      <DependentUpon>CreditCardVoucherReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\CreditCardReconsilationReport.aspx.cs">
       <DependentUpon>CreditCardReconsilationReport.aspx</DependentUpon>
@@ -4145,6 +4213,13 @@
     </Compile>
     <Compile Include="Report\GSTPayableReport.aspx.designer.cs">
       <DependentUpon>GSTPayableReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\PSTPayableReport.aspx.cs">
+      <DependentUpon>PSTPayableReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\PSTPayableReport.aspx.designer.cs">
+      <DependentUpon>PSTPayableReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Report\GSTReport.aspx.cs">
       <DependentUpon>GSTReport.aspx</DependentUpon>

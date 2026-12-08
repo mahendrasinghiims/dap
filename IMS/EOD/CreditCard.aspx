@@ -46,13 +46,13 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12" style="padding-top: 8px">
-                                    <div class="col-md-4">
-                                        <%--<div class="auto-style1">
+                                       <%--<div class="col-md-4">
+                                     <div class="auto-style1">
                                             <span class="input-group-addon">Company</span>
                                             <asp:DropDownList ID="ddlCompany" runat="server" class="form-control" AutoPostBack="True" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged">
                                             </asp:DropDownList>
-                                        </div>--%>
-                                    </div>
+                                        </div>
+                                    </div>--%>
                                    <%-- <div class="col-md-4">
                                         <div class="input-group">
                                             <span class="input-group-addon">Default Site</span>
@@ -63,6 +63,12 @@
                                         <div class="input-group">
                                             <span class="input-group-addon">Credit Card Code</span>
                                             <asp:TextBox ID="txtCreditNm" runat="server" class="form-control"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <span class="input-group-addon">Upload Format</span>
+                                           <asp:DropDownList ID="ddlformat" runat="server" class="form-control"></asp:DropDownList>
                                         </div>
                                     </div>
                                 </div>
@@ -131,6 +137,7 @@
                                                         <asp:HiddenField ID="hfgComp" runat="server" Value='<%# Eval("Companuy") %>'></asp:HiddenField>
                                                         <asp:HiddenField ID="hfgSite" runat="server" Value='<%# Eval("SiteIds") %>'></asp:HiddenField>
                                                         <asp:HiddenField ID="hfgBank" runat="server" Value='<%# Eval("Bank") %>'></asp:HiddenField>
+                                                        <asp:HiddenField ID="hfgUploadID" runat="server" Value='<%# Eval("UploadID") %>'></asp:HiddenField>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderText="Company" ItemStyle-Wrap="false">
@@ -174,6 +181,11 @@
                                                 <asp:TemplateField HeaderText="Credit Card Name">
                                                     <ItemTemplate>
                                                         <asp:Label ID="lblParticular" runat="server" Text='<%# Eval("Particular") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Upload Format">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblUploadFormat" runat="server" Text='<%# Eval("UploadFormat") %>'></asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                             </Columns>

@@ -215,6 +215,7 @@ namespace IMS.EOD
                         parser.TextFieldType = FieldType.Delimited;
                         parser.SetDelimiters(",");
                         parser.HasFieldsEnclosedInQuotes = true;
+                        parser.TrimWhiteSpace = true;
 
                         while (!parser.EndOfData)
                         {
@@ -228,16 +229,20 @@ namespace IMS.EOD
                             if (string.IsNullOrWhiteSpace(rawDate) || !rawDate.Any(char.IsDigit))
                                 continue;
 
-                            // Quoted descriptions can contain a comma, for example
-                            // "CORE-MARK INTERNATIONAL,". Keep that text in one column,
-                            // and drop only a trailing separator comma.
-                            string description = (values[1] ?? "").Replace("'", "").Trim().Trim('"').Trim().TrimEnd(',').Trim();
+                            // Quoted descriptions such as "CORE-MARK INTERNATIONAL," contain a comma.
+                            // Keep the last two fields as debit and credit, and join anything between as the description.
+                            string debit = values[values.Length - 2];
+                            string credit = values[values.Length - 1];
+                            string description = values.Length == 4
+                                ? values[1]
+                                : string.Join(",", values, 1, values.Length - 3);
+
                             csvData.Add(new Transaction
                             {
                                 TransactionDate = rawDate,
-                                ExtendedText = description,
-                                DebitAmount = (values[2] ?? "").Trim(),
-                                CreditAmount = (values[3] ?? "").Trim()
+                                ExtendedText = (description ?? "").Trim().Trim('"').Replace("'", "").Replace(",", ""),
+                                DebitAmount = (debit ?? "").Trim().Trim('"'),
+                                CreditAmount = (credit ?? "").Trim().Trim('"')
                             });
                         }
                     }

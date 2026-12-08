@@ -27,7 +27,7 @@ namespace IMS.Report
         }
 
         [WebMethod]
-        public static string GetInventoryReport(DateTime fromDate, DateTime toDate,string siteId, int type,int ItemCategory,int StockPointID,int subcategory)
+        public static string GetInventoryReport(DateTime fromDate, DateTime toDate,string siteId, int type,int ItemCategory,int StockPointID,int subcategory,string company)
         {
             report = GetReport();
             var reportEnum = new ReportTypeEnum();
@@ -37,7 +37,7 @@ namespace IMS.Report
                 reportEnum = ReportTypeEnum.InventoryYearlyReport;
             else
                 reportEnum = ReportTypeEnum.InventoryDailyReport;
-            List<InventoryReportModel> timesheetReport = report.GetInventoryReport(reportEnum, siteId, fromDate, toDate,ItemCategory, StockPointID, subcategory);
+            List<InventoryReportModel> timesheetReport = report.GetInventoryReport(reportEnum, siteId, fromDate, toDate,ItemCategory, StockPointID, subcategory, company);
             JavaScriptSerializer serializer = new JavaScriptSerializer();
             serializer.MaxJsonLength = 5000000; // Set to a larger value
             string jsonData = serializer.Serialize(timesheetReport);

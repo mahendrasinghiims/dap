@@ -33,6 +33,7 @@
                         <li class="breadcrumb-item active">Credit Card Payment Through Bank</li>
                     </ol>
                     <a href="CreditCardVoucher.aspx" class="btn btn-outline-danger btn-sm">RESET</a>
+                    <a href="../Report/CreditCardVoucherReport.aspx" class="btn btn-outline-primary btn-sm">Report</a>
                     <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn btn-outline-danger btn-sm"
                         OnClick="lnkLogout_Click">
                         Logout
